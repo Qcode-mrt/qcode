@@ -938,14 +938,14 @@ function defaultCrop(w, h) {
 /** Siapkan foto dokumentasi: putar → potong 3:4 (otomatis/manual) → resize → terangkan → pertajam. */
 async function preparePhoto(ph, bright) {
   const src = rotatedCanvas(ph.bitmap, ph.rot);
-  const W = S.settings.fotoKualitas === 'tinggi' ? 1050 : 780, H = Math.round(W * 4 / 3);
+  const W = S.settings.fotoKualitas === 'tinggi' ? 900 : 660, H = Math.round(W * 4 / 3); // ±300 dpi di ukuran cetak 5,3 cm
   const cr = ph.crop || defaultCrop(src.width, src.height);
   const c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high';
   x.drawImage(src, cr.x * src.width, cr.y * src.height, cr.w * src.width, cr.h * src.height, 0, 0, W, H);
   if (bright) x.putImageData(brightenImageData(x.getImageData(0, 0, W, H)), 0, 0);
-  sharpen(x, W, H, .25);
-  ph.bytes = await canvasJpeg(c, .85); ph.url = c.toDataURL('image/jpeg', .7);
+  sharpen(x, W, H, .3);
+  ph.bytes = await canvasJpeg(c, .9); ph.url = c.toDataURL('image/jpeg', .7);
   return ph;
 }
 
@@ -1128,33 +1128,35 @@ async function buildBsspPdf(PDFLib, o) {
 
   /* ───── Bagian B: dokumentasi timbangan (format contoh week 36) ───── */
   if (secs.some(s => s.items.some(i => i.full || i.close))) {
-    const ML = 56.7, MT = 50, MB = 52, TW = PW - ML * 2, COL = TW / 2;
-    const PH_W = 198, PH_H = 264, ROW_H = PH_H + 8, TITLE_H = 22, TOTAL_H = 34, GAP = 16, LW = .75;
+    // Foto ukuran sedang (±5,3 x 7 cm) supaya hemat tempat; tabel dibuat lebih ramping & di tengah halaman
+    const ML = 56.7, MT = 50, MB = 52, TW = PW - ML * 2;
+    const PH_W = 150, PH_H = 200, ROW_H = PH_H + 8, TITLE_H = 22, TOTAL_H = 30, GAP = 14, LW = .75;
+    const DW = 2 * (PH_W + 26), DX = (PW - DW) / 2, COL = DW / 2;
     let page = pdf.addPage([PW, PH]), y = PH - MT;
     const newPage = () => { page = pdf.addPage([PW, PH]); y = PH - MT; };
     const fits = h => y - h >= MB;
-    const textC = (t, font, size, cy) => { t = winAnsi(t); let s = size; while (font.widthOfTextAtSize(t, s) > TW - 8 && s > 8) s -= .5; page.drawText(t, { x: ML + (TW - font.widthOfTextAtSize(t, s)) / 2, y: cy, size: s, font, color: black }); };
+    const textC = (t, font, size, cy, maxW = TW) => { t = winAnsi(t); let s = size; while (font.widthOfTextAtSize(t, s) > maxW - 10 && s > 7) s -= .5; page.drawText(t, { x: (PW - font.widthOfTextAtSize(t, s)) / 2, y: cy, size: s, font, color: black }); };
     const cache = new Map();
     const embed = async b => { if (!cache.has(b)) cache.set(b, await pdf.embedJpg(b)); return cache.get(b); };
     for (let si = 0; si < secs.length; si++) {
       const s = secs[si];
       const top = y === PH - MT ? 0 : GAP;
       if (!fits(top + TITLE_H + ROW_H)) newPage(); else y -= top;
-      textC(`${s.jenis.toUpperCase()} BEKAS SPAREPART PLANT ${o.plant} WEEK ${o.week}`, fB, 14, y - 15);
+      textC(`${s.jenis.toUpperCase()} BEKAS SPAREPART PLANT ${o.plant} WEEK ${o.week}`, fB, 13, y - 15);
       y -= TITLE_H;
       for (const it of s.items) {
         if (!fits(ROW_H)) newPage();
         const yb = y - ROW_H;
-        page.drawRectangle({ x: ML, y: yb, width: TW, height: ROW_H, borderColor: black, borderWidth: LW });
-        page.drawLine({ start: { x: ML + COL, y: yb }, end: { x: ML + COL, y }, thickness: LW, color: black });
+        page.drawRectangle({ x: DX, y: yb, width: DW, height: ROW_H, borderColor: black, borderWidth: LW });
+        page.drawLine({ start: { x: DX + COL, y: yb }, end: { x: DX + COL, y }, thickness: LW, color: black });
         for (const [k, bytes] of [[0, it.full], [1, it.close]]) {
-          const cx = ML + k * COL;
+          const cx = DX + k * COL;
           if (bytes) {
             const img = await embed(bytes), sc = Math.min(PH_W / img.width, PH_H / img.height), w = img.width * sc, h = img.height * sc;
             page.drawImage(img, { x: cx + (COL - w) / 2, y: yb + (ROW_H - h) / 2, width: w, height: h });
           } else {
             const t = '(Foto tidak tersedia)';
-            page.drawText(t, { x: cx + (COL - fI.widthOfTextAtSize(t, 10)) / 2, y: yb + ROW_H / 2, size: 10, font: fI, color: grey });
+            page.drawText(t, { x: cx + (COL - fI.widthOfTextAtSize(t, 9)) / 2, y: yb + ROW_H / 2, size: 9, font: fI, color: grey });
           }
         }
         y = yb;
@@ -1162,8 +1164,8 @@ async function buildBsspPdf(PDFLib, o) {
       if (!fits(TOTAL_H)) newPage();
       const total = s.items.reduce((a, i) => a + (Number(i.kg) || 0), 0);
       const line = s.items.length === 1 ? `${fmt(total)} Kg` : `${s.items.map(i => fmt(Number(i.kg) || 0)).join(' + ')} = ${fmt(total)} Kg`;
-      page.drawRectangle({ x: ML, y: y - TOTAL_H, width: TW, height: TOTAL_H, borderColor: black, borderWidth: LW });
-      textC(line, fB, 14, y - TOTAL_H / 2 - 5);
+      page.drawRectangle({ x: DX, y: y - TOTAL_H, width: DW, height: TOTAL_H, borderColor: black, borderWidth: LW });
+      textC(line, fB, 12, y - TOTAL_H / 2 - 4, DW);
       y -= TOTAL_H;
     }
   }
