@@ -792,6 +792,51 @@ dialog::backdrop{background:rgb(8 12 18 / .6);backdrop-filter:blur(3px)}
   .lock-txt{display:none}
 }
 
+
+/* ===== LOGIN ala video: lampu berdiri, sorot kerucut, partikel, kartu kaca ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.login{background:radial-gradient(120vmax 80vmax at 30% 20%,#141a26,#07090d 60%);--lc:#FFD43B}
+.login::before{background:radial-gradient(60vmax 50vmax at 32% 55%,color-mix(in srgb,var(--lc) 26%,transparent),transparent 65%)}
+.lg-stage{gap:clamp(24px,6vw,90px);width:min(1000px,100%)}
+.lamp{width:300px;height:392px}
+.lamp-cone{filter:blur(4px);mix-blend-mode:screen}
+.lamp-gold{fill:#C9A227}
+.login.lit .lamp-gold{fill:color-mix(in srgb,var(--lc) 70%,#fff)}
+.shade-top{fill:url(#lpDome)!important;stroke:#30333F;stroke-width:1.5}
+.shade-line{stroke:#3C404D;stroke-width:2}
+.shade-rim{fill:#0B0C10!important;stroke:#30333F!important;stroke-width:2}
+.bulb{fill:#2A2C34;transition:fill .3s}
+.login.lit .bulb{fill:#FFFFFF;filter:drop-shadow(0 0 6px var(--lc)) drop-shadow(0 0 16px var(--lc))}
+.login.lit .shade-rim{stroke:color-mix(in srgb,var(--lc) 60%,#30333F)!important}
+.login.lit .shade{filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--lc) 55%,transparent))}
+.bead{fill:#C9A227}
+.lg-dust{position:absolute;left:-20%;right:-20%;top:20%;bottom:0;pointer-events:none;opacity:0;transition:opacity .6s}
+.login.lit .lg-dust{opacity:1}
+.lg-dust i{position:absolute;left:var(--x);bottom:4%;width:3px;height:3px;border-radius:50%;background:var(--lc);box-shadow:0 0 6px var(--lc);opacity:0}
+@media (prefers-reduced-motion:no-preference){.login.lit .lg-dust i{animation:dust var(--d) linear infinite;animation-delay:var(--t)}}
+@keyframes dust{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}80%{opacity:.6}100%{transform:translate(18px,-240px);opacity:0}}
+.lg-card{width:min(380px,100%);padding:22px 24px 20px;border-radius:20px;background:rgb(16 18 24 / .78);border:1px solid color-mix(in srgb,var(--lc) 22%,rgb(255 255 255 / .08));box-shadow:0 30px 80px -30px #000,0 0 50px -25px var(--lc);gap:12px;text-align:left}
+.lg-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:0;border-radius:12px;background:rgb(255 255 255 / .05);margin-bottom:6px}
+.lg-tabs button{padding:8px 0;border-radius:9px;font-size:13px;color:#9A9DAA}
+.lg-tabs button[aria-selected="true"]{background:rgb(255 255 255 / .1);color:#FFFFFF}
+.lg-tabs button[aria-selected="true"]::after{display:none}
+.lg-eyebrow{display:none}
+.lg-card h2{text-align:center;font:800 26px/1.15 'Plus Jakarta Sans',system-ui,sans-serif;margin:0}
+.lg-sub{text-align:center;margin:-4px 0 6px}
+.lg-in{position:relative}
+.lg-ic{position:absolute;left:13px;top:50%;width:17px;height:17px;transform:translateY(-50%);color:#7C8090;pointer-events:none}
+.lg-ic svg{width:100%;height:100%;display:block}
+.lg-in input{padding-left:40px!important;background:rgb(0 0 0 / .35)!important;border-color:rgb(255 255 255 / .07)!important;height:46px!important;border-radius:11px!important}
+.lg-in input:focus{border-color:var(--lc)!important}
+.lg-in input:focus+.lg-ic,.lg-in:focus-within .lg-ic{color:var(--lc)}
+.lg-row2{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lg-btn{height:48px;border-radius:12px;font-size:15px;box-shadow:0 12px 30px -12px var(--lc)}
+.lg-social a{background:rgb(0 0 0 / .3)}
+@media (max-width:760px){
+  .lamp{width:220px;height:288px;margin-left:-70px}
+  .login.lit .lamp{height:250px}
+}
+
 /* HP yang terbuka dalam mode "situs desktop": diperbesar lewat zoom, tinggi layar dikoreksi */
 html.zm .cover{min-height:calc(100dvh / var(--z,1))}
 
@@ -1352,7 +1397,7 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .d-sub .d-ni i{width:7px;height:7px;border-radius:50%;background:var(--st);flex:none}
 .d-sub .d-ni.zone{font-size:12px;opacity:.75}
 .d-foot{margin-top:auto;display:grid;gap:2px}
-.d-main{padding:20px clamp(14px,3vw,32px) 40px;display:grid;gap:18px;align-content:start;min-width:0}
+.d-main{padding:20px clamp(14px,3vw,32px) 40px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start;min-width:0}
 .d-main .main{padding:0}.d-main .main .inner{max-width:none;padding:0}
 .d-main .panel{margin-top:0;border:1px solid var(--line);box-shadow:none;border-radius:var(--d-r)}
 #dHome{display:grid;gap:18px}
@@ -1528,6 +1573,61 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 [data-t=brutal] .d-pill{border:2px solid #111}
 [data-t=editorial] .d-app{box-shadow:none}[data-t=editorial] .d-app::before{height:2px}
 
+/* ---- Gaya: Kaca Biru (ala video) ---- */
+:root[data-t=xr]{color-scheme:dark;--bg:#0d3346;--card:rgb(255 255 255 / .13);--ink:#F2FBFF;--mut:#CDE5EE;--line:rgb(255 255 255 / .22);--side:rgb(255 255 255 / .10);--side2:rgb(255 255 255 / .14);--side-ink:#EAF7FF;--acc:#1FC2E8;--acc2:#8BE6FF;--d-r:20px;--surface:#174a5e;--surface-2:#1d5a70;--d-font:'Plus Jakarta Sans',system-ui,sans-serif}
+[data-t=xr] #portal{background:radial-gradient(circle at 18% 8%,#5ab9de 0,transparent 42%),radial-gradient(circle at 88% 22%,#3a76b8 0,transparent 48%),radial-gradient(circle at 55% 95%,#1e9c95 0,transparent 50%),radial-gradient(circle at 40% 45%,#2a6f8f 0,transparent 60%),#0d3346;background-attachment:fixed}
+[data-t=xr] .d-side,[data-t=xr] .d-card,[data-t=xr] .d-kpi,[data-t=xr] .d-tile,[data-t=xr] .d-app,[data-t=xr] .d-srch,[data-t=xr] .d-clock,[data-t=xr] .d-mb,[data-t=xr] .d-themes button,[data-t=xr] .d-topbar,[data-t=xr] #portal .panel,[data-t=xr] .d-cbox{
+  background:linear-gradient(160deg,rgb(255 255 255 / .2),rgb(255 255 255 / .07));border:1px solid rgb(255 255 255 / .26);backdrop-filter:blur(22px) saturate(1.3);-webkit-backdrop-filter:blur(22px) saturate(1.3);box-shadow:inset 0 1px 0 rgb(255 255 255 / .35),0 20px 40px -24px rgb(0 0 0 / .45)}
+[data-t=xr] .d-side{margin:14px 0 14px 14px;height:calc(100vh - 28px);top:14px;border-radius:22px}
+@media (max-width:900px){[data-t=xr] .d-side{margin:0;top:0;height:100vh;border-radius:0 22px 22px 0;background:#1d5a73}}
+.dsh{overflow-x:clip}
+[data-t=xr] .d-brand{font-size:18px}
+[data-t=xr] .d-me{background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .18)}
+[data-t=xr] .d-ni:hover{background:rgb(255 255 255 / .12)}
+[data-t=xr] .d-ni.on{background:linear-gradient(90deg,#1FC2E8,#3fd0f0);color:#fff;box-shadow:0 8px 20px -8px #1FC2E8;border-radius:12px}
+[data-t=xr] .d-ni .n{background:rgb(255 255 255 / .22);color:#fff}
+[data-t=xr] .d-lbl{color:#A9D3E2}
+[data-t=xr] .d-me small{color:#DCEFF7}[data-t=xr] .d-ava::after{border-color:#3a8fb0}
+[data-t=xr] .d-prof{background:linear-gradient(130deg,rgb(255 255 255 / .28),rgb(255 255 255 / .08))}
+[data-t=xr] .d-prof::after{background:radial-gradient(#8be6ff55,transparent 70%)}
+[data-t=xr] .d-tile:hover,[data-t=xr] .d-app:hover{transform:translateY(-4px);box-shadow:inset 0 1px 0 rgb(255 255 255 / .4),0 24px 40px -20px rgb(0 0 0 / .5)}
+[data-t=xr] .d-chart i{background:linear-gradient(#bff2ff,#1FC2E8);box-shadow:0 0 14px rgb(31 194 232 / .5)}
+[data-t=xr] .d-chart div.td i{background:linear-gradient(#ffffff,#8be6ff)}
+[data-t=xr] .d-bt{background:rgb(255 255 255 / .18)}
+[data-t=xr] .d-rec a{color:#8BE6FF}
+[data-t=xr] .d-pill.live{background:#c9f7e2;color:#05603f}[data-t=xr] .d-pill.dev{background:#fff0c2;color:#7a5200}[data-t=xr] .d-pill.plan{background:#e6defe;color:#4c33b0}
+[data-t=xr] .d-btn{background:#fff;color:#0d3346;border-color:#fff}
+[data-t=xr] .d-btn.ghost{background:transparent;color:#fff;border-color:rgb(255 255 255 / .4)}
+[data-t=xr] .d-star{border-color:rgb(255 255 255 / .3);color:#fff}
+[data-t=xr] .d-themes button[aria-pressed=true]{background:#fff;color:#0d3346;border-color:#fff}
+[data-t=xr] .d-cbox{background:#164a60}
+/* Bar atas kaca (cari + ikon + profil) */
+.d-topbar{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.d-topbar .d-srch{margin:0;flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+.d-ico{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
+.d-ico svg{width:18px;height:18px}
+.d-ico.grad{background:conic-gradient(#ff6fae,#ffd43b,#22e3ee,#a78bfa,#ff6fae);border:0;color:#fff}
+.d-ico.white{background:#fff;color:#0d3346;border:0}
+.d-user{display:flex;align-items:center;gap:8px;padding-left:4px}
+.d-user .d-ava{width:40px;height:40px;font-size:15px}
+.d-user .d-ava::after{display:none}
+.d-user b{display:block;font-size:14px;line-height:1.2}.d-user small{color:var(--mut);font-size:12px}
+.d-hello{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.d-hello h1{margin:0;font:800 clamp(24px,3vw,32px)/1.15 var(--d-head)}
+.d-hello p{margin:2px 0 0;color:var(--mut)}
+.d-hello .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.d-kic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--acc);margin-bottom:8px}
+[data-t=xr] .d-kic{background:rgb(255 255 255 / .18);color:#fff}
+.d-kic svg{width:19px;height:19px}
+.d-donut{--a:50%;width:120px;height:120px;border-radius:50%;margin:0 auto 12px;background:conic-gradient(#3ddc84 0 var(--a),#ffc23d var(--a) var(--b,100%),#a78bfa var(--b,100%) 100%);display:grid;place-items:center}
+.d-donut b{width:86px;height:86px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font:800 20px var(--d-head);text-align:center;line-height:1.1}
+.d-donut b small{display:block;font:500 11px var(--d-font);color:var(--mut)}
+[data-t=xr] .d-donut b{background:#1b5068}
+@media (max-width:600px){.d-user span:last-child{display:none}.d-hello .acts{margin-left:0}
+  .d-topbar{gap:6px;padding:6px}.d-topbar .d-ico.grad,.d-topbar .d-clockic{display:none}
+  .d-topbar .d-srch{order:0;flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 6px;font-size:14px}.d-topbar .d-srch kbd{display:none}
+  .d-topbar .d-mb{width:40px;height:40px;flex:none}}
+
 /* tampilan Papan: tiap zona = papan klip berisi map aplikasi */
 .pzw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin-top:26px;align-items:start}
 .pz{background:var(--c);border:2px solid #3a2a1e;border-radius:12px;box-shadow:3px 3px 0 #3a2a1e;padding:22px 10px 10px;position:relative;color:#3a2a1e}
@@ -1627,12 +1727,16 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     </div>
   </aside>
   <div class="d-main">
-    <div class="d-top">
+    <div class="d-topbar">
       <button class="d-mb" id="dMb" type="button" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div><h1 id="dGreet">Selamat datang</h1><p id="dToday"></p></div>
-      <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari &amp; buka aplikasi…<kbd>Ctrl K</kbd></button>
-      <span class="d-clock" data-clock-time>--:--</span>
+      <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari aplikasi, kode, atau zona…<kbd>Ctrl K</kbd></button>
+      <button class="d-ico" id="dPal" type="button" aria-label="Ganti gaya tampilan" title="Ganti gaya tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
+      <span class="d-ico grad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19 9.5l-5.2 1.9L12 17l-1.8-5.6L5 9.5l5.2-1.9z"/></svg></span>
+      <span class="d-ico white d-clockic" title="Jam WIB" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+      <span class="d-user"><span class="d-ava">Q</span><span><b>Qaireen</b><small data-clock-time>--:--</small></span></span>
     </div>
+    <div class="d-hello"><div><h1 id="dGreet">Selamat datang</h1><p id="dToday"></p></div>
+      <div class="acts"><button class="d-btn ghost" type="button" id="dGoFav">★ Favorit</button><button class="d-btn" type="button" id="dGoAll">Semua aplikasi →</button></div></div>
     <div class="d-themes" id="dThemes" role="group" aria-label="Pilih gaya tampilan"><span>Gaya tampilan:</span></div>
     <div id="dHome"></div>
     <h2 class="d-sec" id="dAll">Semua aplikasi</h2>
@@ -1757,57 +1861,67 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <svg class="lamp-svg" viewBox="0 0 260 340" aria-hidden="true">
         <defs>
           <linearGradient id="lpCone" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" style="stop-color:var(--lc);stop-opacity:.55"/>
+            <stop offset="0" style="stop-color:var(--lc);stop-opacity:.75"/>
+            <stop offset=".55" style="stop-color:var(--lc);stop-opacity:.22"/>
             <stop offset="1" style="stop-color:var(--lc);stop-opacity:0"/>
           </linearGradient>
-          <radialGradient id="lpShade" cx=".45" cy=".35" r=".8">
-            <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
-            <stop offset=".45" style="stop-color:var(--lc)"/>
-            <stop offset="1" style="stop-color:var(--lc);stop-opacity:.75"/>
+          <radialGradient id="lpFloor" cx=".5" cy=".5" r=".5">
+            <stop offset="0" style="stop-color:var(--lc);stop-opacity:.45"/>
+            <stop offset="1" style="stop-color:var(--lc);stop-opacity:0"/>
           </radialGradient>
+          <linearGradient id="lpDome" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2B2E38"/><stop offset="1" stop-color="#121319"/>
+          </linearGradient>
         </defs>
-        <polygon class="lamp-cone" points="96,78 206,62 520,360 -40,360" fill="url(#lpCone)"/>
-        <ellipse cx="80" cy="320" rx="62" ry="7" fill="#0A0A0B" stroke="#2A2A2E" stroke-width="2"/>
-        <path d="M80 307 L52 120" stroke="#141417" stroke-width="10" stroke-linecap="round"/>
-        <path d="M78 300 L53 128" stroke="#3A3A42" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="80" cy="310" r="9" fill="#0E0E10" stroke="#D9A441" stroke-width="4"/>
-        <path d="M52 112 L96 80" stroke="#141417" stroke-width="7" stroke-linecap="round"/>
-        <circle cx="50" cy="114" r="9.5" fill="#0E0E10" stroke="#D9A441" stroke-width="4"/>
+        <!-- sorot cahaya (kerucut) + genangan cahaya di lantai -->
+        <polygon class="lamp-cone" points="66,66 154,66 330,334 -110,334" fill="url(#lpCone)"/>
+        <ellipse class="lamp-cone" cx="110" cy="330" rx="190" ry="22" fill="url(#lpFloor)"/>
+        <!-- tiang + alas -->
+        <rect x="106" y="66" width="8" height="250" rx="4" fill="#15161C"/>
+        <rect x="108" y="70" width="2" height="240" fill="#3A3D48"/>
+        <rect x="104" y="300" width="12" height="10" rx="2" class="lamp-gold"/>
+        <ellipse cx="110" cy="324" rx="44" ry="9" fill="#101117" stroke="#262833" stroke-width="2"/>
+        <rect x="70" y="314" width="80" height="10" rx="5" fill="#15161C"/>
+        <!-- kap kubah -->
         <g class="shade">
-          <path class="shade-top" d="M94 80 C112 34 186 22 208 60 Z"/>
-          <ellipse class="shade-rim" cx="151" cy="70" rx="58" ry="10" transform="rotate(-8 151 70)"/>
-          <path class="shade-line" d="M94 80 C112 34 186 22 208 60"/>
+          <rect x="104" y="10" width="12" height="8" rx="2" class="lamp-gold"/>
+          <path class="shade-top" d="M58 64 C58 30 82 16 110 16 C138 16 162 30 162 64 Z"/>
+          <path class="shade-line" d="M64 40 C74 26 92 20 110 20"/>
+          <ellipse class="shade-rim" cx="110" cy="64" rx="52" ry="7"/>
+          <ellipse class="bulb" cx="110" cy="64" rx="20" ry="5"/>
         </g>
         <g class="cord" id="cord">
-          <line id="cordLine" x1="152" y1="72" x2="152" y2="150" stroke="#D9A441" stroke-width="2.4"/>
+          <line id="cordLine" x1="152" y1="62" x2="152" y2="150" stroke="#6B6E7A" stroke-width="2"/>
           <circle id="cordBead" class="bead" cx="152" cy="158" r="8"/>
         </g>
       </svg>
+      <div class="lg-dust" aria-hidden="true"><i style="--x:22%;--d:7s;--t:0s"></i><i style="--x:38%;--d:9s;--t:-2s"></i><i style="--x:50%;--d:6s;--t:-4s"></i><i style="--x:64%;--d:8s;--t:-1s"></i><i style="--x:30%;--d:10s;--t:-6s"></i><i style="--x:72%;--d:7s;--t:-3s"></i><i style="--x:44%;--d:11s;--t:-5s"></i><i style="--x:58%;--d:8s;--t:-7s"></i><i style="--x:26%;--d:9s;--t:-8s"></i><i style="--x:68%;--d:6s;--t:-2.5s"></i><i style="--x:36%;--d:12s;--t:-9s"></i><i style="--x:54%;--d:7s;--t:-6.5s"></i></div>
       <button class="pull" id="lampPull" type="button" aria-label="Tarik tali lampu: nyalakan, ganti warna, atau matikan"></button>
       <span class="pull-hint" id="pullHint" aria-hidden="true"><span data-icon="back"></span>Tarik untuk menyalakan</span>
     </div>
 
     <form class="lg-card" id="lgForm" novalidate aria-hidden="true">
-      <p class="lg-eyebrow">QCode Space</p>
-      <h2 id="lgTitle">Welcome</h2>
-      <p class="lg-sub" id="lgSub">Masuk untuk membuka rak aplikasimu.</p>
       <div class="lg-tabs" role="tablist" aria-label="Pilih mode">
         <button type="button" role="tab" id="tabIn" aria-selected="true" aria-controls="paneIn">Masuk</button>
         <button type="button" role="tab" id="tabUp" aria-selected="false" aria-controls="paneUp">Daftar</button>
       </div>
+      <p class="lg-eyebrow">QCode Space</p>
+      <h2 id="lgTitle">Selamat Datang</h2>
+      <p class="lg-sub" id="lgSub">Masuk untuk membuka dashboard aplikasimu.</p>
       <div id="paneIn" role="tabpanel" aria-labelledby="tabIn" class="lg-pane">
         <div class="lg-field">
-          <label for="lgUser">Nama pengguna</label>
-          <input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan nama pengguna" maxlength="30">
+          <label for="lgUser" class="sr">Nama pengguna</label>
+          <div class="lg-in"><span class="lg-ic" data-icon="user" aria-hidden="true"></span>
+          <input id="lgUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Nama pengguna" maxlength="30"></div>
         </div>
         <div class="lg-field">
-          <div class="lg-lrow"><label for="lgPass">Kata sandi</label><button type="button" class="lg-link" id="lgForgot">Lupa?</button></div>
-          <div class="lg-pw">
-            <input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder="Masukkan kata sandi" maxlength="64">
+          <label for="lgPass" class="sr">Kata sandi</label>
+          <div class="lg-pw lg-in"><span class="lg-ic" data-icon="lock" aria-hidden="true"></span>
+            <input id="lgPass" name="password" type="password" autocomplete="current-password" placeholder="Kata sandi" maxlength="64">
             <button class="lg-eye" id="lgEye" type="button" aria-label="Tampilkan kata sandi" aria-pressed="false"><span data-icon="eye"></span></button>
           </div>
         </div>
-        <label class="lg-check"><input type="checkbox" id="lgRemember"><span class="box" aria-hidden="true"><span data-icon="check"></span></span>Ingat saya</label>
+        <div class="lg-row2"><label class="lg-check"><input type="checkbox" id="lgRemember"><span class="box" aria-hidden="true"><span data-icon="check"></span></span>Ingat saya</label><button type="button" class="lg-link" id="lgForgot">Lupa sandi?</button></div>
         <p class="lg-err" id="lgErr" role="alert"></p>
         <button class="lg-btn" id="lgSubmit" type="submit"><span class="lg-btn-t">Masuk <span data-icon="arrowR"></span></span><i class="lg-spin" aria-hidden="true"></i></button>
       </div>
@@ -2096,6 +2210,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    apps:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M17.5 14v7M14 17.5h7"/>',
+    ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
+    eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
     lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
@@ -2180,8 +2298,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
             h('p', {}, 'Admin Gudang GDSP di PT Dellifood Sentosa Corpindo. Membuat aplikasi web sendiri untuk kerja gudang, logistik & maintenance.'),
             h('div', {class:'d-tags'}, ...['S.Kom Sistem Informasi', 'SAP Warehouse 5+ th', 'Apps Script', 'Google Sheets'].map(t => h('span', {}, t))))),
         h('div', {class:'d-kpis'},
-          ...[[apps.length, 'Total aplikasi'], [apps.filter(a => a.status === 'live').length, 'Aplikasi aktif'], [opensTot, 'Total dibuka'], [zonesUsed, 'Zona kerja']]
-            .map(([v, l]) => h('div', {class:'d-kpi'}, h('b', {}, state.loading ? '…' : v), h('span', {}, l))))),
+          ...[[apps.length, 'Total aplikasi', 'apps'], [apps.filter(a => a.status === 'live').length, 'Aplikasi aktif', 'ok'], [opensTot, 'Total dibuka', 'eye'], [zonesUsed, 'Zona kerja', 'map']]
+            .map(([v, l, ic]) => h('div', {class:'d-kpi'}, h('span', {class:'d-kic'}, dsvg(ic)), h('b', {}, state.loading ? '…' : v), h('span', {}, l))))),
       h('div', {class:'d-row2'},
         h('section', {class:'d-card', id:'dFav'}, h('h2', {}, 'Buka cepat', h('small', {}, favs.length ? 'aplikasi favorit' : 'paling sering dibuka · tandai ★ untuk favorit')),
           quick.length ? h('div', {class:'d-tiles'}, ...quick.map(tile)) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
@@ -2190,6 +2308,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
             : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka dari sini akan muncul di daftar ini.'))),
       h('div', {class:'d-row3'},
         h('section', {class:'d-card'}, h('h2', {}, 'Status aplikasi'),
+          (() => { const n = apps.length || 1, lv = apps.filter(a => a.status === 'live').length, dv = apps.filter(a => a.status === 'dev').length;
+            return h('div', {class:'d-donut', style:`--a:${lv / n * 100}%;--b:${(lv + dv) / n * 100}%`}, h('b', {}, apps.length, h('small', {}, 'aplikasi'))); })(),
           h('div', {class:'d-bars'},
             ...Object.entries(STATUS_LABEL).map(([k, l]) => { const n = apps.filter(a => a.status === k).length; return bar(l, n, apps.length ? n / apps.length * 100 : 0, ST_COL[k]); }),
             h('div', {class:'d-br'}, h('b', {}, 'Dibuka per zona')),
@@ -2215,11 +2335,14 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   $('#dLock').addEventListener('click', () => { closeDrawer(); $('#btnLock').click(); });
 
   // 5 gaya tampilan (tersimpan di browser)
-  const THEMES = [['clean','Bersih'],['neon','Neon Gamer'],['glass','Kaca Aurora'],['brutal','Brutal Pop'],['editorial','Editorial']];
-  const setTheme = (k) => { document.documentElement.dataset.t = k; ls.set('qcode.dtheme', k);
+  const THEMES = [['xr','Kaca Biru'],['clean','Bersih'],['neon','Neon Gamer'],['glass','Kaca Aurora'],['brutal','Brutal Pop'],['editorial','Editorial']];
+  const setTheme = (k) => { document.documentElement.dataset.t = k; ls.set('qcode.dtheme2', k);
     document.querySelectorAll('#dThemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); };
   $('#dThemes').append(...THEMES.map(([k, l]) => h('button', {type:'button', 'data-k':k, 'aria-pressed':'false', onclick:() => setTheme(k)}, l)));
-  setTheme(THEMES.some(([k]) => k === ls.get('qcode.dtheme')) ? ls.get('qcode.dtheme') : 'clean');
+  setTheme(THEMES.some(([k]) => k === ls.get('qcode.dtheme2')) ? ls.get('qcode.dtheme2') : 'xr');
+  $('#dPal').addEventListener('click', () => { const i = THEMES.findIndex(([k]) => k === document.documentElement.dataset.t); const n = THEMES[(i + 1) % THEMES.length]; setTheme(n[0]); toast(`Gaya: ${n[1]}`); });
+  $('#dGoFav').addEventListener('click', () => $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }));
+  $('#dGoAll').addEventListener('click', () => toAll('all'));
 
   // Ctrl+K: cari & buka aplikasi cepat
   const CK = { box:$('#cmdK'), inp:$('#cmdIn'), list:$('#cmdList'), sel:0, res:[] };
@@ -3424,8 +3547,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const LP = { box:$('#login'), card:$('#lgForm'), user:$('#lgUser'), pass:$('#lgPass'), line:$('#cordLine'), bead:$('#cordBead'), busy:false, lit:false, ci:0 };
   // Urutan warna seperti video: oranye → biru → merah → hijau → putih → (tarik lagi) mati
   const LAMP = [
-    { c:'#FFA51F', ink:'#1A1206' }, { c:'#2DB4FF', ink:'#04121C' }, { c:'#FF4D5E', ink:'#1E0508' },
-    { c:'#4CE35A', ink:'#061A08' }, { c:'#E8EEF5', ink:'#121418' },
+    { c:'#FFD43B', ink:'#1A1500' }, { c:'#22E3EE', ink:'#00191B' }, { c:'#D946EF', ink:'#FFFFFF' },
+    { c:'#FF4D5E', ink:'#1E0508' }, { c:'#4CE35A', ink:'#061A08' }, // 3 = salah (merah), 4 = berhasil (hijau), di luar putaran tarik
   ];
   document.querySelectorAll('#login [data-icon]').forEach(el => el.append(icon(el.dataset.icon, 2.2)));
 
@@ -3467,7 +3590,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   // Satu tarikan: mati → nyala; nyala → warna berikutnya; warna terakhir → mati
   const pullCord = () => {
     if (!LP.lit) { setColor(0); setLit(true); return; }
-    if (LP.ci >= LAMP.length - 1) { setLit(false); setColor(0); return; }
+    if (LP.ci >= 2) { setLit(false); setColor(0); return; } // putaran tarik: kuning → cyan → ungu → mati
     setColor(LP.ci + 1); flick(); hum(true);
   };
 
@@ -3504,8 +3627,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const setTab = (up) => {
     $('#tabIn').setAttribute('aria-selected', String(!up)); $('#tabUp').setAttribute('aria-selected', String(up));
     $('#paneIn').hidden = up; $('#paneUp').hidden = !up;
-    $('#lgTitle').textContent = up ? 'Sign Up' : 'Welcome';
-    $('#lgSub').textContent = up ? 'Minta akses atau pesan aplikasi sendiri.' : 'Masuk untuk membuka rak aplikasimu.';
+    $('#lgTitle').textContent = up ? 'Buat Akun' : 'Selamat Datang';
+    $('#lgSub').textContent = up ? 'Minta akses atau pesan aplikasi sendiri.' : 'Masuk untuk membuka dashboard aplikasimu.';
   };
   $('#tabIn').addEventListener('click', () => setTab(false));
   $('#tabUp').addEventListener('click', () => setTab(true));
@@ -3550,8 +3673,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     : msg;
   const fail = (msg) => {
     $('#lgErr').textContent = friendly(msg);
-    const prev = LP.ci; setColor(2); flick(); // lampu berkedip merah
-    setTimeout(() => { if (LP.lit && LP.ci === 2) setColor(prev); }, 1200);
+    const prev = LP.ci; setColor(3); flick(); // lampu berkedip merah
+    setTimeout(() => { if (LP.lit && LP.ci === 3) setColor(prev); }, 1200);
     LP.card.classList.remove('shake'); void LP.card.offsetWidth; LP.card.classList.add('shake');
   };
   LP.card.addEventListener('submit', async (e) => {
@@ -3564,7 +3687,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       const res = await api('portalLogin', user, pass);
       state.session = res.session; state.user = res.name;
       saveSession(res.session, res.name, $('#lgRemember').checked);
-      setColor(3); flick(); hum(true); // hijau = berhasil
+      setColor(4); flick(); hum(true); // hijau = berhasil
       state.loading = true; state.counted = false;
       setTimeout(() => { setLit(false); }, MOTION ? 700 : 0);           // lampu dimatikan...
       setTimeout(() => { closeGate(true); load(); }, MOTION ? 1100 : 0); // ...lalu portal terbuka
