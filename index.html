@@ -2,7 +2,7 @@
 <title>Qcode Workspace</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Fredoka:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Pixelify+Sans:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Fredoka:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Pixelify+Sans:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Outfit:wght@400;500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
 <style>
 /* Layout: cover "blueprint" gelap dengan wordmark Qcode + daftar zona → halaman zona & portal kartu berwarna */
 :root{
@@ -1323,33 +1323,176 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 }
 @media (prefers-reduced-motion:reduce){.catbox,.catbox *{animation:none!important;transition:none!important}}
 
-/* ================= PORTAL: TEMA PEGBOARD ================= */
-#portal{--bg:#f2a62a;--surface:#fffaf0;--surface-2:#fff3dc;--ink:#3a2a1e;--muted:#6f5a46;--line:#3a2a1e;--shadow:3px 3px 0 #3a2a1e;--accent:#e8453c;--accent-2:#c7302a;
-  min-height:100vh;background:#f2a62a radial-gradient(#c47a10 2px,transparent 2.4px) 7px 7px/15px 15px;color:var(--ink)}
-#portal .bar{--surface:#fffaf0;--surface-2:#fff3dc;--ink:#3a2a1e;--muted:#6f5a46;--line:#3a2a1e;background:#fffaf0;border-bottom:2px solid #3a2a1e;color:#3a2a1e;backdrop-filter:none}
-#portal .bar .wm,#portal .bar .wm .b{color:#3a2a1e;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;background:none;-webkit-text-fill-color:currentColor}
-#portal .bar .btn{background:#fffaf0;color:#3a2a1e;border:2px solid #3a2a1e;box-shadow:2px 2px 0 #3a2a1e}
-#portal .bar .btn:hover{background:#ffe9a8}
-#portal .hero{background:#e8453c;color:#fff;clip-path:none;border-bottom:2px solid #3a2a1e;--cover-ink:#fff}
-#portal .hero::before,#portal .hero::after{display:none}
-#portal .hero .eyebrow{color:#fff4dc}
-#portal .hero .hello,#portal .hero .hello-txt{color:#fff;font-family:'DM Serif Display',Georgia,serif;font-style:italic;font-weight:400;text-shadow:none;-webkit-text-stroke:0;background:none;-webkit-text-fill-color:#fff}
-#portal .hero .hero-sub{color:#fff4dc}
-#portal .mini-stats>*{background:#fff4dc!important;color:#3a2a1e!important;border:2px solid #3a2a1e!important;box-shadow:2px 2px 0 #3a2a1e!important;transform:none!important}
-#portal .mini-stats>* *{color:#3a2a1e!important}
-#portal .hq-bubble{background:#fffaf0;color:#3a2a1e;border:2px solid #3a2a1e}
-#portal .panel{border:2px solid #3a2a1e;box-shadow:3px 3px 0 #3a2a1e;border-radius:12px}
-#portal .search input{border:2px solid #3a2a1e;background:#fff}
-#portal .chip{border:2px solid #3a2a1e;background:#fffaf0;color:#3a2a1e}
-#portal .chip[aria-pressed="true"]{background:#ffe9a8}
-#portal .view-sw button{border:2px solid #3a2a1e;background:#fffaf0;color:#3a2a1e}
-#portal .view-sw button.on{background:#e8453c;color:#fff}
-#portal .card{border:2px solid #3a2a1e;box-shadow:3px 3px 0 #3a2a1e}
-#portal .btn.primary{background:#e8453c;color:#fff;border:2px solid #3a2a1e}
-#portal .empty{border:2px dashed #3a2a1e}
-#portal .pfoot{color:#3a2a1e}
-#portal .mnav{background:#fffaf0;border-top:2px solid #3a2a1e}
-#portal .mnav button{color:#3a2a1e}#portal .mnav button.on{color:#e8453c}
+
+/* ================= DASHBOARD ================= */
+:root[data-t]{--bg:#f4f5f9;--card:#fff;--ink:#161a26;--mut:#646c80;--line:#e5e7ef;--side:#131722;--side2:#1c2130;--side-ink:#cfd5e6;--acc:#ff6f61;--acc2:#7c5cff;
+  --surface:var(--card);--surface-2:color-mix(in srgb,var(--card) 92%,var(--ink));--muted:var(--mut);--d-font:'Plus Jakarta Sans',system-ui,sans-serif;--d-head:'Plus Jakarta Sans',system-ui,sans-serif;--d-r:18px}
+#portal{background:var(--bg);color:var(--ink);font-family:var(--d-font);min-height:100vh}
+#portal .bar,#portal .hero,#portal .mnav,#portal .pfoot{display:none!important}
+.dsh{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.d-side{background:var(--side);color:var(--side-ink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:18px 14px;gap:14px;overflow:auto;z-index:30}
+.d-brand{display:flex;align-items:center;gap:10px;font:800 22px var(--d-head);color:#fff;padding:0 6px}
+.d-brand svg{width:34px;height:38px;overflow:visible}
+.d-me{display:flex;gap:12px;align-items:center;background:var(--side2);border-radius:14px;padding:12px}
+.d-ava{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffb86b,#ff6fae 55%,#a78bfa);display:grid;place-items:center;font:800 18px var(--d-head);color:#fff;flex:none;position:relative}
+.d-ava::after{content:"";position:absolute;right:1px;bottom:1px;width:11px;height:11px;border-radius:50%;background:#3ddc84;border:2px solid var(--side2)}
+.d-me b{display:block;font-size:15px;color:#fff}.d-me small{color:#9aa3bd;font-size:12px;display:block;line-height:1.3}
+.d-nav{display:grid;gap:2px}
+.d-lbl{font-size:11px;color:#7d86a1;padding:10px 10px 4px;font-weight:700;letter-spacing:.5px}
+.d-ni{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:0;background:none;width:100%;text-align:left;cursor:pointer;color:inherit;text-decoration:none;min-height:40px;font:500 14.5px var(--d-font)}
+.d-ni:hover{background:var(--side2);color:#fff}
+.d-ni.on{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 22%,transparent),transparent);color:#fff;box-shadow:inset 3px 0 0 var(--acc)}
+.d-ni svg{width:18px;height:18px;flex:none}
+.d-ni .n{margin-left:auto;font-size:11px;background:#ffffff14;border-radius:8px;padding:0 7px}
+.d-grp summary{list-style:none}.d-grp summary::-webkit-details-marker{display:none}
+.d-grp summary .dot{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.d-grp summary .ch{transition:transform .2s;width:14px;height:14px}.d-grp[open] summary .ch{transform:rotate(90deg)}
+.d-sub{display:grid;margin:2px 0 4px 18px;border-left:1px dashed #ffffff26;padding-left:8px}
+.d-sub .d-ni{font-size:13.5px;min-height:36px;padding:6px 10px}
+.d-sub .d-ni i{width:7px;height:7px;border-radius:50%;background:var(--st);flex:none}
+.d-sub .d-ni.zone{font-size:12px;opacity:.75}
+.d-foot{margin-top:auto;display:grid;gap:2px}
+.d-main{padding:20px clamp(14px,3vw,32px) 40px;display:grid;gap:18px;align-content:start;min-width:0}
+.d-main .main{padding:0}.d-main .main .inner{max-width:none;padding:0}
+.d-main .panel{margin-top:0;border:1px solid var(--line);box-shadow:none;border-radius:var(--d-r)}
+#dHome{display:grid;gap:18px}
+.d-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.d-top h1{margin:0;font:800 clamp(24px,3vw,32px)/1.15 var(--d-head)}
+.d-top p{margin:2px 0 0;color:var(--mut)}
+.d-srch{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px;min-height:44px;min-width:260px;cursor:pointer;color:var(--mut);font:inherit}
+.d-srch kbd{margin-left:auto;font:500 11px 'JetBrains Mono',monospace;border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.d-mb{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);place-items:center;cursor:pointer}
+.d-clock{font:500 13px 'JetBrains Mono',monospace;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.d-themes{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.d-themes span{font-size:12px;color:var(--mut);margin-right:2px}
+.d-themes button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:600 13px var(--d-font)}
+.d-themes button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.d-card{background:var(--card);border:1px solid var(--line);border-radius:var(--d-r);padding:18px;min-width:0}
+.d-card h2{margin:0 0 12px;font:700 16px var(--d-head);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.d-card h2 small{font:500 12px var(--d-font);color:var(--mut)}
+.d-row1{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.d-prof{background:linear-gradient(120deg,#1b1f2e,#2a1f45 55%,#5a2a5e);color:#fff;border:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;position:relative;overflow:hidden}
+.d-prof::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(#ff6fae55,transparent 70%);pointer-events:none}
+.d-prof .bigq{width:96px;height:108px;overflow:visible}
+.d-prof h3{margin:0;font:800 24px/1.2 var(--d-head)}
+.d-prof p{margin:4px 0 12px;color:#cdd2e6;font-size:14px}
+.d-tags{display:flex;flex-wrap:wrap;gap:6px}.d-tags span{background:#ffffff1a;border-radius:8px;padding:3px 9px;font-size:12px}
+.d-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.d-kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.d-kpi b{display:block;font:800 30px/1.1 var(--d-head)}
+.d-kpi span{color:var(--mut);font-size:13px}
+.d-row2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.d-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.d-tile{display:grid;gap:8px;padding:14px;border-radius:14px;border:1px solid var(--line);text-decoration:none;color:var(--ink);background:var(--card);transition:transform .15s,box-shadow .15s;align-content:start}
+.d-tile:hover{transform:translateY(-3px);box-shadow:0 10px 24px -12px #0004}
+.d-ic{width:40px;height:40px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center;font:700 11px 'JetBrains Mono',monospace;flex:none;overflow:hidden}
+.d-tile b{font-size:14px;line-height:1.3}.d-tile small{color:var(--mut);font-size:12px}
+.d-tile.off{opacity:.6}
+.d-rec{list-style:none;margin:0;padding:0;display:grid}
+.d-rec li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.d-rec li:last-child{border:0}
+.d-rec .d-ic{width:32px;height:32px;border-radius:9px;font-size:9px}
+.d-rec b{font-size:14px;display:block;line-height:1.25}.d-rec small{color:var(--mut);font-size:12px}
+.d-rec a{margin-left:auto;font-size:13px;font-weight:700;color:var(--acc);text-decoration:none;white-space:nowrap}
+.d-emp{color:var(--mut);font-size:13px;padding:8px 0}
+.d-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.d-bars{display:grid;gap:12px}
+.d-br{display:grid;gap:4px;font-size:13px}.d-br div{display:flex;justify-content:space-between;gap:8px}
+.d-bt{height:10px;border-radius:6px;background:var(--line);overflow:hidden}.d-bt i{display:block;height:100%;border-radius:6px;background:var(--c)}
+.d-chart{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+.d-chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:11px;color:var(--mut);height:100%}
+.d-chart i{width:100%;max-width:34px;min-height:3px;border-radius:8px 8px 3px 3px;background:linear-gradient(var(--acc),#ff9f6b)}
+.d-chart div.td i{background:linear-gradient(var(--acc2),#a78bfa)}
+.d-chart b{font-size:11px;color:var(--ink)}
+.d-road{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.d-road li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px}
+.d-road .s{font:700 10px 'JetBrains Mono',monospace;padding:3px 7px;border-radius:6px;white-space:nowrap}
+.d-road .dev{background:#fff1c7;color:#8a5a00}.d-road .plan{background:#ece6ff;color:#5b3fc4}
+.d-road small{display:block;color:var(--mut);font-size:12px}
+.d-sec{font:800 20px var(--d-head);margin:6px 0 -6px;display:flex;align-items:center;gap:10px}
+#cmdK{position:fixed;inset:0;background:#0b0e1699;display:grid;place-items:start center;padding:12vh 16px 16px;z-index:80}
+#cmdK[hidden]{display:none}
+.d-cbox{width:min(560px,100%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px -20px #000a;overflow:hidden}
+.d-cbox input{width:100%;border:0;border-bottom:1px solid var(--line);padding:16px 18px;font:16px var(--d-font);background:none;color:var(--ink);outline:none}
+.d-cbox ul{list-style:none;margin:0;padding:6px;max-height:50vh;overflow:auto}
+.d-cbox li a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;text-decoration:none;color:var(--ink)}
+.d-cbox li a.sel,.d-cbox li a:hover{background:var(--bg)}
+.d-cbox .d-ic{width:28px;height:28px;border-radius:8px;font-size:8px}
+.d-cbox li small{margin-left:auto;color:var(--mut);font-size:12px;white-space:nowrap}
+@media (max-width:1100px){.d-row3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.d-row3>:last-child{grid-column:1/-1}}
+@media (max-width:1000px){.d-row1,.d-row2{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:900px){
+  .dsh{grid-template-columns:minmax(0,1fr)}
+  .d-side{position:fixed;left:0;top:0;bottom:0;width:284px;transform:translateX(-100%);transition:transform .25s}
+  .dsh.open .d-side{transform:none;box-shadow:0 0 0 100vmax #0007}
+  .d-mb{display:grid}
+}
+@media (max-width:700px){.d-row3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.d-srch{min-width:0;flex:1 1 100%;order:3}.d-clock{display:none}.d-prof{grid-template-columns:minmax(0,1fr)}.d-prof .bigq{width:72px;height:80px}}
+
+/* ---- Gaya 2: Neon Gamer ---- */
+:root[data-t=neon]{color-scheme:dark;--bg:#07080f;--card:#0e1220;--ink:#e8f6ff;--mut:#7f93b5;--line:#1d2a44;--side:#05060c;--side2:#0e1424;--acc:#00e5ff;--acc2:#ff2fd6;--d-font:'Rajdhani',sans-serif;--d-head:'Orbitron',sans-serif;--d-r:4px}
+[data-t=neon] #portal{background:#07080f linear-gradient(#00e5ff08 1px,transparent 1px) 0 0/100% 32px,linear-gradient(90deg,#00e5ff08 1px,transparent 1px) 0 0/32px 100%;font-size:16px}
+[data-t=neon] .d-top h1{background:linear-gradient(90deg,#00e5ff,#ff2fd6);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-t=neon] .d-card,[data-t=neon] .d-kpi,[data-t=neon] .d-tile{border-radius:4px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,16px 100%,0 calc(100% - 16px));border-color:#00e5ff44;box-shadow:inset 0 0 0 1px #00e5ff22,inset 0 0 30px #00e5ff0d}
+[data-t=neon] .d-kpi b{color:#00e5ff;text-shadow:0 0 12px #00e5ff99}
+[data-t=neon] .d-prof{background:linear-gradient(120deg,#0a0f22,#1a0b2e 60%,#3a0a44);box-shadow:inset 0 0 0 1px #ff2fd655}
+[data-t=neon] .d-ic{border-radius:3px;box-shadow:0 0 14px var(--c)}
+[data-t=neon] .d-tile:hover{box-shadow:inset 0 0 0 1px #00e5ff,0 0 24px #00e5ff55}
+[data-t=neon] .d-side{border-right:1px solid #00e5ff33;box-shadow:4px 0 30px #00e5ff14}
+[data-t=neon] .d-chart i{background:linear-gradient(#00e5ff,#0077ff);box-shadow:0 0 12px #00e5ff88}
+[data-t=neon] .d-chart div.td i{background:linear-gradient(#ff2fd6,#8a2be2)}
+[data-t=neon] .d-srch,[data-t=neon] .d-clock,[data-t=neon] .d-mb,[data-t=neon] .d-themes button{border-radius:4px;border-color:#00e5ff44}
+[data-t=neon] .d-themes button[aria-pressed=true]{color:#05060c;box-shadow:0 0 14px #00e5ff}
+[data-t=neon] .d-rec a{color:#00e5ff}
+[data-t=neon] .d-road .s{background:transparent;border:1px solid currentColor}
+
+/* ---- Gaya 3: Kaca Aurora ---- */
+:root[data-t=glass]{color-scheme:dark;--bg:#120c2c;--card:#ffffff14;--ink:#fff;--mut:#d4ccf2;--line:#ffffff26;--side:#ffffff12;--side2:#ffffff18;--side-ink:#fff;--acc:#ff7ab6;--acc2:#7cf5ff;--d-font:'Outfit',sans-serif;--d-head:'Outfit',sans-serif;--d-r:24px;--surface:#1d1640;--surface-2:#271e52}
+[data-t=glass] #portal{background:radial-gradient(circle at 15% 20%,#7b3cff 0,transparent 40%),radial-gradient(circle at 85% 10%,#ff5fa2 0,transparent 38%),radial-gradient(circle at 70% 85%,#18c8ff 0,transparent 40%),#120c2c;background-attachment:fixed}
+[data-t=glass] .d-card,[data-t=glass] .d-kpi,[data-t=glass] .d-tile,[data-t=glass] .d-side,[data-t=glass] .d-srch,[data-t=glass] .d-clock,[data-t=glass] .d-mb,[data-t=glass] .d-themes button,[data-t=glass] .d-cbox,[data-t=glass] #portal .panel{backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);background:#ffffff14;border:1px solid #ffffff2e}
+[data-t=glass] .d-card,[data-t=glass] .d-kpi{box-shadow:0 20px 50px -20px #0008,inset 0 1px 0 #ffffff33}
+[data-t=glass] .d-side{margin:10px 0 10px 10px;height:calc(100vh - 20px);top:10px;border-radius:24px}
+[data-t=glass] .d-prof{background:linear-gradient(120deg,#ffffff26,#ffffff0a)}
+[data-t=glass] .d-ni.on{background:#ffffff26;box-shadow:none;border-radius:14px}
+[data-t=glass] .d-chart i{background:linear-gradient(#7cf5ff,#7b3cff)}
+[data-t=glass] .d-bt{background:#ffffff1f}
+[data-t=glass] .d-rec a{color:#7cf5ff}
+[data-t=glass] .d-cbox{background:#241a4f}
+
+/* ---- Gaya 4: Brutal Pop ---- */
+:root[data-t=brutal]{--bg:#fff4e0;--card:#fff;--ink:#111;--mut:#444;--line:#111;--side:#ffd23f;--side2:#fff;--side-ink:#111;--acc:#ff4d2e;--acc2:#3b5bff;--d-font:'Space Grotesk',sans-serif;--d-head:'Space Grotesk',sans-serif;--d-r:6px}
+[data-t=brutal] .d-top h1{text-transform:uppercase;letter-spacing:-1px;font-size:clamp(26px,3.6vw,40px)}
+[data-t=brutal] .d-card,[data-t=brutal] .d-kpi,[data-t=brutal] .d-tile,[data-t=brutal] .d-srch,[data-t=brutal] .d-clock,[data-t=brutal] .d-mb,[data-t=brutal] .d-themes button,[data-t=brutal] #portal .panel{border:3px solid #111;border-radius:6px;box-shadow:5px 5px 0 #111}
+[data-t=brutal] .d-kpis .d-kpi:nth-child(1){background:#7cf5c3}[data-t=brutal] .d-kpis .d-kpi:nth-child(2){background:#ffd23f}[data-t=brutal] .d-kpis .d-kpi:nth-child(3){background:#ff9ecb}[data-t=brutal] .d-kpis .d-kpi:nth-child(4){background:#9ec5ff}
+[data-t=brutal] .d-tile:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #111}
+[data-t=brutal] .d-ic{border:2px solid #111;border-radius:4px}
+[data-t=brutal] .d-side{border-right:3px solid #111}
+[data-t=brutal] .d-brand,[data-t=brutal] .d-me b{color:#111}
+[data-t=brutal] .d-me{border:3px solid #111;box-shadow:4px 4px 0 #111}
+[data-t=brutal] .d-me small,[data-t=brutal] .d-lbl{color:#333}
+[data-t=brutal] .d-ni{font-weight:600}[data-t=brutal] .d-ni:hover{background:#fff;color:#111}
+[data-t=brutal] .d-ni.on{background:#111;color:#ffd23f;box-shadow:none}
+[data-t=brutal] .d-ni .n{background:#111;color:#fff}
+[data-t=brutal] .d-sub{border-left:2px solid #111}
+[data-t=brutal] .d-prof{background:#3b5bff;border:3px solid #111}
+[data-t=brutal] .d-prof::after{display:none}
+[data-t=brutal] .d-chart i{background:#ff4d2e;border:2px solid #111;border-radius:2px}
+[data-t=brutal] .d-chart div.td i{background:#3b5bff}
+[data-t=brutal] .d-bt{border:2px solid #111;height:14px;background:#fff}
+[data-t=brutal] .d-rec a{color:#111;text-decoration:underline}
+[data-t=brutal] .d-themes button[aria-pressed=true]{background:#111;color:#ffd23f}
+
+/* ---- Gaya 5: Editorial ---- */
+:root[data-t=editorial]{--bg:#f6f1e7;--card:#fffdf8;--ink:#1f1b16;--mut:#6d6457;--line:#e2d9c8;--side:#1f1b16;--side2:#2b2620;--acc:#c2410c;--acc2:#3f6212;--d-font:'Outfit',sans-serif;--d-head:'Fraunces',Georgia,serif;--d-r:4px}
+[data-t=editorial] .d-top h1{font-size:clamp(30px,4vw,46px);font-style:italic;font-weight:500}
+[data-t=editorial] .d-kpi b{font-size:40px;color:var(--acc)}
+[data-t=editorial] .d-prof{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+[data-t=editorial] .d-prof p{color:var(--mut)}[data-t=editorial] .d-tags span{background:#f1e8d6}
+[data-t=editorial] .d-prof::after{display:none}
+[data-t=editorial] .d-ic{border-radius:50%}
+[data-t=editorial] .d-chart i{background:var(--ink);border-radius:2px}[data-t=editorial] .d-chart div.td i{background:var(--acc)}
+
 /* tampilan Papan: tiap zona = papan klip berisi map aplikasi */
 .pzw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin-top:26px;align-items:start}
 .pz{background:var(--c);border:2px solid #3a2a1e;border-radius:12px;box-shadow:3px 3px 0 #3a2a1e;padding:22px 10px 10px;position:relative;color:#3a2a1e}
@@ -1437,7 +1580,27 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 </section>
 
 <!-- ================= PORTAL ================= -->
-<div id="portal" hidden>
+<div id="portal" hidden><div class="dsh" id="dsh">
+  <aside class="d-side" aria-label="Menu">
+    <div class="d-brand"><span id="dBrandQ"></span>QCode</div>
+    <div class="d-me"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Admin Gudang GDSP</small><small>Plant 1601 · DSC Jatake</small></div></div>
+    <nav class="d-nav" id="dNav"></nav>
+    <div class="d-foot">
+      <button class="d-ni" type="button" id="dPoster"><span data-ic="poster"></span><span>Studio poster</span></button>
+      <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
+      <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
+    </div>
+  </aside>
+  <div class="d-main">
+    <div class="d-top">
+      <button class="d-mb" id="dMb" type="button" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <div><h1 id="dGreet">Selamat datang</h1><p id="dToday"></p></div>
+      <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari &amp; buka aplikasi…<kbd>Ctrl K</kbd></button>
+      <span class="d-clock" data-clock-time>--:--</span>
+    </div>
+    <div class="d-themes" id="dThemes" role="group" aria-label="Pilih gaya tampilan"><span>Gaya tampilan:</span></div>
+    <div id="dHome"></div>
+    <h2 class="d-sec" id="dAll">Semua aplikasi</h2>
   <header class="bar gutter"><div class="inner">
     <button class="brand" id="btnHome" type="button" aria-label="Kembali ke sampul">
       <svg class="mini-q" viewBox="0 -18 128 146" aria-hidden="true"><defs><linearGradient id="qGrad2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB86B"/><stop offset=".5" stop-color="#FF6FAE"/><stop offset="1" stop-color="#A78BFA"/></linearGradient></defs><path d="M37 30 C30 20 28 8 32 -6 C38 6 45 15 53 21 Z" fill="#FF4D6D"/><path d="M83 30 C90 20 92 8 88 -6 C82 6 75 15 67 21 Z" fill="#FF4D6D"/><circle cx="60" cy="62" r="48" fill="#4A1D5E"/><circle cx="60" cy="62" r="33" fill="#FFE2D2"/><circle cx="60" cy="62" r="40" fill="none" stroke="url(#qGrad2)" stroke-width="16"/><g class="mini-eyes"><ellipse cx="47" cy="61" rx="6.4" ry="8.4" fill="#2B1640"/><ellipse cx="73" cy="61" rx="6.4" ry="8.4" fill="#2B1640"/><circle cx="49.4" cy="57.4" r="2.7" fill="#FFFFFF"/><circle cx="75.4" cy="57.4" r="2.7" fill="#FFFFFF"/><circle cx="45" cy="64.6" r="1.3" fill="#FFFFFF"/><circle cx="71" cy="64.6" r="1.3" fill="#FFFFFF"/></g><ellipse cx="38" cy="72" rx="6" ry="3.6" fill="#FF7FA8" opacity=".7"/><ellipse cx="82" cy="72" rx="6" ry="3.6" fill="#FF7FA8" opacity=".7"/><path d="M53.5 71 Q60 80 66.5 71 Z" fill="#C2335E" stroke="#7A1F45" stroke-width="1" stroke-linejoin="round"/><path d="M56.5 75.2 Q60 78.6 63.5 75.2 Q60 76.6 56.5 75.2 Z" fill="#FF9DBA"/><path d="M84 86 C94 96 98 104 108 106" fill="none" stroke="url(#qGrad2)" stroke-width="11" stroke-linecap="round"/><path d="M105 97 L121 105 L106 115 Q110 106 105 97 Z" fill="#FF6FAE"/></svg>
@@ -1493,7 +1656,9 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <button type="button" id="mnPoster"><span class="mi" data-icon="poster"></span><span>Poster</span></button>
     <button type="button" id="mnAdmin"><span class="mi" data-icon="lock"></span><span id="mnAdminLbl">Admin</span></button>
   </nav>
+  </div></div>
 </div>
+<div id="cmdK" role="dialog" aria-modal="true" aria-label="Cari aplikasi" hidden><div class="d-cbox"><input id="cmdIn" placeholder="Ketik nama aplikasi atau kode… (Enter untuk buka)" aria-label="Cari aplikasi" autocomplete="off"><ul id="cmdList"></ul></div></div>
 
 <!-- Login admin -->
 <dialog id="dlgLogin">
@@ -1886,9 +2051,164 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     state.area = area; ss.set(KEY.entered, '1');
     $('#cover').hidden = true; $('#portal').hidden = false;
     render(); window.scrollTo(0, 0);
-    if (area === 'all' && matchMedia('(pointer:fine)').matches) $('#q').focus({ preventScroll:true });
   };
-  const showCover = () => { $('#portal').hidden = true; $('#cover').hidden = false; ss.set(KEY.entered, null); renderCover(); window.scrollTo(0,0); };
+  // Tanpa sampul: sudah login → dashboard; belum → layar lampu login
+  const showCover = () => { $('#cover').hidden = true; if (state.session) return enterPortal('all'); $('#portal').hidden = true; ss.set(KEY.entered, null); openGate(); };
+
+
+  /* ===== 7b. DASHBOARD: sidebar, profil, ringkasan, gaya tampilan, Ctrl+K ===== */
+  const DI = {
+    home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    chev:'<path d="m9 6 6 6-6 6"/>',
+    lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+    poster:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m20 15-4-4-8 8"/>',
+  };
+  const dsvg = (k, cls = '') => { const t = document.createElement('template');
+    t.innerHTML = `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DI[k]}</svg>`; // ikon statis milik kita
+    return t.content.firstChild; };
+  document.querySelectorAll('.d-foot [data-ic]').forEach(el => el.replaceWith(dsvg(el.dataset.ic)));
+  { const q = document.querySelector('.bar .mini-q'); if (q) { $('#dBrandQ').append(q.cloneNode(true)); } }
+
+  const ST_COL = { live:'#3ddc84', dev:'#ffc23d', plan:'#a78bfa' };
+  const appCode = (a) => (a.code || AREAS[a.area]?.zone || 'APP').split('-')[0].slice(0, 5);
+  // Riwayat buka aplikasi (per browser): untuk "Terakhir dibuka" & grafik minggu ini
+  const HIST = 'qcode.hist';
+  const recordOpen = (a) => { const hs = ls.get(HIST, []); hs.push([a.id, Date.now()]); ls.set(HIST, hs.slice(-400)); };
+  const openApp = (a) => { if (!safeHttps(a.url)) return toast('Link aplikasi belum diisi.'); recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); window.open(a.url, '_blank', 'noopener'); renderDash(); };
+  // Klik link aplikasi di mana pun dalam portal → ikut tercatat di riwayat
+  $('#portal').addEventListener('click', (e) => {
+    const l = e.target.closest('a[href][target=_blank]'); if (!l || l.dataset.rec) return;
+    const a = state.apps.find(x => x.url === l.getAttribute('href')); if (a) { recordOpen(a); setTimeout(renderDash, 300); }
+  });
+  const appLink = (a, cls, ...kids) => safeHttps(a.url)
+    ? h('a', {class:cls, href:a.url, target:'_blank', rel:'noopener noreferrer', 'data-rec':'1', color:areaColor(a.area), onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); setTimeout(renderDash, 300); }}, ...kids)
+    : h('a', {class:`${cls} off`, href:'#', color:areaColor(a.area), title:'Link belum diisi', onclick:(e) => { e.preventDefault(); toast('Link aplikasi belum diisi.'); }}, ...kids);
+  const relT = (t) => { const m = (Date.now() - t) / 60000;
+    return m < 1 ? 'baru saja' : m < 60 ? `${m | 0} menit lalu` : m < 1440 ? `${m / 60 | 0} jam lalu`
+      : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
+  const closeDrawer = () => $('#dsh').classList.remove('open');
+  const toAll = (area) => { closeDrawer(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+
+  function renderDash() {
+    const apps = state.apps;
+    const name = 'Qaireen'; // pemilik portal (nama tampil, bukan username login)
+    $('#dName').textContent = name; $('#dAva').textContent = name.trim().charAt(0).toUpperCase() || 'Q';
+    $('#dAdminLbl').textContent = isAdmin() ? 'Keluar admin' : 'Mode admin';
+    // Sidebar: menu + aplikasi per zona (bisa dibuka-tutup)
+    const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
+    const first = !document.querySelector('#dNav details');
+    const nav = [
+      h('button', {type:'button', class:'d-ni on', onclick:() => { closeDrawer(); window.scrollTo({ top:0, behavior: MOTION ? 'smooth' : 'auto' }); }}, dsvg('home'), h('span', {}, 'Beranda')),
+      h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
+      h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
+      h('div', {class:'d-lbl'}, 'APLIKASI SAYA'),
+    ];
+    Object.entries(AREAS).forEach(([k, z], i) => {
+      const list = apps.filter(a => a.area === k); if (!list.length) return;
+      const d = h('details', {class:'d-grp', 'data-k':k, color:areaColor(k)},
+        h('summary', {class:'d-ni'}, h('span', {class:'dot'}), h('span', {}, `${z.label} · ${z.zone}`), h('span', {class:'n'}, list.length), dsvg('chev', 'ch')),
+        h('div', {class:'d-sub'},
+          ...list.map(a => { const l = appLink(a, 'd-ni', h('i'), a.name); l.style.setProperty('--st', ST_COL[a.status] || '#999'); l.title = STATUS_LABEL[a.status] || ''; return l; }),
+          h('button', {type:'button', class:'d-ni zone', onclick:() => toAll(k)}, 'Lihat zona →')));
+      if (open.has(k) || (first && i < 2)) d.open = true;
+      nav.push(d);
+    });
+    $('#dNav').replaceChildren(...nav);
+
+    // Isi dashboard
+    const tile = (a) => appLink(a, 'd-tile', h('span', {class:'d-ic'}, appCode(a)), h('b', {}, a.name), h('small', {}, `${STATUS_LABEL[a.status] || ''} · ${a.code || AREAS[a.area]?.zone || ''}`));
+    const favs = apps.filter(a => state.fav.has(a.id));
+    const quick = (favs.length ? favs : [...apps].sort((x, y) => (y.opens || 0) - (x.opens || 0))).slice(0, 6);
+    const hs = ls.get(HIST, []);
+    const seen = new Set(), recent = [];
+    for (let i = hs.length - 1; i >= 0 && recent.length < 5; i--) { const [id, t] = hs[i]; if (seen.has(id)) continue; seen.add(id); const a = apps.find(x => x.id === id); if (a) recent.push([a, t]); }
+    const opensTot = apps.reduce((n, a) => n + (Number(a.opens) || 0), 0);
+    const zonesUsed = Object.keys(AREAS).filter(k => apps.some(a => a.area === k)).length;
+    // Grafik 7 hari terakhir dari riwayat browser ini
+    const dayKey = (t) => new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(t);
+    const days = Array.from({ length:7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5; return { k:dayKey(t), l:new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'short' }).format(t), n:0 }; });
+    hs.forEach(([, t]) => { const d = days.find(x => x.k === dayKey(t)); if (d) d.n++; });
+    const mx = Math.max(1, ...days.map(d => d.n));
+    const zoneOpens = Object.entries(AREAS).map(([k, z]) => [k, z, apps.filter(a => a.area === k).reduce((n, a) => n + (Number(a.opens) || 0), 0)]).filter(x => apps.some(a => a.area === x[0]));
+    const zMax = Math.max(1, ...zoneOpens.map(x => x[2]));
+    const bar = (label, val, pct, color) => h('div', {class:'d-br', color}, h('div', {}, h('span', {}, label), h('b', {}, val)), h('div', {class:'d-bt'}, h('i', {style:`width:${Math.round(pct)}%`})));
+    const work = apps.filter(a => a.status !== 'live');
+
+    const qBig = document.querySelector('.bar .mini-q')?.cloneNode(true); if (qBig) qBig.setAttribute('class', 'bigq');
+    $('#dHome').replaceChildren(
+      h('div', {class:'d-row1'},
+        h('section', {class:'d-card d-prof'}, qBig || h('span'),
+          h('div', {}, h('h3', {}, `${name} · Pembuat QCode`),
+            h('p', {}, 'Admin Gudang GDSP di PT Dellifood Sentosa Corpindo. Membuat aplikasi web sendiri untuk kerja gudang, logistik & maintenance.'),
+            h('div', {class:'d-tags'}, ...['S.Kom Sistem Informasi', 'SAP Warehouse 5+ th', 'Apps Script', 'Google Sheets'].map(t => h('span', {}, t))))),
+        h('div', {class:'d-kpis'},
+          ...[[apps.length, 'Total aplikasi'], [apps.filter(a => a.status === 'live').length, 'Aplikasi aktif'], [opensTot, 'Total dibuka'], [zonesUsed, 'Zona kerja']]
+            .map(([v, l]) => h('div', {class:'d-kpi'}, h('b', {}, state.loading ? '…' : v), h('span', {}, l))))),
+      h('div', {class:'d-row2'},
+        h('section', {class:'d-card', id:'dFav'}, h('h2', {}, 'Buka cepat', h('small', {}, favs.length ? 'aplikasi favorit' : 'paling sering dibuka · tandai ★ untuk favorit')),
+          quick.length ? h('div', {class:'d-tiles'}, ...quick.map(tile)) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
+        h('section', {class:'d-card'}, h('h2', {}, 'Terakhir dibuka'),
+          recent.length ? h('ul', {class:'d-rec'}, ...recent.map(([a, t]) => h('li', {color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, relT(t))), appLink(a, '', 'Buka →'))))
+            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka dari sini akan muncul di daftar ini.'))),
+      h('div', {class:'d-row3'},
+        h('section', {class:'d-card'}, h('h2', {}, 'Status aplikasi'),
+          h('div', {class:'d-bars'},
+            ...Object.entries(STATUS_LABEL).map(([k, l]) => { const n = apps.filter(a => a.status === k).length; return bar(l, n, apps.length ? n / apps.length * 100 : 0, ST_COL[k]); }),
+            h('div', {class:'d-br'}, h('b', {}, 'Dibuka per zona')),
+            ...zoneOpens.map(([k, z, n]) => bar(`${z.label} · ${z.zone}`, `${n}×`, n / zMax * 100, areaColor(k))))),
+        h('section', {class:'d-card'}, h('h2', {}, 'Pemakaian 7 hari', h('small', {}, 'dari browser ini')),
+          h('div', {class:'d-chart'}, ...days.map((d, i) => h('div', {class: i === 6 ? 'td' : ''}, h('b', {}, d.n), h('i', {style:`height:${Math.round(d.n / mx * 110)}px`}), d.l)))),
+        h('section', {class:'d-card'}, h('h2', {}, 'Lagi dikerjakan', h('small', {}, `${work.length} aplikasi`)),
+          work.length ? h('ul', {class:'d-road'}, ...work.slice(0, 6).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, `${AREAS[a.area]?.label || ''}${a.desc ? ' · ' + a.desc.slice(0, 60) : ''}`)))))
+            : h('p', {class:'d-emp'}, 'Semua aplikasi sudah aktif. Mantap!'))));
+  }
+
+  // Sapaan + tanggal (WIB)
+  const dTick = () => { const hr = Number(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Jakarta', hour:'2-digit', hour12:false }).format(new Date()));
+    $('#dGreet').textContent = `Selamat ${hr >= 4 && hr < 10 ? 'pagi' : hr < 15 && hr >= 10 ? 'siang' : hr >= 15 && hr < 18 ? 'sore' : 'malam'}, Qaireen`;
+    $('#dToday').textContent = `${new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(new Date())} · semangat kerjanya!`; };
+  dTick(); setInterval(dTick, 30000);
+
+  // Menu HP (sidebar geser) + tombol bawah sidebar
+  $('#dMb').addEventListener('click', () => $('#dsh').classList.add('open'));
+  $('#dsh').addEventListener('click', (e) => { if ($('#dsh').classList.contains('open') && !e.target.closest('.d-side') && !e.target.closest('#dMb')) closeDrawer(); });
+  $('#dPoster').addEventListener('click', () => { closeDrawer(); $('#btnPoster').click(); });
+  $('#dAdmin').addEventListener('click', () => { closeDrawer(); $('#btnAdmin').click(); });
+  $('#dLock').addEventListener('click', () => { closeDrawer(); $('#btnLock').click(); });
+
+  // 5 gaya tampilan (tersimpan di browser)
+  const THEMES = [['clean','Bersih'],['neon','Neon Gamer'],['glass','Kaca Aurora'],['brutal','Brutal Pop'],['editorial','Editorial']];
+  const setTheme = (k) => { document.documentElement.dataset.t = k; ls.set('qcode.dtheme', k);
+    document.querySelectorAll('#dThemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); };
+  $('#dThemes').append(...THEMES.map(([k, l]) => h('button', {type:'button', 'data-k':k, 'aria-pressed':'false', onclick:() => setTheme(k)}, l)));
+  setTheme(THEMES.some(([k]) => k === ls.get('qcode.dtheme')) ? ls.get('qcode.dtheme') : 'clean');
+
+  // Ctrl+K: cari & buka aplikasi cepat
+  const CK = { box:$('#cmdK'), inp:$('#cmdIn'), list:$('#cmdList'), sel:0, res:[] };
+  const ckDraw = () => {
+    const q = CK.inp.value.trim().toLowerCase();
+    CK.res = state.apps.filter(a => [a.name, a.code, AREAS[a.area]?.label, AREAS[a.area]?.zone, ...(a.tags || [])].join(' ').toLowerCase().includes(q)).slice(0, 30);
+    CK.sel = Math.min(CK.sel, Math.max(0, CK.res.length - 1));
+    CK.list.replaceChildren(...(CK.res.length ? CK.res.map((a, i) => h('li', {}, h('a', {href:'#', class: i === CK.sel ? 'sel' : '', color:areaColor(a.area), onclick:(e) => { e.preventDefault(); ckClose(); openApp(a); }},
+      h('span', {class:'d-ic'}, appCode(a)), a.name, h('small', {}, AREAS[a.area]?.label || ''))))
+      : [h('li', {class:'d-emp', style:'padding:16px;text-align:center'}, state.apps.length ? 'Tidak ada aplikasi yang cocok' : 'Masuk dulu untuk melihat aplikasi')]));
+  };
+  const ckOpen = () => { if ($('#portal').hidden) return; CK.box.hidden = false; CK.inp.value = ''; CK.sel = 0; ckDraw(); CK.inp.focus(); };
+  const ckClose = () => { CK.box.hidden = true; };
+  $('#dOpenK').addEventListener('click', ckOpen);
+  CK.inp.addEventListener('input', () => { CK.sel = 0; ckDraw(); });
+  CK.box.addEventListener('click', (e) => { if (e.target === CK.box) ckClose(); });
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); ckOpen(); return; }
+    if (CK.box.hidden) return;
+    if (e.key === 'Escape') ckClose();
+    else if (e.key === 'ArrowDown') { e.preventDefault(); CK.sel = Math.min(CK.sel + 1, CK.res.length - 1); ckDraw(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); CK.sel = Math.max(CK.sel - 1, 0); ckDraw(); }
+    else if (e.key === 'Enter' && CK.res[CK.sel]) { e.preventDefault(); const a = CK.res[CK.sel]; ckClose(); openApp(a); }
+  });
 
   /* ===== 7. PORTAL ===== */
   const greeting = () => {
@@ -2279,7 +2599,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#btnAdmin').textContent = isAdmin() ? 'Keluar admin' : 'Admin';
     $('#mnAdminLbl').textContent = isAdmin() ? 'Keluar' : 'Admin';
     $('#mnRack').classList.toggle('on', true);
-    renderHero(); renderChips();
+    renderHero(); renderChips(); renderDash();
 
     if (state.loading) { $('#content').replaceChildren(h('div',{class:'grid section'}, Array.from({length:6}, () => h('div',{class:'skel'})))); return; }
 
@@ -3147,6 +3467,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   // Buka layar login: lingkaran membesar dari tombol Rak Aplikasi; lampu masih mati
   const openGate = () => {
+    if (!LP.box.hidden && !LP.box.classList.contains('closing')) return;
     const b = $('#btnRack').getBoundingClientRect();
     LP.box.style.setProperty('--ox', `${b.left + b.width / 2}px`); LP.box.style.setProperty('--oy', `${b.top + b.height / 2}px`);
     resetLogin();
@@ -3191,8 +3512,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       LP.pass.value = ''; LP.pass.focus(); fail(err.message);
     }
   });
-  $('#lgBack').addEventListener('click', () => closeGate(false));
-  LP.box.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeGate(false); });
+  $('#lgBack').hidden = true; // tidak ada sampul lagi
+
 
   // Masuk portal: sudah login → langsung; belum → layar lampu
   const goPortal = () => state.session ? enterPortal('all') : openGate();
@@ -3270,9 +3591,9 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   /* ===== 11. INIT ===== */
   fixDesktopModeOnPhone();
-  $('#portal').hidden = true; $('#cover').hidden = false; window.scrollTo(0, 0);
-  renderCover();
+  $('#cover').hidden = true; window.scrollTo(0, 0);
   load();
+  if (state.session) enterPortal('all'); else { $('#portal').hidden = true; openGate(); }
   window.addEventListener('pageshow', (e) => { if (e.persisted) showCover(); });
 })();
 </script>
