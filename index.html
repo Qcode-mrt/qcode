@@ -1695,6 +1695,67 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 /* Latar login ikut gaya yang dipilih */
 .login{background:var(--login-bg,radial-gradient(120vmax 80vmax at 30% 20%,#141a26,#07090d 60%))!important;background-size:cover!important}
 
+/* ================= DASHBOARD STANDAR (terang/gelap) ================= */
+:root[data-t=std]{color-scheme:light;--bg:#f5f6fa;--card:#ffffff;--ink:#111827;--mut:#6b7280;--line:#e7e8ee;--side:#ffffff;--side2:#f4f4f7;--side-ink:#374151;--acc:#7c3aed;--acc2:#a78bfa;--on-acc:#fff;--soft:#f3efff;--d-r:14px;--surface:#ffffff;--surface-2:#f8f8fb;--d-font:'Plus Jakarta Sans',system-ui,sans-serif;--d-head:'Plus Jakarta Sans',system-ui,sans-serif}
+:root[data-t=stdd]{color-scheme:dark;--bg:#0c0e14;--card:#151821;--ink:#eef0f5;--mut:#9aa1b2;--line:#252a36;--side:#12151d;--side2:#1c2029;--side-ink:#cdd2dc;--acc:#8b5cf6;--acc2:#c4b5fd;--on-acc:#fff;--soft:#241d3d;--d-r:14px;--surface:#151821;--surface-2:#1a1e28;--d-font:'Plus Jakarta Sans',system-ui,sans-serif;--d-head:'Plus Jakarta Sans',system-ui,sans-serif}
+:root:is([data-t=std],[data-t=stdd]) #portal{background:var(--bg);color:var(--ink)}
+:is([data-t=std],[data-t=stdd]) .d-side{background:var(--side);color:var(--side-ink);border-right:1px solid var(--line);padding:20px 14px}
+:is([data-t=std],[data-t=stdd]) .d-brand{color:var(--ink)}
+:is([data-t=std],[data-t=stdd]) .d-me{background:var(--side2)}
+:is([data-t=std],[data-t=stdd]) .d-me b{color:var(--ink)}
+:is([data-t=std],[data-t=stdd]) .d-me small,:is([data-t=std],[data-t=stdd]) .d-lbl{color:var(--mut)}
+:is([data-t=std],[data-t=stdd]) .d-ava::after{border-color:var(--side2)}
+:is([data-t=std],[data-t=stdd]) .d-ni:hover{background:var(--side2);color:var(--ink)}
+:is([data-t=std],[data-t=stdd]) .d-ni.on{background:var(--soft);color:var(--acc);box-shadow:none;border-radius:10px;font-weight:700}
+:is([data-t=std],[data-t=stdd]) .d-ni .n{background:var(--side2);color:var(--mut)}
+:is([data-t=std],[data-t=stdd]) .d-sub{border-left:1px solid var(--line)}
+:is([data-t=std],[data-t=stdd]) .d-topbar,:is([data-t=std],[data-t=stdd]) .d-card,:is([data-t=std],[data-t=stdd]) .s-kpi,:is([data-t=std],[data-t=stdd]) #portal .panel,:is([data-t=std],[data-t=stdd]) .d-app{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgb(16 24 40 / .05);backdrop-filter:none}
+:is([data-t=std],[data-t=stdd]) .d-topbar .d-ico.grad,:is([data-t=std],[data-t=stdd]) .d-topbar .d-clockic,:is([data-t=std],[data-t=stdd]) .d-themes{display:none}
+:is([data-t=std],[data-t=stdd]) .d-ico{border-color:var(--line);color:var(--ink)}
+:is([data-t=std],[data-t=stdd]) .d-hello h1{font-size:clamp(22px,2.4vw,28px)}
+:is([data-t=std],[data-t=stdd]) .d-btn{background:var(--acc);border-color:var(--acc);color:#fff;border-radius:10px}
+:is([data-t=std],[data-t=stdd]) .d-btn.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+:is([data-t=std],[data-t=stdd]) .d-app::before{height:3px}
+:is([data-t=std],[data-t=stdd]) .d-chart i{background:color-mix(in srgb,var(--acc) 28%,var(--card));border-radius:6px 6px 2px 2px;box-shadow:none}
+:is([data-t=std],[data-t=stdd]) .d-chart div.td i{background:var(--acc)}
+:is([data-t=std],[data-t=stdd]) .d-donut b{background:var(--card)}
+:is([data-t=std],[data-t=stdd]) .d-rec a{color:var(--acc)}
+:is([data-t=std],[data-t=stdd]) .d-sec{font-size:18px;margin-top:4px}
+.s-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.s-kpi{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+.s-kpi .lb{display:block;color:var(--mut);font-size:13px;font-weight:600}
+.s-kpi b{display:block;font:800 30px/1.15 var(--d-head);margin-top:4px}
+.s-kpi .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.s-kpi .ic svg{width:22px;height:22px}
+.s-kpi small{grid-column:1/-1;color:var(--mut);font-size:12px;border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
+.s-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
+.s-leg{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
+.s-leg li{display:flex;align-items:center;gap:8px}.s-leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}.s-leg b{margin-left:auto}
+.s-link{border:0;background:none;color:var(--acc);font:700 13px var(--d-font);cursor:pointer;padding:4px 0}
+.s-work{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.s-work h3{margin:0 0 10px;font:700 14px var(--d-head)}
+.s-scroll{overflow-x:auto;margin:0 -4px}
+.s-tbl{width:100%;border-collapse:collapse;font-size:14px}
+.s-tbl th{text-align:left;font:600 12px var(--d-font);color:var(--mut);padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.s-tbl td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.s-tbl tbody tr:last-child td{border-bottom:0}
+.s-tbl tbody tr:hover td{background:var(--side2)}
+.s-app{display:flex;align-items:center;gap:10px;min-width:180px}
+.s-app .d-ic{width:36px;height:36px;border-radius:10px;font-size:9px}
+.s-app b{display:block;font-size:14px;line-height:1.3}.s-app small{color:var(--mut);font:500 11px 'JetBrains Mono',monospace}
+.s-zone{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--mut)}.s-zone i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.s-num{text-align:right;white-space:nowrap}
+.s-act{text-align:right;white-space:nowrap}.s-act .d-btn+.d-btn{margin-left:6px}
+.d-btn.sm{min-height:34px;padding:0 12px;font-size:12px}
+.s-all{padding:6px 10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1100px){.s-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.s-row{grid-template-columns:minmax(0,1fr)}}
+.s-mst{display:none}
+@media (max-width:600px){.s-mst{display:inline-block;margin-left:6px;font:600 10px var(--d-font);padding:1px 6px;border-radius:999px;background:#d4f5e4;color:#0d7a55}.s-mst.dev{background:#fff1c7;color:#8a5a00}.s-mst.plan{background:#ece6ff;color:#5b3fc4}
+  .s-tbl td,.s-tbl th{padding:9px 6px}.s-app .d-ic{width:30px;height:30px}.s-tbl .d-star{width:32px;height:32px}.s-kpis{gap:10px}.s-kpi{padding:14px}.s-kpi b{font-size:24px}.s-kpi .ic{width:38px;height:38px}.s-hide{display:none}.s-app{min-width:0}}
+
 /* tampilan Papan: tiap zona = papan klip berisi map aplikasi */
 .pzw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin-top:26px;align-items:start}
 .pz{background:var(--c);border:2px solid #3a2a1e;border-radius:12px;box-shadow:3px 3px 0 #3a2a1e;padding:22px 10px 10px;position:relative;color:#3a2a1e}
@@ -2282,6 +2343,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
+    moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
+    sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
     gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
     poster:'<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m20 15-4-4-8 8"/>',
@@ -2311,6 +2374,25 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
   const closeDrawer = () => $('#dsh').classList.remove('open');
   const toAll = (area) => { closeDrawer(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+
+
+  const appTable = (list, compact = false) => {
+    const row = (a) => {
+      const fav = state.fav.has(a.id), ok = safeHttps(a.url);
+      return h('tr', {},
+        h('td', {}, h('div', {class:'s-app', color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, a.code || '—', h('span', {class:`s-mst ${a.status}`}, STATUS_LABEL[a.status] || ''))))),
+        compact ? null : h('td', {class:'s-hide'}, h('span', {class:'s-zone', color:areaColor(a.area)}, h('i'), `${AREAS[a.area]?.label || '-'} · ${AREAS[a.area]?.zone || ''}`)),
+        h('td', {class:'s-hide'}, h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status)),
+        h('td', {class:'s-num s-hide'}, `${Number(a.opens) || 0}×`),
+        compact ? null : h('td', {}, h('button', {type:'button', class:`d-star${fav ? ' on' : ''}`, 'aria-pressed':String(fav), 'aria-label': fav ? 'Hapus dari favorit' : 'Jadikan favorit', onclick:() => toggleFav(a.id)}, fav ? '★' : '☆')),
+        h('td', {class:'s-act'},
+          isAdmin() && !compact ? h('button', {type:'button', class:'d-btn ghost sm', onclick:() => openForm(a)}, 'Edit') : null,
+          ok ? appLink(a, 'd-btn sm', 'Buka') : h('button', {type:'button', class:'d-btn ghost sm', onclick:() => isAdmin() ? openForm(a) : toast('Link aplikasi belum diisi.')}, 'Isi link')));
+    };
+    return h('div', {class:'s-scroll'}, h('table', {class:'s-tbl'},
+      h('thead', {}, h('tr', {}, h('th', {}, 'Aplikasi'), compact ? null : h('th', {class:'s-hide'}, 'Zona'), h('th', {class:'s-hide'}, 'Status'), h('th', {class:'s-num s-hide'}, 'Dibuka'), compact ? null : h('th', {}, h('span', {class:'sr'}, 'Favorit')), h('th', {class:'s-act'}, h('span', {class:'sr'}, 'Aksi')))),
+      h('tbody', {}, ...list.map(row))));
+  };
 
   function renderDash() {
     const apps = state.apps;
@@ -2357,35 +2439,34 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const bar = (label, val, pct, color) => h('div', {class:'d-br', color}, h('div', {}, h('span', {}, label), h('b', {}, val)), h('div', {class:'d-bt'}, h('i', {style:`width:${Math.round(pct)}%`})));
     const work = apps.filter(a => a.status !== 'live');
 
-    const qBig = document.querySelector('.bar .mini-q')?.cloneNode(true); if (qBig) qBig.setAttribute('class', 'bigq');
+    // Tabel aplikasi (dipakai di beranda & "Semua aplikasi")
+    const live = apps.filter(a => a.status === 'live').length, dev = apps.filter(a => a.status === 'dev').length, plan = apps.length - live - dev;
+    const kpi = (ic, c, v, l, sub) => h('div', {class:'s-kpi', color:c},
+      h('div', {}, h('span', {class:'lb'}, l), h('b', {}, state.loading ? '…' : v)), h('span', {class:'ic'}, dsvg(ic)), h('small', {}, sub));
+    const top = [...apps].sort((x, y) => (y.opens || 0) - (x.opens || 0)).slice(0, 6);
     $('#dHome').replaceChildren(
-      h('div', {class:'d-row1'},
-        h('section', {class:'d-card d-prof'}, qBig || h('span'),
-          h('div', {}, h('h3', {}, `${name} · Pembuat QCode`),
-            h('p', {}, 'Admin Gudang GDSP di PT Dellifood Sentosa Corpindo. Membuat aplikasi web sendiri untuk kerja gudang, logistik & maintenance.'),
-            h('div', {class:'d-tags'}, ...['S.Kom Sistem Informasi', 'SAP Warehouse 5+ th', 'Apps Script', 'Google Sheets'].map(t => h('span', {}, t))))),
-        h('div', {class:'d-kpis'},
-          ...[[apps.length, 'Total aplikasi', 'apps'], [apps.filter(a => a.status === 'live').length, 'Aplikasi aktif', 'ok'], [opensTot, 'Total dibuka', 'eye'], [zonesUsed, 'Zona kerja', 'map']]
-            .map(([v, l, ic]) => h('div', {class:'d-kpi'}, h('span', {class:'d-kic'}, dsvg(ic)), h('b', {}, state.loading ? '…' : v), h('span', {}, l))))),
-      h('div', {class:'d-row2'},
-        h('section', {class:'d-card', id:'dFav'}, h('h2', {}, 'Buka cepat', h('small', {}, favs.length ? 'aplikasi favorit' : 'paling sering dibuka · tandai ★ untuk favorit')),
-          quick.length ? h('div', {class:'d-tiles'}, ...quick.map(tile)) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
-        h('section', {class:'d-card'}, h('h2', {}, 'Terakhir dibuka'),
-          recent.length ? h('ul', {class:'d-rec'}, ...recent.map(([a, t]) => h('li', {color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, relT(t))), appLink(a, '', 'Buka →'))))
-            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka dari sini akan muncul di daftar ini.'))),
-      h('div', {class:'d-row3'},
+      h('div', {class:'s-kpis'},
+        kpi('apps', '#7c3aed', apps.length, 'Total aplikasi', `${zonesUsed} zona kerja`),
+        kpi('ok', '#10b981', live, 'Aplikasi aktif', `${apps.length ? Math.round(live / apps.length * 100) : 0}% dari semua aplikasi`),
+        kpi('gear', '#f59e0b', dev + plan, 'Dalam pengembangan', `${dev} proses · ${plan} rencana`),
+        kpi('eye', '#ec4899', opensTot, 'Total dibuka', 'sejak aplikasi didaftarkan')),
+      h('div', {class:'s-row'},
+        h('section', {class:'d-card'}, h('h2', {}, 'Pemakaian 7 hari terakhir', h('small', {}, 'jumlah buka aplikasi dari browser ini')),
+          h('div', {class:'d-chart'}, ...days.map((d, i) => h('div', {class: i === 6 ? 'td' : ''}, h('b', {}, d.n), h('i', {style:`height:${Math.max(3, Math.round(d.n / mx * 120))}px`}), d.l))),
+          days.some(d => d.n) ? null : h('p', {class:'d-emp', style:'text-align:center;margin:8px 0 0'}, 'Belum ada data. Grafik terisi otomatis setiap kamu membuka aplikasi dari dashboard.')),
         h('section', {class:'d-card'}, h('h2', {}, 'Status aplikasi'),
-          (() => { const n = apps.length || 1, lv = apps.filter(a => a.status === 'live').length, dv = apps.filter(a => a.status === 'dev').length;
-            return h('div', {class:'d-donut', style:`--a:${lv / n * 100}%;--b:${(lv + dv) / n * 100}%`}, h('b', {}, apps.length, h('small', {}, 'aplikasi'))); })(),
-          h('div', {class:'d-bars'},
-            ...Object.entries(STATUS_LABEL).map(([k, l]) => { const n = apps.filter(a => a.status === k).length; return bar(l, n, apps.length ? n / apps.length * 100 : 0, ST_COL[k]); }),
-            h('div', {class:'d-br'}, h('b', {}, 'Dibuka per zona')),
-            ...zoneOpens.map(([k, z, n]) => bar(`${z.label} · ${z.zone}`, `${n}×`, n / zMax * 100, areaColor(k))))),
-        h('section', {class:'d-card'}, h('h2', {}, 'Pemakaian 7 hari', h('small', {}, 'dari browser ini')),
-          h('div', {class:'d-chart'}, ...days.map((d, i) => h('div', {class: i === 6 ? 'td' : ''}, h('b', {}, d.n), h('i', {style:`height:${Math.round(d.n / mx * 110)}px`}), d.l)))),
-        h('section', {class:'d-card'}, h('h2', {}, 'Lagi dikerjakan', h('small', {}, `${work.length} aplikasi`)),
-          work.length ? h('ul', {class:'d-road'}, ...work.slice(0, 6).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, `${AREAS[a.area]?.label || ''}${a.desc ? ' · ' + a.desc.slice(0, 60) : ''}`)))))
-            : h('p', {class:'d-emp'}, 'Semua aplikasi sudah aktif. Mantap!'))));
+          h('div', {class:'d-donut', style:`--a:${apps.length ? live / apps.length * 100 : 0}%;--b:${apps.length ? (live + dev) / apps.length * 100 : 0}%`}, h('b', {}, apps.length, h('small', {}, 'aplikasi'))),
+          h('ul', {class:'s-leg'}, ...[['Aktif', live, '#3ddc84'], ['Pengembangan', dev, '#ffc23d'], ['Rencana', plan, '#a78bfa']]
+            .map(([l, n, c]) => h('li', {color:c}, h('i'), l, h('b', {}, n)))))),
+      h('div', {class:'s-row'},
+        h('section', {class:'d-card', id:'dFav'}, h('h2', {}, favs.length ? 'Aplikasi favorit' : 'Paling sering dibuka',
+            h('button', {type:'button', class:'s-link', onclick:() => toAll('all')}, 'Lihat semua →')),
+          apps.length ? appTable(favs.length ? favs : top, true) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
+        h('section', {class:'d-card'}, h('h2', {}, 'Terakhir dibuka'),
+          recent.length ? h('ul', {class:'d-rec'}, ...recent.map(([a, t]) => h('li', {color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, relT(t))), appLink(a, '', 'Buka'))))
+            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka akan muncul di sini.'),
+          work.length ? h('div', {class:'s-work'}, h('h3', {}, 'Lagi dikerjakan'),
+            h('ul', {class:'d-road'}, ...work.slice(0, 4).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, AREAS[a.area]?.label || '')))))) : null)));
   }
 
   // Sapaan + tanggal (WIB)
@@ -2407,8 +2488,11 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const g = THEMES.find(([x]) => x === k)?.[2]; if (g) document.documentElement.dataset.g = g; else delete document.documentElement.dataset.g; ls.set('qcode.dtheme2', k);
     document.querySelectorAll('#dThemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === k))); };
   $('#dThemes').append(...THEMES.map(([k, l]) => h('button', {type:'button', 'data-k':k, 'aria-pressed':'false', onclick:() => setTheme(k)}, h('span', {class:'d-sw', 'data-sw':k, 'aria-hidden':'true'}), l)));
-  setTheme(THEMES.some(([k]) => k === ls.get('qcode.dtheme2')) ? ls.get('qcode.dtheme2') : 'xr');
-  $('#dPal').addEventListener('click', () => { const i = THEMES.findIndex(([k]) => k === document.documentElement.dataset.t); const n = THEMES[(i + 1) % THEMES.length]; setTheme(n[0]); toast(`Gaya: ${n[1]}`); });
+  // Dashboard standar: terang / gelap
+  const setMode = (dark) => { document.documentElement.dataset.t = dark ? 'stdd' : 'std'; delete document.documentElement.dataset.g; ls.set('qcode.dmode', dark ? 'dark' : 'light');
+    $('#dPal').replaceChildren(dsvg(dark ? 'sun' : 'moon')); $('#dPal').setAttribute('aria-label', dark ? 'Mode terang' : 'Mode gelap'); $('#dPal').title = dark ? 'Mode terang' : 'Mode gelap'; };
+  setMode(ls.get('qcode.dmode', 'light') === 'dark');
+  $('#dPal').addEventListener('click', () => setMode(document.documentElement.dataset.t !== 'stdd'));
   $('#dGoFav').addEventListener('click', () => $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }));
   $('#dGoAll').addEventListener('click', () => toAll('all'));
 
@@ -2692,8 +2776,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
 
   /* ===== 7c. GAYA TAMPILAN: Galeri · Lemari · Koran (percobaan, disimpan per perangkat) ===== */
-  const VIEWS = [['kartu','Kartu'],['poster','Poster'],['koran','Koran'],['lemari','Lemari'],['galeri','Galeri']];
-  let view = ls.get('qcode.view3', 'kartu'); if (!VIEWS.some(([k]) => k === view)) view = 'kartu';
+  const VIEWS = [['tabel','Tabel'],['kartu','Kartu']];
+  let view = ls.get('qcode.view4', 'tabel'); if (!VIEWS.some(([k]) => k === view)) view = 'tabel';
 
   // Gaya Poster Iklan: tiap aplikasi = poster dengan slogan, ditempel di dinding
   const SLOGANS = {
@@ -2789,7 +2873,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const viewSwitch = () => h('div', {class:'view-sw', role:'radiogroup', 'aria-label':'Gaya tampilan'},
     h('span', {class:'vs-lbl'}, 'Gaya tampilan'),
     ...VIEWS.map(([k, l]) => h('button', {type:'button', role:'radio', 'aria-checked':String(view === k), class:view === k ? 'on' : '',
-      onclick:() => { view = k; ls.set('qcode.view3', k); render(); }}, l)));
+      onclick:() => { view = k; ls.set('qcode.view4', k); render(); }}, l)));
 
   // Koran: kepala surat kabar + berita utama + kolom per zona
   const newsItem = (a) => {
@@ -2866,6 +2950,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         if (view === 'koran') { out.push(newspaper(list)); $('#content').replaceChildren(...out); return; }
         if (view === 'poster') { out.push(posterWall(list)); $('#content').replaceChildren(...out); return; }
         if (view === 'kartu') { out.push(appGrid(list)); $('#content').replaceChildren(...out); return; }
+        if (view === 'tabel') { out.push(h('section', {class:'d-card s-all'}, appTable(list))); $('#content').replaceChildren(...out); return; }
         out.push(spotlight(list));
         // Rak lemari kayu: tiap zona = satu tingkat rak, aplikasi dipajang seperti bingkai foto
         const shelves = [];
