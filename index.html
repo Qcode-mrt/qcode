@@ -1493,6 +1493,41 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 [data-t=editorial] .d-ic{border-radius:50%}
 [data-t=editorial] .d-chart i{background:var(--ink);border-radius:2px}[data-t=editorial] .d-chart div.td i{background:var(--acc)}
 
+
+/* Kartu aplikasi (tampilan "Kartu") */
+.d-groups{display:grid;gap:26px;margin-top:18px}
+.d-group-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.d-group-hd .dot{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.d-group-hd h3{margin:0;font:700 18px var(--d-head)}
+.d-group-hd small{color:var(--mut);font-size:13px}
+.d-appgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.d-app{background:var(--card);border:1px solid var(--line);border-radius:var(--d-r);padding:16px;display:flex;flex-direction:column;gap:8px;position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s}
+.d-app::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:var(--c)}
+.d-app:hover{transform:translateY(-3px);box-shadow:0 14px 30px -16px #0005}
+.d-app-top{display:flex;align-items:center;gap:8px}
+.d-app h3{margin:2px 0 0;font:700 16px/1.3 var(--d-head);color:var(--ink)}
+.d-app p{margin:0;color:var(--mut);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.d-pill{font:700 11px var(--d-font);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.d-pill.live{background:#d4f5e4;color:#0d7a55}.d-pill.dev{background:#fff1c7;color:#8a5a00}.d-pill.plan{background:#ece6ff;color:#5b3fc4}
+.d-star{margin-left:auto;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--mut);font-size:17px;cursor:pointer;line-height:1}
+.d-star.on{color:#f5a623;border-color:#f5a62366}
+.d-app-foot{margin-top:auto;padding-top:8px;display:flex;align-items:center;gap:8px;border-top:1px dashed var(--line)}
+.d-app-foot code{font:500 12px 'JetBrains Mono',monospace;color:var(--mut);margin-right:auto}
+.d-btn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:10px;background:var(--acc);color:#fff;border:1px solid var(--acc);font:700 13px var(--d-font);text-decoration:none;cursor:pointer;white-space:nowrap}
+.d-btn.ghost{background:none;color:var(--ink);border-color:var(--line)}
+[data-t=neon] .d-app{border-radius:4px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px));border-color:#00e5ff44;box-shadow:inset 0 0 24px #00e5ff0d}
+[data-t=neon] .d-app:hover{box-shadow:inset 0 0 0 1px #00e5ff,0 0 24px #00e5ff44}
+[data-t=neon] .d-btn{border-radius:3px}[data-t=neon] .d-btn:not(.ghost){color:#05060c}
+[data-t=neon] .d-pill{background:transparent!important;border:1px solid currentColor}
+[data-t=neon] .d-pill.live{color:#3ddc84}[data-t=neon] .d-pill.dev{color:#ffc23d}[data-t=neon] .d-pill.plan{color:#c9b8ff}
+[data-t=glass] .d-app{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);background:#ffffff14;border-color:#ffffff2e}
+[data-t=brutal] .d-app{border:3px solid #111;box-shadow:5px 5px 0 #111}
+[data-t=brutal] .d-app::before{height:8px;border-bottom:3px solid #111}
+[data-t=brutal] .d-app:hover{transform:translate(-3px,-3px);box-shadow:8px 8px 0 #111}
+[data-t=brutal] .d-btn{border:2px solid #111;box-shadow:2px 2px 0 #111;border-radius:4px}
+[data-t=brutal] .d-pill{border:2px solid #111}
+[data-t=editorial] .d-app{box-shadow:none}[data-t=editorial] .d-app::before{height:2px}
+
 /* tampilan Papan: tiap zona = papan klip berisi map aplikasi */
 .pzw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin-top:26px;align-items:start}
 .pz{background:var(--c);border:2px solid #3a2a1e;border-radius:12px;box-shadow:3px 3px 0 #3a2a1e;padding:22px 10px 10px;position:relative;color:#3a2a1e}
@@ -2466,8 +2501,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
 
   /* ===== 7c. GAYA TAMPILAN: Galeri · Lemari · Koran (percobaan, disimpan per perangkat) ===== */
-  const VIEWS = [['papan','Papan'],['poster','Poster'],['koran','Koran'],['lemari','Lemari'],['galeri','Galeri']];
-  let view = ls.get('qcode.view2', 'papan');
+  const VIEWS = [['kartu','Kartu'],['poster','Poster'],['koran','Koran'],['lemari','Lemari'],['galeri','Galeri']];
+  let view = ls.get('qcode.view3', 'kartu'); if (!VIEWS.some(([k]) => k === view)) view = 'kartu';
 
   // Gaya Poster Iklan: tiap aplikasi = poster dengan slogan, ditempel di dinding
   const SLOGANS = {
@@ -2528,6 +2563,32 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     });
     return h('div', {class:'pzw'}, ...out);
   };
+
+  // Tampilan Kartu (bawaan): kartu aplikasi senada dengan dashboard, dikelompokkan per zona
+  const appGrid = (list) => {
+    const appCard = (a) => {
+      const fav = state.fav.has(a.id), ok = safeHttps(a.url);
+      return h('article', {class:'d-app', color:areaColor(a.area)},
+        h('div', {class:'d-app-top'},
+          h('span', {class:'d-ic'}, (a.code || AREAS[a.area]?.zone || 'APP').split('-')[0].slice(0, 5)),
+          h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status),
+          h('button', {type:'button', class:`d-star${fav ? ' on' : ''}`, 'aria-pressed':String(fav), 'aria-label': fav ? 'Hapus dari favorit' : 'Jadikan favorit', onclick:() => toggleFav(a.id)}, fav ? '★' : '☆')),
+        h('h3', {}, a.name),
+        a.desc ? h('p', {}, a.desc) : null,
+        h('div', {class:'d-app-foot'},
+          h('code', {}, a.code || '—'),
+          isAdmin() ? h('button', {type:'button', class:'d-btn ghost', onclick:() => openForm(a)}, 'Edit') : null,
+          ok ? h('a', {class:'d-btn', href:a.url, target:'_blank', rel:'noopener noreferrer', 'data-rec':'1', onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); setTimeout(renderDash, 300); }}, 'Buka →')
+             : h('button', {type:'button', class:'d-btn ghost', onclick:() => isAdmin() ? openForm(a) : openLogin('Masukkan PIN admin untuk mengisi link aplikasi.')}, '+ Isi link')));
+    };
+    const groups = [];
+    const favs = list.filter(a => state.fav.has(a.id));
+    if (favs.length) groups.push(['Favorit', 'aplikasi yang ditandai ★', favs, 'var(--acc)']);
+    Object.entries(AREAS).forEach(([k, z]) => { const apps = list.filter(a => a.area === k); if (apps.length) groups.push([`${z.label} · ${z.zone}`, z.sub, apps, areaColor(k)]); });
+    return h('div', {class:'d-groups'}, ...groups.map(([t, sub, apps, c]) => h('section', {class:'d-group', color:c},
+      h('div', {class:'d-group-hd'}, h('span', {class:'dot'}), h('h3', {}, t), h('small', {}, `${apps.length} aplikasi · ${sub}`)),
+      h('div', {class:'d-appgrid'}, ...apps.map(appCard)))));
+  };
   const posterWall = (list) => {
     const top = spotPicks(list)[0];
     return h('div', {class:'adwall'},
@@ -2537,7 +2598,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const viewSwitch = () => h('div', {class:'view-sw', role:'radiogroup', 'aria-label':'Gaya tampilan'},
     h('span', {class:'vs-lbl'}, 'Gaya tampilan'),
     ...VIEWS.map(([k, l]) => h('button', {type:'button', role:'radio', 'aria-checked':String(view === k), class:view === k ? 'on' : '',
-      onclick:() => { view = k; ls.set('qcode.view2', k); render(); }}, l)));
+      onclick:() => { view = k; ls.set('qcode.view3', k); render(); }}, l)));
 
   // Koran: kepala surat kabar + berita utama + kolom per zona
   const newsItem = (a) => {
@@ -2613,7 +2674,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         out.push(viewSwitch());
         if (view === 'koran') { out.push(newspaper(list)); $('#content').replaceChildren(...out); return; }
         if (view === 'poster') { out.push(posterWall(list)); $('#content').replaceChildren(...out); return; }
-        if (view === 'papan') { out.push(pegWall(list)); $('#content').replaceChildren(...out); return; }
+        if (view === 'kartu') { out.push(appGrid(list)); $('#content').replaceChildren(...out); return; }
         out.push(spotlight(list));
         // Rak lemari kayu: tiap zona = satu tingkat rak, aplikasi dipajang seperti bingkai foto
         const shelves = [];
