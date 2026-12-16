@@ -1759,6 +1759,36 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 @media (max-width:600px){.s-mst{display:inline-block;margin-left:6px;font:600 10px var(--d-font);padding:1px 6px;border-radius:999px;background:#d4f5e4;color:#0d7a55}.s-mst.dev{background:#fff1c7;color:#8a5a00}.s-mst.plan{background:#ece6ff;color:#5b3fc4}
   .s-tbl td,.s-tbl th{padding:9px 6px}.s-app .d-ic{width:30px;height:30px}.s-tbl .d-star{width:32px;height:32px}.s-kpis{gap:10px}.s-kpi{padding:14px}.s-kpi b{font-size:24px}.s-kpi .ic{width:38px;height:38px}.s-hide{display:none}.s-app{min-width:0}}
 
+/* ================= HALAMAN BELAJAR EXCEL ================= */
+.x-page{display:none}
+.dsh.pg-excel .x-page{display:grid;gap:16px}
+.dsh.pg-excel #dHome,.dsh.pg-excel .d-hello,.dsh.pg-excel #dAll,.dsh.pg-excel #portal .main,.dsh.pg-excel .main{display:none!important}
+.x-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px}
+.x-hero .x-ic{width:56px;height:56px;border-radius:14px;background:#107c41;color:#fff;display:grid;place-items:center;font:800 22px var(--d-head)}
+.x-hero h1{margin:0;font:800 24px/1.2 var(--d-head)}
+.x-hero p{margin:4px 0 0;color:var(--mut);font-size:14px}
+.x-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.x-step{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mut)}
+.x-step b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--soft,#f3efff);color:var(--acc);display:grid;place-items:center;font:800 12px var(--d-font)}
+.x-step span strong{display:block;color:var(--ink);font-size:13.5px}
+.x-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.x-card{display:flex;flex-direction:column;gap:10px;padding:18px}
+.x-top{display:flex;align-items:center;gap:12px}
+.x-file{width:44px;height:50px;border-radius:6px 14px 6px 6px;background:#107c41;color:#fff;display:grid;place-items:center;font:800 11px 'JetBrains Mono',monospace;flex:none;position:relative}
+.x-file::after{content:"";position:absolute;right:0;top:0;width:12px;height:12px;background:color-mix(in srgb,#fff 35%,#107c41);border-radius:0 0 0 4px}
+.x-card h3{margin:0;font:700 16px/1.3 var(--d-head)}
+.x-lv{display:inline-block;margin-top:3px;font:700 11px var(--d-font);padding:2px 9px;border-radius:999px;background:var(--c);color:#fff}
+.x-card p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.x-tags{display:flex;flex-wrap:wrap;gap:6px}
+.x-tags span{font:600 11.5px 'JetBrains Mono',monospace;padding:3px 8px;border-radius:7px;background:var(--side2);color:var(--ink);border:1px solid var(--line)}
+.x-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--mut)}
+.x-foot .d-btn{margin-left:auto;background:#107c41;border-color:#107c41;color:#fff}
+.x-done{border:1px solid var(--line);background:none;border-radius:9px;min-height:34px;padding:0 10px;font:600 12px var(--d-font);color:var(--mut);cursor:pointer}
+.x-done[aria-pressed="true"]{background:#d1fae5;border-color:#10b981;color:#047857}
+.x-prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.x-prog i{display:block;height:100%;background:#107c41;border-radius:6px;transition:width .3s}
+@media (max-width:900px){.x-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.x-hero{grid-template-columns:auto minmax(0,1fr)}.x-hero .x-sum{grid-column:1/-1}.x-steps{grid-template-columns:minmax(0,1fr)}.x-grid{grid-template-columns:minmax(0,1fr)}}
+
 /* tampilan Papan: tiap zona = papan klip berisi map aplikasi */
 .pzw{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 18px;margin-top:26px;align-items:start}
 .pz{background:var(--c);border:2px solid #3a2a1e;border-radius:12px;box-shadow:3px 3px 0 #3a2a1e;padding:22px 10px 10px;position:relative;color:#3a2a1e}
@@ -1870,6 +1900,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <div class="acts"><button class="d-btn ghost" type="button" id="dGoFav">★ Favorit</button><button class="d-btn" type="button" id="dGoAll">Semua aplikasi →</button></div></div>
     <div class="d-themes" id="dThemes" role="group" aria-label="Pilih gaya tampilan"><span>Gaya tampilan:</span></div>
     <div id="dHome"></div>
+    <section id="dExcel" class="x-page" aria-labelledby="xTitle"></section>
     <h2 class="d-sec" id="dAll">Semua aplikasi</h2>
   <header class="bar gutter"><div class="inner">
     <button class="brand" id="btnHome" type="button" aria-label="Kembali ke sampul">
@@ -2346,6 +2377,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
+    xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
     moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
     lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
@@ -2376,7 +2408,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     return m < 1 ? 'baru saja' : m < 60 ? `${m | 0} menit lalu` : m < 1440 ? `${m / 60 | 0} jam lalu`
       : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
   const closeDrawer = () => $('#dsh').classList.remove('open');
-  const toAll = (area) => { closeDrawer(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+  const toAll = (area) => { closeDrawer(); $('#dsh').classList.remove('pg-excel'); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
 
 
   const appTable = (list, compact = false) => {
@@ -2397,6 +2429,54 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       h('tbody', {}, ...list.map(row))));
   };
 
+
+  /* ===== 7d. BELAJAR EXCEL: 8 file latihan & dashboard siap unduh ===== */
+  const XL_BASE = 'https://qcode-mrt.vercel.app/excel/';
+  const XL_LEVEL = { Dasar:'#10b981', Menengah:'#f59e0b', Lanjut:'#ef4444', Template:'#7c3aed' };
+  const EXCEL = [
+    ['01_Dasar_Excel.xlsx', 'Dasar Excel', 'Dasar', 'Mulai dari nol: cara menulis rumus, operator, dan rumus hitung yang paling sering dipakai.', ['SUM','AVERAGE','MIN/MAX','COUNT','COUNTA','ROUND','$ absolut','Shortcut'], 'Materi · Data · Latihan (8 soal)'],
+    ['02_Rumus_Logika_IF_COUNTIF_SUMIF.xlsx', 'Rumus Logika & Kondisi', 'Dasar', 'Membuat status otomatis (PESAN/AMAN), menghitung dan menjumlah data sesuai syarat.', ['IF','IF bertingkat','AND/OR','IFERROR','COUNTIF(S)','SUMIF(S)','AVERAGEIF'], 'Materi · Data stok · Latihan (8 soal)'],
+    ['03_Lookup_VLOOKUP_INDEX_MATCH.xlsx', 'Mencari Data (Lookup)', 'Menengah', 'Mengambil nama, harga, dan kategori barang dari tabel master berdasarkan kode.', ['VLOOKUP','HLOOKUP','MATCH','INDEX','INDEX-MATCH','XLOOKUP'], 'Materi · Master · Transaksi · Latihan (8 soal)'],
+    ['04_Rumus_Teks_dan_Tanggal.xlsx', 'Rumus Teks & Tanggal', 'Menengah', 'Merapikan teks berantakan, memecah nomor dokumen, menghitung masa kerja dan hari kerja.', ['LEFT/MID/RIGHT','TRIM','PROPER','&','TEXT','DATEDIF','NETWORKDAYS','EOMONTH'], 'Materi · Data · Latihan (8 soal)'],
+    ['05_Olah_Data_Tabel_Filter_Pivot.xlsx', 'Olah Data & PivotTable', 'Lanjut', 'Latihan langkah demi langkah dengan 200 baris transaksi: tabel, filter, format bersyarat, dropdown, PivotTable & Slicer.', ['Ctrl+T Tabel','Sort/Filter','Conditional Format','Data Validation','PivotTable','Slicer'], 'Panduan 8 langkah · Transaksi · Kunci Pivot'],
+    ['06_Dashboard_Stok_Sparepart.xlsx', 'Dashboard Stok Sparepart', 'Template', 'Dashboard siap pakai: kartu angka, status stok otomatis (habis/di bawah min/aman), saran pesan, dropdown kategori dan 3 grafik.', ['Dashboard','Min-Max','Status otomatis','Grafik','Dropdown'], 'Dashboard · Data Stok · Hitung'],
+    ['07_Dashboard_Penjualan.xlsx', 'Dashboard Penjualan', 'Template', 'Catat penjualan harian, dashboard menghitung omzet, target vs realisasi per bulan, produk terlaris dan saluran penjualan.', ['Dashboard','Target vs Omzet','Grafik kombinasi','Produk terlaris'], 'Dashboard · Penjualan · Rekap'],
+    ['08_Template_Absensi_dan_Lembur.xlsx', 'Absensi & Lembur Bulanan', 'Template', 'Absensi bulanan dengan kode H/I/S/C/A dari dropdown, Sabtu-Minggu otomatis abu-abu, rekap kehadiran, jam & upah lembur.', ['Absensi','Dropdown','Weekend otomatis','Rekap','Lembur'], 'Absensi · Lembur'],
+  ];
+  const XL_DONE = 'qcode.excel.done';
+  function renderExcel() {
+    const done = new Set(ls.get(XL_DONE, []));
+    const pct = Math.round(done.size / EXCEL.length * 100);
+    $('#dExcel').replaceChildren(
+      h('section', {class:'d-card x-hero'},
+        h('span', {class:'x-ic', 'aria-hidden':'true'}, 'X'),
+        h('div', {}, h('h1', {id:'xTitle'}, 'Belajar Excel'), h('p', {}, '8 file: 5 file pelajaran berurutan dari dasar sampai PivotTable, plus 3 dashboard & template siap pakai. Unduh, buka di Excel, lalu kerjakan sheet Latihan.')),
+        h('div', {class:'x-sum'}, h('b', {}, `${done.size}/${EXCEL.length} selesai`), h('div', {class:'x-prog', role:'progressbar', 'aria-valuenow':pct, 'aria-valuemin':0, 'aria-valuemax':100}, h('i', {style:`width:${pct}%`})))),
+      h('section', {class:'d-card'}, h('div', {class:'x-steps'},
+        ...[['Unduh berurutan', 'Mulai dari file 01, lanjut 02, 03 dan seterusnya.'], ['Baca sheet Materi', 'Kolom "Hasil" berisi rumus hidup. Klik selnya untuk melihat rumusnya.'],
+            ['Kerjakan Latihan', 'Ketik rumusmu di kolom kuning. Langsung muncul ✔ Benar atau Coba lagi.'], ['Pakai template', 'File 06–08 bisa langsung dipakai: ganti data contoh di kolom kuning.']]
+          .map(([t, d], i) => h('div', {class:'x-step'}, h('b', {}, i + 1), h('span', {}, h('strong', {}, t), d))))),
+      h('div', {class:'x-grid'}, ...EXCEL.map(([file, t, lv, desc, tags, sheets], i) => {
+        const isDone = done.has(file);
+        return h('article', {class:'d-card x-card'},
+          h('div', {class:'x-top'}, h('span', {class:'x-file', 'aria-hidden':'true'}, String(i + 1).padStart(2, '0')),
+            h('div', {}, h('h3', {}, t), h('span', {class:'x-lv', color:XL_LEVEL[lv]}, lv))),
+          h('p', {}, desc),
+          h('div', {class:'x-tags'}, ...tags.map(x => h('span', {}, x))),
+          h('div', {class:'x-foot'},
+            h('button', {type:'button', class:'x-done', 'aria-pressed':String(isDone), onclick:() => { isDone ? done.delete(file) : done.add(file); ls.set(XL_DONE, [...done]); renderExcel(); }}, isDone ? '✔ Selesai' : 'Tandai selesai'),
+            h('a', {class:'d-btn sm', href:XL_BASE + file, download:file, target:'_blank', rel:'noopener'}, '⬇ Unduh .xlsx')),
+          h('small', {style:'color:var(--mut);font-size:12px'}, `Isi: ${sheets}`));
+      })));
+  }
+  const showPage = (pg) => {
+    closeDrawer();
+    $('#dsh').classList.toggle('pg-excel', pg === 'excel');
+    document.querySelectorAll('#dNav .d-ni[data-pg]').forEach(b => b.classList.toggle('on', b.dataset.pg === pg));
+    if (pg === 'excel') renderExcel();
+    window.scrollTo({ top:0, behavior:'auto' });
+  };
+
   function renderDash() {
     const apps = state.apps;
     const name = 'Qaireen'; // pemilik portal (nama tampil, bukan username login)
@@ -2406,9 +2486,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
     const first = !document.querySelector('#dNav details');
     const nav = [
-      h('button', {type:'button', class:'d-ni on', onclick:() => { closeDrawer(); window.scrollTo({ top:0, behavior: MOTION ? 'smooth' : 'auto' }); }}, dsvg('home'), h('span', {}, 'Beranda')),
+      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
+      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
       h('div', {class:'d-lbl'}, 'APLIKASI SAYA'),
     ];
     Object.entries(AREAS).forEach(([k, z], i) => {
