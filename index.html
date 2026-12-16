@@ -1696,6 +1696,9 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .login{background:var(--login-bg,radial-gradient(120vmax 80vmax at 30% 20%,#141a26,#07090d 60%))!important;background-size:cover!important}
 
 /* ================= DASHBOARD STANDAR (terang/gelap) ================= */
+.d-bt2{display:grid;line-height:1.15}.d-bt2 b{font:800 20px var(--d-head)}.d-bt2 small{font:500 11px var(--d-font);color:var(--mut);margin-top:2px}
+.d-side{overflow:hidden}.d-nav{flex:1 1 auto;min-height:0;overflow-y:auto;margin:0 -6px;padding:0 6px;scrollbar-width:thin}.d-foot{flex:none;margin-top:0;padding-top:8px;border-top:1px solid var(--line)}
+.d-foot .d-me{margin-top:10px;padding:10px}.d-foot .d-ava{width:38px;height:38px;font-size:15px}
 :root[data-t=std]{color-scheme:light;--bg:#f5f6fa;--card:#ffffff;--ink:#111827;--mut:#6b7280;--line:#e7e8ee;--side:#ffffff;--side2:#f4f4f7;--side-ink:#374151;--acc:#7c3aed;--acc2:#a78bfa;--on-acc:#fff;--soft:#f3efff;--d-r:14px;--surface:#ffffff;--surface-2:#f8f8fb;--d-font:'Plus Jakarta Sans',system-ui,sans-serif;--d-head:'Plus Jakarta Sans',system-ui,sans-serif}
 :root[data-t=stdd]{color-scheme:dark;--bg:#0c0e14;--card:#151821;--ink:#eef0f5;--mut:#9aa1b2;--line:#252a36;--side:#12151d;--side2:#1c2029;--side-ink:#cdd2dc;--acc:#8b5cf6;--acc2:#c4b5fd;--on-acc:#fff;--soft:#241d3d;--d-r:14px;--surface:#151821;--surface-2:#1a1e28;--d-font:'Plus Jakarta Sans',system-ui,sans-serif;--d-head:'Plus Jakarta Sans',system-ui,sans-serif}
 :root:is([data-t=std],[data-t=stdd]) #portal{background:var(--bg);color:var(--ink)}
@@ -1845,13 +1848,13 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 <!-- ================= PORTAL ================= -->
 <div id="portal" hidden><div class="dsh" id="dsh">
   <aside class="d-side" aria-label="Menu">
-    <div class="d-brand"><span id="dBrandQ"></span>QCode</div>
-    <div class="d-me"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Admin Gudang GDSP</small><small>Plant 1601 · DSC Jatake</small></div></div>
+    <div class="d-brand"><span id="dBrandQ"></span><span class="d-bt2"><b>QCode</b><small>Portal Pribadi · v1</small></span></div>
     <nav class="d-nav" id="dNav"></nav>
     <div class="d-foot">
       <button class="d-ni" type="button" id="dPoster"><span data-ic="poster"></span><span>Studio poster</span></button>
       <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
       <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
+      <div class="d-me"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div></div>
     </div>
   </aside>
   <div class="d-main">
