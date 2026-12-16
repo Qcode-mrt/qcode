@@ -1785,6 +1785,13 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .x-foot .d-btn{margin-left:auto;background:#107c41;border-color:#107c41;color:#fff}
 .x-done{border:1px solid var(--line);background:none;border-radius:9px;min-height:34px;padding:0 10px;font:600 12px var(--d-font);color:var(--mut);cursor:pointer}
 .x-done[aria-pressed="true"]{background:#d1fae5;border-color:#10b981;color:#047857}
+.x-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.x-chips{display:flex;gap:6px;flex-wrap:wrap}
+.x-chip{min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 13px var(--d-font);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.x-chip small{font-size:11px;color:var(--mut)}.x-chip[aria-pressed=true]{background:#107c41;border-color:#107c41;color:#fff}.x-chip[aria-pressed=true] small{color:#d1fae5}
+.x-search{margin-left:auto;min-width:240px;min-height:40px;border:1px solid var(--line);border-radius:10px;padding:0 12px;font:15px var(--d-font);background:var(--card);color:var(--ink)}
+.x-group{display:grid;gap:12px;margin-top:6px}.x-gh{margin:6px 0 0;font:800 18px var(--d-head);display:flex;align-items:baseline;gap:8px}.x-gh small{font:500 13px var(--d-font);color:var(--mut)}
+#xList{display:grid;gap:18px}
+@media (max-width:600px){.x-search{min-width:0;width:100%;margin-left:0}.x-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.x-chip{flex:none}}
 .x-prog{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:8px}.x-prog i{display:block;height:100%;background:#107c41;border-radius:6px;transition:width .3s}
 @media (max-width:900px){.x-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.x-hero{grid-template-columns:auto minmax(0,1fr)}.x-hero .x-sum{grid-column:1/-1}.x-steps{grid-template-columns:minmax(0,1fr)}.x-grid{grid-template-columns:minmax(0,1fr)}}
@@ -2433,16 +2440,43 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   /* ===== 7d. BELAJAR EXCEL: 8 file latihan & dashboard siap unduh ===== */
   const XL_BASE = 'https://qcode-mrt.vercel.app/excel/';
   const XL_LEVEL = { Dasar:'#10b981', Menengah:'#f59e0b', Lanjut:'#ef4444', Template:'#7c3aed' };
+  // [file, judul, level, kategori, deskripsi, topik, isi sheet]
   const EXCEL = [
-    ['01_Dasar_Excel.xlsx', 'Dasar Excel', 'Dasar', 'Mulai dari nol: cara menulis rumus, operator, dan rumus hitung yang paling sering dipakai.', ['SUM','AVERAGE','MIN/MAX','COUNT','COUNTA','ROUND','$ absolut','Shortcut'], 'Materi · Data · Latihan (8 soal)'],
-    ['02_Rumus_Logika_IF_COUNTIF_SUMIF.xlsx', 'Rumus Logika & Kondisi', 'Dasar', 'Membuat status otomatis (PESAN/AMAN), menghitung dan menjumlah data sesuai syarat.', ['IF','IF bertingkat','AND/OR','IFERROR','COUNTIF(S)','SUMIF(S)','AVERAGEIF'], 'Materi · Data stok · Latihan (8 soal)'],
-    ['03_Lookup_VLOOKUP_INDEX_MATCH.xlsx', 'Mencari Data (Lookup)', 'Menengah', 'Mengambil nama, harga, dan kategori barang dari tabel master berdasarkan kode.', ['VLOOKUP','HLOOKUP','MATCH','INDEX','INDEX-MATCH','XLOOKUP'], 'Materi · Master · Transaksi · Latihan (8 soal)'],
-    ['04_Rumus_Teks_dan_Tanggal.xlsx', 'Rumus Teks & Tanggal', 'Menengah', 'Merapikan teks berantakan, memecah nomor dokumen, menghitung masa kerja dan hari kerja.', ['LEFT/MID/RIGHT','TRIM','PROPER','&','TEXT','DATEDIF','NETWORKDAYS','EOMONTH'], 'Materi · Data · Latihan (8 soal)'],
-    ['05_Olah_Data_Tabel_Filter_Pivot.xlsx', 'Olah Data & PivotTable', 'Lanjut', 'Latihan langkah demi langkah dengan 200 baris transaksi: tabel, filter, format bersyarat, dropdown, PivotTable & Slicer.', ['Ctrl+T Tabel','Sort/Filter','Conditional Format','Data Validation','PivotTable','Slicer'], 'Panduan 8 langkah · Transaksi · Kunci Pivot'],
-    ['06_Dashboard_Stok_Sparepart.xlsx', 'Dashboard Stok Sparepart', 'Template', 'Dashboard siap pakai: kartu angka, status stok otomatis (habis/di bawah min/aman), saran pesan, dropdown kategori dan 3 grafik.', ['Dashboard','Min-Max','Status otomatis','Grafik','Dropdown'], 'Dashboard · Data Stok · Hitung'],
-    ['07_Dashboard_Penjualan.xlsx', 'Dashboard Penjualan', 'Template', 'Catat penjualan harian, dashboard menghitung omzet, target vs realisasi per bulan, produk terlaris dan saluran penjualan.', ['Dashboard','Target vs Omzet','Grafik kombinasi','Produk terlaris'], 'Dashboard · Penjualan · Rekap'],
-    ['08_Template_Absensi_dan_Lembur.xlsx', 'Absensi & Lembur Bulanan', 'Template', 'Absensi bulanan dengan kode H/I/S/C/A dari dropdown, Sabtu-Minggu otomatis abu-abu, rekap kehadiran, jam & upah lembur.', ['Absensi','Dropdown','Weekend otomatis','Rekap','Lembur'], 'Absensi · Lembur'],
+    ['01_Dasar_Excel.xlsx','Dasar Excel','Dasar','Pelajaran','Mulai dari nol: menulis rumus, operator, dan rumus hitung paling sering dipakai.',['SUM','AVERAGE','MIN/MAX','COUNT','ROUND','$ absolut'],'Materi · Data · Latihan 8 soal'],
+    ['02_Rumus_Logika_IF_COUNTIF_SUMIF.xlsx','Rumus Logika & Kondisi','Dasar','Pelajaran','Status otomatis (PESAN/AMAN), hitung & jumlah data sesuai syarat.',['IF','AND/OR','IFERROR','COUNTIF(S)','SUMIF(S)'],'Materi · Data · Latihan 8 soal'],
+    ['09_Format_Angka_dan_Tampilan.xlsx','Format Angka & Tampilan','Dasar','Pelajaran','Format rupiah, persen, tanggal, juta, satuan, freeze panes, format painter.',['Ctrl+1','Rupiah','Persen','Tanggal','Custom format'],'Materi · Latihan 8 soal'],
+    ['16_Shortcut_dan_Trik_Excel.xlsx','Shortcut & Trik Excel','Dasar','Pelajaran','28 shortcut paling berguna, bisa dicentang yang sudah hafal. Enak dicetak.',['Ctrl+T','Ctrl+E Flash Fill','F4','Alt+='],'Daftar shortcut + skor hafalan'],
+    ['03_Lookup_VLOOKUP_INDEX_MATCH.xlsx','Mencari Data (Lookup)','Menengah','Pelajaran','Ambil nama, harga, kategori barang dari tabel master berdasarkan kode.',['VLOOKUP','HLOOKUP','INDEX-MATCH','XLOOKUP'],'Materi · Master · Transaksi · Latihan'],
+    ['04_Rumus_Teks_dan_Tanggal.xlsx','Rumus Teks & Tanggal','Menengah','Pelajaran','Rapikan teks, pecah nomor dokumen, hitung masa kerja & hari kerja.',['LEFT/MID/RIGHT','TRIM','PROPER','DATEDIF','NETWORKDAYS'],'Materi · Data · Latihan 8 soal'],
+    ['10_Rumus_Matematika_dan_Statistik.xlsx','Matematika & Statistik','Menengah','Pelajaran','Pembulatan, ranking, terbesar ke-n, median, persentase, SUMPRODUCT.',['ROUNDUP','RANK','LARGE/SMALL','MEDIAN','SUMPRODUCT'],'Materi · Data · Latihan 8 soal'],
+    ['11_Dropdown_Bertingkat_Data_Validation.xlsx','Dropdown & Dropdown Bertingkat','Menengah','Pelajaran','Data Validation, daftar dari sheet lain, dropdown bertingkat dengan INDIRECT, batas angka.',['Data Validation','Named Range','INDIRECT'],'Panduan · Daftar · Form'],
+    ['12_Conditional_Formatting.xlsx','Conditional Formatting','Menengah','Pelajaran','Warna otomatis: highlight, data bar, color scale, warnai satu baris, jatuh tempo.',['Highlight','Data Bars','Color Scale','Rumus'],'Panduan · Contoh'],
+    ['13_Membuat_Grafik_Chart.xlsx','Membuat Grafik','Menengah','Pelajaran','4 grafik paling sering dipakai: column, line, pie, combo realisasi vs target.',['Column','Line','Pie','Combo'],'Grafik · Tips grafik'],
+    ['05_Olah_Data_Tabel_Filter_Pivot.xlsx','Olah Data & PivotTable','Lanjut','Pelajaran','200 baris transaksi + panduan: tabel, filter, format bersyarat, PivotTable, Slicer.',['Ctrl+T','Sort/Filter','PivotTable','Slicer'],'Panduan · Transaksi · Kunci Pivot'],
+    ['14_Rumus_Keuangan_Cicilan_Tabungan.xlsx','Rumus Keuangan','Lanjut','Pelajaran','Hitung cicilan, tabungan, investasi, plus tabel angsuran otomatis 60 bulan.',['PMT','FV','PV','NPV','IRR'],'Materi · Simulasi · Latihan'],
+    ['15_Goal_Seek_Proteksi_dan_Cetak.xlsx','Goal Seek, Proteksi & Cetak','Lanjut','Pelajaran','Goal Seek, kunci sel rumus, sandi file, atur area cetak & judul berulang, simpan PDF.',['Goal Seek','Protect Sheet','Print Area','PDF'],'Panduan · Kalkulator laba'],
+    ['06_Dashboard_Stok_Sparepart.xlsx','Dashboard Stok Sparepart','Template','Dashboard','Kartu angka, status stok otomatis, saran pesan, dropdown kategori, 3 grafik.',['Min-Max','Status','Grafik'],'Dashboard · Data Stok · Hitung'],
+    ['07_Dashboard_Penjualan.xlsx','Dashboard Penjualan','Template','Dashboard','Omzet vs target per bulan, produk terlaris, penjualan per saluran.',['Target','Combo chart','Terlaris'],'Dashboard · Penjualan · Rekap'],
+    ['30_Dashboard_SDM_Karyawan.xlsx','Dashboard SDM / Karyawan','Template','Dashboard','Jumlah karyawan, per departemen L/P, status, usia & masa kerja otomatis.',['HR','DATEDIF','Stacked chart'],'Dashboard · Karyawan · Hitung'],
+    ['21_Kartu_Stok_Barang_Masuk_Keluar.xlsx','Kartu Stok Masuk-Keluar','Template','Gudang & Kantor','Transaksi masuk/keluar, stok akhir otomatis, kartu stok per barang dengan saldo berjalan.',['Stok','SUMIFS','Kartu stok'],'Master · Transaksi · Kartu Stok'],
+    ['28_Rekap_PR_PO_Pembelian.xlsx','Rekap PR & PO','Template','Gudang & Kantor','Pantau PR sampai barang diterima: lead time, terlambat, menunggu PO.',['PR/PO','Lead time','Status'],'Rekap PR-PO'],
+    ['29_Jadwal_Maintenance_PM_dan_Checklist.xlsx','Jadwal PM & Checklist Forklift','Template','Gudang & Kantor','PM berikutnya otomatis (terlambat/segera), checklist harian layak jalan.',['Maintenance','Forklift','Checklist'],'Jadwal PM · Checklist'],
+    ['22_Inventaris_Aset_dan_Penyusutan.xlsx','Inventaris Aset','Template','Gudang & Kantor','Daftar aset, kondisi, lokasi, penyusutan garis lurus & nilai buku.',['Aset','Penyusutan','Nilai buku'],'Aset'],
+    ['08_Template_Absensi_dan_Lembur.xlsx','Absensi & Lembur','Template','Gudang & Kantor','Absensi H/I/S/C/A, weekend otomatis, rekap kehadiran, jam & upah lembur.',['Absensi','Lembur','Dropdown'],'Absensi · Lembur'],
+    ['23_Jadwal_Shift_Piket_Bulanan.xlsx','Jadwal Shift / Piket','Template','Gudang & Kantor','Shift Pagi/Siang/Malam/Libur berwarna, rekap per orang & per hari.',['Shift','Warna otomatis','Rekap'],'Jadwal Shift'],
+    ['20_Daftar_Gaji_dan_Slip_Gaji.xlsx','Daftar Gaji & Slip Gaji','Template','Gudang & Kantor','Gaji kotor, BPJS, potongan, gaji bersih + slip gaji per karyawan (pilih NIK).',['Payroll','BPJS','Slip'],'Daftar Gaji · Slip Gaji'],
+    ['24_Project_Tracker_Gantt_Chart.xlsx','Project Tracker + Gantt','Template','Gudang & Kantor','Daftar tugas, PIC, progres, Gantt chart berwarna otomatis, progres total.',['Gantt','Progres','To-do'],'Project'],
+    ['17_Buku_Kas_Harian.xlsx','Buku Kas Harian','Template','Keuangan & Usaha','Kas masuk/keluar, saldo berjalan otomatis, ringkasan per kategori per bulan.',['Kas','Saldo','Ringkasan'],'Buku Kas · Ringkasan'],
+    ['19_Invoice_Faktur_Penjualan.xlsx','Invoice / Faktur','Template','Keuangan & Usaha','Invoice siap cetak: jumlah otomatis, diskon, PPN, jatuh tempo.',['Invoice','PPN','Cetak'],'Invoice'],
+    ['25_Hutang_Piutang_dan_Umur_Tagihan.xlsx','Hutang Piutang & Aging','Template','Keuangan & Usaha','Sisa tagihan, status terlambat, kelompok umur 1-30 / 31-60 / >60 hari.',['Piutang','Aging','Jatuh tempo'],'Piutang'],
+    ['27_Kasir_dan_Laporan_Penjualan_Toko.xlsx','Kasir & Laporan Toko','Template','Keuangan & Usaha','Catat penjualan per nota, stok produk berkurang, laporan harian & per metode bayar.',['Kasir','QRIS','Laporan harian'],'Produk · Kasir · Laporan'],
+    ['18_Anggaran_Bulanan_Rencana_vs_Realisasi.xlsx','Anggaran Bulanan','Template','Keuangan & Usaha','Rencana vs realisasi per pos, status lebih/hampir habis, grafik pie.',['Budget','Realisasi','Pie'],'Anggaran'],
+    ['26_Rekap_Nilai_Siswa_Rapor.xlsx','Rekap Nilai Siswa','Template','Sekolah & Pribadi','Nilai akhir berbobot, predikat A-D, peringkat, tuntas/remedial, juara kelas.',['Nilai','RANK','KKM'],'Nilai'],
+    ['31_Kalender_Otomatis_Semua_Tahun.xlsx','Kalender Otomatis','Template','Sekolah & Pribadi','Ganti tahun, 12 bulan menyesuaikan otomatis. Minggu merah, ada catatan libur.',['Kalender','DATE','WEEKDAY'],'Kalender · Catatan Libur'],
+    ['32_Tracker_Target_Tabungan.xlsx','Target Tabungan','Template','Sekolah & Pribadi','Beberapa target tabungan sekaligus: progres, sisa, perlu nabung per bulan.',['Tabungan','Progres','Deadline'],'Tabungan · Setoran'],
   ];
+  const XL_CATS = ['Semua','Pelajaran','Dashboard','Gudang & Kantor','Keuangan & Usaha','Sekolah & Pribadi'];
+  let xlCat = 'Semua', xlQ = '';
   const XL_DONE = 'qcode.excel.done';
   function renderExcel() {
     const done = new Set(ls.get(XL_DONE, []));
@@ -2450,24 +2484,39 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#dExcel').replaceChildren(
       h('section', {class:'d-card x-hero'},
         h('span', {class:'x-ic', 'aria-hidden':'true'}, 'X'),
-        h('div', {}, h('h1', {id:'xTitle'}, 'Belajar Excel'), h('p', {}, '8 file: 5 file pelajaran berurutan dari dasar sampai PivotTable, plus 3 dashboard & template siap pakai. Unduh, buka di Excel, lalu kerjakan sheet Latihan.')),
+        h('div', {}, h('h1', {id:'xTitle'}, 'Belajar Excel'), h('p', {}, `${EXCEL.length} file: ${EXCEL.filter(x => x[3] === 'Pelajaran').length} file pelajaran (dasar → lanjut) dan ${EXCEL.filter(x => x[3] !== 'Pelajaran').length} dashboard & template yang umum dipakai di kantor, usaha, sekolah, dan pribadi.`)),
         h('div', {class:'x-sum'}, h('b', {}, `${done.size}/${EXCEL.length} selesai`), h('div', {class:'x-prog', role:'progressbar', 'aria-valuenow':pct, 'aria-valuemin':0, 'aria-valuemax':100}, h('i', {style:`width:${pct}%`})))),
       h('section', {class:'d-card'}, h('div', {class:'x-steps'},
-        ...[['Unduh berurutan', 'Mulai dari file 01, lanjut 02, 03 dan seterusnya.'], ['Baca sheet Materi', 'Kolom "Hasil" berisi rumus hidup. Klik selnya untuk melihat rumusnya.'],
-            ['Kerjakan Latihan', 'Ketik rumusmu di kolom kuning. Langsung muncul ✔ Benar atau Coba lagi.'], ['Pakai template', 'File 06–08 bisa langsung dipakai: ganti data contoh di kolom kuning.']]
+        ...[['Mulai dari Pelajaran', 'Ikuti urutan: Dasar → Menengah → Lanjut.'], ['Baca sheet Materi', 'Kolom "Hasil" berisi rumus hidup. Klik selnya untuk melihat rumusnya.'],
+            ['Kerjakan Latihan', 'Ketik rumusmu di kolom kuning. Langsung muncul ✔ Benar atau Coba lagi.'], ['Pakai template', 'File Dashboard & Template langsung dipakai: ganti data contoh di kolom kuning.']]
           .map(([t, d], i) => h('div', {class:'x-step'}, h('b', {}, i + 1), h('span', {}, h('strong', {}, t), d))))),
-      h('div', {class:'x-grid'}, ...EXCEL.map(([file, t, lv, desc, tags, sheets], i) => {
-        const isDone = done.has(file);
-        return h('article', {class:'d-card x-card'},
-          h('div', {class:'x-top'}, h('span', {class:'x-file', 'aria-hidden':'true'}, String(i + 1).padStart(2, '0')),
-            h('div', {}, h('h3', {}, t), h('span', {class:'x-lv', color:XL_LEVEL[lv]}, lv))),
-          h('p', {}, desc),
-          h('div', {class:'x-tags'}, ...tags.map(x => h('span', {}, x))),
-          h('div', {class:'x-foot'},
-            h('button', {type:'button', class:'x-done', 'aria-pressed':String(isDone), onclick:() => { isDone ? done.delete(file) : done.add(file); ls.set(XL_DONE, [...done]); renderExcel(); }}, isDone ? '✔ Selesai' : 'Tandai selesai'),
-            h('a', {class:'d-btn sm', href:XL_BASE + file, download:file, target:'_blank', rel:'noopener'}, '⬇ Unduh .xlsx')),
-          h('small', {style:'color:var(--mut);font-size:12px'}, `Isi: ${sheets}`));
-      })));
+      h('div', {class:'x-bar'},
+        h('div', {class:'x-chips', role:'group', 'aria-label':'Kategori'}, ...XL_CATS.map(c => h('button', {type:'button', class:'x-chip', 'aria-pressed':String(c === xlCat), onclick:() => { xlCat = c; renderExcel(); }},
+          c, h('small', {}, c === 'Semua' ? EXCEL.length : EXCEL.filter(x => x[3] === c).length)))),
+        (() => { const i = h('input', {type:'search', class:'x-search', placeholder:'Cari: VLOOKUP, gaji, stok, invoice…', 'aria-label':'Cari file Excel', value:xlQ});
+          i.addEventListener('input', () => { xlQ = i.value; drawXl(); }); return i; })()),
+      h('div', {id:'xList'}));
+    drawXl();
+  }
+  function drawXl() {
+    const done = new Set(ls.get(XL_DONE, []));
+    const q = xlQ.trim().toLowerCase();
+    const list = EXCEL.map((x, i) => [...x, i]).filter(x => (xlCat === 'Semua' || x[3] === xlCat) && (!q || [x[1], x[3], x[4], ...x[5], x[6]].join(' ').toLowerCase().includes(q)));
+    const card = ([file, t, lv, cat, desc, tags, sheets]) => {
+      const isDone = done.has(file), no = file.slice(0, 2);
+      return h('article', {class:'d-card x-card'},
+        h('div', {class:'x-top'}, h('span', {class:'x-file', 'aria-hidden':'true'}, no),
+          h('div', {}, h('h3', {}, t), h('span', {class:'x-lv', color:XL_LEVEL[lv]}, lv))),
+        h('p', {}, desc),
+        h('div', {class:'x-tags'}, ...tags.map(x => h('span', {}, x))),
+        h('div', {class:'x-foot'},
+          h('button', {type:'button', class:'x-done', 'aria-pressed':String(isDone), onclick:() => { isDone ? done.delete(file) : done.add(file); ls.set(XL_DONE, [...done]); renderExcel(); }}, isDone ? '✔ Selesai' : 'Tandai selesai'),
+          h('a', {class:'d-btn sm', href:XL_BASE + file, download:file, target:'_blank', rel:'noopener'}, '⬇ Unduh')),
+        h('small', {style:'color:var(--mut);font-size:12px'}, `Isi: ${sheets}`));
+    };
+    const cats = xlCat === 'Semua' ? XL_CATS.slice(1) : [xlCat];
+    const out = cats.map(c => { const items = list.filter(x => x[3] === c); return items.length ? h('section', {class:'x-group'}, h('h2', {class:'x-gh'}, c, h('small', {}, `${items.length} file`)), h('div', {class:'x-grid'}, ...items.map(card))) : null; }).filter(Boolean);
+    $('#xList').replaceChildren(...(out.length ? out : [h('p', {class:'d-emp', style:'text-align:center;padding:30px'}, 'Tidak ada file yang cocok.')]));
   }
   const showPage = (pg) => {
     closeDrawer();
