@@ -1767,6 +1767,12 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Tombol "Aplikasi saya" */
+.d-nav{align-content:start;grid-template-columns:minmax(0,1fr)}
+.d-lbl-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;background:none;border:0;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;padding:10px}
+.d-lbl-btn:hover{background:var(--side2,#0000000d)}
+.d-lbl-btn .n{margin-left:auto;font-size:11px;border-radius:8px;padding:0 7px;background:var(--side2,#eee);color:var(--ink,#333);letter-spacing:0}
+.d-lbl-btn .ch{width:14px;height:14px;transition:transform .2s}.d-lbl-btn[aria-expanded=true] .ch{transform:rotate(90deg)}
 /* Logo Q di atas sidebar */
 :is([data-t=std],[data-t=stdd]) .d-brand{justify-content:center;padding:10px 0 6px;margin:0 0 10px;border-radius:18px;border:1px solid var(--line);
   background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#ff6fae 20%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,#a78bfa 16%,var(--card)),color-mix(in srgb,#ffb86b 12%,var(--card)))}
@@ -2408,7 +2414,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       const el = h('div', {class:'lap-slide', color:areaColor(a.area)});
       if (coverOk(a.cover)) {
         const img = h('img', {src:a.cover, alt:'', loading:'lazy', referrerpolicy:'no-referrer'});
-        img.addEventListener('error', () => img.replaceWith(genCover(a)), { once:true });
+        coverFallback(img, a, () => img.replaceWith(genCover(a)));
         el.append(img);
       } else el.append(genCover(a));
       return el;
@@ -2610,8 +2616,12 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
       h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
-      h('div', {class:'d-lbl'}, 'APLIKASI SAYA'),
+      // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
+      h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
+        onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
+        h('span', {}, 'APLIKASI SAYA'), h('span', {class:'n'}, apps.length), dsvg('chev', 'ch')),
     ];
+    const grps = [];
     Object.entries(AREAS).forEach(([k, z], i) => {
       const list = apps.filter(a => a.area === k); if (!list.length) return;
       const d = h('details', {class:'d-grp', 'data-k':k, color:areaColor(k)},
@@ -2620,9 +2630,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
           ...list.map(a => { const l = appLink(a, 'd-ni', h('i'), a.name); l.style.setProperty('--st', ST_COL[a.status] || '#999'); l.title = STATUS_LABEL[a.status] || ''; return l; }),
           h('button', {type:'button', class:'d-ni zone', onclick:() => toAll(k)}, 'Lihat zona →')));
       if (open.has(k)) d.open = true;   // tertutup sampai panahnya dipencet
-      nav.push(d);
+      grps.push(d);
     });
-    $('#dNav').replaceChildren(...nav);
+    const box = h('div', {id:'dGrps', class:'d-grps'}, ...grps); box.hidden = !state.navApps;
+    $('#dNav').replaceChildren(...nav, box);
 
     // ===== Beranda: statistik & grafik =====
     const hs = ls.get(HIST, []);
@@ -2842,12 +2853,17 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         h('div', {class:'gen-main'}, h('b', {}, a.name), h('div', {class:'gen-row'}, h('i'), h('i'), h('i')),
           h('div', {class:'gen-line'}), h('div', {class:'gen-line', style:'width:70%'}), h('div', {class:'gen-line', style:'width:84%'})))));
   const coverOk = (u) => /^https:\/\/[^\s"'<>]+$/i.test(u || '') || /^data:image\/(png|jpeg|webp);base64,/.test(u || '');
+  // Pasang penanganan gagal-muat: coba cover cadangan dulu, baru jalankan onFail
+  const coverFallback = (img, a, onFail) => img.addEventListener('error', function retry() {
+    if (a.coverAlt && img.src !== a.coverAlt) { img.src = a.coverAlt; return; }
+    img.removeEventListener('error', retry); onFail();
+  });
 
   const coverEl = (a, hasUrl) => {
     const kids = [];
     if (coverOk(a.cover)) {
       const img = h('img', {src:a.cover, alt:`Tampilan ${a.name}`, loading:'lazy', referrerpolicy:'no-referrer'});
-      img.addEventListener('error', () => img.replaceWith(genCover(a)), { once:true });
+      coverFallback(img, a, () => img.replaceWith(genCover(a)));
       kids.push(img);
     } else kids.push(genCover(a));
     if (!hasUrl) kids.push(h('span', {class:'cover-badge'}, 'Link belum diisi'));
@@ -2918,7 +2934,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const bg = h('div', {class:'bg'});
     if (coverOk(a.cover)) {
       const img = h('img', {src:a.cover, alt:'', loading:i ? 'lazy' : 'eager', referrerpolicy:'no-referrer'});
-      img.addEventListener('error', () => img.replaceWith(genCover(a)), { once:true });
+      coverFallback(img, a, () => img.replaceWith(genCover(a)));
       bg.append(img);
     } else bg.append(genCover(a));
     return h('article', {class:'slide', color:areaColor(a.area), 'aria-roledescription':'slide', 'aria-label':`${i + 1} dari ${n}: ${a.name}`},
@@ -3091,7 +3107,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         const img = h('img', {src:a.cover, alt:`Tampilan ${a.name}`, loading:'lazy', referrerpolicy:'no-referrer'});
         cv = ok ? h('a', {class:'d-app-cv', href:a.url, target:'_blank', rel:'noopener noreferrer', tabindex:'-1', 'aria-hidden':'true', onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); }}, img)
                 : h('div', {class:'d-app-cv'}, img);
-        img.addEventListener('error', () => cv.remove(), { once:true });
+        coverFallback(img, a, () => cv.remove());
       }
       return h('article', {class:`d-app${cv ? ' has-cv' : ''}`, color:areaColor(a.area)},
         cv,
@@ -3230,9 +3246,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const COVER_BASE = 'https://qcode-mrt.vercel.app/covers/';
   const LOCAL_COVERS = [[/outbound/i, 'outbound'], [/wms/i, 'wms'], [/forklift/i, 'forklift'], [/antr[ei]an/i, 'antrean'], [/pempek|tekwan|mama qai/i, 'pempek']];
   const withCover = (a) => {
-    if (coverOk(a.cover)) return a;
     const m = LOCAL_COVERS.find(([re]) => re.test(a.name || ''));
-    return m ? { ...a, cover:`${COVER_BASE}${m[1]}.jpg` } : a;
+    if (!m) return a;
+    const lc = `${COVER_BASE}${m[1]}.jpg`;
+    return coverOk(a.cover) ? { ...a, coverAlt:lc } : { ...a, cover:lc };   // coverAlt = cadangan bila cover Sheets gagal dimuat
   };
   const applyData = (data) => { state.apps = (data.apps || []).map(withCover); state.loading = false; renderCover(); if (!$('#portal').hidden) render(); };
   // Sudah login → data lengkap; belum → hanya ringkasan angka untuk sampul
