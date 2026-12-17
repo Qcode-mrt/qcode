@@ -1753,6 +1753,50 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .d-btn.sm{min-height:34px;padding:0 12px;font-size:12px}
 .s-all{padding:6px 10px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Login sidik jari */
+.lg-bio{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:46px;margin-top:10px;border-radius:12px;border:1px solid color-mix(in srgb,var(--lc,#a78bfa) 55%,transparent);background:color-mix(in srgb,var(--lc,#a78bfa) 10%,transparent);color:inherit;font:700 14.5px/1 inherit;font-family:inherit;cursor:pointer;transition:background .25s,border-color .35s}
+.lg-bio:hover{background:color-mix(in srgb,var(--lc,#a78bfa) 20%,transparent)}
+.lg-bio svg{width:22px;height:22px;color:var(--lc,#a78bfa);transition:color .35s}
+.lg-bio.busy svg{animation:bioPulse 1s ease-in-out infinite}
+@keyframes bioPulse{50%{transform:scale(1.18);opacity:.6}}
+.bio-dlg{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#0b0e16a6;backdrop-filter:blur(3px)}
+.bio-box{width:100%;max-width:380px;background:var(--card,#fff);color:var(--ink,#111);border:1px solid var(--line,#e5e7eb);border-radius:18px;padding:24px;text-align:center;box-shadow:0 30px 80px -20px #0008;font-family:var(--d-font,inherit)}
+.bio-ic{width:64px;height:64px;border-radius:50%;margin:0 auto 12px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc,#7c3aed) 14%,transparent);color:var(--acc,#7c3aed)}
+.bio-ic svg{width:34px;height:34px}
+.bio-box h3{margin:0 0 6px;font:800 18px var(--d-head,inherit)}.bio-box p{margin:0 0 14px;color:var(--mut,#666);font-size:14px;line-height:1.5}
+.bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
+.bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
+.bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Beranda: grafik & statistik */
+.hx-kpi .hx-meter{grid-column:1/-1;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
+.hx-meter i{display:block;height:100%;border-radius:4px;background:var(--c)}
+.hx-card h2{margin-bottom:10px}
+.hx-pills{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.hx-pills span{display:grid;padding:8px 12px;border-radius:10px;background:var(--surface-2,var(--bg));border:1px solid var(--line);min-width:96px}
+.hx-pills small{font-size:11px;color:var(--mut);font-weight:600}.hx-pills b{font:800 18px var(--d-head)}
+.hx-svg svg{width:100%;height:210px;display:block;overflow:visible}
+.hx-grid{stroke:var(--line);stroke-dasharray:4 4}
+.hx-ax{fill:var(--mut);font:600 11px var(--d-font)}.hx-ax.on{fill:var(--acc);font-weight:800}
+.hx-line{fill:none;stroke:var(--acc);stroke-width:3;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hx-dot{fill:var(--card);stroke:var(--acc);stroke-width:2.5;vector-effect:non-scaling-stroke}.hx-dot.on{fill:var(--acc);stroke:var(--card);stroke-width:3}
+.hx-val{fill:var(--ink);font:800 13px var(--d-head)}
+.hx-emp{text-align:center;margin:4px 0 0}
+.hx-donut svg{width:170px;height:170px;display:block;margin:4px auto 14px}
+.hx-track{stroke:var(--line)}.hx-dn{fill:var(--ink);font:800 30px var(--d-head)}
+.hx-pc{color:var(--mut);font-weight:600}
+.hx-row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hx-bars{display:grid;gap:14px}
+.hx-bar>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.hx-bar span{display:flex;align-items:center;gap:8px;min-width:0}.hx-bar span i{width:10px;height:10px;border-radius:3px;background:var(--c);flex:none}
+.hx-bar small{color:var(--mut);font-size:11.5px}
+.hx-heat{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:3px;height:84px;align-items:end}
+.hx-heat i{display:block;height:100%;border-radius:4px;background:color-mix(in srgb,var(--acc) calc(var(--v) * 100%),var(--line))}
+.hx-heat-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin:6px 2px 12px}
+.hx-slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hx-slots span{display:grid;text-align:center;padding:8px 4px;border-radius:10px;background:var(--surface-2,var(--bg));border:1px solid var(--line)}
+.hx-slots small{font-size:11px;color:var(--mut);font-weight:600}.hx-slots b{font:800 16px var(--d-head)}
+@media (max-width:1100px){.hx-row3{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.hx-svg svg{height:170px}.hx-pills span{min-width:0;flex:1}}
 @media (max-width:1100px){.s-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){.s-row{grid-template-columns:minmax(0,1fr)}}
 .s-mst{display:none}
@@ -1890,6 +1934,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div class="d-foot">
       <button class="d-ni" type="button" id="dPoster"><span data-ic="poster"></span><span>Studio poster</span></button>
       <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
+      <button class="d-ni" type="button" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
       <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
       <div class="d-me"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div></div>
     </div>
@@ -2093,6 +2138,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         <div class="lg-row2"><label class="lg-check"><input type="checkbox" id="lgRemember"><span class="box" aria-hidden="true"><span data-icon="check"></span></span>Ingat saya</label><button type="button" class="lg-link" id="lgForgot">Lupa sandi?</button></div>
         <p class="lg-err" id="lgErr" role="alert"></p>
         <button class="lg-btn" id="lgSubmit" type="submit"><span class="lg-btn-t">Masuk <span data-icon="arrowR"></span></span><i class="lg-spin" aria-hidden="true"></i></button>
+        <button class="lg-bio" id="lgBio" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg><span>Masuk dengan sidik jari</span></button>
       </div>
       <div id="paneUp" role="tabpanel" aria-labelledby="tabUp" class="lg-pane" hidden>
         <p class="lg-note">Portal QCode bersifat pribadi. Untuk minta akses atau dibuatkan aplikasi sendiri, hubungi admin.</p>
@@ -2183,7 +2229,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   };
   const areaColor = (k) => `var(--c-${AREAS[k] ? k : 'umum'})`;
   const STATUS_LABEL = { live:'Aktif', dev:'Pengembangan', plan:'Rencana' };
-  const KEY = { fav:'tonclau.fav', token:'tonclau.admin', entered:'tonclau.entered', session:'qcode.session', user:'qcode.user' };
+  const KEY = { fav:'tonclau.fav', token:'tonclau.admin', entered:'tonclau.entered', session:'qcode.session', user:'qcode.user', lastUser:'qcode.lastUser', bioSkip:'qcode.bio.skip' };
 
   /* ===== 2. STORAGE AMAN ===== */
   const ls = {
@@ -2376,6 +2422,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   /* ===== 7b. DASHBOARD: sidebar, profil, ringkasan, gaya tampilan, Ctrl+K ===== */
   const DI = {
+    finger:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
     home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
     grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
@@ -2553,23 +2600,91 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     });
     $('#dNav').replaceChildren(...nav);
 
-    // Isi dashboard
-    const tile = (a) => appLink(a, 'd-tile', h('span', {class:'d-ic'}, appCode(a)), h('b', {}, a.name), h('small', {}, `${STATUS_LABEL[a.status] || ''} · ${a.code || AREAS[a.area]?.zone || ''}`));
-    const favs = apps.filter(a => state.fav.has(a.id));
-    const quick = (favs.length ? favs : [...apps].sort((x, y) => (y.opens || 0) - (x.opens || 0))).slice(0, 6);
+    // ===== Beranda: statistik & grafik =====
     const hs = ls.get(HIST, []);
-    const seen = new Set(), recent = [];
-    for (let i = hs.length - 1; i >= 0 && recent.length < 5; i--) { const [id, t] = hs[i]; if (seen.has(id)) continue; seen.add(id); const a = apps.find(x => x.id === id); if (a) recent.push([a, t]); }
-    // Beranda ringkas: hanya "Paling sering dibuka" + "Terakhir dibuka"
-    const top = [...apps].sort((x, y) => (y.opens || 0) - (x.opens || 0)).slice(0, 6);
+    const live = apps.filter(a => a.status === 'live').length, dev = apps.filter(a => a.status === 'dev').length, plan = apps.length - live - dev;
+    const opensTot = apps.reduce((n, a) => n + (Number(a.opens) || 0), 0);
+    const zonesUsed = Object.keys(AREAS).filter(k => apps.some(a => a.area === k));
+    const pct = (n, d) => d ? Math.round(n / d * 100) : 0;
+    // 7 hari terakhir (WIB) dari riwayat buka di browser ini
+    const dayKey = (t) => new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(t);
+    const days = Array.from({ length:7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5;
+      return { k:dayKey(t), l:new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'short' }).format(t), n:0 }; });
+    hs.forEach(([, t]) => { const d = days.find(x => x.k === dayKey(t)); if (d) d.n++; });
+    const wkTot = days.reduce((n, d) => n + d.n, 0), busiest = days.reduce((m, d) => d.n > m.n ? d : m, days[0]);
+    // Jam sibuk (0–23 WIB)
+    const hours = Array(24).fill(0);
+    hs.forEach(([, t]) => { hours[Number(new Intl.DateTimeFormat('en-GB', { timeZone:'Asia/Jakarta', hour:'2-digit', hour12:false }).format(t)) % 24]++; });
+    const hMax = Math.max(1, ...hours), peakH = hours.indexOf(Math.max(...hours));
+    // Dibuka per zona
+    const zoneOpens = zonesUsed.map(k => [k, AREAS[k], apps.filter(a => a.area === k).reduce((n, a) => n + (Number(a.opens) || 0), 0), apps.filter(a => a.area === k).length]);
+    const zMax = Math.max(1, ...zoneOpens.map(x => x[2]));
+    const work = apps.filter(a => a.status !== 'live');
+
+    // Grafik area (SVG dibuat dari angka sendiri → aman untuk innerHTML)
+    const areaChart = (vals, labels, hi) => {
+      const W = 640, H = 200, px = 28, top = 18, bot = 30, mx = Math.max(4, ...vals);
+      const X = (i) => px + i * (W - px * 2) / (vals.length - 1), Y = (v) => top + (1 - v / mx) * (H - top - bot);
+      const pts = vals.map((v, i) => [X(i), Y(v)]);
+      // kurva halus (Catmull-Rom → Bezier)
+      let d = `M${pts[0][0]},${pts[0][1]}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+        d += ` C${p1[0] + (p2[0] - p0[0]) / 6},${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6},${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]},${p2[1]}`;
+      }
+      const grid = [0, .5, 1].map(f => { const y = top + f * (H - top - bot); return `<line x1="${px}" x2="${W - px}" y1="${y}" y2="${y}" class="hx-grid"/><text x="${px - 8}" y="${y + 4}" class="hx-ax" text-anchor="end">${Math.round(mx * (1 - f))}</text>`; }).join('');
+      const dots = pts.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i === hi ? 6 : 3.5}" class="${i === hi ? 'hx-dot on' : 'hx-dot'}"/>${i === hi ? `<text x="${x}" y="${y - 12}" class="hx-val" text-anchor="middle">${vals[i]}</text>` : ''}<text x="${x}" y="${H - 8}" class="hx-ax${i === hi ? ' on' : ''}" text-anchor="middle">${labels[i]}</text>`).join('');
+      const el = h('div', {class:'hx-svg'});
+      el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Grafik buka aplikasi 7 hari terakhir"><defs><linearGradient id="hxFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".35"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>${grid}<path d="${d} L${pts.at(-1)[0]},${H - bot} L${pts[0][0]},${H - bot} Z" fill="url(#hxFill)"/><path d="${d}" class="hx-line"/>${dots}</svg>`;
+      return el;
+    };
+    // Donut status (SVG)
+    const donut = () => {
+      const R = 52, C = 2 * Math.PI * R, segs = [[live, '#10b981'], [dev, '#f59e0b'], [plan, '#8b5cf6']];
+      let off = 0;
+      const arcs = segs.filter(([n]) => n > 0).map(([n, c]) => { const len = apps.length ? n / apps.length * C : 0; const s = `<circle r="${R}" cx="70" cy="70" fill="none" stroke="${c}" stroke-width="16" stroke-dasharray="${Math.max(0, len - 3)} ${C}" stroke-dashoffset="${-off}" stroke-linecap="round"/>`; off += len; return s; }).join('');
+      const el = h('div', {class:'hx-donut'});
+      el.innerHTML = `<svg viewBox="0 0 140 140" role="img" aria-label="Status aplikasi"><circle r="${R}" cx="70" cy="70" fill="none" class="hx-track" stroke-width="16"/><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="68" text-anchor="middle" class="hx-dn">${apps.length}</text><text x="70" y="88" text-anchor="middle" class="hx-ax">aplikasi</text></svg>`;
+      return el;
+    };
+    const kpi = (ic, c, v, l, sub, meter) => h('div', {class:'d-card s-kpi hx-kpi', color:c},
+      h('div', {}, h('span', {class:'lb'}, l), h('b', {}, state.loading ? '…' : v)), h('span', {class:'ic'}, dsvg(ic)),
+      meter == null ? null : h('div', {class:'hx-meter'}, h('i', {style:`width:${meter}%`})),
+      h('small', {}, sub));
+    const card = (title, sub, ...kids) => h('section', {class:'d-card hx-card'}, h('h2', {}, title, sub ? h('small', {}, sub) : null), ...kids);
+
     $('#dHome').replaceChildren(
+      h('div', {class:'s-kpis'},
+        kpi('apps', '#7c3aed', apps.length, 'Total aplikasi', `${zonesUsed.length} zona kerja`, null),
+        kpi('ok', '#10b981', live, 'Aplikasi aktif', `${pct(live, apps.length)}% dari semua aplikasi`, pct(live, apps.length)),
+        kpi('gear', '#f59e0b', dev + plan, 'Dalam pengembangan', `${dev} proses · ${plan} rencana`, pct(dev + plan, apps.length)),
+        kpi('eye', '#ec4899', opensTot.toLocaleString('id-ID'), 'Total dibuka', 'sejak aplikasi didaftarkan', null)),
       h('div', {class:'s-row'},
-        h('section', {class:'d-card', id:'dFav'}, h('h2', {}, favs.length ? 'Aplikasi favorit' : 'Paling sering dibuka',
-            h('button', {type:'button', class:'s-link', onclick:() => toAll('all')}, 'Lihat semua →')),
-          apps.length ? appTable(favs.length ? favs : top, true) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
-        h('section', {class:'d-card'}, h('h2', {}, 'Terakhir dibuka'),
-          recent.length ? h('ul', {class:'d-rec'}, ...recent.map(([a, t]) => h('li', {color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, relT(t))), appLink(a, '', 'Buka'))))
-            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka akan muncul di sini.'))));
+        card('Aktivitas 7 hari terakhir', 'jumlah buka aplikasi dari browser ini',
+          h('div', {class:'hx-pills'},
+            h('span', {}, h('small', {}, 'Minggu ini'), h('b', {}, wkTot)),
+            h('span', {}, h('small', {}, 'Rata-rata/hari'), h('b', {}, (wkTot / 7).toLocaleString('id-ID', { maximumFractionDigits:1 }))),
+            h('span', {}, h('small', {}, 'Hari tersibuk'), h('b', {}, wkTot ? busiest.l : '–'))),
+          areaChart(days.map(d => d.n), days.map(d => d.l), 6),
+          wkTot ? null : h('p', {class:'d-emp hx-emp'}, 'Grafik terisi otomatis setiap kamu membuka aplikasi dari dashboard.')),
+        card('Status aplikasi', null, donut(),
+          h('ul', {class:'s-leg'}, ...[['Aktif', live, '#10b981'], ['Pengembangan', dev, '#f59e0b'], ['Rencana', plan, '#8b5cf6']]
+            .map(([l, n, c]) => h('li', {color:c}, h('i'), l, h('b', {}, `${n}`, h('small', {class:'hx-pc'}, ` ${pct(n, apps.length)}%`))))))),
+      h('div', {class:'hx-row3'},
+        card('Dibuka per zona', 'total sejak didaftarkan',
+          h('div', {class:'hx-bars'}, ...zoneOpens.map(([k, z, n, cnt]) => h('div', {class:'hx-bar', color:areaColor(k)},
+            h('div', {}, h('span', {}, h('i'), `${z.label} · ${z.zone}`), h('b', {}, n.toLocaleString('id-ID'))),
+            h('div', {class:'d-bt'}, h('i', {style:`width:${Math.max(3, Math.round(n / zMax * 100))}%`})),
+            h('small', {}, `${cnt} aplikasi`))))),
+        card('Jam sibuk', hs.length ? `paling sering jam ${String(peakH).padStart(2, '0')}.00` : 'WIB',
+          h('div', {class:'hx-heat'}, ...hours.map((n, i) => h('i', {title:`${String(i).padStart(2, '0')}.00 · ${n}×`, style:`--v:${n ? .18 + .82 * n / hMax : 0}`}))),
+          h('div', {class:'hx-heat-ax'}, ...['00', '06', '12', '18', '23'].map(x => h('span', {}, x))),
+          h('div', {class:'hx-slots'}, ...[['Pagi', 4, 10], ['Siang', 10, 15], ['Sore', 15, 18], ['Malam', 18, 28]].map(([l, a, b]) => {
+            const n = hours.reduce((m, v, i) => m + ((i >= a && i < b) || (b > 24 && i < b - 24) ? v : 0), 0);
+            return h('span', {}, h('small', {}, l), h('b', {}, n)); }))),
+        card('Lagi dikerjakan', `${work.length} aplikasi`,
+          work.length ? h('ul', {class:'d-road'}, ...work.slice(0, 5).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, AREAS[a.area]?.label || '')))))
+            : h('p', {class:'d-emp'}, 'Semua aplikasi sudah aktif. Mantap!'))));
   }
 
   // Sapaan + tanggal (WIB)
@@ -3933,25 +4048,143 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     setTimeout(() => { if (LP.lit && LP.ci === 3) setColor(prev); }, 1200);
     LP.card.classList.remove('shake'); void LP.card.offsetWidth; LP.card.classList.add('shake');
   };
-  LP.card.addEventListener('submit', async (e) => {
+  // Proses login (dipakai tombol Masuk & sidik jari)
+  let bioOffer = null;   // nama+sandi sementara untuk tawaran aktifkan sidik jari (dihapus setelah ditawarkan)
+  async function doLogin(user, pass, viaBio) {
+    LP.busy = true; $('#lgErr').textContent = ''; $('#lgSubmit').classList.add('busy');
+    let res;
+    try { res = await api('portalLogin', user, pass); }
+    catch (err) {
+      LP.busy = false; $('#lgSubmit').classList.remove('busy');
+      if (viaBio && /salah|wrong|invalid|cocok/i.test(err.message)) {   // sandi sudah diganti → simpanan lama tidak berlaku
+        await BIO.disable(); refreshBio(); fail('Sandi sudah berubah. Masuk pakai sandi, lalu aktifkan sidik jari lagi.');
+      } else { if (!viaBio) { LP.pass.value = ''; LP.pass.focus(); } fail(err.message); }
+      return;
+    }
+    state.session = res.session; state.user = res.name;
+    saveSession(res.session, res.name, $('#lgRemember').checked || viaBio);
+    ls.set(KEY.lastUser, user);
+    if (!viaBio && !BIO.enabled() && !ls.get(KEY.bioSkip) && await BIO.supported()) bioOffer = { user, pass };
+    setColor(4); flick(); hum(true); // hijau = berhasil
+    state.loading = true; state.counted = false;
+    setTimeout(() => { setLit(false); }, MOTION ? 700 : 0);           // lampu dimatikan...
+    setTimeout(() => { closeGate(true); load(); }, MOTION ? 1100 : 0); // ...lalu portal terbuka
+    setTimeout(offerBio, MOTION ? 2300 : 600);
+  }
+  LP.card.addEventListener('submit', (e) => {
     e.preventDefault();
     if (LP.busy || !LP.lit) return;
     const user = LP.user.value.trim(), pass = LP.pass.value;
     if (!user || !pass) { fail(!user ? 'Nama pengguna belum diisi.' : 'Kata sandi belum diisi.'); (!user ? LP.user : LP.pass).focus(); return; }
-    LP.busy = true; $('#lgErr').textContent = ''; $('#lgSubmit').classList.add('busy');
-    try {
-      const res = await api('portalLogin', user, pass);
-      state.session = res.session; state.user = res.name;
-      saveSession(res.session, res.name, $('#lgRemember').checked);
-      setColor(4); flick(); hum(true); // hijau = berhasil
-      state.loading = true; state.counted = false;
-      setTimeout(() => { setLit(false); }, MOTION ? 700 : 0);           // lampu dimatikan...
-      setTimeout(() => { closeGate(true); load(); }, MOTION ? 1100 : 0); // ...lalu portal terbuka
-    } catch (err) {
-      LP.busy = false; $('#lgSubmit').classList.remove('busy');
-      LP.pass.value = ''; LP.pass.focus(); fail(err.message);
-    }
+    doLogin(user, pass, false);
   });
+
+  /* ===== Login sidik jari (WebAuthn: sensor jari HP / Windows Hello / Touch ID) =====
+     Sidik jari diperiksa oleh perangkat; datanya tidak pernah keluar dari perangkat.
+     Nama & sandi disimpan terenkripsi AES-GCM di perangkat ini saja; kuncinya
+     non-extractable di IndexedDB dan baru dipakai setelah sidik jari cocok. */
+  const BIO = (() => {
+    const LSK = 'qcode.bio', DB = 'qcode-bio', ST = 'k';
+    const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const unb64 = (str) => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), ch => ch.charCodeAt(0));
+    const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
+    const idb = (mode, fn) => new Promise((res, rej) => {
+      const o = indexedDB.open(DB, 1);
+      o.onupgradeneeded = () => o.result.createObjectStore(ST);
+      o.onerror = () => rej(o.error);
+      o.onsuccess = () => { const tx = o.result.transaction(ST, mode), r = fn(tx.objectStore(ST));
+        tx.oncomplete = () => { o.result.close(); res(r && r.result); }; tx.onerror = () => rej(tx.error); };
+    });
+    let ok = null;
+    const supported = async () => {
+      if (ok !== null) return ok;
+      try { ok = !!(window.isSecureContext && window.PublicKeyCredential && crypto.subtle && window.indexedDB
+        && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { ok = false; }
+      return ok;
+    };
+    const enabled = () => !!ls.get(LSK);
+    async function enable(user, pass) {
+      const c = await navigator.credentials.create({ publicKey:{
+        challenge:rnd(32), rp:{ name:'QCode' }, user:{ id:rnd(16), name:user, displayName:user },
+        pubKeyCredParams:[{ type:'public-key', alg:-7 }, { type:'public-key', alg:-257 }],
+        authenticatorSelection:{ authenticatorAttachment:'platform', userVerification:'required', residentKey:'discouraged' },
+        timeout:60000, attestation:'none' } });
+      const key = await crypto.subtle.generateKey({ name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
+      const iv = rnd(12), ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify([user, pass])));
+      await idb('readwrite', st => st.put(key, 'aes'));
+      ls.set(LSK, { cred:b64(c.rawId), iv:b64(iv), ct:b64(ct), at:Date.now() });
+    }
+    async function unlock() {
+      const v = ls.get(LSK); if (!v) throw new Error('BIO_OFF');
+      await navigator.credentials.get({ publicKey:{ challenge:rnd(32), userVerification:'required', timeout:60000,
+        allowCredentials:[{ type:'public-key', id:unb64(v.cred), transports:['internal'] }] } });   // batal/tidak cocok → NotAllowedError
+      const key = await idb('readonly', st => st.get('aes')); if (!key) throw new Error('BIO_OFF');
+      const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(v.iv) }, key, unb64(v.ct));
+      const [user, pass] = JSON.parse(new TextDecoder().decode(pt));
+      return { user, pass };
+    }
+    async function disable() { ls.set(LSK, null); try { await idb('readwrite', st => st.delete('aes')); } catch { /* sudah kosong */ } }
+    return { supported, enabled, enable, unlock, disable };
+  })();
+  const bioErr = (e) => e?.name === 'NotAllowedError' ? 'Sidik jari dibatalkan atau tidak dikenali. Coba lagi.'
+    : e?.name === 'SecurityError' ? 'Sidik jari tidak bisa dipakai di halaman ini. Buka lewat qcode-mrt.vercel.app.'
+    : e?.name === 'InvalidStateError' ? 'Sidik jari ini sudah terdaftar di perangkat.'
+    : e?.message === 'BIO_OFF' ? 'Sidik jari belum diaktifkan di perangkat ini.'
+    : (e?.message || String(e));
+  async function refreshBio() {
+    const sup = await BIO.supported(), on = BIO.enabled();
+    $('#lgBio').hidden = !(sup && on);
+    $('#dBio').hidden = !sup;
+    $('#dBioT').textContent = on ? 'Sidik jari: aktif' : 'Aktifkan sidik jari';
+  }
+  // Dialog kecil (tawaran / konfirmasi / minta sandi)
+  function bioDialog({ title, text, pass = false, ok, onOk, onLater }) {
+    const inp = pass ? h('input', {type:'password', class:'bio-in', placeholder:'Kata sandi', autocomplete:'current-password', 'aria-label':'Kata sandi'}) : null;
+    const err = h('p', {class:'bio-err', role:'alert'});
+    const okBtn = h('button', {type:'button', class:'d-btn'}, ok);
+    const close = () => box.remove();
+    const box = h('div', {class:'bio-dlg', role:'dialog', 'aria-modal':'true', 'aria-label':title},
+      h('div', {class:'bio-box'}, h('span', {class:'bio-ic'}, dsvg('finger')), h('h3', {}, title), h('p', {}, text), inp, err,
+        h('div', {class:'bio-act'}, h('button', {type:'button', class:'d-btn ghost', onclick:() => { onLater?.(); close(); }}, 'Nanti'), okBtn)));
+    okBtn.addEventListener('click', async () => {
+      okBtn.disabled = true; err.textContent = '';
+      try { await onOk(inp ? inp.value : ''); close(); } catch (e) { err.textContent = bioErr(e); okBtn.disabled = false; }
+    });
+    inp?.addEventListener('keydown', (e) => { if (e.key === 'Enter') okBtn.click(); });
+    box.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+    document.body.append(box); (inp || okBtn).focus();
+  }
+  function offerBio() {
+    if (!bioOffer) return;
+    const { user, pass } = bioOffer; bioOffer = null;
+    bioDialog({ title:'Aktifkan login sidik jari?', ok:'Aktifkan',
+      text:'Lain kali cukup tempel jari di perangkat ini. Sandi disimpan terenkripsi dan hanya ada di perangkat ini.',
+      onLater:() => ls.set(KEY.bioSkip, true),
+      onOk:async () => { await BIO.enable(user, pass); refreshBio(); toast('Login sidik jari aktif ✔'); } });
+  }
+  $('#lgBio').addEventListener('click', async () => {
+    if (LP.busy || !LP.lit) return;
+    const btn = $('#lgBio'); btn.classList.add('busy'); $('#lgErr').textContent = '';
+    try { const { user, pass } = await BIO.unlock(); await doLogin(user, pass, true); }
+    catch (e) { fail(bioErr(e)); }
+    finally { btn.classList.remove('busy'); }
+  });
+  $('#dBio').addEventListener('click', () => {
+    closeDrawer();
+    if (BIO.enabled()) return bioDialog({ title:'Matikan login sidik jari?', ok:'Matikan',
+      text:'Perangkat ini akan kembali masuk memakai nama pengguna & sandi.',
+      onOk:async () => { await BIO.disable(); refreshBio(); toast('Login sidik jari dimatikan.'); } });
+    bioDialog({ title:'Aktifkan login sidik jari', ok:'Aktifkan', pass:true,
+      text:'Masukkan kata sandi sekali untuk konfirmasi, lalu tempel jari.',
+      onOk:async (pw) => {
+        const user = ls.get(KEY.lastUser);
+        if (!user) throw new Error('Kunci portal lalu masuk pakai sandi sekali, setelah itu sidik jari bisa diaktifkan.');
+        if (!pw) throw new Error('Kata sandi belum diisi.');
+        await api('portalLogin', user, pw);          // pastikan sandi benar
+        await BIO.enable(user, pw); ls.set(KEY.bioSkip, null); refreshBio(); toast('Login sidik jari aktif ✔');
+      } });
+  });
+  refreshBio();
   $('#lgBack').hidden = true; // tidak ada sampul lagi
 
 
