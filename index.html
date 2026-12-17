@@ -1767,6 +1767,11 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Sampul aplikasi di kartu */
+.d-app-cv{display:block;margin:-16px -16px 6px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface-2,var(--bg))}
+.d-app-cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .45s ease}
+.d-app:hover .d-app-cv img{transform:scale(1.05)}
+@media (prefers-reduced-motion:reduce){.d-app-cv img{transition:none}.d-app:hover .d-app-cv img{transform:none}}
 /* Beranda: grafik & statistik */
 .hx-kpi .hx-meter{grid-column:1/-1;height:6px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}
 .hx-meter i{display:block;height:100%;border-radius:4px;background:var(--c)}
@@ -3061,7 +3066,16 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const appGrid = (list) => {
     const appCard = (a) => {
       const fav = state.fav.has(a.id), ok = safeHttps(a.url);
-      return h('article', {class:'d-app', color:areaColor(a.area)},
+      // Sampul (screenshot aplikasi) di atas kartu; gambar gagal dimuat → disembunyikan
+      let cv = null;
+      if (coverOk(a.cover)) {
+        const img = h('img', {src:a.cover, alt:`Tampilan ${a.name}`, loading:'lazy', referrerpolicy:'no-referrer'});
+        cv = ok ? h('a', {class:'d-app-cv', href:a.url, target:'_blank', rel:'noopener noreferrer', tabindex:'-1', 'aria-hidden':'true', onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); }}, img)
+                : h('div', {class:'d-app-cv'}, img);
+        img.addEventListener('error', () => cv.remove(), { once:true });
+      }
+      return h('article', {class:`d-app${cv ? ' has-cv' : ''}`, color:areaColor(a.area)},
+        cv,
         h('div', {class:'d-app-top'},
           h('span', {class:'d-ic'}, (a.code || AREAS[a.area]?.zone || 'APP').split('-')[0].slice(0, 5)),
           h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status),
@@ -3193,7 +3207,15 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const toggleFav = (id) => { state.fav.has(id) ? state.fav.delete(id) : state.fav.add(id); ls.set(KEY.fav, [...state.fav]); render(); };
 
   /* ===== 8. DATA ===== */
-  const applyData = (data) => { state.apps = data.apps || []; state.loading = false; renderCover(); if (!$('#portal').hidden) render(); };
+  // Cover bawaan dari screenshot aplikasi (dipakai hanya bila cover di Sheets masih kosong)
+  const COVER_BASE = 'https://qcode-mrt.vercel.app/covers/';
+  const LOCAL_COVERS = [[/outbound/i, 'outbound'], [/wms/i, 'wms'], [/forklift/i, 'forklift'], [/antr[ei]an/i, 'antrean'], [/pempek|tekwan|mama qai/i, 'pempek']];
+  const withCover = (a) => {
+    if (coverOk(a.cover)) return a;
+    const m = LOCAL_COVERS.find(([re]) => re.test(a.name || ''));
+    return m ? { ...a, cover:`${COVER_BASE}${m[1]}.jpg` } : a;
+  };
+  const applyData = (data) => { state.apps = (data.apps || []).map(withCover); state.loading = false; renderCover(); if (!$('#portal').hidden) render(); };
   // Sudah login → data lengkap; belum → hanya ringkasan angka untuk sampul
   const load = () => {
     if (!state.session) {
