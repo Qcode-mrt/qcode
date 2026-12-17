@@ -2560,46 +2560,16 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const hs = ls.get(HIST, []);
     const seen = new Set(), recent = [];
     for (let i = hs.length - 1; i >= 0 && recent.length < 5; i--) { const [id, t] = hs[i]; if (seen.has(id)) continue; seen.add(id); const a = apps.find(x => x.id === id); if (a) recent.push([a, t]); }
-    const opensTot = apps.reduce((n, a) => n + (Number(a.opens) || 0), 0);
-    const zonesUsed = Object.keys(AREAS).filter(k => apps.some(a => a.area === k)).length;
-    // Grafik 7 hari terakhir dari riwayat browser ini
-    const dayKey = (t) => new Intl.DateTimeFormat('en-CA', { timeZone:'Asia/Jakarta' }).format(t);
-    const days = Array.from({ length:7 }, (_, i) => { const t = Date.now() - (6 - i) * 864e5; return { k:dayKey(t), l:new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'short' }).format(t), n:0 }; });
-    hs.forEach(([, t]) => { const d = days.find(x => x.k === dayKey(t)); if (d) d.n++; });
-    const mx = Math.max(1, ...days.map(d => d.n));
-    const zoneOpens = Object.entries(AREAS).map(([k, z]) => [k, z, apps.filter(a => a.area === k).reduce((n, a) => n + (Number(a.opens) || 0), 0)]).filter(x => apps.some(a => a.area === x[0]));
-    const zMax = Math.max(1, ...zoneOpens.map(x => x[2]));
-    const bar = (label, val, pct, color) => h('div', {class:'d-br', color}, h('div', {}, h('span', {}, label), h('b', {}, val)), h('div', {class:'d-bt'}, h('i', {style:`width:${Math.round(pct)}%`})));
-    const work = apps.filter(a => a.status !== 'live');
-
-    // Tabel aplikasi (dipakai di beranda & "Semua aplikasi")
-    const live = apps.filter(a => a.status === 'live').length, dev = apps.filter(a => a.status === 'dev').length, plan = apps.length - live - dev;
-    const kpi = (ic, c, v, l, sub) => h('div', {class:'s-kpi', color:c},
-      h('div', {}, h('span', {class:'lb'}, l), h('b', {}, state.loading ? '…' : v)), h('span', {class:'ic'}, dsvg(ic)), h('small', {}, sub));
+    // Beranda ringkas: hanya "Paling sering dibuka" + "Terakhir dibuka"
     const top = [...apps].sort((x, y) => (y.opens || 0) - (x.opens || 0)).slice(0, 6);
     $('#dHome').replaceChildren(
-      h('div', {class:'s-kpis'},
-        kpi('apps', '#7c3aed', apps.length, 'Total aplikasi', `${zonesUsed} zona kerja`),
-        kpi('ok', '#10b981', live, 'Aplikasi aktif', `${apps.length ? Math.round(live / apps.length * 100) : 0}% dari semua aplikasi`),
-        kpi('gear', '#f59e0b', dev + plan, 'Dalam pengembangan', `${dev} proses · ${plan} rencana`),
-        kpi('eye', '#ec4899', opensTot, 'Total dibuka', 'sejak aplikasi didaftarkan')),
-      h('div', {class:'s-row'},
-        h('section', {class:'d-card'}, h('h2', {}, 'Pemakaian 7 hari terakhir', h('small', {}, 'jumlah buka aplikasi dari browser ini')),
-          h('div', {class:'d-chart'}, ...days.map((d, i) => h('div', {class: i === 6 ? 'td' : ''}, h('b', {}, d.n), h('i', {style:`height:${Math.max(3, Math.round(d.n / mx * 120))}px`}), d.l))),
-          days.some(d => d.n) ? null : h('p', {class:'d-emp', style:'text-align:center;margin:8px 0 0'}, 'Belum ada data. Grafik terisi otomatis setiap kamu membuka aplikasi dari dashboard.')),
-        h('section', {class:'d-card'}, h('h2', {}, 'Status aplikasi'),
-          h('div', {class:'d-donut', style:`--a:${apps.length ? live / apps.length * 100 : 0}%;--b:${apps.length ? (live + dev) / apps.length * 100 : 0}%`}, h('b', {}, apps.length, h('small', {}, 'aplikasi'))),
-          h('ul', {class:'s-leg'}, ...[['Aktif', live, '#3ddc84'], ['Pengembangan', dev, '#ffc23d'], ['Rencana', plan, '#a78bfa']]
-            .map(([l, n, c]) => h('li', {color:c}, h('i'), l, h('b', {}, n)))))),
       h('div', {class:'s-row'},
         h('section', {class:'d-card', id:'dFav'}, h('h2', {}, favs.length ? 'Aplikasi favorit' : 'Paling sering dibuka',
             h('button', {type:'button', class:'s-link', onclick:() => toAll('all')}, 'Lihat semua →')),
           apps.length ? appTable(favs.length ? favs : top, true) : h('p', {class:'d-emp'}, state.loading ? 'Memuat aplikasi…' : 'Belum ada aplikasi.')),
         h('section', {class:'d-card'}, h('h2', {}, 'Terakhir dibuka'),
           recent.length ? h('ul', {class:'d-rec'}, ...recent.map(([a, t]) => h('li', {color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, relT(t))), appLink(a, '', 'Buka'))))
-            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka akan muncul di sini.'),
-          work.length ? h('div', {class:'s-work'}, h('h3', {}, 'Lagi dikerjakan'),
-            h('ul', {class:'d-road'}, ...work.slice(0, 4).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, AREAS[a.area]?.label || '')))))) : null)));
+            : h('p', {class:'d-emp'}, 'Belum ada. Aplikasi yang kamu buka akan muncul di sini.'))));
   }
 
   // Sapaan + tanggal (WIB)
