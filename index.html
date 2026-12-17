@@ -1767,6 +1767,11 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Sidik jari di dialog admin */
+.adm-bio{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
+.adm-bio svg{width:20px;height:20px;color:var(--acc,#7c3aed)}
+.adm-bio.busy svg{animation:bioPulse 1s ease-in-out infinite}
+.adm-bio-off{display:block;margin:8px auto 0;background:none;border:0;color:var(--mut,#777);font-size:12px;text-decoration:underline;cursor:pointer}
 /* Sampul aplikasi di kartu */
 .d-app-cv{display:block;margin:-16px -16px 6px;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--surface-2,var(--bg))}
 .d-app-cv img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .45s ease}
@@ -2025,6 +2030,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div class="dlg-body">
       <div class="field"><label for="fPin">PIN admin</label><input id="fPin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="32" required></div>
       <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn adm-bio" type="button" id="admBio" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></svg>Masuk dengan sidik jari</button>
+      <button class="adm-bio-off" type="button" id="admBioOff" hidden>Hapus sidik jari admin di perangkat ini</button>
     </div>
     <div class="dlg-foot">
       <button class="btn" type="button" data-close>Batal</button>
@@ -2234,7 +2241,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   };
   const areaColor = (k) => `var(--c-${AREAS[k] ? k : 'umum'})`;
   const STATUS_LABEL = { live:'Aktif', dev:'Pengembangan', plan:'Rencana' };
-  const KEY = { fav:'tonclau.fav', token:'tonclau.admin', entered:'tonclau.entered', session:'qcode.session', user:'qcode.user', lastUser:'qcode.lastUser', bioSkip:'qcode.bio.skip' };
+  const KEY = { fav:'tonclau.fav', token:'tonclau.admin', entered:'tonclau.entered', session:'qcode.session', user:'qcode.user', lastUser:'qcode.lastUser', bioSkip:'qcode.bio.skip', bioSkipAdm:'qcode.bio.skip.admin' };
 
   /* ===== 2. STORAGE AMAN ===== */
   const ls = {
@@ -3249,15 +3256,37 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#dlgLogin').showModal(); $('#fPin').focus();
   }
 
+  // Masuk admin (PIN atau sidik jari)
+  async function adminEnter(pin, viaBio) {
+    const { token } = await api('adminLogin', pin);
+    state.token = token; ss.set(KEY.token, token);
+    $('#dlgLogin').close(); render(); toast('Mode admin aktif');
+    if (!viaBio && !BIO.enabled('admin') && !ls.get(KEY.bioSkipAdm) && await BIO.supported())
+      setTimeout(() => bioDialog({ title:'Pakai sidik jari untuk admin?', ok:'Aktifkan',
+        text:'Lain kali masuk mode admin cukup tempel jari, tanpa ketik PIN. PIN disimpan terenkripsi, hanya di perangkat ini.',
+        onLater:() => ls.set(KEY.bioSkipAdm, true),
+        onOk:async () => { await BIO.enable('admin', 'Admin QCode', [pin]); refreshBio(); toast('Sidik jari admin aktif ✔'); } }), 500);
+  }
   $('#formLogin').addEventListener('submit', async (e) => {
     e.preventDefault();
     const btn = e.submitter; if (btn) btn.disabled = true;
-    try {
-      const { token } = await api('adminLogin', $('#fPin').value);
-      state.token = token; ss.set(KEY.token, token);
-      $('#dlgLogin').close(); render(); toast('Mode admin aktif');
-    } catch (err) { $('#loginErr').textContent = err.message; }
+    try { await adminEnter($('#fPin').value, false); }
+    catch (err) { $('#loginErr').textContent = err.message; }
     finally { if (btn) btn.disabled = false; }
+  });
+  $('#admBio').addEventListener('click', async () => {
+    const btn = $('#admBio'); btn.disabled = true; btn.classList.add('busy'); $('#loginErr').textContent = '';
+    try {
+      const [pin] = await BIO.unlock('admin');
+      await adminEnter(pin, true).catch(async (err) => {
+        if (/salah|wrong|invalid/i.test(err.message)) { await BIO.disable('admin'); refreshBio(); throw new Error('PIN admin sudah berubah. Masuk pakai PIN, lalu aktifkan sidik jari lagi.'); }
+        throw err;
+      });
+    } catch (e) { $('#loginErr').textContent = bioErr(e); }
+    finally { btn.disabled = false; btn.classList.remove('busy'); }
+  });
+  $('#admBioOff').addEventListener('click', async () => {
+    await BIO.disable('admin'); ls.set(KEY.bioSkipAdm, null); refreshBio(); $('#loginErr').textContent = 'Sidik jari admin dihapus dari perangkat ini.';
   });
 
   let editingId = null;
@@ -4079,14 +4108,14 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     catch (err) {
       LP.busy = false; $('#lgSubmit').classList.remove('busy');
       if (viaBio && /salah|wrong|invalid|cocok/i.test(err.message)) {   // sandi sudah diganti → simpanan lama tidak berlaku
-        await BIO.disable(); refreshBio(); fail('Sandi sudah berubah. Masuk pakai sandi, lalu aktifkan sidik jari lagi.');
+        await BIO.disable('portal'); refreshBio(); fail('Sandi sudah berubah. Masuk pakai sandi, lalu aktifkan sidik jari lagi.');
       } else { if (!viaBio) { LP.pass.value = ''; LP.pass.focus(); } fail(err.message); }
       return;
     }
     state.session = res.session; state.user = res.name;
     saveSession(res.session, res.name, $('#lgRemember').checked || viaBio);
     ls.set(KEY.lastUser, user);
-    if (!viaBio && !BIO.enabled() && !ls.get(KEY.bioSkip) && await BIO.supported()) bioOffer = { user, pass };
+    if (!viaBio && !BIO.enabled('portal') && !ls.get(KEY.bioSkip) && await BIO.supported()) bioOffer = { user, pass };
     setColor(4); flick(); hum(true); // hijau = berhasil
     state.loading = true; state.counted = false;
     setTimeout(() => { setLit(false); }, MOTION ? 700 : 0);           // lampu dimatikan...
@@ -4106,7 +4135,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
      Nama & sandi disimpan terenkripsi AES-GCM di perangkat ini saja; kuncinya
      non-extractable di IndexedDB dan baru dipakai setelah sidik jari cocok. */
   const BIO = (() => {
-    const LSK = 'qcode.bio', DB = 'qcode-bio', ST = 'k';
+    const LSK = (slot) => slot === 'admin' ? 'qcode.bio.admin' : 'qcode.bio', AK = (slot) => slot === 'admin' ? 'aes.admin' : 'aes', DB = 'qcode-bio', ST = 'k';
     const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     const unb64 = (str) => Uint8Array.from(atob(str.replace(/-/g, '+').replace(/_/g, '/')), ch => ch.charCodeAt(0));
     const rnd = (n) => crypto.getRandomValues(new Uint8Array(n));
@@ -4124,28 +4153,28 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         && await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable()); } catch { ok = false; }
       return ok;
     };
-    const enabled = () => !!ls.get(LSK);
-    async function enable(user, pass) {
+    const enabled = (slot) => !!ls.get(LSK(slot));
+    // secret: array yang disimpan terenkripsi (portal: [nama, sandi]; admin: [PIN])
+    async function enable(slot, label, secret) {
       const c = await navigator.credentials.create({ publicKey:{
-        challenge:rnd(32), rp:{ name:'QCode' }, user:{ id:rnd(16), name:user, displayName:user },
+        challenge:rnd(32), rp:{ name:'QCode' }, user:{ id:rnd(16), name:label, displayName:label },
         pubKeyCredParams:[{ type:'public-key', alg:-7 }, { type:'public-key', alg:-257 }],
         authenticatorSelection:{ authenticatorAttachment:'platform', userVerification:'required', residentKey:'discouraged' },
         timeout:60000, attestation:'none' } });
       const key = await crypto.subtle.generateKey({ name:'AES-GCM', length:256 }, false, ['encrypt', 'decrypt']);
-      const iv = rnd(12), ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify([user, pass])));
-      await idb('readwrite', st => st.put(key, 'aes'));
-      ls.set(LSK, { cred:b64(c.rawId), iv:b64(iv), ct:b64(ct), at:Date.now() });
+      const iv = rnd(12), ct = await crypto.subtle.encrypt({ name:'AES-GCM', iv }, key, new TextEncoder().encode(JSON.stringify(secret)));
+      await idb('readwrite', st => st.put(key, AK(slot)));
+      ls.set(LSK(slot), { cred:b64(c.rawId), iv:b64(iv), ct:b64(ct), at:Date.now() });
     }
-    async function unlock() {
-      const v = ls.get(LSK); if (!v) throw new Error('BIO_OFF');
+    async function unlock(slot) {
+      const v = ls.get(LSK(slot)); if (!v) throw new Error('BIO_OFF');
       await navigator.credentials.get({ publicKey:{ challenge:rnd(32), userVerification:'required', timeout:60000,
         allowCredentials:[{ type:'public-key', id:unb64(v.cred), transports:['internal'] }] } });   // batal/tidak cocok → NotAllowedError
-      const key = await idb('readonly', st => st.get('aes')); if (!key) throw new Error('BIO_OFF');
+      const key = await idb('readonly', st => st.get(AK(slot))); if (!key) throw new Error('BIO_OFF');
       const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(v.iv) }, key, unb64(v.ct));
-      const [user, pass] = JSON.parse(new TextDecoder().decode(pt));
-      return { user, pass };
+      return JSON.parse(new TextDecoder().decode(pt));
     }
-    async function disable() { ls.set(LSK, null); try { await idb('readwrite', st => st.delete('aes')); } catch { /* sudah kosong */ } }
+    async function disable(slot) { ls.set(LSK(slot), null); try { await idb('readwrite', st => st.delete(AK(slot))); } catch { /* sudah kosong */ } }
     return { supported, enabled, enable, unlock, disable };
   })();
   const bioErr = (e) => e?.name === 'NotAllowedError' ? 'Sidik jari dibatalkan atau tidak dikenali. Coba lagi.'
@@ -4154,10 +4183,11 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     : e?.message === 'BIO_OFF' ? 'Sidik jari belum diaktifkan di perangkat ini.'
     : (e?.message || String(e));
   async function refreshBio() {
-    const sup = await BIO.supported(), on = BIO.enabled();
+    const sup = await BIO.supported(), on = BIO.enabled('portal'), adm = BIO.enabled('admin');
     $('#lgBio').hidden = !(sup && on);
     $('#dBio').hidden = !sup;
     $('#dBioT').textContent = on ? 'Sidik jari: aktif' : 'Aktifkan sidik jari';
+    $('#admBio').hidden = !(sup && adm); $('#admBioOff').hidden = !(sup && adm);
   }
   // Dialog kecil (tawaran / konfirmasi / minta sandi)
   function bioDialog({ title, text, pass = false, ok, onOk, onLater }) {
@@ -4182,20 +4212,20 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     bioDialog({ title:'Aktifkan login sidik jari?', ok:'Aktifkan',
       text:'Lain kali cukup tempel jari di perangkat ini. Sandi disimpan terenkripsi dan hanya ada di perangkat ini.',
       onLater:() => ls.set(KEY.bioSkip, true),
-      onOk:async () => { await BIO.enable(user, pass); refreshBio(); toast('Login sidik jari aktif ✔'); } });
+      onOk:async () => { await BIO.enable('portal', user, [user, pass]); refreshBio(); toast('Login sidik jari aktif ✔'); } });
   }
   $('#lgBio').addEventListener('click', async () => {
     if (LP.busy || !LP.lit) return;
     const btn = $('#lgBio'); btn.classList.add('busy'); $('#lgErr').textContent = '';
-    try { const { user, pass } = await BIO.unlock(); await doLogin(user, pass, true); }
+    try { const [user, pass] = await BIO.unlock('portal'); await doLogin(user, pass, true); }
     catch (e) { fail(bioErr(e)); }
     finally { btn.classList.remove('busy'); }
   });
   $('#dBio').addEventListener('click', () => {
     closeDrawer();
-    if (BIO.enabled()) return bioDialog({ title:'Matikan login sidik jari?', ok:'Matikan',
+    if (BIO.enabled('portal')) return bioDialog({ title:'Matikan login sidik jari?', ok:'Matikan',
       text:'Perangkat ini akan kembali masuk memakai nama pengguna & sandi.',
-      onOk:async () => { await BIO.disable(); refreshBio(); toast('Login sidik jari dimatikan.'); } });
+      onOk:async () => { await BIO.disable('portal'); refreshBio(); toast('Login sidik jari dimatikan.'); } });
     bioDialog({ title:'Aktifkan login sidik jari', ok:'Aktifkan', pass:true,
       text:'Masukkan kata sandi sekali untuk konfirmasi, lalu tempel jari.',
       onOk:async (pw) => {
@@ -4203,7 +4233,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         if (!user) throw new Error('Kunci portal lalu masuk pakai sandi sekali, setelah itu sidik jari bisa diaktifkan.');
         if (!pw) throw new Error('Kata sandi belum diisi.');
         await api('portalLogin', user, pw);          // pastikan sandi benar
-        await BIO.enable(user, pw); ls.set(KEY.bioSkip, null); refreshBio(); toast('Login sidik jari aktif ✔');
+        await BIO.enable('portal', user, [user, pw]); ls.set(KEY.bioSkip, null); refreshBio(); toast('Login sidik jari aktif ✔');
       } });
   });
   refreshBio();
