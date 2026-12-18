@@ -1935,6 +1935,24 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 .d-lbl-btn:hover{background:var(--side2,#0000000d)}
 .d-lbl-btn .n{margin-left:auto;font-size:11px;border-radius:8px;padding:0 7px;background:var(--side2,#eee);color:var(--ink,#333);letter-spacing:0}
 .d-lbl-btn .ch{width:14px;height:14px;transition:transform .2s}.d-lbl-btn[aria-expanded=true] .ch{transform:rotate(90deg)}
+/* Template Excel: kartu bercover */
+.x-tips{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1}
+.x-tips span{display:inline-flex;gap:6px;align-items:center;padding:6px 12px;border-radius:999px;background:var(--surface-2,var(--bg));border:1px solid var(--line);font-size:13px;font-weight:600}
+.x-tpl{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.x-cover{position:relative;display:block;aspect-ratio:16/10;background:#f8fafc;border-bottom:1px solid var(--line);overflow:hidden}
+.x-cover img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .5s ease}
+.x-cover.noimg img{display:none}.x-cover.noimg::before{content:"X";position:absolute;inset:0;display:grid;place-items:center;font:900 42px var(--d-head);color:#107c41}
+.x-dl{position:absolute;right:10px;bottom:10px;padding:7px 12px;border-radius:999px;background:#107c41;color:#fff;font:700 12.5px var(--d-font);opacity:0;transform:translateY(6px);transition:.25s;box-shadow:0 8px 18px -8px #0008}
+.x-tpl:hover .x-cover img{transform:scale(1.06)}.x-tpl:hover .x-dl{opacity:1;transform:none}
+.x-body{padding:14px 16px 16px;display:grid;gap:8px;flex:1;align-content:start}
+.x-body h3{margin:0;font:800 16px var(--d-head)}.x-body p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
+.x-meta{display:flex;gap:8px;align-items:center}
+.x-no{font:800 11px var(--d-font);color:#107c41;background:color-mix(in srgb,#107c41 12%,transparent);padding:3px 8px;border-radius:6px}
+.x-cat{font:700 11px var(--d-font);color:var(--mut);padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.x-tpl .x-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:6px}
+.x-tpl .x-foot small{color:var(--mut);font-size:11.5px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.x-tpl .x-foot .d-btn{flex:none;background:#107c41;border-color:#107c41}
+@media (hover:none){.x-dl{display:none}}
 /* Logo Q di atas sidebar */
 :is([data-t=std],[data-t=stdd]) .d-brand{justify-content:center;padding:10px 0 6px;margin:0 0 10px;border-radius:18px;border:1px solid var(--line);
   background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,#ff6fae 20%,transparent),transparent 70%),linear-gradient(135deg,color-mix(in srgb,#a78bfa 16%,var(--card)),color-mix(in srgb,#ffb86b 12%,var(--card)))}
@@ -2697,19 +2715,19 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const XL_LEVEL = { Dasar:'#10b981', Menengah:'#f59e0b', Lanjut:'#ef4444', Template:'#7c3aed' };
   // [file, judul, level, kategori, deskripsi, topik, isi sheet]
   const EXCEL = [
-    ['01_Dasar_Excel.xlsx','Dasar Excel','Dasar','Pelajaran','Mulai dari nol: menulis rumus, operator, dan rumus hitung paling sering dipakai.',['SUM','AVERAGE','MIN/MAX','COUNT','ROUND','$ absolut'],'Materi · Data · Latihan 8 soal'],
-    ['02_Rumus_Logika_IF_COUNTIF_SUMIF.xlsx','Rumus Logika & Kondisi','Dasar','Pelajaran','Status otomatis (PESAN/AMAN), hitung & jumlah data sesuai syarat.',['IF','AND/OR','IFERROR','COUNTIF(S)','SUMIF(S)'],'Materi · Data · Latihan 8 soal'],
-    ['09_Format_Angka_dan_Tampilan.xlsx','Format Angka & Tampilan','Dasar','Pelajaran','Format rupiah, persen, tanggal, juta, satuan, freeze panes, format painter.',['Ctrl+1','Rupiah','Persen','Tanggal','Custom format'],'Materi · Latihan 8 soal'],
-    ['16_Shortcut_dan_Trik_Excel.xlsx','Shortcut & Trik Excel','Dasar','Pelajaran','28 shortcut paling berguna, bisa dicentang yang sudah hafal. Enak dicetak.',['Ctrl+T','Ctrl+E Flash Fill','F4','Alt+='],'Daftar shortcut + skor hafalan'],
-    ['03_Lookup_VLOOKUP_INDEX_MATCH.xlsx','Mencari Data (Lookup)','Menengah','Pelajaran','Ambil nama, harga, kategori barang dari tabel master berdasarkan kode.',['VLOOKUP','HLOOKUP','INDEX-MATCH','XLOOKUP'],'Materi · Master · Transaksi · Latihan'],
-    ['04_Rumus_Teks_dan_Tanggal.xlsx','Rumus Teks & Tanggal','Menengah','Pelajaran','Rapikan teks, pecah nomor dokumen, hitung masa kerja & hari kerja.',['LEFT/MID/RIGHT','TRIM','PROPER','DATEDIF','NETWORKDAYS'],'Materi · Data · Latihan 8 soal'],
-    ['10_Rumus_Matematika_dan_Statistik.xlsx','Matematika & Statistik','Menengah','Pelajaran','Pembulatan, ranking, terbesar ke-n, median, persentase, SUMPRODUCT.',['ROUNDUP','RANK','LARGE/SMALL','MEDIAN','SUMPRODUCT'],'Materi · Data · Latihan 8 soal'],
-    ['11_Dropdown_Bertingkat_Data_Validation.xlsx','Dropdown & Dropdown Bertingkat','Menengah','Pelajaran','Data Validation, daftar dari sheet lain, dropdown bertingkat dengan INDIRECT, batas angka.',['Data Validation','Named Range','INDIRECT'],'Panduan · Daftar · Form'],
-    ['12_Conditional_Formatting.xlsx','Conditional Formatting','Menengah','Pelajaran','Warna otomatis: highlight, data bar, color scale, warnai satu baris, jatuh tempo.',['Highlight','Data Bars','Color Scale','Rumus'],'Panduan · Contoh'],
-    ['13_Membuat_Grafik_Chart.xlsx','Membuat Grafik','Menengah','Pelajaran','4 grafik paling sering dipakai: column, line, pie, combo realisasi vs target.',['Column','Line','Pie','Combo'],'Grafik · Tips grafik'],
-    ['05_Olah_Data_Tabel_Filter_Pivot.xlsx','Olah Data & PivotTable','Lanjut','Pelajaran','200 baris transaksi + panduan: tabel, filter, format bersyarat, PivotTable, Slicer.',['Ctrl+T','Sort/Filter','PivotTable','Slicer'],'Panduan · Transaksi · Kunci Pivot'],
-    ['14_Rumus_Keuangan_Cicilan_Tabungan.xlsx','Rumus Keuangan','Lanjut','Pelajaran','Hitung cicilan, tabungan, investasi, plus tabel angsuran otomatis 60 bulan.',['PMT','FV','PV','NPV','IRR'],'Materi · Simulasi · Latihan'],
-    ['15_Goal_Seek_Proteksi_dan_Cetak.xlsx','Goal Seek, Proteksi & Cetak','Lanjut','Pelajaran','Goal Seek, kunci sel rumus, sandi file, atur area cetak & judul berulang, simpan PDF.',['Goal Seek','Protect Sheet','Print Area','PDF'],'Panduan · Kalkulator laba'],
+    ['01_Dasar_Excel.xlsx','Dasar Excel','Dasar','Latihan rumus','Mulai dari nol: menulis rumus, operator, dan rumus hitung paling sering dipakai.',['SUM','AVERAGE','MIN/MAX','COUNT','ROUND','$ absolut'],'Materi · Data · Latihan 8 soal'],
+    ['02_Rumus_Logika_IF_COUNTIF_SUMIF.xlsx','Rumus Logika & Kondisi','Dasar','Latihan rumus','Status otomatis (PESAN/AMAN), hitung & jumlah data sesuai syarat.',['IF','AND/OR','IFERROR','COUNTIF(S)','SUMIF(S)'],'Materi · Data · Latihan 8 soal'],
+    ['09_Format_Angka_dan_Tampilan.xlsx','Format Angka & Tampilan','Dasar','Latihan rumus','Format rupiah, persen, tanggal, juta, satuan, freeze panes, format painter.',['Ctrl+1','Rupiah','Persen','Tanggal','Custom format'],'Materi · Latihan 8 soal'],
+    ['16_Shortcut_dan_Trik_Excel.xlsx','Shortcut & Trik Excel','Dasar','Latihan rumus','28 shortcut paling berguna, bisa dicentang yang sudah hafal. Enak dicetak.',['Ctrl+T','Ctrl+E Flash Fill','F4','Alt+='],'Daftar shortcut + skor hafalan'],
+    ['03_Lookup_VLOOKUP_INDEX_MATCH.xlsx','Mencari Data (Lookup)','Menengah','Latihan rumus','Ambil nama, harga, kategori barang dari tabel master berdasarkan kode.',['VLOOKUP','HLOOKUP','INDEX-MATCH','XLOOKUP'],'Materi · Master · Transaksi · Latihan'],
+    ['04_Rumus_Teks_dan_Tanggal.xlsx','Rumus Teks & Tanggal','Menengah','Latihan rumus','Rapikan teks, pecah nomor dokumen, hitung masa kerja & hari kerja.',['LEFT/MID/RIGHT','TRIM','PROPER','DATEDIF','NETWORKDAYS'],'Materi · Data · Latihan 8 soal'],
+    ['10_Rumus_Matematika_dan_Statistik.xlsx','Matematika & Statistik','Menengah','Latihan rumus','Pembulatan, ranking, terbesar ke-n, median, persentase, SUMPRODUCT.',['ROUNDUP','RANK','LARGE/SMALL','MEDIAN','SUMPRODUCT'],'Materi · Data · Latihan 8 soal'],
+    ['11_Dropdown_Bertingkat_Data_Validation.xlsx','Dropdown & Dropdown Bertingkat','Menengah','Latihan rumus','Data Validation, daftar dari sheet lain, dropdown bertingkat dengan INDIRECT, batas angka.',['Data Validation','Named Range','INDIRECT'],'Panduan · Daftar · Form'],
+    ['12_Conditional_Formatting.xlsx','Conditional Formatting','Menengah','Latihan rumus','Warna otomatis: highlight, data bar, color scale, warnai satu baris, jatuh tempo.',['Highlight','Data Bars','Color Scale','Rumus'],'Panduan · Contoh'],
+    ['13_Membuat_Grafik_Chart.xlsx','Membuat Grafik','Menengah','Latihan rumus','4 grafik paling sering dipakai: column, line, pie, combo realisasi vs target.',['Column','Line','Pie','Combo'],'Grafik · Tips grafik'],
+    ['05_Olah_Data_Tabel_Filter_Pivot.xlsx','Olah Data & PivotTable','Lanjut','Latihan rumus','200 baris transaksi + panduan: tabel, filter, format bersyarat, PivotTable, Slicer.',['Ctrl+T','Sort/Filter','PivotTable','Slicer'],'Panduan · Transaksi · Kunci Pivot'],
+    ['14_Rumus_Keuangan_Cicilan_Tabungan.xlsx','Rumus Keuangan','Lanjut','Latihan rumus','Hitung cicilan, tabungan, investasi, plus tabel angsuran otomatis 60 bulan.',['PMT','FV','PV','NPV','IRR'],'Materi · Simulasi · Latihan'],
+    ['15_Goal_Seek_Proteksi_dan_Cetak.xlsx','Goal Seek, Proteksi & Cetak','Lanjut','Latihan rumus','Goal Seek, kunci sel rumus, sandi file, atur area cetak & judul berulang, simpan PDF.',['Goal Seek','Protect Sheet','Print Area','PDF'],'Panduan · Kalkulator laba'],
     ['06_Dashboard_Stok_Sparepart.xlsx','Dashboard Stok Sparepart','Template','Dashboard','Kartu angka, status stok otomatis, saran pesan, dropdown kategori, 3 grafik.',['Min-Max','Status','Grafik'],'Dashboard · Data Stok · Hitung'],
     ['07_Dashboard_Penjualan.xlsx','Dashboard Penjualan','Template','Dashboard','Omzet vs target per bulan, produk terlaris, penjualan per saluran.',['Target','Combo chart','Terlaris'],'Dashboard · Penjualan · Rekap'],
     ['30_Dashboard_SDM_Karyawan.xlsx','Dashboard SDM / Karyawan','Template','Dashboard','Jumlah karyawan, per departemen L/P, status, usia & masa kerja otomatis.',['HR','DATEDIF','Stacked chart'],'Dashboard · Karyawan · Hitung'],
@@ -2730,48 +2748,49 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     ['31_Kalender_Otomatis_Semua_Tahun.xlsx','Kalender Otomatis','Template','Sekolah & Pribadi','Ganti tahun, 12 bulan menyesuaikan otomatis. Minggu merah, ada catatan libur.',['Kalender','DATE','WEEKDAY'],'Kalender · Catatan Libur'],
     ['32_Tracker_Target_Tabungan.xlsx','Target Tabungan','Template','Sekolah & Pribadi','Beberapa target tabungan sekaligus: progres, sisa, perlu nabung per bulan.',['Tabungan','Progres','Deadline'],'Tabungan · Setoran'],
   ];
-  const XL_CATS = ['Semua','Pelajaran','Dashboard','Gudang & Kantor','Keuangan & Usaha','Sekolah & Pribadi'];
+  const XL_CATS = ['Semua','Dashboard','Gudang & Kantor','Keuangan & Usaha','Sekolah & Pribadi','Latihan rumus'];
   let xlCat = 'Semua', xlQ = '';
   const XL_DONE = 'qcode.excel.done';
   function renderExcel() {
-    const done = new Set(ls.get(XL_DONE, []));
-    const pct = Math.round(done.size / EXCEL.length * 100);
+    const nTpl = EXCEL.filter(x => x[3] !== 'Latihan rumus').length;
     $('#dExcel').replaceChildren(
       h('section', {class:'d-card x-hero'},
         h('span', {class:'x-ic', 'aria-hidden':'true'}, 'X'),
-        h('div', {}, h('h1', {id:'xTitle'}, 'Belajar Excel'), h('p', {}, `${EXCEL.length} file: ${EXCEL.filter(x => x[3] === 'Pelajaran').length} file pelajaran (dasar → lanjut) dan ${EXCEL.filter(x => x[3] !== 'Pelajaran').length} dashboard & template yang umum dipakai di kantor, usaha, sekolah, dan pribadi.`)),
-        h('div', {class:'x-sum'}, h('b', {}, `${done.size}/${EXCEL.length} selesai`), h('div', {class:'x-prog', role:'progressbar', 'aria-valuenow':pct, 'aria-valuemin':0, 'aria-valuemax':100}, h('i', {style:`width:${pct}%`})))),
-      h('section', {class:'d-card'}, h('div', {class:'x-steps'},
-        ...[['Mulai dari Pelajaran', 'Ikuti urutan: Dasar → Menengah → Lanjut.'], ['Baca sheet Materi', 'Kolom "Hasil" berisi rumus hidup. Klik selnya untuk melihat rumusnya.'],
-            ['Kerjakan Latihan', 'Ketik rumusmu di kolom kuning. Langsung muncul ✔ Benar atau Coba lagi.'], ['Pakai template', 'File Dashboard & Template langsung dipakai: ganti data contoh di kolom kuning.']]
-          .map(([t, d], i) => h('div', {class:'x-step'}, h('b', {}, i + 1), h('span', {}, h('strong', {}, t), d))))),
+        h('div', {}, h('h1', {id:'xTitle'}, 'Template Excel siap pakai'),
+          h('p', {}, `${EXCEL.length} file mentahan Excel yang umum dipakai: ${nTpl} dashboard & template kantor, gudang, usaha, sekolah, dan pribadi, plus ${EXCEL.length - nTpl} file latihan rumus. Unduh, ganti data contoh, langsung pakai.`)),
+        h('div', {class:'x-tips'}, ...[['🟨', 'Isi di kolom kuning'], ['⚡', 'Rumus & grafik otomatis'], ['📱', 'Excel · Google Sheets · WPS']]
+          .map(([i, t]) => h('span', {}, h('b', {'aria-hidden':'true'}, i), t)))),
       h('div', {class:'x-bar'},
         h('div', {class:'x-chips', role:'group', 'aria-label':'Kategori'}, ...XL_CATS.map(c => h('button', {type:'button', class:'x-chip', 'aria-pressed':String(c === xlCat), onclick:() => { xlCat = c; renderExcel(); }},
           c, h('small', {}, c === 'Semua' ? EXCEL.length : EXCEL.filter(x => x[3] === c).length)))),
-        (() => { const i = h('input', {type:'search', class:'x-search', placeholder:'Cari: VLOOKUP, gaji, stok, invoice…', 'aria-label':'Cari file Excel', value:xlQ});
+        (() => { const i = h('input', {type:'search', class:'x-search', placeholder:'Cari: stok, gaji, invoice, absensi…', 'aria-label':'Cari template Excel', value:xlQ});
           i.addEventListener('input', () => { xlQ = i.value; drawXl(); }); return i; })()),
       h('div', {id:'xList'}));
     drawXl();
   }
   function drawXl() {
-    const done = new Set(ls.get(XL_DONE, []));
     const q = xlQ.trim().toLowerCase();
-    const list = EXCEL.map((x, i) => [...x, i]).filter(x => (xlCat === 'Semua' || x[3] === xlCat) && (!q || [x[1], x[3], x[4], ...x[5], x[6]].join(' ').toLowerCase().includes(q)));
+    const list = EXCEL.filter(x => (xlCat === 'Semua' || x[3] === xlCat) && (!q || [x[1], x[3], x[4], ...x[5], x[6]].join(' ').toLowerCase().includes(q)));
+    // Kartu = cover (tampilan asli sheet pertama) + info + tombol unduh
     const card = ([file, t, lv, cat, desc, tags, sheets]) => {
-      const isDone = done.has(file), no = file.slice(0, 2);
-      return h('article', {class:'d-card x-card'},
-        h('div', {class:'x-top'}, h('span', {class:'x-file', 'aria-hidden':'true'}, no),
-          h('div', {}, h('h3', {}, t), h('span', {class:'x-lv', color:XL_LEVEL[lv]}, lv))),
-        h('p', {}, desc),
-        h('div', {class:'x-tags'}, ...tags.map(x => h('span', {}, x))),
-        h('div', {class:'x-foot'},
-          h('button', {type:'button', class:'x-done', 'aria-pressed':String(isDone), onclick:() => { isDone ? done.delete(file) : done.add(file); ls.set(XL_DONE, [...done]); renderExcel(); }}, isDone ? '✔ Selesai' : 'Tandai selesai'),
-          h('a', {class:'d-btn sm', href:XL_BASE + file, download:file, target:'_blank', rel:'noopener'}, '⬇ Unduh')),
-        h('small', {style:'color:var(--mut);font-size:12px'}, `Isi: ${sheets}`));
+      const no = file.slice(0, 2), url = XL_BASE + file;
+      const img = h('img', {src:`${XL_BASE}covers/${no}.jpg`, alt:`Pratinjau ${t}`, loading:'lazy'});
+      const cv = h('a', {class:'x-cover', href:url, download:file, target:'_blank', rel:'noopener', tabindex:'-1', 'aria-hidden':'true'}, img, h('span', {class:'x-dl'}, '⬇ Unduh'));
+      img.addEventListener('error', () => cv.classList.add('noimg'), { once:true });
+      return h('article', {class:'d-card x-card x-tpl'},
+        cv,
+        h('div', {class:'x-body'},
+          h('div', {class:'x-meta'}, h('span', {class:'x-no'}, `#${no}`), cat === 'Latihan rumus' ? h('span', {class:'x-lv', color:XL_LEVEL[lv]}, lv) : h('span', {class:'x-cat'}, cat)),
+          h('h3', {}, t),
+          h('p', {}, desc),
+          h('div', {class:'x-tags'}, ...tags.map(x => h('span', {}, x))),
+          h('div', {class:'x-foot'},
+            h('small', {}, `Isi: ${sheets}`),
+            h('a', {class:'d-btn sm', href:url, download:file, target:'_blank', rel:'noopener'}, '⬇ Unduh .xlsx'))));
     };
     const cats = xlCat === 'Semua' ? XL_CATS.slice(1) : [xlCat];
     const out = cats.map(c => { const items = list.filter(x => x[3] === c); return items.length ? h('section', {class:'x-group'}, h('h2', {class:'x-gh'}, c, h('small', {}, `${items.length} file`)), h('div', {class:'x-grid'}, ...items.map(card))) : null; }).filter(Boolean);
-    $('#xList').replaceChildren(...(out.length ? out : [h('p', {class:'d-emp', style:'text-align:center;padding:30px'}, 'Tidak ada file yang cocok.')]));
+    $('#xList').replaceChildren(...(out.length ? out : [h('p', {class:'d-emp', style:'text-align:center;padding:30px'}, 'Tidak ada template yang cocok.')]));
   }
   let PG_CUR = 'home', PG_PREV = 'home';   // untuk tombol buka/tutup (mis. headphone)
   const showPage = (pg) => {
@@ -3135,7 +3154,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       h('button', {type:'button', class:`d-ni${/pg-(excel|ibadah|murottal)/.test($('#dsh').className) ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
-      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
+      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Template Excel'), h('span', {class:'n'}, EXCEL.length)),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
       h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
         onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
