@@ -1960,6 +1960,31 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 :is([data-t=std],[data-t=stdd]) .d-brand svg{width:56px;height:64px;overflow:visible;filter:drop-shadow(0 10px 16px rgb(167 139 250 / .4));animation:brandFloat 4.5s ease-in-out infinite}
 @keyframes brandFloat{50%{transform:translateY(-4px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand svg{animation:none}}
+/* Banner logo QCode v2 */
+:is([data-t=std],[data-t=stdd]) .d-brand{position:relative;overflow:hidden;isolation:isolate;min-height:96px;border:0!important;border-radius:22px;
+  background:linear-gradient(135deg,#1e0b3d 0%,#4c1d95 45%,#9d174d 100%)!important;box-shadow:0 14px 30px -14px #7c3aedcc,inset 0 1px 0 #ffffff22}
+:is([data-t=std],[data-t=stdd]) .d-brand::before{content:"";position:absolute;inset:-40%;z-index:-1;pointer-events:none;
+  background:radial-gradient(35% 40% at 30% 40%,#a855f7aa,transparent 70%),radial-gradient(30% 35% at 70% 60%,#ec4899aa,transparent 70%),radial-gradient(25% 30% at 55% 25%,#f59e0b66,transparent 70%);
+  animation:auroraMv 9s ease-in-out infinite alternate}
+:is([data-t=std],[data-t=stdd]) .d-brand::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.25;
+  background-image:radial-gradient(#fff 1px,transparent 1.2px);background-size:14px 14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+@keyframes auroraMv{0%{transform:translate(-6%,-4%) rotate(0)}100%{transform:translate(6%,4%) rotate(25deg)}}
+.d-brand #dBrandQ{position:relative}
+.d-halo{position:absolute;left:50%;top:52%;width:84px;height:84px;transform:translate(-50%,-50%);border-radius:50%;z-index:-1;
+  background:radial-gradient(circle,#f0abfc99,#a855f744 45%,transparent 70%);animation:haloP 3s ease-in-out infinite}
+@keyframes haloP{50%{transform:translate(-50%,-50%) scale(1.18);opacity:.7}}
+:is([data-t=std],[data-t=stdd]) .d-brand svg{filter:drop-shadow(0 8px 14px #00000066)!important}
+.d-bcode{font-size:34px!important}
+.d-bcode span{background:linear-gradient(90deg,#fff 0%,#fbcfe8 25%,#fde68a 50%,#fff 75%,#fbcfe8 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
+  filter:drop-shadow(0 2px 8px #ec489966)}
+.d-caret{background:#fde68a!important;box-shadow:0 0 8px #fde68a}
+.d-star{position:absolute;width:10px;height:10px;pointer-events:none;background:#fff;opacity:0;
+  clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twk 2.4s ease-in-out infinite}
+.d-star:nth-of-type(2n){width:7px;height:7px;background:#fde68a}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
+.d-tag{position:absolute;right:10px;top:8px;font:800 10px/1 ui-monospace,Consolas,monospace;color:#fde68a;background:#ffffff1f;border:1px solid #ffffff33;padding:3px 6px;border-radius:6px;letter-spacing:.5px}
+.d-brand:hover .d-halo{animation-duration:1.2s}
+@media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand::before,.d-halo,.d-star{animation:none}.d-star{opacity:.6}}
 /* Sidik jari di dialog admin */
 .adm-bio{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
 .adm-bio svg{width:20px;height:20px;color:var(--acc,#7c3aed)}
@@ -2667,6 +2692,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     // Tulisan "Code": huruf muncul bergantian (efek ketik) + kursor berkedip
     const word = h('span', {class:'d-bcode', 'aria-hidden':'true'}, ...'Code'.split('').map((ch, i) => h('span', {style:`--i:${i}`}, ch)), h('i', {class:'d-caret'}));
     $('#dBrandQ').after(word);
+    // Hiasan banner: halo di belakang Q, bintang berkelip, lencana </>
+    $('#dBrandQ').prepend(h('i', {class:'d-halo', 'aria-hidden':'true'}));
+    $('.d-brand').append(...[[14, 22, 0], [78, 18, .6], [88, 70, 1.2], [24, 76, 1.8], [62, 84, .9]].map(([x, y, d]) =>
+      h('i', {class:'d-star', 'aria-hidden':'true', style:`left:${x}%;top:${y}%;animation-delay:${d}s`})), h('span', {class:'d-tag', 'aria-hidden':'true'}, '</>'));
     $('.d-brand').addEventListener('click', () => { word.classList.remove('re'); void word.offsetWidth; word.classList.add('re'); });   // ketuk logo = ulang animasi
   }
 
