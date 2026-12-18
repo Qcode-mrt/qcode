@@ -2690,12 +2690,12 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       t.innerHTML = q.outerHTML.replace(/id="(\w+)"/g, 'id="sb-$1"').replace(/url\(#(\w+)\)/g, 'url(#sb-$1)');   // markup statis milik kita
       const c = t.content.firstChild; c.setAttribute('aria-hidden', 'true'); $('#dBrandQ').append(c); }
     // Tulisan "Code": huruf muncul bergantian (efek ketik) + kursor berkedip
-    const word = h('span', {class:'d-bcode', 'aria-hidden':'true'}, ...'Code'.split('').map((ch, i) => h('span', {style:`--i:${i}`}, ch)), h('i', {class:'d-caret'}));
+    const word = h('span', {class:'d-bcode', 'aria-hidden':'true'}, ...'Code'.split('').map((ch, i) => h('span', {style:`--i:${i}`}, ch)));
     $('#dBrandQ').after(word);
     // Hiasan banner: halo di belakang Q, bintang berkelip, lencana </>
     $('#dBrandQ').prepend(h('i', {class:'d-halo', 'aria-hidden':'true'}));
     $('.d-brand').append(...[[14, 22, 0], [78, 18, .6], [88, 70, 1.2], [24, 76, 1.8], [62, 84, .9]].map(([x, y, d]) =>
-      h('i', {class:'d-star', 'aria-hidden':'true', style:`left:${x}%;top:${y}%;animation-delay:${d}s`})), h('span', {class:'d-tag', 'aria-hidden':'true'}, '</>'));
+      h('i', {class:'d-star', 'aria-hidden':'true', style:`left:${x}%;top:${y}%;animation-delay:${d}s`})));
     $('.d-brand').addEventListener('click', () => { word.classList.remove('re'); void word.offsetWidth; word.classList.add('re'); });   // ketuk logo = ulang animasi
   }
 
