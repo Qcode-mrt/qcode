@@ -1769,6 +1769,12 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
 /* Murottal */
+.mr-top-btn{position:relative}
+.mr-top-btn.on{background:#0f766e;border-color:#0f766e;color:#fff}
+.mr-dot{display:none;position:absolute;top:7px;right:7px;width:9px;height:9px;border-radius:50%;background:#10b981;box-shadow:0 0 0 2px var(--card,#fff)}
+.mr-top-btn.live .mr-dot{display:block;animation:mrPulse 1.4s ease-in-out infinite}
+@keyframes mrPulse{50%{transform:scale(1.35);opacity:.6}}
+@media (prefers-reduced-motion:reduce){.mr-top-btn.live .mr-dot{animation:none}}
 .mr-page{display:none}
 .dsh.pg-murottal .mr-page{display:grid;gap:16px}
 .dsh.pg-murottal #dHome,.dsh.pg-murottal .d-hello,.dsh.pg-murottal #dAll,.dsh.pg-murottal #portal .main,.dsh.pg-murottal .main,.dsh.pg-murottal .x-page,.dsh.pg-murottal .ib-page{display:none!important}
@@ -2068,6 +2074,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div class="d-topbar">
       <button class="d-mb" id="dMb" type="button" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari aplikasi, kode, atau zona…<kbd>Ctrl K</kbd></button>
+      <button class="d-ico mr-top-btn" id="dMr" type="button" aria-label="Murottal" title="Murottal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><i class="mr-dot" aria-hidden="true"></i></button>
       <button class="d-ico" id="dPal" type="button" aria-label="Ganti gaya tampilan" title="Ganti gaya tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
       <span class="d-ico grad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19 9.5l-5.2 1.9L12 17l-1.8-5.6L5 9.5l5.2-1.9z"/></svg></span>
       <span class="d-ico white d-clockic" title="Jam WIB" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -2935,6 +2942,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   // Sinkron tampilan (halaman + mini player)
   function mrSync(full) {
     const playing = !au.paused, s = MR.no ? SURAH[MR.no - 1] : null;
+    $('#dMr')?.classList.toggle('on', $('#dsh').classList.contains('pg-murottal'));
+    $('#dMr')?.classList.toggle('live', playing);
     document.querySelectorAll('.mr-pp').forEach(b => { b.replaceChildren(ico(playing ? 'pause' : 'play')); b.setAttribute('aria-label', playing ? 'Jeda' : 'Putar'); });
     document.querySelectorAll('.mr-now').forEach(x => { x.textContent = s ? `${s.no}. ${s.n}` : 'Pilih surat'; });
     document.querySelectorAll('.mr-sub').forEach(x => { x.textContent = s ? `${s.m} · ${s.a} ayat` : 'Ketuk salah satu surat di bawah'; });
@@ -2980,6 +2989,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     mrList(); mrSync();
     if (au.duration) { pos.max = au.duration; pos.value = au.currentTime; }
   }
+  // Tombol headphone di topbar
+  $('#dMr').addEventListener('click', () => showPage('murottal'));
   // Mini player (tampil saat audio jalan & sedang di halaman lain)
   {
     const mini = h('div', {class:'mr-mini', id:'mrMini', role:'region', 'aria-label':'Pemutar murottal'},
@@ -3037,7 +3048,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
       h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
-      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-murottal') ? ' on' : ''}`, 'data-pg':'murottal', onclick:() => showPage('murottal')}, dsvg('head'), h('span', {}, 'Murottal'), h('span', {class:'n'}, 114)),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
       h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
         onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
