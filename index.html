@@ -2,6 +2,7 @@
 <title>Qcode Workspace</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Fredoka:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=DM+Serif+Display:ital@0;1&family=Dancing+Script:wght@700&family=Pixelify+Sans:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Orbitron:wght@600;800&family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@500;700&family=Outfit:wght@400;500;700;800&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&display=swap">
 <style>
 /* Layout: cover "blueprint" gelap dengan wordmark Qcode + daftar zona → halaman zona & portal kartu berwarna */
@@ -1767,6 +1768,65 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Panduan ibadah */
+.ib-page{display:none}
+.dsh.pg-ibadah .ib-page{display:grid;gap:16px}
+.dsh.pg-ibadah #dHome,.dsh.pg-ibadah .d-hello,.dsh.pg-ibadah #dAll,.dsh.pg-ibadah #portal .main,.dsh.pg-ibadah .main,.dsh.pg-ibadah .x-page{display:none!important}
+.ib-hero{background:linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a);color:#ecfdf5}
+.ib-hero h2{color:#fff!important}.ib-hero p{color:#ccfbf1!important}
+.ib-tabs,.ib-pr{display:flex;gap:8px;flex-wrap:wrap}
+.ib-tab,.ib-chip{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 14px var(--d-font);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ib-tab[aria-selected=true],.ib-chip[aria-pressed=true]{background:#0f766e;border-color:#0f766e;color:#fff}
+.ib-chip small{font-weight:600;opacity:.75;font-size:11.5px}
+.ib-note,.ib-foot{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
+.ib-foot{text-align:center;padding:4px 8px 20px}
+.ib-step{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:start}
+.ib-l{position:relative}
+.ib-no{position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0f766e;color:#fff;font:800 13px var(--d-head)}
+.ib-fig{background:color-mix(in srgb,#14b8a6 9%,var(--card));border:1px solid var(--line);border-radius:16px;aspect-ratio:1}
+.ib-fig svg{width:100%;height:100%;display:block}
+.ib-fig .b,.ib-fig .a,.ib-fig .f{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ib-fig .b{stroke:#0f766e;stroke-width:13}.ib-fig .a{stroke:#2dd4bf;stroke-width:10}.ib-fig .f{stroke:#2dd4bf;stroke-width:4}
+.ib-fig .hd{fill:#0f766e}.ib-fig .cap{fill:#134e4a}
+.ib-fig .mat{fill:#f59e0b;opacity:.35}
+.ib-fig .hint{fill:none;stroke:#f59e0b;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.ib-fig .lbl{fill:var(--mut);font:700 10px var(--d-font)}
+.ib-fig .spark{fill:#f59e0b}
+.ib-fig .body{fill:#0f766e}.ib-fig .skin{fill:#f2c7a5}
+.ib-fig .hl{fill:rgb(56 189 248 / .22);stroke:#0ea5e9;stroke-width:2;stroke-dasharray:5 4}
+.ib-fig .drop{fill:#38bdf8}.ib-fig .heart{fill:#f472b6}.ib-fig .tap{fill:#94a3b8}
+.ib-hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.ib-hd h3{margin:0;font:800 17px var(--d-head);margin-right:auto}
+.ib-w{font:700 11px var(--d-font);padding:3px 9px;border-radius:999px}
+.ib-w.wj{background:#ccfbf1;color:#115e59}.ib-w.sn{background:#fef3c7;color:#92400e}
+.ib-n{font:800 12px var(--d-font);padding:3px 9px;border-radius:999px;background:#e0f2fe;color:#075985}
+.ib-d{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.55}
+.ib-read{border-left:3px solid #14b8a6;background:color-mix(in srgb,#14b8a6 7%,var(--card));border-radius:0 12px 12px 0;padding:12px 14px;display:grid;gap:8px}
+.ib-read p{margin:0}
+.ib-ar{font:500 24px/2.1 'Noto Naskh Arabic','Amiri','Scheherazade New',serif;color:var(--ink);text-align:right}
+.ib-lt{font-style:italic;color:#0f766e;font-size:14.5px;line-height:1.6;font-weight:600}
+.ib-id{color:var(--mut);font-size:13.5px;line-height:1.6}
+.ib-flow h2{display:flex;align-items:baseline;gap:8px}.ib-flow h2 small{font:600 13px var(--d-font);color:var(--mut)}
+.ib-rks{display:grid;gap:10px}
+.ib-rk{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start}
+.ib-rk b{font:800 13px var(--d-head);color:#0f766e;padding-top:4px}
+.ib-rk div{display:flex;flex-wrap:wrap;gap:6px}
+.ib-rk span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:8px;background:var(--surface-2,var(--bg));border:1px solid var(--line)}
+:is([data-t=stdd]) .ib-lt{color:#5eead4}:is([data-t=stdd]) .ib-w.wj{background:#134e4a;color:#99f6e4}:is([data-t=stdd]) .ib-w.sn{background:#451a03;color:#fcd34d}:is([data-t=stdd]) .ib-n{background:#0c4a6e;color:#bae6fd}
+@media (max-width:640px){.ib-step{grid-template-columns:minmax(0,1fr)}.ib-l{max-width:200px;margin:0 auto}.ib-ar{font-size:22px}.ib-rk{grid-template-columns:minmax(0,1fr)}}
+/* Kartu profil = tombol menu */
+button.d-me{width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative}
+button.d-me:hover{filter:brightness(.97)}
+button.d-me>div{flex:1;min-width:0}
+.me-ch{width:16px;height:16px;flex:none;opacity:.6;transition:transform .2s}
+button.d-me[aria-expanded=true] .me-ch{transform:rotate(180deg)}
+.d-foot{position:relative}
+.d-me-menu{position:absolute;left:0;right:0;bottom:80px;z-index:30;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px #0005;padding:6px;display:grid;gap:2px}
+.d-me-menu[hidden]{display:none}
+.d-me-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border:0;border-radius:10px;background:none;color:var(--ink);text-align:left;cursor:pointer;font:inherit}
+.d-me-menu button:hover,.d-me-menu button:focus-visible{background:var(--side2,#f3f4f6)}
+.d-me-menu .ic{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,#14b8a6 14%,transparent);font-size:17px;flex:none}
+.d-me-menu b{display:block;font-size:14px}.d-me-menu small{color:var(--mut);font-size:12px}
 /* Tombol "Aplikasi saya" */
 .d-nav{align-content:start;grid-template-columns:minmax(0,1fr)}
 .d-lbl-btn{display:flex;align-items:center;gap:8px;width:100%;margin-top:6px;background:none;border:0;border-radius:10px;cursor:pointer;text-align:left;font-family:inherit;padding:10px}
@@ -1959,7 +2019,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
       <button class="d-ni" type="button" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
       <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
-      <div class="d-me"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div></div>
+      <button class="d-me" type="button" id="dMe" aria-haspopup="menu" aria-expanded="false" aria-controls="dMeMenu"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode · panduan ibadah</small></div><svg class="me-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
     </div>
   </aside>
   <div class="d-main">
@@ -1976,6 +2036,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div class="d-themes" id="dThemes" role="group" aria-label="Pilih gaya tampilan"><span>Gaya tampilan:</span></div>
     <div id="dHome"></div>
     <section id="dExcel" class="x-page" aria-labelledby="xTitle"></section>
+    <section id="dIbadah" class="ib-page" aria-labelledby="ibTitle"></section>
     <h2 class="d-sec" id="dAll">Semua aplikasi</h2>
   <header class="bar gutter"><div class="inner">
     <button class="brand" id="btnHome" type="button" aria-label="Kembali ke sampul">
@@ -2492,7 +2553,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     return m < 1 ? 'baru saja' : m < 60 ? `${m | 0} menit lalu` : m < 1440 ? `${m / 60 | 0} jam lalu`
       : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
   const closeDrawer = () => $('#dsh').classList.remove('open');
-  const toAll = (area) => { closeDrawer(); $('#dsh').classList.remove('pg-excel'); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+  const toAll = (area) => { closeDrawer(); $('#dsh').classList.remove('pg-excel', 'pg-ibadah'); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
 
 
   const appTable = (list, compact = false) => {
@@ -2598,10 +2659,171 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const showPage = (pg) => {
     closeDrawer();
     $('#dsh').classList.toggle('pg-excel', pg === 'excel');
+    $('#dsh').classList.toggle('pg-ibadah', pg === 'ibadah');
+    if (pg === 'ibadah') renderIbadah();
     document.querySelectorAll('#dNav .d-ni[data-pg]').forEach(b => b.classList.toggle('on', b.dataset.pg === pg));
     if (pg === 'excel') renderExcel();
     window.scrollTo({ top:0, behavior:'auto' });
   };
+
+  /* ===== Panduan Ibadah: Wudhu & Bacaan Sholat 5 Waktu =====
+     Teks mengikuti tuntunan yang lazim di Indonesia (mazhab Syafi'i).
+     Ilustrasi = SVG buatan sendiri (figur tanpa wajah), statis → aman dipasang via innerHTML. */
+  const IB = { tab:'wudhu', pr:'subuh' };
+  const ibFig = (inner, label) => { const el = h('div', {class:'ib-fig', role:'img', 'aria-label':label}); el.innerHTML = `<svg viewBox="0 0 160 160">${inner}</svg>`; return el; };
+  // -- komponen gambar --
+  const P = (pts, cls = 'b') => `<polyline class="${cls}" points="${pts.map(p => p.join(',')).join(' ')}"/>`;
+  const MAT = '<rect class="mat" x="14" y="140" width="132" height="9" rx="3"/>';
+  const HEAD = (x, y) => `<circle class="hd" cx="${x}" cy="${y}" r="12"/><path class="cap" d="M${x - 11} ${y - 3} A11 11 0 0 1 ${x + 11} ${y - 3} Z"/>`;
+  const pose = { // menghadap kanan (arah kiblat)
+    qiyam:  MAT + P([[80, 92], [80, 116], [80, 138], [94, 138]]) + P([[80, 50], [80, 92]]) + HEAD(80, 32) + P([[80, 54], [71, 72], [90, 67]], 'a'),
+    takbir: MAT + P([[80, 92], [80, 116], [80, 138], [94, 138]]) + P([[80, 50], [80, 92]]) + HEAD(80, 32) + P([[80, 54], [95, 54], [93, 32]], 'a') + '<path class="hint" d="M104 22 l8 -6 M106 32 h10 M104 42 l8 6"/>',
+    itidal: MAT + P([[80, 92], [80, 116], [80, 138], [94, 138]]) + P([[80, 50], [80, 92]]) + HEAD(80, 32) + P([[80, 54], [83, 74], [83, 94]], 'a'),
+    ruku:   MAT + P([[62, 92], [62, 116], [62, 138], [76, 138]]) + P([[62, 92], [108, 88]]) + HEAD(122, 86) + P([[104, 90], [86, 104], [66, 112]], 'a') + '<path class="hint" d="M62 76 H112" stroke-dasharray="4 4"/>',
+    sujud:  MAT + P([[36, 128], [38, 138], [66, 138], [56, 108], [98, 118]]) + HEAD(112, 127) + P([[96, 118], [99, 132], [106, 138]], 'a'),
+    duduk:  MAT + P([[66, 122], [100, 134], [66, 138]]) + P([[66, 122], [68, 78]]) + HEAD(70, 58) + P([[68, 82], [78, 104], [96, 124]], 'a'),
+  };
+  pose.tasyahud = pose.duduk + '<polyline class="f" points="96,124 108,119"/><circle class="spark" cx="114" cy="116" r="3"/>';
+  pose.salam = pose.duduk + '<path class="hint" d="M50 46 Q70 30 90 46" fill="none"/><path class="hint" d="M86 40 l5 6 -7 2"/><text class="lbl" x="70" y="26" text-anchor="middle">kanan · kiri</text>';
+  // wudhu: tampak depan
+  const DROP = (x, y, s = 1) => `<path class="drop" transform="translate(${x} ${y}) scale(${s})" d="M0 -7 C4 -2 5 1 5 3 A5 5 0 0 1 -5 3 C-5 1 -4 -2 0 -7Z"/>`;
+  const BUST = '<path class="body" d="M36 156 Q36 108 80 104 Q124 108 124 156Z"/><rect class="skin" x="72" y="88" width="16" height="18" rx="6"/><ellipse class="skin" cx="80" cy="64" rx="22" ry="27"/><path class="cap" d="M58 58 Q58 34 80 34 Q102 34 102 58 Q92 50 80 50 Q68 50 58 58Z"/>';
+  const HL = (d) => `<path class="hl" d="${d}"/>`;
+  const HAND = (x, y, r = 0) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect class="skin" x="-13" y="-4" width="26" height="30" rx="10"/>${[-9, -3, 3, 9].map(f => `<rect class="skin" x="${f - 3}" y="-22" width="6" height="22" rx="3"/>`).join('')}<rect class="skin" x="10" y="0" width="6" height="16" rx="3" transform="rotate(-30 13 8)"/></g>`;
+  const wfig = {
+    niat:    BUST + '<path class="heart" d="M80 140 C60 126 62 112 72 112 C76 112 79 115 80 118 C81 115 84 112 88 112 C98 112 100 126 80 140Z"/>',
+    tangan:  `<g transform="translate(80 92) scale(1.35) translate(-80 -92)">${HAND(58, 92, -10) + HAND(102, 92, 10)}</g>` + HL('M30 58 Q30 50 38 50 H122 Q130 50 130 58 V132 Q130 140 122 140 H38 Q30 140 30 132Z') + DROP(80, 40) + DROP(66, 30, .8) + DROP(94, 30, .8) + '<path class="tap" d="M62 10 H98 V18 H86 V26 H74 V18 H62Z"/>',
+    kumur:   BUST + HL('M70 78 A10 6 0 1 0 90 78 A10 6 0 1 0 70 78Z') + DROP(104, 78) + DROP(112, 90, .8),
+    hidung:  BUST + HL('M75 58 Q80 52 85 58 L86 72 Q80 76 74 72Z') + DROP(104, 64) + DROP(110, 76, .8),
+    wajah:   BUST + HL('M58 58 Q58 36 80 36 Q102 36 102 58 L102 70 Q100 92 80 92 Q60 92 58 70Z') + DROP(118, 50) + DROP(124, 66, .8) + DROP(40, 56, .8),
+    siku:    '<path class="body" d="M10 70 H54 V104 H10Z"/>' + '<rect class="skin" x="52" y="76" width="70" height="22" rx="11"/>' + HAND(132, 87, 90) + HL('M74 72 H152 V102 H74Z') + '<path class="hint" d="M74 108 V118 M74 113 H152 M152 108 V118"/><text class="lbl" x="74" y="132" text-anchor="middle">siku</text>' + DROP(100, 56) + DROP(124, 52, .8),
+    kepala:  BUST + HL('M58 52 Q58 34 80 34 Q102 34 102 52 Q92 44 80 44 Q68 44 58 52Z') + '<rect class="skin" x="62" y="20" width="40" height="14" rx="7"/>' + DROP(112, 30) + DROP(120, 42, .8),
+    telinga: BUST + HL('M52 58 Q46 66 52 76 Q58 74 58 66 Q58 60 52 58Z') + HL('M108 58 Q114 66 108 76 Q102 74 102 66 Q102 60 108 58Z') + DROP(40, 56) + DROP(120, 56),
+    kaki:    '<rect class="skin" x="62" y="16" width="24" height="92" rx="10"/><path class="skin" d="M62 96 H86 Q88 118 120 124 Q134 128 132 138 H60 Q56 118 62 96Z"/>' + HL('M56 92 H90 V100 Q92 116 122 122 Q140 128 136 142 H54Z') + '<path class="hint" d="M44 94 H58"/><text class="lbl" x="30" y="90" text-anchor="middle">mata</text><text class="lbl" x="30" y="102" text-anchor="middle">kaki</text>' + DROP(104, 92) + DROP(118, 104, .8),
+    doa:     BUST + HAND(42, 112, -20) + HAND(118, 112, 20) + '<circle class="spark" cx="80" cy="18" r="4"/><circle class="spark" cx="62" cy="24" r="2.5"/><circle class="spark" cx="98" cy="24" r="2.5"/>',
+  };
+  // -- data wudhu --
+  const WUDHU = [
+    { f:'niat', t:'Niat wudhu', w:'Wajib', d:'Niat di dalam hati, bersamaan dengan membasuh wajah pertama kali. Diawali membaca basmalah.',
+      ar:'نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى',
+      lt:'Nawaitul wudhuu-a liraf\'il hadatsil ashghari fardhal lillaahi ta\'aalaa.',
+      id:'Aku niat berwudhu untuk menghilangkan hadas kecil, fardhu karena Allah Ta\'ala.' },
+    { f:'tangan', t:'Membasuh kedua telapak tangan', w:'Sunnah', n:'3×', d:'Basuh sampai pergelangan, sela-sela jari juga dibersihkan.' },
+    { f:'kumur', t:'Berkumur-kumur', w:'Sunnah', n:'3×', d:'Masukkan air ke mulut dengan tangan kanan, putar, lalu buang.' },
+    { f:'hidung', t:'Membersihkan hidung', w:'Sunnah', n:'3×', d:'Hirup air sedikit ke hidung dengan tangan kanan, lalu keluarkan dengan tangan kiri.' },
+    { f:'wajah', t:'Membasuh wajah', w:'Wajib', n:'3×', d:'Dari tempat tumbuh rambut sampai bawah dagu, dari telinga kanan sampai telinga kiri. Niat dihadirkan di sini.' },
+    { f:'siku', t:'Membasuh tangan sampai siku', w:'Wajib', n:'3×', d:'Mulai tangan kanan lalu kiri. Ujung jari sampai melewati siku sedikit.' },
+    { f:'kepala', t:'Mengusap sebagian kepala', w:'Wajib', n:'3×', d:'Usap rambut/kepala dengan telapak tangan yang dibasahi, dari depan ke belakang.' },
+    { f:'telinga', t:'Mengusap kedua telinga', w:'Sunnah', n:'3×', d:'Telunjuk membersihkan bagian dalam telinga, ibu jari bagian belakang telinga.' },
+    { f:'kaki', t:'Membasuh kaki sampai mata kaki', w:'Wajib', n:'3×', d:'Mulai kaki kanan lalu kiri, sela jari kaki dibersihkan, sampai melewati mata kaki.' },
+    { f:'doa', t:'Doa setelah wudhu', w:'Sunnah', d:'Menghadap kiblat, angkat kedua tangan, lalu berdoa.',
+      ar:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ',
+      lt:'Asyhadu allaa ilaaha illallaahu wahdahuu laa syariika lah, wa asyhadu anna muhammadan \'abduhuu wa rasuuluh. Allaahummaj\'alnii minat tawwaabiina waj\'alnii minal mutathahhiriin.',
+      id:'Aku bersaksi tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya, dan aku bersaksi bahwa Muhammad adalah hamba dan utusan-Nya. Ya Allah, jadikanlah aku termasuk orang-orang yang bertobat dan orang-orang yang menyucikan diri.' },
+  ];
+  // -- data sholat --
+  const PRAY = {
+    subuh:   { l:'Subuh',   r:2, ar:'الصُّبْحِ', lt:'shubhi',   rk:'رَكْعَتَيْنِ', rl:'rak\'ataini', ri:'dua' },
+    dzuhur:  { l:'Dzuhur',  r:4, ar:'الظُّهْرِ', lt:'zhuhri',   rk:'أَرْبَعَ رَكَعَاتٍ', rl:'arba\'a raka\'aatin', ri:'empat' },
+    ashar:   { l:'Ashar',   r:4, ar:'الْعَصْرِ', lt:'\'ashri',   rk:'أَرْبَعَ رَكَعَاتٍ', rl:'arba\'a raka\'aatin', ri:'empat' },
+    maghrib: { l:'Maghrib', r:3, ar:'الْمَغْرِبِ', lt:'maghribi', rk:'ثَلَاثَ رَكَعَاتٍ', rl:'tsalaatsa raka\'aatin', ri:'tiga' },
+    isya:    { l:'Isya',    r:4, ar:'الْعِشَاءِ', lt:'\'isyaa-i', rk:'أَرْبَعَ رَكَعَاتٍ', rl:'arba\'a raka\'aatin', ri:'empat' },
+  };
+  const TAHIYAT_AR = 'اَلتَّحِيَّاتُ الْمُبَارَكَاتُ الصَّلَوَاتُ الطَّيِّبَاتُ لِلّٰهِ، اَلسَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، اَلسَّلَامُ عَلَيْنَا وَعَلٰى عِبَادِ اللّٰهِ الصَّالِحِيْنَ، أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُوْلُ اللّٰهِ';
+  const TAHIYAT_LT = 'Attahiyyaatul mubaarakaatush shalawaatuth thayyibaatu lillaah. Assalaamu \'alaika ayyuhan nabiyyu wa rahmatullaahi wa barakaatuh. Assalaamu \'alainaa wa \'alaa \'ibaadillaahish shaalihiin. Asyhadu allaa ilaaha illallaah, wa asyhadu anna muhammadar rasuulullaah.';
+  const TAHIYAT_ID = 'Segala penghormatan, keberkahan, shalawat dan kebaikan adalah milik Allah. Semoga keselamatan, rahmat Allah dan berkah-Nya tercurah kepadamu wahai Nabi. Semoga keselamatan tercurah kepada kami dan hamba-hamba Allah yang saleh. Aku bersaksi tiada Tuhan selain Allah, dan aku bersaksi bahwa Muhammad adalah utusan Allah.';
+  const sholatSteps = (pr) => [
+    { f:'qiyam', t:'Berdiri menghadap kiblat & niat', w:'Rukun', d:`Berdiri tegak menghadap kiblat. Niat di dalam hati untuk sholat ${pr.l} ${pr.r} rakaat; lafaz niat di bawah ini dianjurkan dalam mazhab Syafi'i.`,
+      ar:`أُصَلِّيْ فَرْضَ ${pr.ar} ${pr.rk} مُسْتَقْبِلَ الْقِبْلَةِ أَدَاءً لِلّٰهِ تَعَالَى`,
+      lt:`Ushallii fardhal ${pr.lt} ${pr.rl} mustaqbilal qiblati adaa-an lillaahi ta'aalaa.`.replace('fardhal shubhi', 'fardhash shubhi').replace('fardhal zhuhri', 'fardhazh zhuhri'),
+      id:`Aku niat sholat fardhu ${pr.l} ${pr.ri} rakaat menghadap kiblat, tunai karena Allah Ta'ala.` },
+    { f:'takbir', t:'Takbiratul ihram', w:'Rukun', d:'Angkat kedua tangan sejajar telinga/bahu, telapak menghadap kiblat, lalu bersedekap (tangan kanan di atas tangan kiri).',
+      ar:'اَللّٰهُ أَكْبَرُ', lt:'Allaahu akbar.', id:'Allah Maha Besar.' },
+    { f:'qiyam', t:'Doa iftitah', w:'Sunnah', d:'Dibaca pelan pada rakaat pertama saja, setelah takbiratul ihram.',
+      ar:'اَللّٰهُمَّ بَاعِدْ بَيْنِيْ وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ، اَللّٰهُمَّ نَقِّنِيْ مِنَ الْخَطَايَا كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنَ الدَّنَسِ، اَللّٰهُمَّ اغْسِلْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ',
+      lt:'Allaahumma baa\'id bainii wa baina khathaayaaya kamaa baa\'adta bainal masyriqi wal maghrib. Allaahumma naqqinii minal khathaayaa kamaa yunaqqats tsaubul abyadhu minad danas. Allaahummaghsil khathaayaaya bil maa-i wats tsalji wal barad.',
+      id:'Ya Allah, jauhkanlah antara aku dan kesalahan-kesalahanku sebagaimana Engkau menjauhkan antara timur dan barat. Ya Allah, bersihkanlah aku dari kesalahan sebagaimana kain putih dibersihkan dari kotoran. Ya Allah, cucilah kesalahan-kesalahanku dengan air, salju, dan embun.' },
+    { f:'qiyam', t:'Membaca Al-Fatihah', w:'Rukun', d:'Wajib dibaca di setiap rakaat, diakhiri "Aamiin".',
+      ar:'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ ۝ اَلْحَمْدُ لِلّٰهِ رَبِّ الْعٰلَمِيْنَ ۝ الرَّحْمٰنِ الرَّحِيْمِ ۝ مٰلِكِ يَوْمِ الدِّيْنِ ۝ اِيَّاكَ نَعْبُدُ وَاِيَّاكَ نَسْتَعِيْنُ ۝ اِهْدِنَا الصِّرَاطَ الْمُسْتَقِيْمَ ۝ صِرَاطَ الَّذِيْنَ اَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوْبِ عَلَيْهِمْ وَلَا الضَّاۤلِّيْنَ',
+      lt:'Bismillaahir rahmaanir rahiim. Alhamdu lillaahi rabbil \'aalamiin. Ar rahmaanir rahiim. Maaliki yaumid diin. Iyyaaka na\'budu wa iyyaaka nasta\'iin. Ihdinash shiraathal mustaqiim. Shiraathal ladziina an\'amta \'alaihim ghairil maghdhuubi \'alaihim wa ladh dhaalliin. (Aamiin)',
+      id:'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang. Segala puji bagi Allah, Tuhan seluruh alam. Yang Maha Pengasih, Maha Penyayang. Pemilik hari pembalasan. Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan. Tunjukilah kami jalan yang lurus, (yaitu) jalan orang-orang yang telah Engkau beri nikmat, bukan (jalan) mereka yang dimurkai dan bukan (pula jalan) mereka yang sesat.' },
+    { f:'qiyam', t:'Membaca surat pendek', w:'Sunnah', d:'Pada rakaat pertama dan kedua, setelah Al-Fatihah. Contoh: surat Al-Ikhlas.',
+      ar:'قُلْ هُوَ اللّٰهُ اَحَدٌ ۝ اَللّٰهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُوْلَدْ ۝ وَلَمْ يَكُنْ لَّهٗ كُفُوًا اَحَدٌ',
+      lt:'Qul huwallaahu ahad. Allaahush shamad. Lam yalid wa lam yuulad. Wa lam yakul lahuu kufuwan ahad.',
+      id:'Katakanlah (Muhammad), "Dialah Allah, Yang Maha Esa. Allah tempat meminta segala sesuatu. (Allah) tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu yang setara dengan Dia."' },
+    { f:'ruku', t:'Rukuk', w:'Rukun', n:'3×', d:'Takbir sambil mengangkat tangan, lalu membungkuk; punggung dan kepala rata, kedua tangan memegang lutut. Tuma\'ninah (diam sejenak).',
+      ar:'سُبْحَانَ رَبِّيَ الْعَظِيْمِ وَبِحَمْدِهِ', lt:'Subhaana rabbiyal \'azhiimi wa bihamdih.', id:'Maha Suci Tuhanku Yang Maha Agung dan dengan memuji-Nya.' },
+    { f:'itidal', t:'I\'tidal', w:'Rukun', d:'Bangun dari rukuk sambil mengangkat tangan dan membaca "Sami\'allaahu liman hamidah", lalu berdiri tegak.' + (pr.r === 2 ? ' Pada rakaat kedua Subuh, mazhab Syafi\'i menganjurkan doa qunut di sini.' : ''),
+      ar:'سَمِعَ اللّٰهُ لِمَنْ حَمِدَهُ ۝ رَبَّنَا لَكَ الْحَمْدُ مِلْءُ السَّمٰوٰتِ وَمِلْءُ الْأَرْضِ وَمِلْءُ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ',
+      lt:'Sami\'allaahu liman hamidah. Rabbanaa lakal hamdu mil-us samaawaati wa mil-ul ardhi wa mil-u maa syi\'ta min syai-in ba\'du.',
+      id:'Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, bagi-Mu segala puji, sepenuh langit dan bumi, dan sepenuh apa yang Engkau kehendaki sesudah itu.' },
+    { f:'sujud', t:'Sujud', w:'Rukun', n:'3×', d:'Takbir lalu sujud: dahi & hidung, kedua telapak tangan, kedua lutut, dan ujung jari kaki menempel ke lantai.',
+      ar:'سُبْحَانَ رَبِّيَ الْأَعْلٰى وَبِحَمْدِهِ', lt:'Subhaana rabbiyal a\'laa wa bihamdih.', id:'Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya.' },
+    { f:'duduk', t:'Duduk di antara dua sujud', w:'Rukun', d:'Takbir lalu duduk iftirasy: duduk di atas kaki kiri, kaki kanan ditegakkan, tangan di atas paha.',
+      ar:'رَبِّ اغْفِرْ لِيْ وَارْحَمْنِيْ وَاجْبُرْنِيْ وَارْفَعْنِيْ وَارْزُقْنِيْ وَاهْدِنِيْ وَعَافِنِيْ وَاعْفُ عَنِّيْ',
+      lt:'Rabbighfirlii warhamnii wajburnii warfa\'nii warzuqnii wahdinii wa \'aafinii wa\'fu \'annii.',
+      id:'Ya Tuhanku, ampunilah aku, rahmatilah aku, cukupkanlah aku, angkatlah derajatku, berilah aku rezeki, berilah aku petunjuk, berilah aku kesehatan, dan maafkanlah aku.' },
+    { f:'sujud', t:'Sujud kedua', w:'Rukun', n:'3×', d:'Takbir lalu sujud kembali dengan bacaan yang sama seperti sujud pertama. Setelah itu berdiri untuk rakaat berikutnya.',
+      ar:'سُبْحَانَ رَبِّيَ الْأَعْلٰى وَبِحَمْدِهِ', lt:'Subhaana rabbiyal a\'laa wa bihamdih.', id:'Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya.' },
+    ...(pr.r > 2 ? [{ f:'tasyahud', t:'Tasyahud awal (rakaat ke-2)', w:'Sunnah', d:'Duduk iftirasy setelah sujud kedua pada rakaat kedua. Jari telunjuk kanan diangkat saat "illallaah". Lalu berdiri untuk rakaat ketiga.',
+      ar:TAHIYAT_AR + '، اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ', lt:TAHIYAT_LT + ' Allaahumma shalli \'alaa muhammad.', id:TAHIYAT_ID + ' Ya Allah, limpahkanlah rahmat kepada Muhammad.' }] : []),
+    { f:'tasyahud', t:'Tasyahud akhir (rakaat terakhir)', w:'Rukun', d:`Pada rakaat ke-${pr.r}, duduk tawarruk (kaki kiri dimasukkan ke bawah kaki kanan, pantat menempel lantai). Baca tahiyat lalu shalawat Ibrahimiyah.`,
+      ar:TAHIYAT_AR + '، اَللّٰهُمَّ صَلِّ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى آلِ إِبْرَاهِيْمَ، وَبَارِكْ عَلٰى مُحَمَّدٍ وَعَلٰى آلِ مُحَمَّدٍ، كَمَا بَارَكْتَ عَلٰى إِبْرَاهِيْمَ وَعَلٰى آلِ إِبْرَاهِيْمَ، فِي الْعَالَمِيْنَ إِنَّكَ حَمِيْدٌ مَجِيْدٌ',
+      lt:TAHIYAT_LT + ' Allaahumma shalli \'alaa muhammad wa \'alaa aali muhammad, kamaa shallaita \'alaa ibraahiim wa \'alaa aali ibraahiim, wa baarik \'alaa muhammad wa \'alaa aali muhammad, kamaa baarakta \'alaa ibraahiim wa \'alaa aali ibraahiim, fil \'aalamiina innaka hamiidum majiid.',
+      id:TAHIYAT_ID + ' Ya Allah, limpahkanlah rahmat kepada Muhammad dan keluarga Muhammad, sebagaimana Engkau melimpahkan rahmat kepada Ibrahim dan keluarga Ibrahim. Limpahkanlah keberkahan kepada Muhammad dan keluarga Muhammad, sebagaimana Engkau melimpahkan keberkahan kepada Ibrahim dan keluarga Ibrahim. Di seluruh alam, sesungguhnya Engkau Maha Terpuji lagi Maha Mulia.' },
+    { f:'salam', t:'Salam', w:'Rukun', d:'Menoleh ke kanan sambil mengucapkan salam, lalu menoleh ke kiri dengan salam yang sama. Sholat selesai.',
+      ar:'اَلسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ', lt:'Assalaamu \'alaikum wa rahmatullaah.', id:'Semoga keselamatan dan rahmat Allah tercurah kepadamu.' },
+  ];
+  // Alur rakaat ringkas sesuai jumlah rakaat
+  const rakaatFlow = (pr) => Array.from({ length:pr.r }, (_, i) => {
+    const k = i + 1, items = [];
+    if (k === 1) items.push('Niat', 'Takbiratul ihram', 'Iftitah');
+    items.push('Al-Fatihah'); if (k <= 2) items.push('Surat pendek');
+    items.push('Rukuk', 'I\'tidal'); if (pr.r === 2 && k === 2) items.push('Qunut (sunnah)');
+    items.push('Sujud', 'Duduk', 'Sujud');
+    if (k === 2 && pr.r > 2) items.push('Tasyahud awal');
+    if (k === pr.r) items.push('Tasyahud akhir', 'Salam');
+    return h('div', {class:'ib-rk'}, h('b', {}, `Rakaat ${k}`), h('div', {}, ...items.map(x => h('span', {}, x))));
+  });
+  const stepCard = (s, i, figs) => h('article', {class:'d-card ib-step'},
+    h('div', {class:'ib-l'}, ibFig(figs[s.f], s.t), h('span', {class:'ib-no'}, i + 1)),
+    h('div', {class:'ib-r'},
+      h('div', {class:'ib-hd'}, h('h3', {}, s.t), h('span', {class:`ib-w ${s.w === 'Sunnah' ? 'sn' : 'wj'}`}, s.w), s.n ? h('span', {class:'ib-n'}, s.n) : null),
+      h('p', {class:'ib-d'}, s.d),
+      s.ar ? h('div', {class:'ib-read'},
+        h('p', {class:'ib-ar', lang:'ar', dir:'rtl'}, s.ar),
+        h('p', {class:'ib-lt'}, s.lt),
+        h('p', {class:'ib-id'}, `Artinya: ${s.id}`)) : null));
+  function renderIbadah() {
+    const tabs = h('div', {class:'ib-tabs', role:'tablist'}, ...[['wudhu', 'Tata cara wudhu'], ['sholat', 'Bacaan sholat 5 waktu']].map(([k, l]) =>
+      h('button', {type:'button', role:'tab', 'aria-selected':String(IB.tab === k), class:'ib-tab', onclick:() => { IB.tab = k; renderIbadah(); }}, l)));
+    let body;
+    if (IB.tab === 'wudhu') {
+      body = [h('p', {class:'ib-note'}, 'Urutan wudhu harus tertib. Yang bertanda Wajib termasuk fardhu wudhu; yang Sunnah dianjurkan untuk menyempurnakan.'),
+        ...WUDHU.map((s, i) => stepCard(s, i, wfig))];
+    } else {
+      const pr = PRAY[IB.pr];
+      body = [
+        h('div', {class:'ib-pr', role:'group', 'aria-label':'Pilih sholat'}, ...Object.entries(PRAY).map(([k, p]) =>
+          h('button', {type:'button', class:'ib-chip', 'aria-pressed':String(IB.pr === k), onclick:() => { IB.pr = k; renderIbadah(); }}, p.l, h('small', {}, `${p.r} rakaat`)))),
+        h('section', {class:'d-card ib-flow'}, h('h2', {}, `Alur sholat ${pr.l}`, h('small', {}, `${pr.r} rakaat`)), h('div', {class:'ib-rks'}, ...rakaatFlow(pr))),
+        ...sholatSteps(pr).map((s, i) => stepCard(s, i, pose))];
+    }
+    $('#dIbadah').replaceChildren(
+      h('div', {class:'x-hero ib-hero'},
+        h('div', {}, h('h2', {id:'ibTitle'}, 'Panduan Ibadah'), h('p', {}, 'Tata cara wudhu dan bacaan sholat lima waktu lengkap dengan gambar, tulisan Arab, latin, dan artinya.'))),
+      tabs, ...body,
+      h('p', {class:'ib-foot'}, 'Panduan umum mengikuti tuntunan yang lazim di Indonesia (mazhab Syafi\'i). Untuk perbedaan pendapat atau pertanyaan lebih lanjut, tanyakan kepada ustadz setempat.'));
+  }
+  // Menu di kartu profil
+  const meMenu = h('div', {class:'d-me-menu', id:'dMeMenu', role:'menu', hidden:''},
+    h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'wudhu'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '💧'), h('span', {}, h('b', {}, 'Tata cara wudhu'), h('small', {}, 'Langkah bergambar + doa'))),
+    h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'sholat'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '🕌'), h('span', {}, h('b', {}, 'Bacaan sholat 5 waktu'), h('small', {}, 'Niat, gerakan & bacaan'))));
+  function closeMe() { meMenu.hidden = true; $('#dMe').setAttribute('aria-expanded', 'false'); }
+  $('#dMe').after(meMenu);
+  $('#dMe').addEventListener('click', (e) => { e.stopPropagation(); const open = meMenu.hidden; meMenu.style.bottom = `${$('#dMe').offsetHeight + 8}px`; meMenu.hidden = !open; $('#dMe').setAttribute('aria-expanded', String(open)); if (open) meMenu.querySelector('button').focus(); });
+  document.addEventListener('click', (e) => { if (!meMenu.hidden && !meMenu.contains(e.target)) closeMe(); });
+  meMenu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMe(); $('#dMe').focus(); } });
 
   function renderDash() {
     const apps = state.apps;
@@ -2612,7 +2834,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
     const first = !document.querySelector('#dNav details');
     const nav = [
-      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
+      h('button', {type:'button', class:`d-ni${/pg-(excel|ibadah)/.test($('#dsh').className) ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
       h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
