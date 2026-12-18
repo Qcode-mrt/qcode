@@ -1768,6 +1768,44 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .bio-in{width:100%;height:44px;border:1px solid var(--line,#ddd);border-radius:10px;padding:0 12px;font:15px inherit;font-family:inherit;background:var(--surface-2,#fff);color:inherit;margin-bottom:6px}
 .bio-err{color:#ef4444!important;font-size:13px!important;min-height:18px;margin:0 0 8px!important}
 .bio-act{display:grid;grid-template-columns:1fr 1fr;gap:10px}.bio-act .d-btn{justify-content:center;min-height:42px}
+/* Murottal */
+.mr-page{display:none}
+.dsh.pg-murottal .mr-page{display:grid;gap:16px}
+.dsh.pg-murottal #dHome,.dsh.pg-murottal .d-hello,.dsh.pg-murottal #dAll,.dsh.pg-murottal #portal .main,.dsh.pg-murottal .main,.dsh.pg-murottal .x-page,.dsh.pg-murottal .ib-page{display:none!important}
+.mr-hero{position:relative;z-index:5;border-radius:22px;padding:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#14b8a6 0%,transparent 55%),linear-gradient(135deg,#134e4a,#0f172a);box-shadow:0 20px 50px -24px #0f766e;display:grid;gap:16px}
+.mr-top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.mr-top small{font:800 11px var(--d-font);letter-spacing:1.5px;color:#99f6e4}
+.mr-top h2{margin:4px 0 2px;font:800 26px var(--d-head);color:#fff}.mr-top p{margin:0;color:#ccfbf1;font-size:14px}
+.mr-sel{min-height:40px;border-radius:10px;border:1px solid #ffffff40;background:#ffffff1a;color:#fff;padding:0 10px;font:600 14px var(--d-font);max-width:100%}
+.mr-sel option{color:#111}
+.mr-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font:600 12.5px var(--d-font);color:#ccfbf1;font-variant-numeric:tabular-nums}
+.mr-pos{width:100%;accent-color:#5eead4;height:6px}
+.mr-ctl{display:flex;justify-content:center;align-items:center;gap:14px}
+.mr-ic,.mr-big{display:grid;place-items:center;border:0;cursor:pointer;color:#fff;background:#ffffff1a;border-radius:50%}
+.mr-ic{width:44px;height:44px}.mr-ic svg{width:20px;height:20px}.mr-ghost{background:none}
+.mr-ic[aria-pressed=true]{background:#5eead4;color:#134e4a}
+.mr-big{width:64px;height:64px;background:#fff;color:#0f766e;box-shadow:0 10px 24px -8px #0008}.mr-big svg{width:28px;height:28px}
+.mr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.mr-item{display:grid;grid-template-columns:40px minmax(0,1fr) 22px;gap:10px;align-items:center;text-align:left;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font:inherit}
+.mr-item:hover{border-color:#14b8a6}
+.mr-no{width:38px;height:38px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,#14b8a6 13%,transparent);color:#0f766e;font:800 13px var(--d-head)}
+.mr-nm{display:grid;min-width:0}.mr-nm b{font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr-nm small{color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mr-item.on{border-color:#14b8a6;background:color-mix(in srgb,#14b8a6 8%,var(--card))}.mr-item.on .mr-no{background:#0f766e;color:#fff}
+.mr-eq{display:none;gap:2px;align-items:end;height:16px}.mr-eq i{width:4px;background:#14b8a6;border-radius:2px;height:40%}
+.mr-item.playing .mr-eq{display:flex}.mr-item.playing .mr-eq i{animation:mrEq .9s ease-in-out infinite}
+.mr-item.playing .mr-eq i:nth-child(2){animation-delay:-.3s}.mr-item.playing .mr-eq i:nth-child(3){animation-delay:-.6s}
+@keyframes mrEq{50%{height:100%}}
+.mr-mini{position:fixed;right:18px;bottom:18px;z-index:60;width:min(360px,calc(100vw - 24px));display:grid;grid-template-columns:minmax(0,1fr) 44px 40px;gap:8px;align-items:center;padding:10px 10px 12px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#134e4a,#0f172a);box-shadow:0 18px 40px -14px #000a;overflow:hidden}
+.mr-mini[hidden]{display:none}
+.mr-mini-bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:#5eead4}
+.mr-mini-info{display:grid;text-align:left;background:none;border:0;color:inherit;cursor:pointer;font:inherit;min-width:0}
+.mr-mini-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mr-mini-info small{color:#99f6e4;font-size:12px;font-variant-numeric:tabular-nums}
+.mr-mini-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;border:0;background:#ffffff1f;color:#fff;cursor:pointer}.mr-mini-btn svg{width:18px;height:18px}
+.mr-mini .mr-pp{width:44px;height:44px;background:#fff;color:#0f766e}
+:is([data-t=stdd]) .mr-no{color:#5eead4}
+@media (min-width:900px){.mr-hero{position:sticky;top:12px}}
+@media (max-width:640px){.mr-hero{padding:18px}.mr-top h2{font-size:22px}.mr-sel{width:100%}.mr-list{grid-template-columns:minmax(0,1fr)}.mr-mini{right:12px;bottom:12px}}
+@media (prefers-reduced-motion:reduce){.mr-item.playing .mr-eq i{animation:none;height:70%}}
 /* Panduan ibadah */
 .ib-page{display:none}
 .dsh.pg-ibadah .ib-page{display:grid;gap:16px}
@@ -2041,6 +2079,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div id="dHome"></div>
     <section id="dExcel" class="x-page" aria-labelledby="xTitle"></section>
     <section id="dIbadah" class="ib-page" aria-labelledby="ibTitle"></section>
+    <section id="dMurottal" class="mr-page" aria-labelledby="mrTitle"></section>
     <h2 class="d-sec" id="dAll">Semua aplikasi</h2>
   <header class="bar gutter"><div class="inner">
     <button class="brand" id="btnHome" type="button" aria-label="Kembali ke sampul">
@@ -2512,6 +2551,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   /* ===== 7b. DASHBOARD: sidebar, profil, ringkasan, gaya tampilan, Ctrl+K ===== */
   const DI = {
+    head:'<path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/>',
     finger:'<path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>',
     home:'<path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
     star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
@@ -2557,7 +2597,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     return m < 1 ? 'baru saja' : m < 60 ? `${m | 0} menit lalu` : m < 1440 ? `${m / 60 | 0} jam lalu`
       : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
   const closeDrawer = () => $('#dsh').classList.remove('open');
-  const toAll = (area) => { closeDrawer(); $('#dsh').classList.remove('pg-excel', 'pg-ibadah'); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+  const toAll = (area) => { closeDrawer(); $('#dsh').classList.remove('pg-excel', 'pg-ibadah', 'pg-murottal'); mrSync(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
 
 
   const appTable = (list, compact = false) => {
@@ -2664,7 +2704,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     closeDrawer();
     $('#dsh').classList.toggle('pg-excel', pg === 'excel');
     $('#dsh').classList.toggle('pg-ibadah', pg === 'ibadah');
+    $('#dsh').classList.toggle('pg-murottal', pg === 'murottal');
     if (pg === 'ibadah') renderIbadah();
+    if (pg === 'murottal') renderMurottal();
+    mrSync();
     document.querySelectorAll('#dNav .d-ni[data-pg]').forEach(b => b.classList.toggle('on', b.dataset.pg === pg));
     if (pg === 'excel') renderExcel();
     window.scrollTo({ top:0, behavior:'auto' });
@@ -2820,10 +2863,138 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       tabs, ...body,
       h('p', {class:'ib-foot'}, 'Panduan umum mengikuti tuntunan yang lazim di Indonesia (mazhab Syafi\'i). Untuk perbedaan pendapat atau pertanyaan lebih lanjut, tanyakan kepada ustadz setempat.'));
   }
+  /* ===== Murottal: dengar bacaan Al-Qur'an per surat =====
+     Audio dari CDN terbuka Al Quran Cloud (cdn.islamic.network). Bitrate tiap qari berbeda,
+     jadi bila satu bitrate gagal dimuat, otomatis dicoba bitrate berikutnya. */
+  const SURAH = ('Al-Fatihah|Pembukaan|7;Al-Baqarah|Sapi Betina|286;Ali \'Imran|Keluarga Imran|200;An-Nisa\'|Wanita|176;Al-Ma\'idah|Hidangan|120;'
+    + 'Al-An\'am|Binatang Ternak|165;Al-A\'raf|Tempat yang Tertinggi|206;Al-Anfal|Harta Rampasan Perang|75;At-Taubah|Pengampunan|129;Yunus|Nabi Yunus|109;'
+    + 'Hud|Nabi Hud|123;Yusuf|Nabi Yusuf|111;Ar-Ra\'d|Guruh|43;Ibrahim|Nabi Ibrahim|52;Al-Hijr|Al-Hijr|99;An-Nahl|Lebah|128;Al-Isra\'|Perjalanan Malam|111;'
+    + 'Al-Kahf|Penghuni Gua|110;Maryam|Maryam|98;Taha|Taha|135;Al-Anbiya\'|Para Nabi|112;Al-Hajj|Haji|78;Al-Mu\'minun|Orang-orang Mukmin|118;An-Nur|Cahaya|64;'
+    + 'Al-Furqan|Pembeda|77;Asy-Syu\'ara\'|Para Penyair|227;An-Naml|Semut|93;Al-Qasas|Kisah-kisah|88;Al-\'Ankabut|Laba-laba|69;Ar-Rum|Bangsa Romawi|60;'
+    + 'Luqman|Luqman|34;As-Sajdah|Sajdah|30;Al-Ahzab|Golongan yang Bersekutu|73;Saba\'|Kaum Saba\'|54;Fatir|Pencipta|45;Yasin|Yasin|83;As-Saffat|Barisan-barisan|182;'
+    + 'Sad|Sad|88;Az-Zumar|Rombongan-rombongan|75;Gafir|Yang Maha Pengampun|85;Fussilat|Yang Dijelaskan|54;Asy-Syura|Musyawarah|53;Az-Zukhruf|Perhiasan|89;'
+    + 'Ad-Dukhan|Kabut|59;Al-Jasiyah|Yang Berlutut|37;Al-Ahqaf|Bukit-bukit Pasir|35;Muhammad|Nabi Muhammad|38;Al-Fath|Kemenangan|29;Al-Hujurat|Kamar-kamar|18;'
+    + 'Qaf|Qaf|45;Az-Zariyat|Angin yang Menerbangkan|60;At-Tur|Bukit|49;An-Najm|Bintang|62;Al-Qamar|Bulan|55;Ar-Rahman|Yang Maha Pengasih|78;Al-Waqi\'ah|Hari Kiamat|96;'
+    + 'Al-Hadid|Besi|29;Al-Mujadalah|Gugatan|22;Al-Hasyr|Pengusiran|24;Al-Mumtahanah|Wanita yang Diuji|13;As-Saff|Barisan|14;Al-Jumu\'ah|Jumat|11;'
+    + 'Al-Munafiqun|Orang-orang Munafik|11;At-Tagabun|Hari Ditampakkan Kesalahan|18;At-Talaq|Talak|12;At-Tahrim|Pengharaman|12;Al-Mulk|Kerajaan|30;Al-Qalam|Pena|52;'
+    + 'Al-Haqqah|Hari Kiamat|52;Al-Ma\'arij|Tempat Naik|44;Nuh|Nabi Nuh|28;Al-Jinn|Jin|28;Al-Muzzammil|Orang yang Berselimut|20;Al-Muddassir|Orang yang Berkemul|56;'
+    + 'Al-Qiyamah|Hari Kiamat|40;Al-Insan|Manusia|31;Al-Mursalat|Malaikat yang Diutus|50;An-Naba\'|Berita Besar|40;An-Nazi\'at|Malaikat yang Mencabut|46;'
+    + '\'Abasa|Bermuka Masam|42;At-Takwir|Menggulung|29;Al-Infitar|Terbelah|19;Al-Mutaffifin|Orang-orang Curang|36;Al-Insyiqaq|Terbelah|25;Al-Buruj|Gugusan Bintang|22;'
+    + 'At-Tariq|Yang Datang di Malam Hari|17;Al-A\'la|Yang Mahatinggi|19;Al-Gasyiyah|Hari Pembalasan|26;Al-Fajr|Fajar|30;Al-Balad|Negeri|20;Asy-Syams|Matahari|15;'
+    + 'Al-Lail|Malam|21;Ad-Duha|Duha|11;Asy-Syarh|Lapang|8;At-Tin|Buah Tin|8;Al-\'Alaq|Segumpal Darah|19;Al-Qadr|Kemuliaan|5;Al-Bayyinah|Bukti Nyata|8;'
+    + 'Az-Zalzalah|Guncangan|8;Al-\'Adiyat|Kuda Perang|11;Al-Qari\'ah|Hari Kiamat|11;At-Takasur|Bermegah-megahan|8;Al-\'Asr|Masa|3;Al-Humazah|Pengumpat|9;'
+    + 'Al-Fil|Gajah|5;Quraisy|Suku Quraisy|4;Al-Ma\'un|Barang yang Berguna|7;Al-Kausar|Nikmat yang Berlimpah|3;Al-Kafirun|Orang-orang Kafir|6;An-Nasr|Pertolongan|3;'
+    + 'Al-Lahab|Gejolak Api|5;Al-Ikhlas|Ikhlas|4;Al-Falaq|Waktu Subuh|5;An-Nas|Manusia|6').split(';').map((x, i) => { const [n, m, a] = x.split('|'); return { no:i + 1, n, m, a:+a }; });
+  const QARI = [['ar.alafasy', 'Mishary Rashid Alafasy'], ['ar.abdurrahmaansudais', 'Abdurrahman As-Sudais'], ['ar.mahermuaiqly', 'Maher Al-Muaiqly'],
+    ['ar.saoodshuraym', 'Saud Asy-Syuraim'], ['ar.husary', 'Mahmoud Khalil Al-Husary'], ['ar.minshawi', 'Muhammad Siddiq Al-Minshawi'], ['ar.abdulbasitmurattal', 'Abdul Basit (murattal)']];
+  const MR_RATES = [128, 192, 64, 48, 40, 32];
+  const POPULER = [36, 55, 56, 67, 18, 1, 112, 113, 114];
+  const MR = Object.assign({ qari:'ar.alafasy', no:0, t:0, rep:false }, ls.get('qcode.mr', {}), { q:'', f:'semua', ri:0 });
+  const au = new Audio(); au.preload = 'none';
+  const mrSave = () => ls.set('qcode.mr', { qari:MR.qari, no:MR.no, t:Math.floor(au.currentTime || MR.t || 0), rep:MR.rep });
+  const fmt = (s) => !isFinite(s) ? '--:--' : `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const mrUrl = () => `https://cdn.islamic.network/quran/audio-surah/${MR_RATES[MR.ri]}/${MR.qari}/${MR.no}.mp3`;
+  function mrPlay(no, startAt = 0) {
+    MR.no = no; MR.ri = 0; MR.t = startAt;
+    au.src = mrUrl(); au.currentTime = 0;
+    au.addEventListener('loadedmetadata', () => { if (MR.t) au.currentTime = MR.t; MR.t = 0; }, { once:true });
+    au.play().catch(() => {});
+    mrMeta(); mrSave(); mrSync(true);
+  }
+  const mrToggle = () => { if (!MR.no) return mrPlay(1); if (!au.src) return mrPlay(MR.no, MR.t); au.paused ? au.play().catch(() => {}) : au.pause(); };
+  const mrStep = (d) => mrPlay(((MR.no - 1 + d + 114) % 114) + 1);
+  // Gagal muat → coba bitrate lain; semua gagal → kabari
+  au.addEventListener('error', () => {
+    if (!MR.no || !au.src) return;
+    if (++MR.ri < MR_RATES.length) { const t = MR.t; au.src = mrUrl(); if (t) au.addEventListener('loadedmetadata', () => { au.currentTime = t; }, { once:true }); au.play().catch(() => {}); return; }
+    toast('Audio qari ini belum tersedia untuk surat ini. Coba qari lain.'); mrSync();
+  });
+  au.addEventListener('ended', () => { MR.rep ? mrPlay(MR.no) : (MR.no < 114 ? mrStep(1) : mrSync()); });
+  ['play', 'pause', 'waiting', 'playing'].forEach(ev => au.addEventListener(ev, () => mrSync()));
+  let mrTick = 0;
+  au.addEventListener('timeupdate', () => {
+    const p = $('#mrPos'); if (p && !p.matches(':active')) { p.max = au.duration || 0; p.value = au.currentTime; }
+    document.querySelectorAll('.mr-cur').forEach(x => { x.textContent = fmt(au.currentTime); });
+    document.querySelectorAll('.mr-dur').forEach(x => { x.textContent = fmt(au.duration); });
+    const m = $('#mrMiniBar'); if (m) m.style.width = `${au.duration ? au.currentTime / au.duration * 100 : 0}%`;
+    if (Date.now() - mrTick > 5000) { mrTick = Date.now(); mrSave(); }
+  });
+  // Kontrol di layar kunci HP (Media Session)
+  function mrMeta() {
+    if (!('mediaSession' in navigator) || !MR.no) return;
+    const s = SURAH[MR.no - 1], q = QARI.find(x => x[0] === MR.qari)?.[1] || '';
+    navigator.mediaSession.metadata = new MediaMetadata({ title:`${MR.no}. ${s.n}`, artist:q, album:'Murottal · QCode' });
+    [['play', () => au.play()], ['pause', () => au.pause()], ['previoustrack', () => mrStep(-1)], ['nexttrack', () => mrStep(1)]]
+      .forEach(([a, f]) => { try { navigator.mediaSession.setActionHandler(a, f); } catch { /* tidak didukung */ } });
+  }
+  const ICO = { play:'<path d="M8 5v14l11-7z" fill="currentColor"/>', pause:'<path d="M7 5h4v14H7zM13 5h4v14h-4z" fill="currentColor"/>',
+    prev:'<path d="M6 5h2v14H6zM20 5v14L9 12z" fill="currentColor"/>', next:'<path d="M16 5h2v14h-2zM4 5v14l11-7z" fill="currentColor"/>',
+    rep:'<path d="M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+    x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>' };
+  const ico = (k) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = ICO[k]; return s; };
+  // Sinkron tampilan (halaman + mini player)
+  function mrSync(full) {
+    const playing = !au.paused, s = MR.no ? SURAH[MR.no - 1] : null;
+    document.querySelectorAll('.mr-pp').forEach(b => { b.replaceChildren(ico(playing ? 'pause' : 'play')); b.setAttribute('aria-label', playing ? 'Jeda' : 'Putar'); });
+    document.querySelectorAll('.mr-now').forEach(x => { x.textContent = s ? `${s.no}. ${s.n}` : 'Pilih surat'; });
+    document.querySelectorAll('.mr-sub').forEach(x => { x.textContent = s ? `${s.m} · ${s.a} ayat` : 'Ketuk salah satu surat di bawah'; });
+    document.querySelectorAll('.mr-item').forEach(b => { const on = +b.dataset.no === MR.no; b.classList.toggle('on', on); b.classList.toggle('playing', on && playing); });
+    const mini = $('#mrMini'); if (mini) mini.hidden = !MR.no || ($('#dsh').classList.contains('pg-murottal') && matchMedia('(min-width:900px)').matches) || (au.paused && !au.currentTime);   // di HP: mini player juga tampil di halaman murottal
+    if (full && $('#dsh').classList.contains('pg-murottal')) $(`.mr-item[data-no="${MR.no}"]`)?.scrollIntoView({ block:'nearest' });
+  }
+  function mrList() {
+    const q = MR.q.trim().toLowerCase();
+    const list = SURAH.filter(s => (MR.f === 'semua' || (MR.f === 'juz30' && s.no >= 78) || (MR.f === 'pop' && POPULER.includes(s.no)))
+      && (!q || `${s.no} ${s.n} ${s.m}`.toLowerCase().includes(q)));
+    $('#mrList').replaceChildren(...(list.length ? list.map(s => h('button', {type:'button', class:'mr-item', 'data-no':s.no, onclick:() => (MR.no === s.no && au.src) ? mrToggle() : mrPlay(s.no)},
+      h('span', {class:'mr-no'}, s.no), h('span', {class:'mr-nm'}, h('b', {}, s.n), h('small', {}, `${s.m} · ${s.a} ayat`)), h('span', {class:'mr-eq', 'aria-hidden':'true'}, h('i'), h('i'), h('i'))))
+      : [h('p', {class:'d-emp', style:'grid-column:1/-1;text-align:center'}, 'Surat tidak ditemukan.')]));
+    mrSync();
+  }
+  function renderMurottal() {
+    const sel = h('select', {class:'mr-sel', 'aria-label':'Pilih qari'}, ...QARI.map(([k, n]) => h('option', {value:k}, n)));
+    sel.value = MR.qari;
+    sel.addEventListener('change', () => { MR.qari = sel.value; mrSave(); if (MR.no) mrPlay(MR.no); mrMeta(); });
+    const pos = h('input', {type:'range', id:'mrPos', class:'mr-pos', min:'0', max:'0', step:'1', value:'0', 'aria-label':'Posisi audio'});
+    pos.addEventListener('input', () => { if (au.duration) au.currentTime = +pos.value; });
+    const search = h('input', {type:'search', class:'x-search', placeholder:'Cari surat: yasin, 36, kahfi…', 'aria-label':'Cari surat', value:MR.q});
+    search.addEventListener('input', () => { MR.q = search.value; mrList(); });
+    const rep = h('button', {type:'button', class:'mr-ic', 'aria-pressed':String(MR.rep), title:'Ulangi surat', 'aria-label':'Ulangi surat'}, ico('rep'));
+    rep.addEventListener('click', () => { MR.rep = !MR.rep; rep.setAttribute('aria-pressed', String(MR.rep)); mrSave(); toast(MR.rep ? 'Surat diulang terus' : 'Lanjut ke surat berikutnya'); });
+    $('#dMurottal').replaceChildren(
+      h('section', {class:'mr-hero'},
+        h('div', {class:'mr-top'}, h('div', {}, h('small', {}, 'MUROTTAL AL-QUR\'AN'), h('h2', {id:'mrTitle', class:'mr-now'}), h('p', {class:'mr-sub'})), sel),
+        h('div', {class:'mr-bar'}, h('span', {class:'mr-cur'}, '0:00'), pos, h('span', {class:'mr-dur'}, '--:--')),
+        h('div', {class:'mr-ctl'},
+          rep,
+          h('button', {type:'button', class:'mr-ic', 'aria-label':'Surat sebelumnya', onclick:() => mrStep(-1)}, ico('prev')),
+          h('button', {type:'button', class:'mr-pp mr-big', onclick:mrToggle}, ico('play')),
+          h('button', {type:'button', class:'mr-ic', 'aria-label':'Surat berikutnya', onclick:() => mrStep(1)}, ico('next')),
+          h('span', {class:'mr-ic mr-ghost', 'aria-hidden':'true'}))),
+      h('div', {class:'x-bar'},
+        h('div', {class:'x-chips'}, ...[['semua', 'Semua 114'], ['juz30', 'Juz 30'], ['pop', 'Sering dibaca']].map(([k, l]) =>
+          h('button', {type:'button', class:'x-chip', 'aria-pressed':String(MR.f === k), onclick:() => { MR.f = k; renderMurottal(); }}, l))),
+        search),
+      h('div', {class:'mr-list', id:'mrList'}),
+      h('p', {class:'ib-foot'}, 'Audio murottal diputar dari CDN terbuka Al Quran Cloud. Butuh koneksi internet; tetap berbunyi saat pindah halaman, dan bisa dikontrol dari layar kunci HP.'));
+    mrList(); mrSync();
+    if (au.duration) { pos.max = au.duration; pos.value = au.currentTime; }
+  }
+  // Mini player (tampil saat audio jalan & sedang di halaman lain)
+  {
+    const mini = h('div', {class:'mr-mini', id:'mrMini', role:'region', 'aria-label':'Pemutar murottal'},
+      h('i', {class:'mr-mini-bar', id:'mrMiniBar'}),
+      h('button', {type:'button', class:'mr-mini-info', onclick:() => showPage('murottal')}, h('b', {class:'mr-now'}), h('small', {}, h('span', {class:'mr-cur'}, '0:00'), ' / ', h('span', {class:'mr-dur'}, '--:--'))),
+      h('button', {type:'button', class:'mr-pp mr-mini-btn', onclick:mrToggle}, ico('play')),
+      h('button', {type:'button', class:'mr-mini-btn', 'aria-label':'Tutup pemutar', onclick:() => { au.pause(); au.removeAttribute('src'); au.load(); MR.t = 0; mini.hidden = true; mrSave(); }}, ico('x')));
+    mini.hidden = true;
+    $('#dsh').append(mini);
+  }
   // Menu di kartu profil
   const meMenu = h('div', {class:'d-me-menu', id:'dMeMenu', role:'menu', hidden:''},
     h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'wudhu'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '💧'), h('span', {}, h('b', {}, 'Tata cara wudhu'), h('small', {}, 'Langkah bergambar + doa'))),
-    h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'sholat'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '🕌'), h('span', {}, h('b', {}, 'Bacaan sholat 5 waktu'), h('small', {}, 'Niat, gerakan & bacaan'))));
+    h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'sholat'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '🕌'), h('span', {}, h('b', {}, 'Bacaan sholat 5 waktu'), h('small', {}, 'Niat, gerakan & bacaan'))),
+    h('button', {type:'button', role:'menuitem', onclick:() => { closeMe(); showPage('murottal'); }}, h('span', {class:'ic'}, '🎧'), h('span', {}, h('b', {}, 'Dengar murottal'), h('small', {}, '114 surat · 7 qari'))));
   function closeMe() { meMenu.hidden = true; $('#dMe').setAttribute('aria-expanded', 'false'); }
   $('#dMe').after(meMenu);
   // Menu profil dikunci: harus sidik jari (atau sandi bila perangkat tidak mendukung). Terbuka 5 menit.
@@ -2862,10 +3033,11 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
     const first = !document.querySelector('#dNav details');
     const nav = [
-      h('button', {type:'button', class:`d-ni${/pg-(excel|ibadah)/.test($('#dsh').className) ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
+      h('button', {type:'button', class:`d-ni${/pg-(excel|ibadah|murottal)/.test($('#dsh').className) ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
       h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
       h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
       h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Belajar Excel'), h('span', {class:'n'}, EXCEL.length)),
+      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-murottal') ? ' on' : ''}`, 'data-pg':'murottal', onclick:() => showPage('murottal')}, dsvg('head'), h('span', {}, 'Murottal'), h('span', {class:'n'}, 114)),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
       h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
         onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
