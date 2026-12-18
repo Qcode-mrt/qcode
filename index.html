@@ -1780,6 +1780,7 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .ib-chip small{font-weight:600;opacity:.75;font-size:11.5px}
 .ib-note,.ib-foot{margin:0;color:var(--mut);font-size:13.5px;line-height:1.55}
 .ib-foot{text-align:center;padding:4px 8px 20px}
+.ib-r{display:grid;gap:10px;align-content:start}.ib-r .ib-d{margin:0}
 .ib-step{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px;align-items:start}
 .ib-l{position:relative}
 .ib-no{position:absolute;top:-6px;left:-6px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#0f766e;color:#fff;font:800 13px var(--d-head)}
@@ -1803,6 +1804,8 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .ib-d{margin:0 0 10px;color:var(--mut);font-size:14px;line-height:1.55}
 .ib-read{border-left:3px solid #14b8a6;background:color-mix(in srgb,#14b8a6 7%,var(--card));border-radius:0 12px 12px 0;padding:12px 14px;display:grid;gap:8px}
 .ib-read p{margin:0}
+.ib-rl{justify-self:start;font:800 11px var(--d-font);letter-spacing:.3px;text-transform:uppercase;color:#0f766e;background:#ccfbf1;padding:3px 8px;border-radius:6px}
+:is([data-t=stdd]) .ib-rl{background:#134e4a;color:#99f6e4}
 .ib-ar{font:500 24px/2.1 'Noto Naskh Arabic','Amiri','Scheherazade New',serif;color:var(--ink);text-align:right}
 .ib-lt{font-style:italic;color:#0f766e;font-size:14.5px;line-height:1.6;font-weight:600}
 .ib-id{color:var(--mut);font-size:13.5px;line-height:1.6}
@@ -1818,8 +1821,9 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 button.d-me{width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:inherit;position:relative}
 button.d-me:hover{filter:brightness(.97)}
 button.d-me>div{flex:1;min-width:0}
-.me-ch{width:16px;height:16px;flex:none;opacity:.6;transition:transform .2s}
-button.d-me[aria-expanded=true] .me-ch{transform:rotate(180deg)}
+.me-lock{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;flex:none;color:var(--acc,#7c3aed);background:color-mix(in srgb,var(--acc,#7c3aed) 12%,transparent)}
+.me-lock svg{width:18px;height:18px}
+button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#fff}
 .d-foot{position:relative}
 .d-me-menu{position:absolute;left:0;right:0;bottom:80px;z-index:30;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -12px #0005;padding:6px;display:grid;gap:2px}
 .d-me-menu[hidden]{display:none}
@@ -2019,7 +2023,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
       <button class="d-ni" type="button" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
       <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
-      <button class="d-me" type="button" id="dMe" aria-haspopup="menu" aria-expanded="false" aria-controls="dMeMenu"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode · panduan ibadah</small></div><svg class="me-ch" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button>
+      <button class="d-me" type="button" id="dMe" aria-haspopup="menu" aria-expanded="false" aria-controls="dMeMenu"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div><span class="me-lock" id="dMeLock" aria-hidden="true"></span></button>
     </div>
   </aside>
   <div class="d-main">
@@ -2708,14 +2712,14 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       ar:'نَوَيْتُ الْوُضُوْءَ لِرَفْعِ الْحَدَثِ الْأَصْغَرِ فَرْضًا لِلّٰهِ تَعَالَى',
       lt:'Nawaitul wudhuu-a liraf\'il hadatsil ashghari fardhal lillaahi ta\'aalaa.',
       id:'Aku niat berwudhu untuk menghilangkan hadas kecil, fardhu karena Allah Ta\'ala.' },
-    { f:'tangan', t:'Membasuh kedua telapak tangan', w:'Sunnah', n:'3×', d:'Basuh sampai pergelangan, sela-sela jari juga dibersihkan.' },
-    { f:'kumur', t:'Berkumur-kumur', w:'Sunnah', n:'3×', d:'Masukkan air ke mulut dengan tangan kanan, putar, lalu buang.' },
-    { f:'hidung', t:'Membersihkan hidung', w:'Sunnah', n:'3×', d:'Hirup air sedikit ke hidung dengan tangan kanan, lalu keluarkan dengan tangan kiri.' },
-    { f:'wajah', t:'Membasuh wajah', w:'Wajib', n:'3×', d:'Dari tempat tumbuh rambut sampai bawah dagu, dari telinga kanan sampai telinga kiri. Niat dihadirkan di sini.' },
-    { f:'siku', t:'Membasuh tangan sampai siku', w:'Wajib', n:'3×', d:'Mulai tangan kanan lalu kiri. Ujung jari sampai melewati siku sedikit.' },
-    { f:'kepala', t:'Mengusap sebagian kepala', w:'Wajib', n:'3×', d:'Usap rambut/kepala dengan telapak tangan yang dibasahi, dari depan ke belakang.' },
-    { f:'telinga', t:'Mengusap kedua telinga', w:'Sunnah', n:'3×', d:'Telunjuk membersihkan bagian dalam telinga, ibu jari bagian belakang telinga.' },
-    { f:'kaki', t:'Membasuh kaki sampai mata kaki', w:'Wajib', n:'3×', d:'Mulai kaki kanan lalu kiri, sela jari kaki dibersihkan, sampai melewati mata kaki.' },
+    { f:'tangan', reads:[{ l:'Basmalah', ar:'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ', lt:'Bismillaahir rahmaanir rahiim.', id:'Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.' }, { l:'Doa membasuh tangan', ar:'اَللّٰهُمَّ احْفَظْ يَدَيَّ مِنْ مَعَاصِيْكَ كُلِّهَا', lt:"Allaahummahfazh yadayya min ma'aashiika kullihaa.", id:'Ya Allah, peliharalah kedua tanganku dari segala maksiat kepada-Mu.' }], t:'Membasuh kedua telapak tangan', w:'Sunnah', n:'3×', d:'Awali dengan basmalah. Basuh sampai pergelangan, sela-sela jari juga dibersihkan.' },
+    { f:'kumur', reads:[{ l:'Doa berkumur', ar:'اَللّٰهُمَّ أَعِنِّيْ عَلٰى ذِكْرِكَ وَشُكْرِكَ', lt:"Allaahumma a'innii 'alaa dzikrika wa syukrik.", id:'Ya Allah, tolonglah aku untuk berzikir dan bersyukur kepada-Mu.' }], t:'Berkumur-kumur', w:'Sunnah', n:'3×', d:'Masukkan air ke mulut dengan tangan kanan, putar, lalu buang.' },
+    { f:'hidung', reads:[{ l:'Doa membersihkan hidung', ar:'اَللّٰهُمَّ أَرِحْنِيْ رَائِحَةَ الْجَنَّةِ وَأَنْتَ عَنِّيْ رَاضٍ', lt:"Allaahumma arihnii raa-ihatal jannati wa anta 'annii raadhin.", id:'Ya Allah, ciumkanlah aku bau surga, sedang Engkau ridha kepadaku.' }], t:'Membersihkan hidung', w:'Sunnah', n:'3×', d:'Hirup air sedikit ke hidung dengan tangan kanan, lalu keluarkan dengan tangan kiri.' },
+    { f:'wajah', reads:[{ l:'Doa membasuh wajah', ar:'اَللّٰهُمَّ بَيِّضْ وَجْهِيْ يَوْمَ تَبْيَضُّ وُجُوْهٌ وَتَسْوَدُّ وُجُوْهٌ', lt:'Allaahumma bayyidh wajhii yauma tabyadhdhu wujuuhun wa taswaddu wujuuh.', id:'Ya Allah, putihkanlah wajahku pada hari ketika ada wajah yang putih berseri dan ada wajah yang hitam muram.' }], t:'Membasuh wajah', w:'Wajib', n:'3×', d:'Dari tempat tumbuh rambut sampai bawah dagu, dari telinga kanan sampai telinga kiri. Niat dihadirkan di sini.' },
+    { f:'siku', reads:[{ l:'Tangan kanan', ar:'اَللّٰهُمَّ أَعْطِنِيْ كِتَابِيْ بِيَمِيْنِيْ وَحَاسِبْنِيْ حِسَابًا يَسِيْرًا', lt:"Allaahumma a'thinii kitaabii biyamiinii wa haasibnii hisaaban yasiiraa.", id:'Ya Allah, berikanlah catatan amalku dari sebelah kanan dan hisablah aku dengan hisab yang ringan.' }, { l:'Tangan kiri', ar:'اَللّٰهُمَّ لَا تُعْطِنِيْ كِتَابِيْ بِشِمَالِيْ وَلَا مِنْ وَرَاءِ ظَهْرِيْ', lt:"Allaahumma laa tu'thinii kitaabii bisyimaalii wa laa min waraa-i zhahrii.", id:'Ya Allah, janganlah Engkau berikan catatan amalku dari sebelah kiri, dan jangan pula dari belakang punggungku.' }], t:'Membasuh tangan sampai siku', w:'Wajib', n:'3×', d:'Mulai tangan kanan lalu kiri. Ujung jari sampai melewati siku sedikit.' },
+    { f:'kepala', reads:[{ l:'Doa mengusap kepala', ar:'اَللّٰهُمَّ حَرِّمْ شَعْرِيْ وَبَشَرِيْ عَلَى النَّارِ', lt:"Allaahumma harrim sya'rii wa basyarii 'alan naar.", id:'Ya Allah, haramkanlah rambut dan kulitku dari api neraka.' }], t:'Mengusap sebagian kepala', w:'Wajib', n:'3×', d:'Usap rambut/kepala dengan telapak tangan yang dibasahi, dari depan ke belakang.' },
+    { f:'telinga', reads:[{ l:'Doa mengusap telinga', ar:'اَللّٰهُمَّ اجْعَلْنِيْ مِنَ الَّذِيْنَ يَسْتَمِعُوْنَ الْقَوْلَ فَيَتَّبِعُوْنَ أَحْسَنَهُ', lt:"Allaahummaj'alnii minal ladziina yastami'uunal qaula fayattabi'uuna ahsanah.", id:'Ya Allah, jadikanlah aku termasuk orang-orang yang mendengarkan perkataan lalu mengikuti yang terbaik.' }], t:'Mengusap kedua telinga', w:'Sunnah', n:'3×', d:'Telunjuk membersihkan bagian dalam telinga, ibu jari bagian belakang telinga.' },
+    { f:'kaki', reads:[{ l:'Doa membasuh kaki', ar:'اَللّٰهُمَّ ثَبِّتْ قَدَمَيَّ عَلَى الصِّرَاطِ يَوْمَ تَزِلُّ فِيْهِ الْأَقْدَامُ', lt:"Allaahumma tsabbit qadamayya 'alash shiraathi yauma tazillu fiihil aqdaam.", id:'Ya Allah, teguhkanlah kedua kakiku di atas shirath pada hari ketika banyak kaki tergelincir.' }], t:'Membasuh kaki sampai mata kaki', w:'Wajib', n:'3×', d:'Mulai kaki kanan lalu kiri, sela jari kaki dibersihkan, sampai melewati mata kaki.' },
     { f:'doa', t:'Doa setelah wudhu', w:'Sunnah', d:'Menghadap kiblat, angkat kedua tangan, lalu berdoa.',
       ar:'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُوْلُهُ، اَللّٰهُمَّ اجْعَلْنِيْ مِنَ التَّوَّابِيْنَ وَاجْعَلْنِيْ مِنَ الْمُتَطَهِّرِيْنَ',
       lt:'Asyhadu allaa ilaaha illallaahu wahdahuu laa syariika lah, wa asyhadu anna muhammadan \'abduhuu wa rasuuluh. Allaahummaj\'alnii minat tawwaabiina waj\'alnii minal mutathahhiriin.',
@@ -2790,16 +2794,17 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     h('div', {class:'ib-r'},
       h('div', {class:'ib-hd'}, h('h3', {}, s.t), h('span', {class:`ib-w ${s.w === 'Sunnah' ? 'sn' : 'wj'}`}, s.w), s.n ? h('span', {class:'ib-n'}, s.n) : null),
       h('p', {class:'ib-d'}, s.d),
-      s.ar ? h('div', {class:'ib-read'},
-        h('p', {class:'ib-ar', lang:'ar', dir:'rtl'}, s.ar),
-        h('p', {class:'ib-lt'}, s.lt),
-        h('p', {class:'ib-id'}, `Artinya: ${s.id}`)) : null));
+      ...[...(s.ar ? [s] : []), ...(s.reads || [])].map(r => h('div', {class:'ib-read'},
+        r.l ? h('span', {class:'ib-rl'}, r.l) : null,
+        h('p', {class:'ib-ar', lang:'ar', dir:'rtl'}, r.ar),
+        h('p', {class:'ib-lt'}, r.lt),
+        h('p', {class:'ib-id'}, `Artinya: ${r.id}`)))));
   function renderIbadah() {
     const tabs = h('div', {class:'ib-tabs', role:'tablist'}, ...[['wudhu', 'Tata cara wudhu'], ['sholat', 'Bacaan sholat 5 waktu']].map(([k, l]) =>
       h('button', {type:'button', role:'tab', 'aria-selected':String(IB.tab === k), class:'ib-tab', onclick:() => { IB.tab = k; renderIbadah(); }}, l)));
     let body;
     if (IB.tab === 'wudhu') {
-      body = [h('p', {class:'ib-note'}, 'Urutan wudhu harus tertib. Yang bertanda Wajib termasuk fardhu wudhu; yang Sunnah dianjurkan untuk menyempurnakan.'),
+      body = [h('p', {class:'ib-note'}, 'Urutan wudhu harus tertib. Yang bertanda Wajib termasuk fardhu wudhu; yang Sunnah dianjurkan untuk menyempurnakan. Doa tiap anggota wudhu populer di Indonesia (antara lain dari kitab Ihya\' Ulumiddin); sebagian ulama menilai riwayatnya lemah, jadi boleh dibaca sebagai doa kebaikan, tidak wajib.'),
         ...WUDHU.map((s, i) => stepCard(s, i, wfig))];
     } else {
       const pr = PRAY[IB.pr];
@@ -2821,8 +2826,31 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'sholat'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '🕌'), h('span', {}, h('b', {}, 'Bacaan sholat 5 waktu'), h('small', {}, 'Niat, gerakan & bacaan'))));
   function closeMe() { meMenu.hidden = true; $('#dMe').setAttribute('aria-expanded', 'false'); }
   $('#dMe').after(meMenu);
-  $('#dMe').addEventListener('click', (e) => { e.stopPropagation(); const open = meMenu.hidden; meMenu.style.bottom = `${$('#dMe').offsetHeight + 8}px`; meMenu.hidden = !open; $('#dMe').setAttribute('aria-expanded', String(open)); if (open) meMenu.querySelector('button').focus(); });
-  document.addEventListener('click', (e) => { if (!meMenu.hidden && !meMenu.contains(e.target)) closeMe(); });
+  // Menu profil dikunci: harus sidik jari (atau sandi bila perangkat tidak mendukung). Terbuka 5 menit.
+  let meUntil = 0;
+  const meLocked = () => Date.now() > meUntil;
+  async function unlockMe() {
+    if (!meLocked()) return true;
+    if (await BIO.supported() && BIO.enabled('portal')) {
+      try { await BIO.check('portal'); meUntil = Date.now() + 5 * 60e3; return true; }
+      catch (e) { toast(bioErr(e)); return false; }
+    }
+    return new Promise((done) => bioDialog({ title:'Menu terkunci', ok:'Buka', pass:true,
+      text:'Masukkan kata sandi portal untuk membuka menu ini. Aktifkan sidik jari supaya cukup tempel jari.',
+      onLater:() => done(false),
+      onOk:async (pw) => {
+        const user = ls.get(KEY.lastUser);
+        if (!user) throw new Error('Kunci portal lalu masuk pakai sandi sekali dulu.');
+        if (!pw) throw new Error('Kata sandi belum diisi.');
+        await api('portalLogin', user, pw); meUntil = Date.now() + 5 * 60e3; done(true);
+      } }));
+  }
+  $('#dMeLock').append(dsvg('finger'));
+  $('#dMe').addEventListener('click', async (e) => {
+    e.stopPropagation();
+    if (meMenu.hidden && !(await unlockMe())) return;
+    const open = meMenu.hidden; meMenu.style.bottom = `${$('#dMe').offsetHeight + 8}px`; meMenu.hidden = !open; $('#dMe').setAttribute('aria-expanded', String(open)); if (open) meMenu.querySelector('button').focus(); });
+  document.addEventListener('click', (e) => { if (!meMenu.hidden && !meMenu.contains(e.target) && !e.target.closest?.('.bio-dlg')) closeMe(); });
   meMenu.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeMe(); $('#dMe').focus(); } });
 
   function renderDash() {
@@ -4425,8 +4453,14 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       const pt = await crypto.subtle.decrypt({ name:'AES-GCM', iv:unb64(v.iv) }, key, unb64(v.ct));
       return JSON.parse(new TextDecoder().decode(pt));
     }
+    // Hanya verifikasi sidik jari (tanpa membuka data tersimpan)
+    async function check(slot) {
+      const v = ls.get(LSK(slot)); if (!v) throw new Error('BIO_OFF');
+      await navigator.credentials.get({ publicKey:{ challenge:rnd(32), userVerification:'required', timeout:60000,
+        allowCredentials:[{ type:'public-key', id:unb64(v.cred), transports:['internal'] }] } });
+    }
     async function disable(slot) { ls.set(LSK(slot), null); try { await idb('readwrite', st => st.delete(AK(slot))); } catch { /* sudah kosong */ } }
-    return { supported, enabled, enable, unlock, disable };
+    return { supported, enabled, enable, unlock, check, disable };
   })();
   const bioErr = (e) => e?.name === 'NotAllowedError' ? 'Sidik jari dibatalkan atau tidak dikenali. Coba lagi.'
     : e?.name === 'SecurityError' ? 'Sidik jari tidak bisa dipakai di halaman ini. Buka lewat qcode-mrt.vercel.app.'
