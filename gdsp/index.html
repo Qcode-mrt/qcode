@@ -331,7 +331,7 @@ table.tbl{width:100%;border-collapse:collapse}
               <select class="input" id="dBright"><option value="1">Ya</option><option value="0">Tidak</option></select>
             </div>
             <div class="field"><label>Isi PDF</label>
-              <select class="input" id="dMode"><option value="all">Tabel BSSP + rekap + dokumentasi</option><option value="dok">Dokumentasi foto saja</option></select>
+              <select class="input" id="dMode"><option value="all">Tabel BSSP + rekap + dokumentasi</option><option value="data">Tabel BSSP + rekap saja (tanpa foto)</option><option value="dok">Dokumentasi foto saja</option></select>
             </div>
           </div>
         </div>
@@ -1141,7 +1141,7 @@ async function buildBsspPdf(PDFLib, o) {
   }
 
   /* ───── Bagian B: dokumentasi timbangan (format contoh week 36) ───── */
-  if (secs.some(s => s.items.some(i => i.full || i.close))) {
+  if (!o.noDoc && secs.some(s => s.items.some(i => i.full || i.close))) { // noDoc = tabel + rekap saja
     // Foto ukuran sedang (±5,3 x 7 cm) supaya hemat tempat; tabel dibuat lebih ramping & di tengah halaman
     const ML = 56.7, MT = 50, MB = 52, TW = PW - ML * 2;
     const PH_W = 150, PH_H = 200, ROW_H = PH_H + 8, TITLE_H = 22, TOTAL_H = 30, GAP = 14, LW = .75;
@@ -1449,7 +1449,9 @@ $('#dReset').onclick = () => {
 $('#dBuild').onclick = async () => {
   const week = $('#dWeek').value.trim(), plant = $('#dPlant').value.trim() || S.settings.plant;
   if (!week) { toast('Isi Week dulu', 'err'); $('#dWeek').focus(); return; }
-  const withTable = $('#dMode').value === 'all' && S.doc.bssp;
+  const mode = $('#dMode').value, noDoc = mode === 'data';
+  if (noDoc && !S.doc.bssp) { toast('Mode tabel saja butuh file Excel BSSP', 'err'); return; }
+  const withTable = mode !== 'dok' && S.doc.bssp;
   const secs = S.doc.sections.map(s => ({ jenis: s.jenis, items: s.items.filter(i => parseKg(i.kg) > 0 || i.full || i.close) })).filter(s => s.items.length);
   if (!secs.length && !withTable) { toast('Belum ada timbangan yang diisi', 'err'); return; }
   if (S.doc.bssp && S.doc.bssp.week && String(S.doc.bssp.week) !== week && !confirm(`Week di Excel (${S.doc.bssp.week}) beda dengan week yang diisi (${week}). Tetap lanjut?`)) return;
@@ -1459,12 +1461,12 @@ $('#dBuild').onclick = async () => {
   try {
     await sleep(30);
     const res = await buildBsspPdf(PDFLib, {
-      plant, week, bssp: withTable ? S.doc.bssp : null,
+      plant, week, bssp: withTable ? S.doc.bssp : null, noDoc,
       sections: secs.map(s => ({ jenis: s.jenis, items: s.items.map(i => ({ kg: parseKg(i.kg), full: i.full?.bytes, close: i.close?.bytes })) })),
     });
     const detail = {}; secs.forEach(s => detail[s.jenis] = Math.round(s.items.reduce((a, i) => a + parseKg(i.kg), 0) * 100) / 100);
     const totalKg = Math.round(Object.values(detail).reduce((a, b) => a + b, 0) * 100) / 100;
-    S.dPdf = { ...res, name: `${withTable ? 'BSSP' : 'DOKUMENTASI_BSSP'}_WEEK_${week}.pdf`, week, totalKg, detail, type: 'DOKUMENTASI',
+    S.dPdf = { ...res, name: `${withTable ? 'BSSP' : 'DOKUMENTASI_BSSP'}_WEEK_${week}${noDoc ? '_DATA' : ''}.pdf`, week, totalKg, detail, type: 'DOKUMENTASI',
       xl: withTable ? { plant, week, bssp: S.doc.bssp, rekap: secs.slice().sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')).map(x => ({ jenis: x.jenis, kg: detail[x.jenis] })) } : null };
     $('#dXlsx').style.display = withTable ? '' : 'none';
     showResult('d', S.dPdf);
