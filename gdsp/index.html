@@ -890,6 +890,7 @@ $('#xlInput').onchange = async e => {
   } catch (err) { toast('Excel gagal dibaca: ' + err.message, 'err'); }
 };
 function renderXl() {
+  draftSave();
   const b = S.doc.bssp;
   $('#xlSum').innerHTML = b ? `<div class="xl-sum">${IC.check.replace('<svg', '<svg width="20" height="20"')}<b>${esc(b.fileName)}</b><span>Week ${esc(b.week)} · ${esc(b.dari)} s/d ${esc(b.sampai)}</span><span><b>${b.rows.length}</b> baris Sudah Diterima</span><span class="muted" style="color:inherit;opacity:.8">dibuang: ${b.buang.consumable} Consumable · ${b.buang.ba} Berita Acara${b.buang.lain ? ` · ${b.buang.lain} lainnya` : ''}</span><span class="spacer"></span><button class="btn ghost sm" id="xlClear">Hapus</button></div>` : '';
   const c = $('#xlClear'); if (c) c.onclick = () => { S.doc.bssp = null; renderXl(); };
@@ -1285,12 +1286,13 @@ $('#trayInput').onchange = async e => {
     for (let i = 0; i < files.length; i++) {
       overlay.set(i / files.length, `Membaca foto ${i + 1} dari ${files.length}…`);
       const bitmap = await loadBitmap(files[i]);
-      S.tray.push({ id: uid(), bitmap, thumb: thumbURL(bitmap), name: files[i].name, used: 0 });
+      S.tray.push({ id: uid(), bitmap, thumb: thumbURL(bitmap), name: files[i].name, used: 0, file: files[i] });
     }
   } catch (err) { toast('Ada foto yang gagal dibaca: ' + err.message, 'err'); }
   finally { overlay.hide(); renderTray(); }
 };
 function renderTray() {
+  draftSave();
   $('#tray').innerHTML = S.tray.length ? S.tray.map(t => `
     <div class="tp ${t.id === S.traySel ? 'sel' : ''} ${t.used ? 'used' : ''}" data-tid="${t.id}" title="${esc(t.name)}">
       <img src="${t.thumb}" alt="">${t.used ? '<span class="ok">✓ dipakai</span>' : ''}
@@ -1366,6 +1368,7 @@ $('#dAddSec').onclick = () => { let v = $('#dJenisSel').value; if (v === '__cust
 const sectionTotal = s => s.items.reduce((a, i) => a + parseKg(i.kg), 0);
 
 function renderSections() {
+  draftSave();
   const box = $('#sections');
   box.innerHTML = !S.doc.sections.length
     ? '<div class="card empty">Belum ada jenis barang. Pilih jenis di atas lalu klik <b>Tambah</b>.</div>'
@@ -1416,7 +1419,7 @@ $('#sections').addEventListener('click', async e => {
       const t = S.tray.find(x => x.id === S.traySel);
       if (it[key]?.trayId) trayUse(it[key].trayId, -1);
       overlay.show('Menyiapkan foto…');
-      try { it[key] = await preparePhoto({ bitmap: t.bitmap, rot: 0, crop: null, trayId: t.id }, bright); t.used++; }
+      try { it[key] = await preparePhoto({ bitmap: t.bitmap, rot: 0, crop: null, trayId: t.id, fileId: t.id, file: t.file, saved: t.saved }, bright); t.used++; }
       finally { overlay.hide(); }
       S.traySel = null; renderSections(); renderTray();
     } else { pickTarget = { it, key }; $('#photoInput').value = ''; $('#photoInput').click(); }
@@ -1431,12 +1434,12 @@ $('#sections').addEventListener('click', async e => {
 $('#sections').addEventListener('input', e => {
   if (e.target.dataset.act !== 'kg') return;
   const s = S.doc.sections.find(x => x.id === e.target.closest('[data-sec]').dataset.sec);
-  s.items.find(x => x.id === e.target.closest('[data-item]').dataset.item).kg = e.target.value; updateGrand();
+  s.items.find(x => x.id === e.target.closest('[data-item]').dataset.item).kg = e.target.value; updateGrand(); draftSave();
 });
 $('#photoInput').onchange = async e => {
   const f = e.target.files[0]; if (!f || !pickTarget) return;
   overlay.show('Menyiapkan foto…');
-  try { pickTarget.it[pickTarget.key] = await preparePhoto({ bitmap: await loadBitmap(f), rot: 0, crop: null }, $('#dBright').value === '1'); renderSections(); }
+  try { pickTarget.it[pickTarget.key] = await preparePhoto({ bitmap: await loadBitmap(f), rot: 0, crop: null, fileId: uid(), file: f }, $('#dBright').value === '1'); renderSections(); }
   catch (err) { toast('Foto gagal dibaca: ' + err.message, 'err'); }
   finally { overlay.hide(); }
 };
@@ -1621,7 +1624,81 @@ $('#setKey').value = getKey();
 $('#setKeyBtn').onclick = () => { setKey($('#setKey').value.trim()); toast('Kunci akses disimpan di browser ini', 'ok'); loadData(); };
 $('#todayLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 $('#pageSub').textContent = PAGES.dashboard[1];
+/* ═════════════════════════════════════════════════════════════
+   DRAF OTOMATIS (IndexedDB)
+   Isian Dokumen BSSP (Excel, foto, timbangan) disimpan di browser,
+   jadi tidak hilang walau halaman di-refresh / tab tertutup.
+   ═════════════════════════════════════════════════════════════ */
+const draftDB = (() => {
+  let dbp;
+  const open = () => dbp ||= new Promise((res, rej) => {
+    const r = indexedDB.open('qdoc_draft', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('files'); };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  });
+  const tx = async (store, mode, fn) => {
+    const db = await open();
+    return new Promise((res, rej) => { const t = db.transaction(store, mode), rq = fn(t.objectStore(store)); t.oncomplete = () => res(rq?.result); t.onerror = () => rej(t.error); });
+  };
+  return {
+    get: k => tx('kv', 'readonly', st => st.get(k)),
+    put: (k, v) => tx('kv', 'readwrite', st => st.put(v, k)),
+    file: id => tx('files', 'readonly', st => st.get(id)),
+    putFile: (id, blob) => tx('files', 'readwrite', st => st.put(blob, id)),
+    fileKeys: () => tx('files', 'readonly', st => st.getAllKeys()),
+    delFile: id => tx('files', 'readwrite', st => st.delete(id)),
+  };
+})();
+var draftTimer = null, draftBusy = true; // true sampai pemulihan selesai, supaya draf lama tidak tertimpa
+function draftSave() { if (draftBusy !== false || !window.indexedDB) return; clearTimeout(draftTimer); draftTimer = setTimeout(draftWrite, 600); }
+async function draftWrite() {
+  try {
+    const phOut = p => p && { rot: p.rot, crop: p.crop, bytes: p.bytes, url: p.url, trayId: p.trayId || null, fileId: p.fileId || null };
+    const st = {
+      savedAt: Date.now(), week: $('#dWeek').value, plant: $('#dPlant').value, mode: $('#dMode').value, bssp: S.doc.bssp,
+      tray: S.tray.map(t => ({ id: t.id, name: t.name, used: t.used })),
+      sections: S.doc.sections.map(x => ({ id: x.id, jenis: x.jenis, items: x.items.map(i => ({ id: i.id, kg: i.kg, full: phOut(i.full), close: phOut(i.close) })) })),
+    };
+    // File foto asli disimpan sekali saja (dipakai untuk putar/crop ulang setelah refresh)
+    const need = new Map();
+    S.tray.forEach(t => t.file && !t.saved && need.set(t.id, t));
+    S.doc.sections.forEach(x => x.items.forEach(i => ['full', 'close'].forEach(k => { const p = i[k]; if (p?.file && !p.saved && !need.has(p.fileId)) need.set(p.fileId, p); })));
+    for (const [id, o] of need) { await draftDB.putFile(id, o.file); o.saved = true; const t = S.tray.find(x => x.id === id); if (t) t.saved = true; }
+    await draftDB.put('doc', st);
+    // Buang file yang sudah tidak dipakai
+    const used = new Set([...st.tray.map(t => t.id), ...st.sections.flatMap(x => x.items.flatMap(i => [i.full?.fileId, i.close?.fileId]))].filter(Boolean));
+    for (const k of await draftDB.fileKeys()) if (!used.has(k)) await draftDB.delFile(k);
+  } catch (e) { console.warn('Draf gagal disimpan', e); }
+}
+async function draftRestore() {
+  if (!window.indexedDB) { draftBusy = false; return; }
+  try {
+    const st = await draftDB.get('doc');
+    if (!st || (!st.bssp && !st.tray.length && !st.sections.length)) return;
+    overlay.show('Memulihkan isian terakhir…');
+    const bmp = {};
+    const load = async id => { if (!id) return null; if (!(id in bmp)) { const f = await draftDB.file(id); bmp[id] = f ? await loadBitmap(f) : null; } return bmp[id]; };
+    const tray = [];
+    for (const t of st.tray) { const b = await load(t.id); if (b) tray.push({ ...t, bitmap: b, thumb: thumbURL(b), saved: true }); }
+    const phIn = async p => p && { ...p, bitmap: await load(p.fileId || p.trayId), saved: true };
+    const sections = [];
+    for (const x of st.sections) {
+      const items = [];
+      for (const i of x.items) items.push({ id: i.id, kg: i.kg, full: await phIn(i.full), close: await phIn(i.close) });
+      sections.push({ id: x.id, jenis: x.jenis, items });
+    }
+    S.tray = tray; S.doc = { bssp: st.bssp, sections };
+    if (st.week) $('#dWeek').value = st.week;
+    if (st.plant) $('#dPlant').value = st.plant;
+    if (st.mode) $('#dMode').value = st.mode;
+    toast('Isian terakhir dipulihkan', 'ok');
+  } catch (e) { console.warn('Draf gagal dipulihkan', e); }
+  finally { draftBusy = false; overlay.hide(); renderXl(); renderTray(); renderSections(); }
+}
+['#dWeek', '#dPlant', '#dMode'].forEach(q => { $(q).addEventListener('input', draftSave); $(q).addEventListener('change', draftSave); });
+
 renderXl(); renderTray(); renderSections(); renderThumbs();
+draftRestore();
 loadData();
 </script>
 </body>
