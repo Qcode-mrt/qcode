@@ -859,7 +859,7 @@ function parseBsspAoa(aoa) {
   return { ...meta, rows };
 }
 
-/** Hanya baris "Sudah Diterima" yang masuk; Consumable & Berita Acara dibuang, nomor diurut ulang. */
+/** Hanya baris "Sudah Diterima" yang masuk; Consumable & Berita Acara dibuang, nomor diurut ulang, Change Stat dikosongkan. */
 function filterDiterima(data) {
   const all = data.rows;
   const keep = all.filter(r => /sudah\s*diterima/i.test(r.recipient));
@@ -867,7 +867,7 @@ function filterDiterima(data) {
   return {
     ...data,
     rowsAll: all,
-    rows: keep.map((r, i) => ({ ...r, no: String(i + 1) })),
+    rows: keep.map((r, i) => ({ ...r, no: String(i + 1), change: '' })), // kolom Change Stat dikosongkan
     buang: { consumable: count(/consumable/i), ba: count(/berita\s*acara/i), lain: all.length - keep.length - count(/consumable/i) - count(/berita\s*acara/i) },
   };
 }
