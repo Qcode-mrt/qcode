@@ -1960,61 +1960,34 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 :is([data-t=std],[data-t=stdd]) .d-brand svg{width:56px;height:64px;overflow:visible;filter:drop-shadow(0 10px 16px rgb(167 139 250 / .4));animation:brandFloat 4.5s ease-in-out infinite}
 @keyframes brandFloat{50%{transform:translateY(-4px) rotate(-2deg)}}
 @media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand svg{animation:none}}
-/* ===== Menu bar atas (liquid glass) — menggantikan sidebar ===== */
-.d-side{display:none!important}
-.dsh{grid-template-columns:minmax(0,1fr)!important}
-.d-mb,.d-topbar .d-ico.grad,.d-topbar .d-clockic{display:none!important}
-.d-main{padding-top:12px}
-.d-topbar{position:sticky;top:10px;z-index:45;gap:8px!important;padding:8px 10px!important;border-radius:20px!important;color:#e6f4f6;
-  background:linear-gradient(180deg,rgba(9,25,38,.94),rgba(12,36,52,.9))!important;border:1px solid rgba(94,234,212,.22)!important;
-  box-shadow:0 18px 40px -20px #0b2233cc,inset 0 1px 0 rgba(255,255,255,.08);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3)}
-.tn-brand{display:flex;align-items:center;gap:8px;padding:2px 8px 2px 2px;cursor:pointer;flex:none;border-radius:12px}
-.tn-brand:focus-visible{outline:2px solid #5eead4}
-.tn-q svg{width:34px;height:38px;display:block;filter:drop-shadow(0 0 10px #2dd4bf55)}
-.tn-bt{display:grid;line-height:1.1}.tn-bt b{font:800 16px var(--d-head);color:#fff}.tn-bt small{font-size:11px;color:#8fb3bd}
-.tn-tabs{display:flex;gap:2px;align-items:center;margin-left:10px;flex:0 1 auto;min-width:0}
-.tn-tab{min-height:38px;padding:0 13px;border-radius:12px;border:1px solid transparent;background:none;color:#b7cdd3;font:600 14px var(--d-font);cursor:pointer;white-space:nowrap;transition:color .2s,background .2s,border-color .2s,box-shadow .2s}
-.tn-tab:hover{color:#fff;background:rgba(255,255,255,.06)}
-.tn-tab.on,.tn-tab[aria-expanded=true]{color:#5eead4;background:rgba(20,184,166,.14);border-color:rgba(94,234,212,.55);box-shadow:0 0 14px rgba(45,212,191,.28),inset 0 0 10px rgba(45,212,191,.12)}
-.d-topbar .d-srch{margin-left:auto!important;min-width:180px!important;flex:0 1 260px!important;order:0!important;min-height:40px!important;border-radius:12px!important;background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:#9fb8bf!important}
-.d-topbar .d-srch{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px}
-.d-topbar .d-srch kbd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#9fb8bf}
-.d-topbar .d-ico:not(.mr-top-btn){background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.12)!important;color:#d6e7ea!important;border-radius:50%!important}
-.d-topbar .mr-top-btn{border-radius:50%!important}
-.tn-add{width:42px;height:42px;flex:none;display:grid;place-items:center;border:0;border-radius:12px;cursor:pointer;color:#06222b;background:linear-gradient(135deg,#67e8f9,#22d3ee 50%,#14b8a6);box-shadow:0 0 18px rgba(34,211,238,.45)}
-.tn-add svg{width:20px;height:20px}.tn-add:hover{filter:brightness(1.08)}
-.tn-me{border:0;background:none;cursor:pointer;color:inherit;font:inherit;display:flex;align-items:center;gap:8px;padding:2px;border-radius:999px}
-.tn-me .d-ava{box-shadow:0 0 0 2px rgba(94,234,212,.5)}
-.tn-mt b{color:#fff}.tn-mt small{color:#8fb3bd}
-.tn-pop{position:absolute;top:calc(100% + 8px);z-index:60;min-width:260px;max-width:min(420px,calc(100vw - 24px));max-height:min(70vh,520px);overflow:auto;padding:8px;border-radius:16px;
-  background:rgba(10,30,44,.97);border:1px solid rgba(94,234,212,.25);box-shadow:0 24px 60px -18px #000c;color:#e6f4f6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);animation:tnIn .18s ease-out}
-@keyframes tnIn{from{opacity:0;transform:translateY(-6px)}}
-.tn-it{display:flex;gap:10px;align-items:center;width:100%;padding:10px;border:0;border-radius:10px;background:none;color:inherit;text-align:left;cursor:pointer;font:inherit}
-.tn-it:hover,.tn-it:focus-visible{background:rgba(94,234,212,.1)}
-.tn-it b{display:block;font-size:14px}.tn-it small{color:#8fb3bd;font-size:12px}
-.tn-ic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:rgba(94,234,212,.12);color:#5eead4}.tn-ic svg{width:18px;height:18px}
-.tn-zone{padding:6px 4px 8px;border-bottom:1px solid rgba(255,255,255,.07)}.tn-zone:last-child{border-bottom:0}
-.tn-zh{display:flex;align-items:center;gap:8px;padding:4px 6px 6px;font-size:12.5px;color:#9fb8bf}
-.tn-zh i{width:9px;height:9px;border-radius:3px;background:var(--c);flex:none}.tn-zh b{color:#e6f4f6}
-.tn-zl{margin-left:auto;border:0;background:none;color:#5eead4;font:600 12px var(--d-font);cursor:pointer}
-.tn-app{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;color:#e6f4f6;text-decoration:none;font-size:14px}
-.tn-app:hover,.tn-app:focus-visible{background:rgba(94,234,212,.1)}.tn-app.off{opacity:.6}
-.tn-app .st{width:7px;height:7px;border-radius:50%;background:var(--st);flex:none;box-shadow:0 0 6px var(--st)}
-.tn-emp{margin:8px;color:#8fb3bd}
-.d-topbar .d-me-menu{position:absolute;top:calc(100% + 8px)!important;bottom:auto!important;left:auto!important;right:6px;width:290px;z-index:61}
-/* HP: 2 baris — atas brand + ikon, bawah tab yang bisa digeser */
-@media (max-width:1100px){
-  .d-topbar{flex-wrap:wrap}
-  .tn-tabs{order:5;flex:1 0 100%;margin:4px 0 0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:24px}
-  .tn-tabs::-webkit-scrollbar{display:none}
-  .tn-tab{border-color:rgba(255,255,255,.1);background:rgba(255,255,255,.04)}
-  .tn-pop{left:8px;right:8px;max-width:none}
-}
-@media (max-width:640px){
-  .d-topbar .d-srch{flex:0 0 42px!important;min-width:42px!important;width:42px;padding:0!important;justify-content:center;font-size:0!important}
-  .d-topbar .d-srch kbd{display:none}.tn-mt{display:none}.tn-bt small{display:none}
-  .tn-add{width:40px;height:40px}.d-topbar .d-ico{width:40px!important;height:40px!important}
-}
+/* ===== Sidebar: ubin ikon berwarna + animasi pencet ===== */
+.d-ni[data-an]{--k:#7c3aed;min-height:50px;padding:7px 10px;gap:12px;font-size:15px;border-radius:15px!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}
+.d-ni[data-an=poster]{--k:#f97316}.d-ni[data-an=admin]{--k:#64748b}.d-ni[data-an=bio]{--k:#0d9488}.d-ni[data-an=lock]{--k:#e11d48}
+.d-ni[data-an]>svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);transition:background .25s,color .25s,box-shadow .25s;animation:none!important}
+.d-foot .d-ni[data-an]{min-height:44px;padding:5px 10px}.d-foot .d-ni[data-an]>svg{width:32px;height:32px;padding:7px;border-radius:10px}
+.d-nav{isolation:isolate}
+.d-nav>.d-ni{overflow:visible!important}
+/* kapsul aktif */
+.d-nav>.d-ni[data-an].on{background:none!important;box-shadow:none!important;color:var(--k)!important;font-weight:800}
+.d-nav>.d-ni[data-an].on::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:15px;background:linear-gradient(100deg,color-mix(in srgb,var(--k) 20%,transparent),color-mix(in srgb,var(--k) 7%,transparent));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--k) 26%,transparent)}
+.d-nav>.d-ni[data-an].on>svg{color:#fff;background:linear-gradient(135deg,color-mix(in srgb,var(--k) 72%,#fff),var(--k));box-shadow:0 8px 16px -7px var(--k)}
+.d-nav>.d-ni[data-an].on .n{background:color-mix(in srgb,var(--k) 16%,transparent);color:var(--k);font-weight:700}
+.d-ni:active,.d-lbl-btn:active,button.d-me:active{transform:scale(.94)}
+.d-lbl-btn,button.d-me{transition:transform .15s,background .2s}
+.rpw{position:absolute;inset:0;overflow:hidden;border-radius:inherit;pointer-events:none}
+.rpw .rp{position:absolute;border-radius:50%;background:var(--k,currentColor);opacity:.28;transform:scale(0);animation:rpGo .6s ease-out forwards}
+.sd-dot{position:fixed;z-index:300;width:7px;height:7px;border-radius:50%;pointer-events:none}
+/* daftar aplikasi terbuka halus */
+.d-grps:not([hidden])>*{animation:sdIn .35s ease-out both}
+.d-grps>:nth-child(2){animation-delay:.04s}.d-grps>:nth-child(3){animation-delay:.08s}.d-grps>:nth-child(4){animation-delay:.12s}.d-grps>:nth-child(n+5){animation-delay:.16s}
+.d-grp[open] .d-sub>*{animation:sdIn .3s ease-out both}
+@keyframes sdIn{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+/* HP: menu masuk bergantian saat laci dibuka */
+.sd-in .d-side .d-nav>*,.sd-in .d-side .d-foot>*{animation:sdIn .42s cubic-bezier(.2,.8,.2,1) both}
+.sd-in .d-nav>:nth-child(1){animation-delay:.08s}.sd-in .d-nav>:nth-child(2){animation-delay:.13s}.sd-in .d-nav>:nth-child(3){animation-delay:.18s}.sd-in .d-nav>:nth-child(4){animation-delay:.23s}.sd-in .d-nav>:nth-child(n+5){animation-delay:.28s}
+.sd-in .d-foot>:nth-child(1){animation-delay:.32s}.sd-in .d-foot>:nth-child(2){animation-delay:.36s}.sd-in .d-foot>:nth-child(3){animation-delay:.4s}.sd-in .d-foot>:nth-child(n+4){animation-delay:.44s}
+@media (prefers-reduced-motion:reduce){.d-side *{animation:none!important;transition:none!important}}
 /* Banner logo QCode v2 */
 :is([data-t=std],[data-t=stdd]) .d-brand{position:relative;overflow:hidden;isolation:isolate;min-height:96px;border:0!important;border-radius:22px;
   background:linear-gradient(135deg,#1e0b3d 0%,#4c1d95 45%,#9d174d 100%)!important;box-shadow:0 14px 30px -14px #7c3aedcc,inset 0 1px 0 #ffffff22}
@@ -2033,13 +2006,13 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 .d-bcode span{background:linear-gradient(90deg,#fff 0%,#fbcfe8 25%,#fde68a 50%,#fff 75%,#fbcfe8 100%)!important;background-size:300% 100%!important;-webkit-background-clip:text!important;background-clip:text!important;
   filter:drop-shadow(0 2px 8px #ec489966)}
 .d-caret{background:#fde68a!important;box-shadow:0 0 8px #fde68a}
-.d-star{position:absolute;width:10px;height:10px;pointer-events:none;background:#fff;opacity:0;
+.b-star{position:absolute;width:10px;height:10px;pointer-events:none;background:#fff;opacity:0;
   clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);animation:twk 2.4s ease-in-out infinite}
-.d-star:nth-of-type(2n){width:7px;height:7px;background:#fde68a}
+.b-star:nth-of-type(2n){width:7px;height:7px;background:#fde68a}
 @keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(90deg)}}
 .d-tag{position:absolute;right:10px;top:8px;font:800 10px/1 ui-monospace,Consolas,monospace;color:#fde68a;background:#ffffff1f;border:1px solid #ffffff33;padding:3px 6px;border-radius:6px;letter-spacing:.5px}
 .d-brand:hover .d-halo{animation-duration:1.2s}
-@media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand::before,.d-halo,.d-star{animation:none}.d-star{opacity:.6}}
+@media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand::before,.d-halo,.b-star{animation:none}.b-star{opacity:.6}}
 /* Sidik jari di dialog admin */
 .adm-bio{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:10px}
 .adm-bio svg{width:20px;height:20px;color:var(--acc,#7c3aed)}
@@ -2215,25 +2188,22 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     <div class="d-brand"><span id="dBrandQ"></span><span class="sr">QCode · Portal Pribadi</span></div>
     <nav class="d-nav" id="dNav"></nav>
     <div class="d-foot">
-      <button class="d-ni" type="button" id="dPoster"><span data-ic="poster"></span><span>Studio poster</span></button>
-      <button class="d-ni" type="button" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
-      <button class="d-ni" type="button" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
-      <button class="d-ni" type="button" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
+      <button class="d-ni" type="button" data-an="poster" id="dPoster"><span data-ic="poster"></span><span>Studio poster</span></button>
+      <button class="d-ni" type="button" data-an="admin" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
+      <button class="d-ni" type="button" data-an="bio" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
+      <button class="d-ni" type="button" data-an="lock" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
       <button class="d-me" type="button" id="dMe" aria-haspopup="menu" aria-expanded="false" aria-controls="dMeMenu"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div><span class="me-lock" id="dMeLock" aria-hidden="true"></span></button>
     </div>
   </aside>
   <div class="d-main">
     <div class="d-topbar">
       <button class="d-mb" id="dMb" type="button" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-      <div class="tn-brand" id="tnBrand" role="button" tabindex="0" aria-label="QCode, ke Beranda"><span class="tn-q" id="tnQ"></span><span class="tn-bt"><b>QCode</b><small>Portal Pribadi</small></span></div>
-      <nav class="tn-tabs" id="tnTabs" aria-label="Menu utama"></nav>
       <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari aplikasi, kode, atau zona…<kbd>Ctrl K</kbd></button>
       <button class="d-ico mr-top-btn" id="dMr" type="button" aria-label="Murottal" title="Murottal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span class="mr-eqb" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="d-ico" id="dPal" type="button" aria-label="Ganti gaya tampilan" title="Ganti gaya tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
       <span class="d-ico grad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19 9.5l-5.2 1.9L12 17l-1.8-5.6L5 9.5l5.2-1.9z"/></svg></span>
       <span class="d-ico white d-clockic" title="Jam WIB" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-      <button class="tn-add" id="tnAdd" type="button" aria-label="Tambah aplikasi" title="Tambah aplikasi" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
-      <button class="d-user tn-me" id="tnMe" type="button" aria-label="Menu Qaireen (dikunci sidik jari)"><span class="d-ava">Q</span><span class="tn-mt"><b>Qaireen</b><small data-clock-time>--:--</small></span></button>
+      <span class="d-user"><span class="d-ava">Q</span><span><b>Qaireen</b><small data-clock-time>--:--</small></span></span>
     </div>
     <div class="d-hello"><div><h1 id="dGreet">Selamat datang</h1><p id="dToday"></p></div>
       <div class="acts"><button class="d-btn ghost" type="button" id="dGoFav">★ Favorit</button><button class="d-btn" type="button" id="dGoAll">Semua aplikasi →</button></div></div>
@@ -2698,7 +2668,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   };
 
   const goZone = (area) => {
-    state.area = area; render();
+    state.area = area; state.nav = area === 'all' ? 'all' : 'zone'; render();
     window.scrollTo({ top: 0, behavior: MOTION ? 'smooth' : 'auto' });
   };
 
@@ -2734,13 +2704,54 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     t.innerHTML = `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${DI[k]}</svg>`; // ikon statis milik kita
     return t.content.firstChild; };
   document.querySelectorAll('.d-foot [data-ic]').forEach(el => el.replaceWith(dsvg(el.dataset.ic)));
-  // Efek riak saat tombol sidebar dipencet
-  $('.d-side')?.addEventListener('pointerdown', (e) => {
-    const b = e.target.closest('.d-ni, .d-lbl-btn, .d-grp summary, button.d-me'); if (!b || !MOTION) return;
+  // ===== Animasi tombol sidebar =====
+  // 1) riak dari titik sentuh  2) ikon bergerak sesuai artinya  3) percikan warna  4) kapsul aktif meluncur
+  const ICON_FX = {
+    home:[{ transform:'none' }, { transform:'translateY(-9px) scale(1.08,.96)' }, { transform:'translateY(0) scale(1.16,.84)' }, { transform:'translateY(-4px)' }, { transform:'none' }],
+    fav:[{ transform:'none' }, { transform:'scale(1.35) rotate(145deg)' }, { transform:'scale(.92) rotate(300deg)' }, { transform:'rotate(360deg)' }],
+    all:[{ transform:'none' }, { transform:'scale(.6) rotate(-90deg)' }, { transform:'scale(1.22) rotate(-190deg)' }, { transform:'rotate(-180deg)' }],
+    excel:[{ transform:'perspective(200px)' }, { transform:'perspective(200px) rotateY(180deg) scale(1.15)' }, { transform:'perspective(200px) rotateY(360deg)' }],
+    poster:[{ transform:'none' }, { transform:'rotate(-16deg) scale(1.15)' }, { transform:'rotate(13deg) scale(1.12)' }, { transform:'rotate(-6deg)' }, { transform:'none' }],
+    admin:[{ transform:'none' }, { transform:'rotate(210deg) scale(1.15)' }, { transform:'rotate(180deg)' }],
+    bio:[{ transform:'none' }, { transform:'scale(1.25)' }, { transform:'scale(.9)' }, { transform:'scale(1.12)' }, { transform:'none' }],
+    lock:[{ transform:'none' }, { transform:'translateX(-5px) rotate(-10deg)' }, { transform:'translateX(5px) rotate(10deg)' }, { transform:'translateX(-3px) rotate(-6deg)' }, { transform:'translateX(3px) rotate(5deg)' }, { transform:'none' }],
+  };
+  function burst(x, y, color) {
+    const N = 9;
+    for (let i = 0; i < N; i++) {
+      const a = i / N * Math.PI * 2 + Math.random() * .5, d = 24 + Math.random() * 16;
+      const dot = h('i', {class:'sd-dot', 'aria-hidden':'true', style:`left:${x}px;top:${y}px;background:${i % 3 ? color : '#fbbf24'}`});
+      document.body.append(dot);
+      dot.animate([{ transform:'translate(-50%,-50%) scale(1)', opacity:1 }, { transform:`translate(calc(-50% + ${Math.cos(a) * d}px),calc(-50% + ${Math.sin(a) * d}px)) scale(0)`, opacity:0 }],
+        { duration:520 + Math.random() * 160, easing:'cubic-bezier(.15,.7,.3,1)' }).finished.finally(() => dot.remove());
+    }
+  }
+  const SIDE = $('.d-side'), SIDE_BTN = '.d-ni, .d-lbl-btn, button.d-me';
+  SIDE.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest(SIDE_BTN); if (!b || !MOTION) return;
     const r = b.getBoundingClientRect(), sz = Math.max(r.width, r.height) * 2;
-    const rp = h('span', {class:'rp', style:`width:${sz}px;height:${sz}px;left:${e.clientX - r.left - sz / 2}px;top:${e.clientY - r.top - sz / 2}px`});
-    b.append(rp); rp.addEventListener('animationend', () => rp.remove());
+    const box = h('span', {class:'rpw', 'aria-hidden':'true'}, h('span', {class:'rp', style:`width:${sz}px;height:${sz}px;left:${e.clientX - r.left - sz / 2}px;top:${e.clientY - r.top - sz / 2}px`}));
+    b.append(box); box.firstChild.addEventListener('animationend', () => box.remove());
   });
+  SIDE.addEventListener('click', (e) => {   // fase capture: dicatat sebelum aksi tombol berjalan
+    const b = e.target.closest(SIDE_BTN); if (!b) return;
+    sidePressAt = Date.now(); if (!MOTION) return;
+    const key = b.dataset.an, from = $('#dNav > .d-ni.on')?.offsetTop;
+    navigator.vibrate?.(8);
+    requestAnimationFrame(() => {   // tombol bisa digambar ulang oleh render(), jadi dicari lagi
+      const el = key ? SIDE.querySelector(`[data-an="${key}"]`) : b, ic = key && el?.querySelector('svg');
+      if (!el?.isConnected) return;
+      el.animate([{ transform:'scale(.94)' }, { transform:'scale(1.035)' }, { transform:'none' }], { duration:380, easing:'cubic-bezier(.2,.9,.3,1.3)' });
+      if (ic) {
+        const r = ic.getBoundingClientRect();
+        ic.animate(ICON_FX[key], { duration:680, easing:'cubic-bezier(.3,.7,.3,1)' });
+        burst(r.left + r.width / 2, r.top + r.height / 2, getComputedStyle(el).getPropertyValue('--k').trim() || '#7c3aed');
+      }
+      const on = $('#dNav > .d-ni.on');
+      if (on && from != null && on.offsetTop !== from)
+        on.animate([{ transform:`translateY(${from - on.offsetTop}px)` }, { transform:'none' }], { duration:420, easing:'cubic-bezier(.3,1.25,.4,1)', pseudoElement:'::before' });
+    });
+  }, true);
   // Logo Q di atas sidebar (salinan tampilan saja, tanpa fungsi tombol)
   { const q = document.querySelector('#btnRack svg') || document.querySelector('.bar .mini-q');
     // id gradien dibuat unik: gradien milik SVG yang tersembunyi tidak ikut tergambar
@@ -2753,7 +2764,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     // Hiasan banner: halo di belakang Q, bintang berkelip, lencana </>
     $('#dBrandQ').prepend(h('i', {class:'d-halo', 'aria-hidden':'true'}));
     $('.d-brand').append(...[[14, 22, 0], [78, 18, .6], [88, 70, 1.2], [24, 76, 1.8], [62, 84, .9]].map(([x, y, d]) =>
-      h('i', {class:'d-star', 'aria-hidden':'true', style:`left:${x}%;top:${y}%;animation-delay:${d}s`})));
+      h('i', {class:'b-star', 'aria-hidden':'true', style:`left:${x}%;top:${y}%;animation-delay:${d}s`})));
     $('.d-brand').addEventListener('click', () => { word.classList.remove('re'); void word.offsetWidth; word.classList.add('re'); });   // ketuk logo = ulang animasi
   }
 
@@ -2774,8 +2785,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   const relT = (t) => { const m = (Date.now() - t) / 60000;
     return m < 1 ? 'baru saja' : m < 60 ? `${m | 0} menit lalu` : m < 1440 ? `${m / 60 | 0} jam lalu`
       : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', weekday:'long', hour:'2-digit', minute:'2-digit' }).format(t); };
-  const closeDrawer = () => $('#dsh').classList.remove('open');
-  const toAll = (area) => { closeDrawer(); PG_CUR = 'home'; $('#dsh').classList.remove('pg-excel', 'pg-ibadah', 'pg-murottal'); mrSync(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
+  let sidePressAt = 0;   // waktu tombol sidebar terakhir dipencet
+  const closeDrawer = () => MOTION && Date.now() - sidePressAt < 250
+    ? setTimeout(() => $('#dsh').classList.remove('open'), 420) : $('#dsh').classList.remove('open');
+  const toAll = (area) => { closeDrawer(); PG_CUR = 'home'; state.nav = area === 'all' || area === 'fav' ? area : 'zone'; $('#dsh').classList.remove('pg-excel', 'pg-ibadah', 'pg-murottal'); mrSync(); state.area = area; state.q = ''; $('#q').value = ''; render(); $('#dAll').scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'start' }); };
 
 
   const appTable = (list, compact = false) => {
@@ -2920,11 +2933,11 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#dsh').classList.toggle('pg-ibadah', pg === 'ibadah');
     $('#dsh').classList.toggle('pg-murottal', pg === 'murottal');
     if (pg === 'home') { dashAnimAt = 0; playDash(); }
-    document.querySelectorAll('#tnTabs .tn-tab').forEach((t, i) => t.classList.toggle('on', (i === 0 && pg === 'home') || (i === 3 && pg === 'excel')));
     if (pg === 'ibadah') renderIbadah();
     if (pg === 'murottal') renderMurottal();
     mrSync();
-    document.querySelectorAll('#dNav .d-ni[data-pg]').forEach(b => b.classList.toggle('on', b.dataset.pg === pg));
+    state.nav = pg;
+    document.querySelectorAll('#dNav > .d-ni').forEach(b => b.classList.toggle('on', b.dataset.an === pg));
     if (pg === 'excel') renderExcel();
     window.scrollTo({ top:0, behavior:'auto' });
   };
@@ -3219,7 +3232,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'sholat'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '🕌'), h('span', {}, h('b', {}, 'Bacaan sholat 5 waktu'), h('small', {}, 'Niat, gerakan & bacaan'))),
     h('button', {type:'button', role:'menuitem', onclick:() => { closeMe(); showPage('murottal'); }}, h('span', {class:'ic'}, '🎧'), h('span', {}, h('b', {}, 'Dengar murottal'), h('small', {}, '114 surat · 7 qari'))));
   function closeMe() { meMenu.hidden = true; $('#dMe').setAttribute('aria-expanded', 'false'); }
-  $('.d-topbar').append(meMenu);   // tampil di bawah avatar menu bar
+  $('#dMe').after(meMenu);
   // Menu profil dikunci: harus sidik jari (atau sandi bila perangkat tidak mendukung). Terbuka 5 menit.
   let meUntil = 0;
   const meLocked = () => Date.now() > meUntil;
@@ -3263,56 +3276,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       requestAnimationFrame(step);
     });
   }
-  /* ===== Menu bar atas (pengganti sidebar) =====
-     Tombol-tombol sidebar lama tetap ada (tersembunyi) dan dipanggil dari sini, jadi logikanya tidak berubah. */
-  let tnOpen = null;   // dropdown yang sedang terbuka
-  const tnClose = () => { if (tnOpen) { tnOpen.pop.remove(); tnOpen.btn.setAttribute('aria-expanded', 'false'); tnOpen = null; } };
-  function tnDrop(btn, build) {
-    if (tnOpen && tnOpen.btn === btn) return tnClose();
-    tnClose();
-    const pop = h('div', {class:'tn-pop', role:'menu'}, ...build());
-    $('.d-topbar').append(pop);
-    const b = btn.getBoundingClientRect(), bar = $('.d-topbar').getBoundingClientRect();
-    if (innerWidth > 720) pop.style.left = `${Math.min(b.left - bar.left, bar.width - pop.offsetWidth - 8)}px`;
-    btn.setAttribute('aria-expanded', 'true'); tnOpen = { btn, pop };
-    pop.querySelector('a,button')?.focus({ preventScroll:true });
-  }
-  document.addEventListener('click', (e) => { if (tnOpen && !tnOpen.pop.contains(e.target) && !tnOpen.btn.contains(e.target)) tnClose(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && tnOpen) { const b = tnOpen.btn; tnClose(); b.focus(); } });
-  const tnItem = (label, sub, onclick, ic) => h('button', {type:'button', role:'menuitem', class:'tn-it', onclick:() => { tnClose(); onclick(); }},
-    ic ? h('span', {class:'tn-ic'}, dsvg(ic)) : null, h('span', {}, h('b', {}, label), sub ? h('small', {}, sub) : null));
-  function renderTopNav(apps) {
-    const pg = PG_CUR;
-    const tab = (label, on, onclick, extra = {}) => h('button', {type:'button', class:`tn-tab${on ? ' on' : ''}`, onclick, ...extra}, label);
-    const appsBtn = tab('Aplikasi ▾', false, () => tnDrop(appsBtn, () => {
-      const zones = Object.entries(AREAS).filter(([k]) => apps.some(a => a.area === k));
-      if (!zones.length) return [h('p', {class:'tn-emp'}, 'Belum ada aplikasi.')];
-      return zones.map(([k, z]) => h('div', {class:'tn-zone', color:areaColor(k)},
-        h('div', {class:'tn-zh'}, h('i'), h('b', {}, `${z.label} · ${z.zone}`), h('button', {type:'button', class:'tn-zl', onclick:() => { tnClose(); toAll(k); }}, 'Lihat zona →')),
-        ...apps.filter(a => a.area === k).map(a => { const l = appLink(a, 'tn-app', h('span', {class:'st', style:`--st:${ST_COL[a.status] || '#999'}`}), a.name); l.setAttribute('role', 'menuitem'); l.addEventListener('click', tnClose); return l; })));
-    }), {'aria-haspopup':'menu', 'aria-expanded':'false'});
-    const moreBtn = tab('Lainnya ▾', false, () => tnDrop(moreBtn, () => [
-      tnItem('Studio poster', 'Buat poster aplikasi', () => $('#dPoster').click(), 'poster'),
-      tnItem($('#dAdminLbl').textContent, isAdmin() ? 'Keluar dari mode admin' : 'Masuk pakai PIN / sidik jari', () => $('#dAdmin').click(), 'gear'),
-      ...($('#dBio').hidden ? [] : [tnItem($('#dBioT').textContent, 'Login pakai sidik jari', () => $('#dBio').click(), 'finger')]),
-      tnItem('Kunci portal', 'Keluar & kunci', () => $('#dLock').click(), 'lock')]), {'aria-haspopup':'menu', 'aria-expanded':'false'});
-    $('#tnTabs').replaceChildren(
-      tab('Beranda', pg === 'home', () => { tnClose(); showPage('home'); scrollTo({ top:0, behavior: MOTION ? 'smooth' : 'auto' }); }),
-      tab('Favorit', false, () => { tnClose(); showPage('home'); setTimeout(() => $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }), 60); }),
-      tab('Semua aplikasi', false, () => { tnClose(); toAll('all'); }),
-      tab('Template Excel', pg === 'excel', () => { tnClose(); showPage('excel'); }),
-      appsBtn, moreBtn);
-    $('#tnAdd').hidden = !isAdmin();
-  }
-  // brand: logo Q kecil + klik ke Beranda
-  { const q = $('#dBrandQ svg'); if (q) { const t = document.createElement('template');
-      t.innerHTML = q.outerHTML.replace(/id="sb-(\w+)"/g, 'id="tn-$1"').replace(/url\(#sb-(\w+)\)/g, 'url(#tn-$1)'); $('#tnQ').append(t.content.firstChild); } }
-  const goHome = () => { tnClose(); showPage('home'); scrollTo({ top:0, behavior: MOTION ? 'smooth' : 'auto' }); };
-  $('#tnBrand').addEventListener('click', goHome);
-  $('#tnBrand').addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); goHome(); } });
-  $('#tnAdd').addEventListener('click', () => openForm());
-  // avatar → menu Qaireen (tetap dikunci sidik jari)
-  $('#tnMe').addEventListener('click', (e) => { e.stopPropagation(); tnClose(); $('#dMe').click(); });
   function renderDash() {
     const apps = state.apps;
     const name = 'Qaireen'; // pemilik portal (nama tampil, bukan username login)
@@ -3322,10 +3285,12 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
     const first = !document.querySelector('#dNav details');
     const nav = [
-      h('button', {type:'button', class:`d-ni${/pg-(excel|ibadah|murottal)/.test($('#dsh').className) ? '' : ' on'}`, 'data-pg':'home', onclick:() => showPage('home')}, dsvg('home'), h('span', {}, 'Beranda')),
-      h('button', {type:'button', class:'d-ni', onclick:() => { closeDrawer(); $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }); }}, dsvg('star'), h('span', {}, 'Favorit'), h('span', {class:'n'}, state.fav.size)),
-      h('button', {type:'button', class:'d-ni', onclick:() => toAll('all')}, dsvg('grid'), h('span', {}, 'Semua aplikasi'), h('span', {class:'n'}, apps.length)),
-      h('button', {type:'button', class:`d-ni${$('#dsh').classList.contains('pg-excel') ? ' on' : ''}`, 'data-pg':'excel', onclick:() => showPage('excel')}, dsvg('xls'), h('span', {}, 'Template Excel'), h('span', {class:'n'}, EXCEL.length)),
+      ...[['home', 'Beranda', 'home', null, () => showPage('home')],
+        ['fav', 'Favorit', 'star', state.fav.size, () => toAll('fav')],
+        ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')],
+        ['excel', 'Template Excel', 'xls', EXCEL.length, () => showPage('excel')]]
+        .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
+          dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
       h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
         onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
@@ -3344,7 +3309,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     });
     const box = h('div', {id:'dGrps', class:'d-grps'}, ...grps); box.hidden = !state.navApps;
     $('#dNav').replaceChildren(...nav, box);
-    renderTopNav(apps);
 
     // ===== Beranda: statistik & grafik =====
     const hs = ls.get(HIST, []);
@@ -3441,7 +3405,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   dTick(); setInterval(dTick, 30000);
 
   // Menu HP (sidebar geser) + tombol bawah sidebar
-  $('#dMb').addEventListener('click', () => $('#dsh').classList.add('open'));
+  $('#dMb').addEventListener('click', () => {
+    const d = $('#dsh'); d.classList.add('open');
+    if (MOTION) { d.classList.add('sd-in'); setTimeout(() => d.classList.remove('sd-in'), 1100); }   // menu masuk bergantian
+  });
   $('#dsh').addEventListener('click', (e) => { if ($('#dsh').classList.contains('open') && !e.target.closest('.d-side') && !e.target.closest('#dMb')) closeDrawer(); });
   $('#dPoster').addEventListener('click', () => { closeDrawer(); $('#btnPoster').click(); });
   $('#dAdmin').addEventListener('click', () => { closeDrawer(); $('#btnAdmin').click(); });
@@ -3458,7 +3425,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#dPal').replaceChildren(dsvg(dark ? 'sun' : 'moon')); $('#dPal').setAttribute('aria-label', dark ? 'Mode terang' : 'Mode gelap'); $('#dPal').title = dark ? 'Mode terang' : 'Mode gelap'; };
   setMode(ls.get('qcode.dmode', 'light') === 'dark');
   $('#dPal').addEventListener('click', () => setMode(document.documentElement.dataset.t !== 'stdd'));
-  $('#dGoFav').addEventListener('click', () => $('#dFav')?.scrollIntoView({ behavior: MOTION ? 'smooth' : 'auto', block:'center' }));
+  $('#dGoFav').addEventListener('click', () => toAll('fav'));
   $('#dGoAll').addEventListener('click', () => toAll('all'));
 
   // Ctrl+K: cari & buka aplikasi cepat
@@ -3550,7 +3517,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   };
 
   const matches = (a) => {
-    if (state.area !== 'all' && a.area !== state.area) return false;
+    if (state.area === 'fav') { if (!state.fav.has(a.id)) return false; }
+    else if (state.area !== 'all' && a.area !== state.area) return false;
     if (!state.q) return true;
     const ar = AREAS[a.area] || {};
     const hay = [a.name, a.code, a.desc, ar.label, ar.zone, ...a.tags].join(' ').toLowerCase();
@@ -3837,7 +3805,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     };
     const groups = [];
     const favs = list.filter(a => state.fav.has(a.id));
-    if (favs.length) groups.push(['Favorit', 'aplikasi yang ditandai ★', favs, 'var(--acc)']);
+    if (favs.length && state.area !== 'fav') groups.push(['Favorit', 'aplikasi yang ditandai ★', favs, 'var(--acc)']);
     Object.entries(AREAS).forEach(([k, z]) => { const apps = list.filter(a => a.area === k); if (apps.length) groups.push([`${z.label} · ${z.zone}`, z.sub, apps, areaColor(k)]); });
     return h('div', {class:'d-groups'}, ...groups.map(([t, sub, apps, c]) => h('section', {class:'d-group', color:c},
       h('div', {class:'d-group-hd'}, h('span', {class:'dot'}), h('h3', {}, t), h('small', {}, `${apps.length} aplikasi · ${sub}`)),
@@ -3915,15 +3883,17 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     $('#mnAdminLbl').textContent = isAdmin() ? 'Keluar' : 'Admin';
     $('#mnRack').classList.toggle('on', true);
     renderHero(); renderChips(); renderDash();
+    { const t = $('#dAll h2') || $('#dAll'); if (t && t.childElementCount === 0) t.textContent = state.area === 'fav' ? 'Aplikasi favorit' : 'Semua aplikasi'; }
 
     if (state.loading) { $('#content').replaceChildren(h('div',{class:'grid section'}, Array.from({length:6}, () => h('div',{class:'skel'})))); return; }
 
     const list = state.apps.filter(matches);
     const out = [];
     if (!list.length) {
-      out.push(h('div', {class:'empty section'}, 'Tidak ada aplikasi yang cocok. Coba kata kunci lain atau pilih "Semua".'));
+      out.push(h('div', {class:'empty section'}, state.area === 'fav' && !state.q ? 'Belum ada favorit. Pencet ☆ di aplikasi yang sering dipakai, nanti muncul di sini.'
+        : 'Tidak ada aplikasi yang cocok. Coba kata kunci lain atau pilih "Semua".'));
     } else {
-      if (!state.q && state.area === 'all') {
+      if (!state.q && (state.area === 'all' || state.area === 'fav')) {
         // Mode galeri: sorotan besar + baris favorit + baris per zona
         out.push(viewSwitch());
         if (view === 'koran') { out.push(newspaper(list)); $('#content').replaceChildren(...out); return; }
