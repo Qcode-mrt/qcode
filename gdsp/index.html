@@ -1572,7 +1572,8 @@ function showResult(p, r) {
   const dl = $(`#${p}Download`); dl.href = url; dl.download = r.name;
   $(`#${p}ResName`).textContent = `${r.name} · ${r.pages} halaman · ${(r.bytes.length / 1048576).toFixed(1)} MB`;
   $(`#${p}Result`).classList.add('show'); $(`#${p}Result`).scrollIntoView({ behavior: 'smooth' });
-  toast('PDF siap. Bisa langsung Print, Unduh, atau Simpan ke Drive.', 'ok');
+  const sv = $(`#${p}Save`); sv.disabled = false; sv.textContent = 'Simpan ke Drive';
+  saveToDrive(r, p, true); // simpan otomatis ke Riwayat
 }
 /** Print langsung: PDF sudah A4 + "ukuran asli", jadi tidak perlu atur apa-apa. */
 function printPdf(p) {
@@ -1598,19 +1599,28 @@ $('#dXlsx').onclick = async () => {
 $('#sPrint').onclick = () => printPdf('s');
 
 function toBase64(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); }
-async function saveToDrive(r) {
+/** Simpan PDF ke Drive + Riwayat. auto=true dipanggil otomatis setelah PDF dibuat (tanpa membuka tab Drive). */
+async function saveToDrive(r, p, auto = false) {
   if (!r) return;
-  overlay.show('Menyimpan ke Google Drive…'); overlay.set(.4);
+  if (r.savedUrl !== undefined) { if (!auto && r.savedUrl) window.open(r.savedUrl, '_blank'); return; } // sudah tersimpan, jangan dobel
+  const btn = $(`#${p}Save`); btn.disabled = true; btn.textContent = 'Menyimpan…';
+  if (!auto) { overlay.show('Menyimpan ke Google Drive…'); overlay.set(.4); }
   try {
     const res = await api('saveFile', { name: r.name, base64: toBase64(r.bytes), type: r.type, week: r.week, pages: r.pages, totalKg: r.totalKg, detail: r.detail || null });
-    toast(res.demo ? 'Mode demo: tercatat di riwayat browser (belum ke Drive)' : 'Tersimpan di Drive ✓', 'ok');
-    if (res.url) window.open(res.url, '_blank');
+    r.savedUrl = res.url || '';
+    btn.textContent = res.demo ? 'Tercatat di Riwayat ✓' : 'Tersimpan di Drive ✓ · Buka';
+    btn.disabled = !r.savedUrl;
+    toast(res.demo ? 'PDF siap · tercatat di Riwayat browser (mode demo)' : 'PDF siap · otomatis tersimpan di Drive & Riwayat ✓', 'ok');
+    if (!auto && res.url) window.open(res.url, '_blank');
     loadData();
-  } catch (err) { toast('Gagal menyimpan: ' + err.message, 'err'); }
-  finally { overlay.hide(); }
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Simpan ke Drive (coba lagi)';
+    toast('PDF siap, tapi gagal simpan otomatis: ' + err.message + '. Klik "Simpan ke Drive" untuk coba lagi.', 'err');
+  }
+  finally { if (!auto) overlay.hide(); }
 }
-$('#dSave').onclick = () => saveToDrive(S.dPdf);
-$('#sSave').onclick = () => saveToDrive(S.sPdf);
+$('#dSave').onclick = () => saveToDrive(S.dPdf, 'd');
+$('#sSave').onclick = () => saveToDrive(S.sPdf, 's');
 
 /* ═════════════════════════════════════════════════════════════
    INIT
