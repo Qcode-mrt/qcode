@@ -366,6 +366,7 @@ table.tbl{width:100%;border-collapse:collapse}
           <div class="muted" style="font-size:12.5px">Satu baris = satu timbangan (foto barang | close-up layar timbangan | kg). <b>Sampah otomatis paling bawah.</b></div>
         </div>
         <div id="sections" style="margin-top:14px"></div>
+        <div id="dCompare"></div>
 
         <div class="card row stickybar" style="position:sticky;bottom:12px;z-index:5;flex-wrap:nowrap">
           <div><div class="muted" style="font-size:12px">Total semua jenis</div><div style="font-size:20px;font-weight:700" id="dGrand">0,00 Kg</div></div>
@@ -856,7 +857,32 @@ function parseBsspAoa(aoa) {
     rows.push({ no: txt(no), tanggal: fmtD(g('tanggal')), document: txt(g('document')), kode: txt(g('kode')), nama: txt(g('nama')), qty: txt(g('qty')), recipient: txt(g('recipient')), change: txt(g('change')), ket: txt(g('ket')) });
   }
   if (!rows.length) throw new Error('Tidak ada baris data di bawah header.');
-  return { ...meta, rows };
+  return { ...meta, rows, rekap: parseRekapAoa(aoa) };
+}
+/** Nama jenis disamakan (Stenlish → STAINLESS STEEL, Aluminium → ALUMUNIUM, dst). */
+function normJenis(t) {
+  const u = String(t ?? '').trim().toUpperCase().replace(/\s+/g, ' ');
+  if (/^(ST[AE]I?NL|SS$)/.test(u)) return 'STAINLESS STEEL';
+  if (/^AL[UI]M[UI]NI?UM/.test(u)) return 'ALUMUNIUM';
+  return u;
+}
+/** Rekap timbang yang sudah ada di Excel (blok "Jenis Barang | TIMBANG (KG) | Pembulatan" di samping tabel). */
+function parseRekapAoa(aoa) {
+  const txt = v => String(v ?? '').trim();
+  for (let i = 0; i < aoa.length; i++) {
+    const r = aoa[i], jj = r.findIndex(c => /^jenis\s*barang$/i.test(txt(c)));
+    if (jj < 0) continue;
+    const kk = r.findIndex((c, j) => j > jj && /timbang/i.test(txt(c)));
+    if (kk < 0) continue;
+    const out = [];
+    for (let k = i + 1; k < aoa.length && k < i + 30; k++) {
+      const name = txt(aoa[k][jj]); if (!name) break;
+      if (/^total/i.test(name)) continue;
+      out.push({ jenis: normJenis(name), kg: Math.round(parseKg(aoa[k][kk]) * 100) / 100 });
+    }
+    return out;
+  }
+  return [];
 }
 
 /** Hanya baris "Sudah Diterima" yang masuk; Consumable & Berita Acara dibuang, nomor diurut ulang, Change Stat dikosongkan. */
@@ -890,7 +916,7 @@ $('#xlInput').onchange = async e => {
   } catch (err) { toast('Excel gagal dibaca: ' + err.message, 'err'); }
 };
 function renderXl() {
-  draftSave();
+  draftSave(); renderCompare();
   const b = S.doc.bssp;
   $('#xlSum').innerHTML = b ? `<div class="xl-sum">${IC.check.replace('<svg', '<svg width="20" height="20"')}<b>${esc(b.fileName)}</b><span>Week ${esc(b.week)} · ${esc(b.dari)} s/d ${esc(b.sampai)}</span><span><b>${b.rows.length}</b> baris Sudah Diterima</span><span class="muted" style="color:inherit;opacity:.8">dibuang: ${b.buang.consumable} Consumable · ${b.buang.ba} Berita Acara${b.buang.lain ? ` · ${b.buang.lain} lainnya` : ''}</span><span class="spacer"></span><button class="btn ghost sm" id="xlClear">Hapus</button></div>` : '';
   const c = $('#xlClear'); if (c) c.onclick = () => { S.doc.bssp = null; renderXl(); };
@@ -1118,7 +1144,9 @@ async function buildBsspPdf(PDFLib, o) {
     });
 
     // Rekap timbang (selalu satu blok, tidak terpotong); TTD basah langsung di kertas
-    const rk = secs.map(s => ({ jenis: s.jenis, kg: s.items.reduce((a, i) => a + (Number(i.kg) || 0), 0) }));
+    let rk = secs.map(s => ({ jenis: s.jenis, kg: s.items.reduce((a, i) => a + (Number(i.kg) || 0), 0) }));
+    // Belum ada timbangan yang diinput → pakai rekap yang sudah ada di Excel
+    if (!rk.some(r => r.kg > 0)) rk = (o.bssp.rekap || []).filter(r => r.kg > 0).sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH'));
     const RW = [24, 170, 90, 90], RX = ML, RTW = RW.reduce((a, b) => a + b, 0), RRH = 15;
     const blockH = (rk.length ? 26 + RRH * (rk.length + 1) : 0) + 10;
     if (y - blockH < MB) { page = pdf.addPage([PW, PH]); y = PH - MT; } else y -= 18;
@@ -1397,7 +1425,32 @@ function slotHTML(it, key, label) {
   return `<div class="slot" data-act="pick" data-key="${key}"><img src="${p.url}" alt=""><span class="cap">${label}</span>
     <div class="tools"><button data-act="rot" data-dir="3" data-key="${key}" title="Putar kiri">${IC.rotL}</button><button data-act="rot" data-dir="1" data-key="${key}" title="Putar kanan">${IC.rotR}</button><button data-act="crop" data-key="${key}" title="Potong manual">${IC.crop}</button><button data-act="clr" data-key="${key}" title="Hapus foto">${IC.x}</button></div></div>`;
 }
+/** Bandingkan rekap di Excel dengan timbangan yang diinput (per jenis). */
+function compareRekap() {
+  const xr = S.doc.bssp?.rekap || [], inp = {};
+  S.doc.sections.forEach(x => { const k = normJenis(x.jenis); inp[k] = (inp[k] || 0) + sectionTotal(x); });
+  const hasInput = Object.values(inp).some(v => v > 0);
+  const xl = Object.fromEntries(xr.map(r => [r.jenis, r.kg]));
+  const names = [...new Set([...xr.map(r => r.jenis), ...Object.keys(inp)])].filter(n => (xl[n] || 0) > 0 || (inp[n] || 0) > 0)
+    .sort((a, b) => (a === 'SAMPAH') - (b === 'SAMPAH'));
+  const rows = names.map(n => { const e = xl[n] || 0, i = inp[n] || 0, d = Math.round((i - e) * 100) / 100; return { n, e, i, d }; });
+  return { rows, hasInput, diff: hasInput ? rows.filter(r => Math.abs(r.d) >= .01) : [] };
+}
+function renderCompare() {
+  const box = $('#dCompare'); if (!box) return;
+  if (!S.doc.bssp?.rekap?.length) { box.innerHTML = ''; return; }
+  const c = compareRekap(), sum = k => c.rows.reduce((a, r) => a + r[k], 0), sd = Math.round((sum('i') - sum('e')) * 100) / 100;
+  const sel = d => !c.hasInput ? '<span class="muted">–</span>' : Math.abs(d) < .01 ? '<span class="badge b-green">Cocok</span>' : `<span class="badge b-red">${d > 0 ? '+' : ''}${fmtKg(d)}</span>`;
+  box.innerHTML = `<div class="card" style="margin-top:14px">
+    <div class="card-title"><h3>Cek rekap: Excel vs timbangan input</h3><span class="spacer"></span>
+      ${!c.hasInput ? '<span class="badge b-grey">Belum ada input</span>' : c.diff.length ? `<span class="badge b-red">${c.diff.length} jenis selisih</span>` : '<span class="badge b-green">Semua cocok ✓</span>'}</div>
+    <div class="muted" style="font-size:12.5px;margin-bottom:8px">${c.hasInput ? 'Rekap di PDF &amp; Excel rapi memakai <b>timbangan yang kamu input</b>.' : 'Rekap di PDF &amp; Excel rapi memakai <b>angka dari Excel</b>. Isi timbangan di atas untuk dibandingkan.'}</div>
+    <div class="table-wrap"><table class="tbl"><tr><th>Jenis</th><th style="text-align:right">Excel (Kg)</th><th style="text-align:right">Input (Kg)</th><th style="text-align:right">Selisih</th></tr>
+    ${c.rows.map(r => `<tr><td>${esc(r.n)}</td><td style="text-align:right">${fmtKg(r.e)}</td><td style="text-align:right">${c.hasInput ? fmtKg(r.i) : '–'}</td><td style="text-align:right">${sel(r.d)}</td></tr>`).join('')}
+    <tr><td><b>Total</b></td><td style="text-align:right"><b>${fmtKg(sum('e'))}</b></td><td style="text-align:right"><b>${c.hasInput ? fmtKg(sum('i')) : '–'}</b></td><td style="text-align:right">${sel(sd)}</td></tr></table></div></div>`;
+}
 function updateGrand() {
+  renderCompare();
   $('#dGrand').textContent = fmtKg(S.doc.sections.reduce((a, s) => a + sectionTotal(s), 0)) + ' Kg';
   $$('.sec-card').forEach(el => { const s = S.doc.sections.find(x => x.id === el.dataset.sec); if (s) $('.sec-total', el).textContent = fmtKg(sectionTotal(s)) + ' Kg'; });
 }
@@ -1458,6 +1511,8 @@ $('#dBuild').onclick = async () => {
   const secs = S.doc.sections.map(s => ({ jenis: s.jenis, items: s.items.filter(i => parseKg(i.kg) > 0 || i.full || i.close) })).filter(s => s.items.length);
   if (!secs.length && !withTable) { toast('Belum ada timbangan yang diisi', 'err'); return; }
   if (S.doc.bssp && S.doc.bssp.week && String(S.doc.bssp.week) !== week && !confirm(`Week di Excel (${S.doc.bssp.week}) beda dengan week yang diisi (${week}). Tetap lanjut?`)) return;
+  const cmp = withTable ? compareRekap() : { diff: [] };
+  if (cmp.diff.length && !confirm(`Ada selisih dengan rekap Excel:\n${cmp.diff.map(r => `• ${r.n}: Excel ${fmtKg(r.e)} → input ${fmtKg(r.i)} (${r.d > 0 ? '+' : ''}${fmtKg(r.d)} Kg)`).join('\n')}\n\nRekap PDF akan memakai timbangan input. Lanjut?`)) return;
   const noKg = secs.flatMap(s => s.items.filter(i => !(parseKg(i.kg) > 0)).map(() => s.jenis));
   if (noKg.length && !confirm(`Ada ${noKg.length} timbangan tanpa berat (${[...new Set(noKg)].join(', ')}). Tetap lanjut?`)) return;
   overlay.show('Menyusun PDF…');
@@ -1470,7 +1525,9 @@ $('#dBuild').onclick = async () => {
     const detail = {}; secs.forEach(s => detail[s.jenis] = Math.round(s.items.reduce((a, i) => a + parseKg(i.kg), 0) * 100) / 100);
     const totalKg = Math.round(Object.values(detail).reduce((a, b) => a + b, 0) * 100) / 100;
     S.dPdf = { ...res, name: `${withTable ? 'BSSP' : 'DOKUMENTASI_BSSP'}_WEEK_${week}${noDoc ? '_DATA' : ''}.pdf`, week, totalKg, detail, type: 'DOKUMENTASI',
-      xl: withTable ? { plant, week, bssp: S.doc.bssp, rekap: secs.slice().sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')).map(x => ({ jenis: x.jenis, kg: detail[x.jenis] })) } : null };
+      xl: withTable ? { plant, week, bssp: S.doc.bssp, rekap: totalKg > 0
+        ? secs.slice().sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')).map(x => ({ jenis: x.jenis, kg: detail[x.jenis] }))
+        : (S.doc.bssp.rekap || []).filter(r => r.kg > 0).sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')) } : null };
     $('#dXlsx').style.display = withTable ? '' : 'none';
     showResult('d', S.dPdf);
   } catch (err) { toast('Gagal membuat PDF: ' + err.message, 'err'); console.error(err); }
