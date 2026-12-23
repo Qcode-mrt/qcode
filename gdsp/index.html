@@ -859,6 +859,19 @@ function parseBsspAoa(aoa) {
   return { ...meta, rows };
 }
 
+/** Hanya baris "Sudah Diterima" yang masuk; Consumable & Berita Acara dibuang, nomor diurut ulang. */
+function filterDiterima(data) {
+  const all = data.rows;
+  const keep = all.filter(r => /sudah\s*diterima/i.test(r.recipient));
+  const count = re => all.filter(r => re.test(r.recipient)).length;
+  return {
+    ...data,
+    rowsAll: all,
+    rows: keep.map((r, i) => ({ ...r, no: String(i + 1) })),
+    buang: { consumable: count(/consumable/i), ba: count(/berita\s*acara/i), lain: all.length - keep.length - count(/consumable/i) - count(/berita\s*acara/i) },
+  };
+}
+
 $('#xlBtn').onclick = () => $('#xlInput').click();
 $('#xlInput').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
@@ -866,18 +879,19 @@ $('#xlInput').onchange = async e => {
   try {
     const wb = XLSX.read(await f.arrayBuffer());
     const ws = wb.Sheets[wb.SheetNames[0]];
-    const data = parseBsspAoa(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' }));
+    const data = filterDiterima(parseBsspAoa(XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' })));
+    if (!data.rows.length) throw new Error('Tidak ada baris "Sudah Diterima" di file ini.');
     data.fileName = f.name;
     S.doc.bssp = data;
     if (data.week) $('#dWeek').value = data.week;
     if (data.plant) $('#dPlant').value = data.plant;
     $('#dMode').value = 'all';
-    renderXl(); toast(`Excel terbaca: ${data.rows.length} baris`, 'ok');
+    renderXl(); toast(`${data.rows.length} baris Sudah Diterima dipakai, ${data.rowsAll.length - data.rows.length} baris dibuang`, 'ok');
   } catch (err) { toast('Excel gagal dibaca: ' + err.message, 'err'); }
 };
 function renderXl() {
   const b = S.doc.bssp;
-  $('#xlSum').innerHTML = b ? `<div class="xl-sum">${IC.check.replace('<svg', '<svg width="20" height="20"')}<b>${esc(b.fileName)}</b><span>Week ${esc(b.week)} · ${esc(b.dari)} s/d ${esc(b.sampai)}</span><span>${b.rows.length} baris</span><span class="spacer"></span><button class="btn ghost sm" id="xlClear">Hapus</button></div>` : '';
+  $('#xlSum').innerHTML = b ? `<div class="xl-sum">${IC.check.replace('<svg', '<svg width="20" height="20"')}<b>${esc(b.fileName)}</b><span>Week ${esc(b.week)} · ${esc(b.dari)} s/d ${esc(b.sampai)}</span><span><b>${b.rows.length}</b> baris Sudah Diterima</span><span class="muted" style="color:inherit;opacity:.8">dibuang: ${b.buang.consumable} Consumable · ${b.buang.ba} Berita Acara${b.buang.lain ? ` · ${b.buang.lain} lainnya` : ''}</span><span class="spacer"></span><button class="btn ghost sm" id="xlClear">Hapus</button></div>` : '';
   const c = $('#xlClear'); if (c) c.onclick = () => { S.doc.bssp = null; renderXl(); };
 }
 
