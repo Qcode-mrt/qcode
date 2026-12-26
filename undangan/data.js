@@ -53,7 +53,7 @@ const nanti = (hari) => { const t = new Date(Date.now() + hari * 864e5); return 
 export const contoh = (jenis, tema = 'daun', warna = 0) => {
   const k = KALIMAT[jenis].islami, base = {
     v: 1, jenis, tema, warna, nuansa: 'islami', judul: JENIS[jenis].judul, pembuka: k.pembuka, kutip: k.kutip, sumber: k.sumber, penutup: PENUTUP,
-    a: { panggil: '', nama: '', ortu: '' }, b: { panggil: '', nama: '', ortu: '' }, acara: [], maps: '', wa: '', rek: [], foto: [], turut: '', keluarga: '', zona: 'WIB', musik: true, lagu: '', alamatKado: '', kisah: [], live: '', liveKet: '',
+    a: { panggil: '', nama: '', ortu: '' }, b: { panggil: '', nama: '', ortu: '' }, acara: [], maps: '', wa: '', rek: [], foto: [], turut: '', keluarga: '', zona: 'WIB', musik: true, lagu: '', alamatKado: '', kisah: [], live: '', liveKet: '', buku: true,
   };
   const tempat = { tempat: 'Gedung Serbaguna Melati', alamat: 'Jl. Contoh Raya No. 12, Tangerang' }, rumah = { tempat: 'Rumah kediaman kami', alamat: 'Jl. Contoh Raya No. 12, RT 01/RW 02, Tangerang' };
   const isi = {
@@ -78,7 +78,7 @@ export const waktu = (e, zona, akhir) => { const d = tglObj(e?.tgl); if (!d) ret
 
 /* ───── Aman-aman: hanya https, dan link foto Google Drive diubah ke bentuk gambar ───── */
 export const https = (u) => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
-export const fotoUrl = (u) => { if (/^u\/[a-z0-9-]+\/(?:\d+|a|b)\.jpg$/.test(u) || /^data:image\/jpeg;base64,/.test(u)) return u; const s = https(u), m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/.exec(s); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : s; };
+export const fotoUrl = (u) => { const g = /^drive:([\w-]{20,80})$/.exec(u); if (g) return `https://drive.google.com/thumbnail?id=${g[1]}&sz=w1280`; if (/^u\/[a-z0-9-]+\/(?:\d+|a|b)\.jpg$/.test(u) || /^data:image\/jpeg;base64,/.test(u)) return u; const s = https(u), m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/.exec(s); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : s; };
 // Lagu: link https langsung, berkas yang sudah diterbitkan, atau berkas dari HP (pratinjau)
 export const laguUrl = (u) => /^u\/[a-z0-9-]+\/lagu\.(?:mp3|m4a)$/.test(u) || /^data:audio\/(?:mpeg|mp4);base64,/.test(u) ? u : https(u);
 export const igNama = (s) => { const m = /^(?:https?:\/\/)?(?:www\.)?(?:instagram\.com\/)?@?([\w.]{1,30})\/?(?:\?.*)?$/i.exec(String(s || '').trim()); return m ? m[1] : ''; };
@@ -86,7 +86,7 @@ export const slugOk = (s) => /^[a-z0-9-]{2,60}$/.test(s || '');
 export const noWa = (s) => { const n = String(s || '').replace(/\D/g, ''); return n.startsWith('0') ? `62${n.slice(1)}` : n.startsWith('8') ? `62${n}` : n; };
 
 /* ───── Isi undangan → kode di link. Letaknya setelah tanda #, jadi tidak pernah terkirim ke server ───── */
-const LOKAL = ['id', 'tamu', 'pesan', 'gayaWa', 'fotoCetak', 'fotoHp', 'fotoMuka', 'laguHp', 'slug', 'ubah'];   // hanya untuk editor, tidak ikut ke tamu
+const LOKAL = ['id', 'tamu', 'pesan', 'gayaWa', 'fotoCetak', 'fotoHp', 'fotoMuka', 'laguHp', 'slug', 'terbit', 'media', 'ubah'];   // hanya untuk editor, tidak ikut ke tamu
 const ramping = (o) => Array.isArray(o) ? o.map(ramping) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)).map(([k, v]) => [k, ramping(v)])) : o;
 export const kemas = (d) => LZString.compressToEncodedURIComponent(JSON.stringify(ramping(Object.fromEntries(Object.entries(d).filter(([k]) => !LOKAL.includes(k)))))).replaceAll('+', '_').replaceAll('$', '');
 export const buka = (s) => { try { return rapikan(JSON.parse(LZString.decompressFromEncodedURIComponent(s.replaceAll('_', '+')))); } catch { return null; } };
@@ -102,6 +102,6 @@ export function rapikan(x) {
     acara: arr(x.acara, 3).map(e => ({ nama: str(e?.nama, 60), tgl: str(e?.tgl, 10), mulai: str(e?.mulai, 5), selesai: str(e?.selesai, 5), tempat: str(e?.tempat, 120), alamat: str(e?.alamat, 300) })),
     maps: str(x.maps, 600), wa: str(x.wa, 20), rek: arr(x.rek, 3).map(r => ({ bank: str(r?.bank, 40), no: str(r?.no, 40), an: str(r?.an, 60) })), foto: arr(x.foto, 10).map(f => str(f, 600)),
     turut: str(x.turut, 600), keluarga: str(x.keluarga, 160), zona: Z[x.zona] ? x.zona : 'WIB', musik: x.musik !== false, lagu: str(x.lagu, 600), alamatKado: str(x.alamatKado, 300),
-    kisah: arr(x.kisah, 6).map(k => ({ judul: str(k?.judul, 80), waktu: str(k?.waktu, 40), isi: str(k?.isi, 700) })), live: str(x.live, 600), liveKet: str(x.liveKet, 160) };
+    kisah: arr(x.kisah, 6).map(k => ({ judul: str(k?.judul, 80), waktu: str(k?.waktu, 40), isi: str(k?.isi, 700) })), live: str(x.live, 600), liveKet: str(x.liveKet, 160), buku: x.buku !== false };
 }
 export const namaAcara = (d) => JENIS[d.jenis].dua && d.b.panggil ? `${d.a.panggil} & ${d.b.panggil}` : d.a.panggil || d.a.nama;

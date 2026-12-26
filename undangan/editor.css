@@ -44,3 +44,5 @@ body{margin:0;background:#fff}
 .wa-b{background:#e7f7e3;border-radius:4px 16px 16px 16px;padding:13px 15px;font-size:15px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;color:#1d2b20}.wa-b b{font-weight:600}.wa-b i{color:#0b6b57;font-style:normal;text-decoration:underline}
 .muka{display:flex;gap:16px;align-items:center}.muka>img,.muka>.kos{width:86px;height:86px;border-radius:50%;object-fit:cover;flex:none}.muka>div{display:flex;flex-wrap:wrap;gap:8px}.muka b{flex-basis:100%;font-weight:500}
 .lagu audio{width:100%;height:44px}
+.er{margin:0;color:#b3261e;font-size:15px}.er:empty{display:none}.fl input[readonly]{background:#f6f0f3;color:var(--sm)}
+.pin{border:0;border-radius:20px;padding:22px;width:min(92vw,380px);color:inherit}.pin::backdrop{background:#1a0f16a6}.pin form{display:grid;gap:14px}.pin h3{margin:0;font:600 20px/1.3 'Jost',sans-serif}.tm li.sm span{opacity:.5;text-decoration:line-through}

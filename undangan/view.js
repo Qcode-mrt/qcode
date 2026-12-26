@@ -1,5 +1,6 @@
 // Tampilan undangan: kartu cetak + undangan online. Semua teks dipasang lewat textContent (aman dari HTML titipan).
 import { JENIS, tglPanjang, tglBagian, jam, waktu, https, fotoUrl, laguUrl, igNama, noWa, namaAcara } from './data.js';
+import { api } from './api.js';
 import { ornament, themeVars, themeOf, paletteOf } from './ornamen.js';
 
 export const h = (tag, attrs = {}, ...kids) => {
@@ -66,9 +67,13 @@ export function online(root, d, tamu) {
   const [ct, cb] = hias(d), [ht, hb] = hias(d), [, pb] = hias(d), e0 = d.acara[0];
   const jdl = (s) => up(h('h2', {}, s));
 
-  const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => (e.target.closest('figure') || e.target).remove(), ...lain });
+  const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => cobaServer(e.target, () => (e.target.closest('figure') || e.target).remove()), ...lain });
+  // Foto Drive yang gagal dibuka langsung, dicoba sekali lagi lewat server
+  const cobaServer = async (el, gagal) => { const id = /[?&]id=([\w-]+)/.exec(el.src)?.[1]; if (!d.slug || !id || el.dataset.ulang) return gagal(); el.dataset.ulang = '1'; try { const u = await lewat(id), i = fotos.indexOf(el.src); if (i >= 0) fotos[i] = u; el.src = u; } catch { gagal(); } };
   const depan = () => fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)); if (fotos[0]) root.classList.add('berfoto');
-  const lagu = musik(laguUrl(d.lagu));
+  const lewat = (id) => api('undFile', d.slug, id), idDrive = (u) => /^drive:([\w-]+)$/.exec(u || '')?.[1];
+  // Lagu di Drive diambil lewat server sejak sampul tampil, jadi biasanya sudah siap saat dibuka
+  const lagu = musik(idDrive(d.lagu) ? lewat(idDrive(d.lagu)) : laguUrl(d.lagu));
   const btnMusik = h('button', { class: 'ol-msk', type: 'button', 'aria-label': 'Nyalakan atau matikan musik', 'aria-pressed': 'false', hidden: true, onclick: () => setMusik(!lagu.jalan) }, h('i'), h('i'), h('i'), h('i'));
   const setMusik = (on) => { on ? lagu.mulai() : lagu.henti(); btnMusik.setAttribute('aria-pressed', String(on)); };
   const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' }, !fotos[0] && mono(d),
@@ -90,7 +95,7 @@ export function online(root, d, tamu) {
   const link = (href, txt, cls = 'ol-btn grs') => href && h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, txt);
   const salin = (txt) => async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(txt); b.textContent = 'Tersalin ✓'; } catch { b.textContent = txt; } setTimeout(() => { b.textContent = 'Salin nomor'; }, 1800); };
   const inisial = (o) => h('span', { class: 'ol-ini', 'aria-hidden': 'true' }, (o.panggil || o.nama || '?').trim()[0].toUpperCase());
-  const wajah = (o) => { const f = fotoUrl(o.foto); return f ? h('img', { class: 'ol-wjh', src: f, alt: `Foto ${o.panggil || o.nama}`, referrerpolicy: 'no-referrer', onerror: (e) => e.target.replaceWith(inisial(o)) }) : inisial(o); };
+  const wajah = (o) => { const f = fotoUrl(o.foto); return f ? h('img', { class: 'ol-wjh', src: f, alt: `Foto ${o.panggil || o.nama}`, referrerpolicy: 'no-referrer', onerror: (e) => cobaServer(e.target, () => e.target.replaceWith(inisial(o))) }) : inisial(o); };
   const profil = (o) => up(h('div', { class: 'ol-pf' }, wajah(o), h('b', { class: 'k-nama' }, h('span', {}, o.panggil || o.nama)), o.nama && o.nama !== o.panggil && h('strong', {}, o.nama), o.ortu && h('small', {}, o.ortu), igNama(o.ig) && link(`https://www.instagram.com/${igNama(o.ig)}/`, `@${igNama(o.ig)}`, 'ol-ig')));
   const live = https(d.live), layanan = live && ([[/instagram\.com/, 'Instagram'], [/youtu\.?be/, 'YouTube'], [/zoom\.us/, 'Zoom'], [/tiktok\.com/, 'TikTok'], [/meet\.google/, 'Google Meet'], [/facebook\.com|fb\.watch/, 'Facebook']].find(([r]) => r.test(new URL(live).hostname))?.[1] || '');
   const kisah = d.kisah.filter(k => k.judul || k.isi);
@@ -112,7 +117,7 @@ export function online(root, d, tamu) {
     live && sect('ol-live alt', jdl('Siaran langsung'), up(h('p', {}, 'Bagi yang belum bisa hadir, acara kami dapat disaksikan secara langsung.')), d.liveKet && up(h('strong', {}, d.liveKet)), up(link(live, layanan ? `Tonton di ${layanan}` : 'Tonton siaran', 'ol-btn'))),
     kisah.length > 0 && sect('ol-ksh', jdl(JENIS[d.jenis].dua ? 'Kisah kami' : 'Cerita singkat'), h('ol', { class: 'ol-tl' }, kisah.map(k => up(h('li', {}, k.waktu && h('small', {}, k.waktu), k.judul && h('h3', {}, k.judul), k.isi && h('p', {}, k.isi)))))),
     fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), up(h('div', { class: 'ol-ft' }, fotos.map((f, i) => h('figure', {}, h('button', { type: 'button', 'aria-label': `Perbesar foto ${i + 1}`, onclick: () => besar(fotos, i) }, img(f, `Foto ${i + 1}`))))))),
-    form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
+    d.slug && d.buku ? bukuTamu(d, tamu, sect, jdl, up) : form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
     (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
     sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d)), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
   isi.inert = true; document.documentElement.classList.add('kunci');
@@ -120,6 +125,33 @@ export function online(root, d, tamu) {
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   root.querySelectorAll('.up').forEach(el => tenang ? el.classList.add('in') : io.observe(el));
   document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });
+}
+
+// Buku tamu: ucapan tersimpan di Sheets lewat Apps Script dan tampil untuk semua tamu
+function bukuTamu(d, tamu, sect, jdl, up) {
+  const KD = 'qcode-tamu', perangkat = (() => { try { let v = localStorage.getItem(KD); if (!v) { v = crypto.randomUUID(); localStorage.setItem(KD, v); } return v; } catch { return ''; } })();
+  const angka = h('div', { class: 'ol-hdr', hidden: true }), list = h('ul', { class: 'ol-ucp' }), ket = h('p', { class: 'ol-ket', role: 'status' }), lagi = h('button', { class: 'ol-btn grs', type: 'button', hidden: true, onclick: () => muat(hal + 1) }, 'Ucapan sebelumnya');
+  const jam = new Intl.DateTimeFormat('id-ID', { dateStyle: 'medium', timeStyle: 'short' }); let hal = 1;
+  const tampil = (r, tambah) => {
+    hal = r.halaman; angka.hidden = !r.total; lagi.hidden = r.halaman >= r.jumlahHalaman;
+    angka.replaceChildren(...[[r.total, 'Ucapan'], [r.hadir, 'Hadir'], [r.tidak, 'Tidak hadir']].map(([n, l]) => h('div', {}, h('b', {}, String(n)), h('small', {}, l))));
+    const el = r.daftar.map(u => h('li', {}, h('div', {}, h('b', {}, u.nama), h('span', {}, u.hadir)), u.ucapan && h('p', {}, u.ucapan), h('small', {}, jam.format(new Date(u.waktu)))));
+    tambah ? list.append(...el) : list.replaceChildren(...el);
+  };
+  const muat = async (n) => { lagi.disabled = true; try { tampil(await api('undUcapan', d.slug, n), n > 1); } catch { if (n > 1) ket.textContent = 'Ucapan belum bisa dimuat. Coba lagi.'; } finally { lagi.disabled = false; } };
+  const kirim = h('button', { class: 'ol-btn', type: 'submit' }, 'Kirim ucapan'), jml = h('label', {}, 'Jumlah', h('select', { name: 'jml' }, [1, 2, 3, 4, 5].map(x => h('option', {}, String(x)))));
+  const form = h('form', { class: 'ol-frm', onsubmit: async (e) => {
+    e.preventDefault(); const f = new FormData(form), isi = { nama: f.get('nama'), hadir: f.get('hadir'), jumlah: Number(f.get('jml')), ucapan: f.get('ucap'), situs: f.get('situs'), perangkat };
+    kirim.disabled = true; kirim.textContent = 'Mengirim…'; ket.textContent = '';
+    try {
+      tampil(await api('undKirimUcapan', d.slug, isi)); form.elements.ucap.value = ''; ket.replaceChildren('Terima kasih, ucapan Anda sudah masuk.');
+      const no = noWa(d.wa); if (no) ket.append(' ', h('a', { href: `https://wa.me/${no}?text=${encodeURIComponent(`Konfirmasi undangan *${namaAcara(d)}*\nNama: ${isi.nama}\nKehadiran: ${isi.hadir}${isi.ucapan ? `\nUcapan: ${isi.ucapan}` : ''}`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Kabari juga lewat WhatsApp'));
+    } catch (x) { ket.textContent = x.message; } finally { kirim.disabled = false; kirim.textContent = 'Kirim ucapan'; }
+  } }, h('label', {}, 'Nama', h('input', { name: 'nama', required: true, maxlength: '60', value: tamu || '', autocomplete: 'name' })),
+    h('div', { class: 'ol-2' }, h('label', {}, 'Kehadiran', h('select', { name: 'hadir', onchange: (e) => { jml.style.visibility = e.target.value === 'Hadir' ? '' : 'hidden'; } }, ['Hadir', 'Belum pasti', 'Tidak hadir'].map(x => h('option', {}, x)))), jml),
+    h('label', {}, 'Ucapan & doa', h('textarea', { name: 'ucap', rows: '3', maxlength: '400' })), h('input', { class: 'ol-jbk', name: 'situs', tabindex: '-1', autocomplete: 'off', 'aria-hidden': 'true' }), kirim);
+  muat(1);
+  return sect('ol-rsvp', jdl('Ucapan & kehadiran'), up(form), ket, angka, list, lagi);
 }
 
 // Foto layar penuh: geser atau pencet panah
@@ -137,6 +169,8 @@ function hujan(root, bentuk, d) {
   root.append(h('div', { class: `ol-hj ${bentuk}`, 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, i) => h('i', { style: `left:${(i * 37 + 5) % 100}%;--w:${warna[i % 3]};--z:${.6 + (i * 7 % 10) / 12};animation-duration:${9 + i * 5 % 8}s,${3 + i % 3}s;animation-delay:${-(i * 1.7)}s,${-i}s` }))));
 }
 
+const dataBlob = (u) => { const [a, b] = u.split(','), s = atob(b), n = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) n[i] = s.charCodeAt(i); return new Blob([n], { type: a.slice(5).split(';')[0] }); };
+
 // Musik lembut buatan sendiri (WebAudio): kotak musik dengan akor pelan, tanpa berkas lagu
 function musik(url) {
   let ctx, out, timer, langkah = 0, next = 0;
@@ -148,9 +182,11 @@ function musik(url) {
     henti() { clearInterval(timer); if (ctx) { out.gain.setTargetAtTime(0, ctx.currentTime, .12); setTimeout(() => { if (!M.jalan) ctx.suspend(); }, 700); } M.jalan = false; } };
   if (!url) return M;
   // Lagu pilihan sendiri; kalau gagal dimuat, kembali ke musik bawaan
-  const au = new Audio(url); au.loop = true; au.preload = 'auto'; au.volume = .75; let gagal = false;
+  // url boleh berupa janji (lagu dari server): diputar begitu siap
+  const au = new Audio(); au.loop = true; au.preload = 'auto'; au.volume = .75; let gagal = false, siap = false;
+  Promise.resolve(url).then(async (u) => { au.src = u.startsWith('data:') ? URL.createObjectURL(dataBlob(u)) : u; siap = true; if (L.jalan) L.mulai(); }).catch(() => { gagal = true; if (L.jalan) M.mulai(); });
   const L = { jalan: false, jeda: false,
-    mulai() { L.jalan = true; if (gagal) return M.mulai(); au.play().catch((e) => { if (e.name !== 'AbortError' && L.jalan && !gagal) { gagal = true; M.mulai(); } }); },
+    mulai() { L.jalan = true; if (gagal) return M.mulai(); if (!siap) return; au.play().catch((e) => { if (e.name !== 'AbortError' && L.jalan && !gagal) { gagal = true; M.mulai(); } }); },
     henti() { L.jalan = false; au.pause(); M.henti(); } };
   return L;
 }

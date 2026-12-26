@@ -2,6 +2,7 @@
 import { JENIS, KALIMAT, PENUTUP, GAYA_WA, pesanWa, pesanSendiri, tglPanjang, igNama, laguUrl, contoh, kemas, rapikan, noWa, namaAcara, https, slugOk } from './data.js';
 import { THEMES, themeOf, KAT } from './ornamen.js';
 import { h, kartu, muat } from './view.js';
+import { api, token } from './api.js';
 import { ambil as ambilFotoHp, ambilLain, taruh, taruhLain, hapusSemua, kecilkan, kotakkan, bacaLagu, saring, saringLagu } from './foto.js';
 
 const KEY = 'qcode-undangan', $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +13,7 @@ const UKURAN = {
   'a4-4':  { label: 'A4 · 4 kartu ukuran A6', page: '210mm 297mm', w: 210, ht: 297, per: 4, kol: 2 },
 };
 const BERAT = ['fotoHp', 'fotoMuka', 'laguHp'];   // disimpan di IndexedDB, bukan localStorage
-const lokal = (x = {}) => ({ tamu: String(x.tamu || ''), pesan: pesanSendiri(x.pesan), gayaWa: GAYA_WA[x.gayaWa] ? x.gayaWa : '', fotoCetak: muatFoto(x.fotoCetak), fotoHp: [], fotoMuka: { a: '', b: '' }, laguHp: '', slug: slugOk(x.slug) ? x.slug : '' });
+const lokal = (x = {}) => ({ tamu: String(x.tamu || ''), pesan: pesanSendiri(x.pesan), gayaWa: GAYA_WA[x.gayaWa] ? x.gayaWa : '', fotoCetak: muatFoto(x.fotoCetak), fotoHp: [], fotoMuka: { a: '', b: '' }, laguHp: '', slug: slugOk(x.slug) ? x.slug : '', terbit: String(x.terbit || ''), media: x.media && typeof x.media === 'object' ? x.media : {} });
 const S = { langkah: 'desain', jenis: 'nikah', kat: 'semua', galWarna: {}, d: null, semua: {}, ukuran: 'a4-4', sisi: 1, tamuMode: 'kosong' };
 let app, tSimpan, tPrev, malas;
 
@@ -32,11 +33,12 @@ const berkas = () => (namaAcara(S.d) || 'undangan').toLowerCase().replace(/&/g, 
 /* ───── Tamu & link ───── */
 // Satu baris = satu tamu: "Nama" atau "Nama, 0812…"
 const tamu = () => (S.d.tamu || '').split('\n').map(b => b.trim()).filter(Boolean).slice(0, 1000).map(b => { const m = /^(.*?)[,;\t]\s*(\+?[\d\s()-]{8,})$/.exec(b); return m ? { nama: m[1].trim().slice(0, 80), no: noWa(m[2]) } : { nama: b.slice(0, 80), no: '' }; });
-const linkTamu = (n = '') => { const to = n ? `&to=${encodeURIComponent(n)}` : ''; return `${location.origin}${location.pathname}${S.d.slug ? `?u=${S.d.slug}${to}` : `#u=${kemas(S.d)}${to}`}`; };
+const linkTamu = (n = '') => { const to = n ? `&to=${encodeURIComponent(n)}` : ''; return `${location.origin}${location.pathname}${sudahTerbit() ? `?u=${S.d.slug}${to}` : `#u=${kemas(S.d)}${to}`}`; };
 const linkCoba = (n) => `${location.origin}${location.pathname}#u=${kemas(S.d)}&hp=${S.d.id}${n ? `&to=${encodeURIComponent(n)}` : ''}`;   // pratinjau di perangkat ini, lengkap dengan foto
 const gayaWa = () => S.d.gayaWa || (S.d.nuansa === 'islami' ? 'islami' : 'formal');
 const templat = () => S.d.pesan || pesanWa(S.d.jenis, gayaWa());
 const pesan = (t) => { const isi = { nama: t.nama, link: linkTamu(t.umum ? '' : t.nama), mempelai: namaAcara(S.d), tanggal: tglPanjang(S.d.acara[0]?.tgl), pengundang: S.d.keluarga || namaAcara(S.d) }; return templat().replace(/\{(nama|link|mempelai|tanggal|pengundang)\}/g, (_, k) => isi[k]).replace(/\n{3,}/g, '\n\n').trim(); };
+const sudahTerbit = () => !!(S.d.slug && S.d.terbit);
 const belumIkut = () => [S.d.fotoHp.length && `${S.d.fotoHp.length} foto`, (S.d.fotoMuka.a || S.d.fotoMuka.b) && 'foto mempelai', S.d.laguHp && 'lagu'].filter(Boolean);
 
 /* ───── Kerangka ───── */
@@ -137,10 +139,11 @@ function isi() {
     acara, grup('Kalimat undangan', null, isian('Pembuka', 'pembuka', { baris: 4, max: 500 }), isian('Kutipan / doa', 'kutip', { baris: 3, max: 500 }), isian('Sumber kutipan', 'sumber', { max: 80 }), isian('Penutup', 'penutup', { baris: 3, max: 500 }), isian('Kami yang mengundang', 'keluarga', { max: 160 }), isian('Turut mengundang (boleh kosong)', 'turut', { baris: 2, max: 600 })), prewed, foto, kisah, live, lagu,
     grup('Khusus undangan online', null, isian('Nomor WhatsApp untuk konfirmasi hadir', 'wa', { tipe: 'tel', max: 20, contohnya: '0812…', bantu: 'Jawaban tamu masuk ke nomor ini. Kosongkan bila tidak perlu.' }),
       d.rek.map((r, i) => h('div', { class: 'blk' }, h('div', { class: 'bk' }, h('b', {}, `Rekening / e-wallet ${i + 1}`), tombol('Hapus', () => ubahList('rek', d.rek.filter((_, j) => j !== i)), 'kecil')), dua(isian('Bank / e-wallet', `rek.${i}.bank`, { max: 40 }), isian('Nomor', `rek.${i}.no`, { max: 40 })), isian('Atas nama', `rek.${i}.an`, { max: 60 }))),
-      d.rek.length < 3 && tombol('+ Tambah rekening tanda kasih', () => ubahList('rek', [...d.rek, { bank: '', no: '', an: '' }])), isian('Alamat kirim kado (boleh kosong)', 'alamatKado', { baris: 2 })),
+      d.rek.length < 3 && tombol('+ Tambah rekening tanda kasih', () => ubahList('rek', [...d.rek, { bank: '', no: '', an: '' }])), isian('Alamat kirim kado (boleh kosong)', 'alamatKado', { baris: 2 }),
+      h('label', { class: 'ck' }, h('input', { type: 'checkbox', checked: d.buku, onchange: (e) => pasang('buku', e.target.checked) }), 'Tampilkan buku tamu (setelah diterbitkan)')),
     grup('Kelola', null, h('div', { class: 'aks' }, tombol('Unduh cadangan', () => unduh(new Blob([JSON.stringify(S.d)], { type: 'application/json' }), `${berkas()}.json`)),
-      h('label', { class: 'bt' }, 'Buka cadangan', h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async (e) => { try { const x = JSON.parse(await e.target.files[0].text()), r = rapikan(x); if (!r) throw 0; S.d = { ...r, id: `u${Date.now().toString(36)}`, ...lokal(x), fotoHp: saring(x.fotoHp), fotoMuka: { a: saring([x.fotoMuka?.a])[0] || '', b: saring([x.fotoMuka?.b])[0] || '' }, laguHp: saringLagu(x.laguHp), ubah: true }; await Promise.all([taruh(S.d.id, S.d.fotoHp), taruhLain(S.d.id, 'a', S.d.fotoMuka.a), taruhLain(S.d.id, 'b', S.d.fotoMuka.b), taruhLain(S.d.id, 'lagu', S.d.laguHp)]); S.jenis = r.jenis; simpan(); toast('Cadangan dibuka'); ke('isi'); } catch { toast('Berkas ini bukan cadangan undangan.'); } } })),
-      (() => { const b = tombol('Hapus undangan ini', () => { if (!b.dataset.y) { b.dataset.y = '1'; b.textContent = 'Pencet lagi untuk hapus'; setTimeout(() => { delete b.dataset.y; b.textContent = 'Hapus undangan ini'; }, 3500); return; } hapusSemua(S.d.id).catch(() => {}); delete S.semua[S.d.id]; S.d = null; tulis(); toast('Undangan dihapus'); ke('desain'); }, 'bahaya'); return b; })())),
+      h('label', { class: 'bt' }, 'Buka cadangan', h('input', { type: 'file', accept: '.json,application/json', class: 'sr', onchange: async (e) => { try { const x = JSON.parse(await e.target.files[0].text()), r = rapikan(x); if (!r) throw 0; S.d = { ...r, id: `u${Date.now().toString(36)}`, ...lokal({ ...x, slug: '', terbit: '', media: {} }), fotoHp: saring(x.fotoHp), fotoMuka: { a: saring([x.fotoMuka?.a])[0] || '', b: saring([x.fotoMuka?.b])[0] || '' }, laguHp: saringLagu(x.laguHp), ubah: true }; await Promise.all([taruh(S.d.id, S.d.fotoHp), taruhLain(S.d.id, 'a', S.d.fotoMuka.a), taruhLain(S.d.id, 'b', S.d.fotoMuka.b), taruhLain(S.d.id, 'lagu', S.d.laguHp)]); S.jenis = r.jenis; simpan(); toast('Cadangan dibuka'); ke('isi'); } catch { toast('Berkas ini bukan cadangan undangan.'); } } })),
+      (() => { const b = tombol('Hapus undangan ini', () => { if (sudahTerbit()) return toast('Undangan masih tayang. Turunkan dulu di Kirim online.'); if (!b.dataset.y) { b.dataset.y = '1'; b.textContent = 'Pencet lagi untuk hapus'; setTimeout(() => { delete b.dataset.y; b.textContent = 'Hapus undangan ini'; }, 3500); return; } hapusSemua(S.d.id).catch(() => {}); delete S.semua[S.d.id]; S.d = null; tulis(); toast('Undangan dihapus'); ke('desain'); }, 'bahaya'); return b; })())),
     h('div', { class: 'lanjut' }, tombol('Cetak undangan', () => ke('cetak'), 'utama'), tombol('Kirim online', () => ke('online'), 'utama')));
   $('#isi').className = 'pg dua'; $('#isi').replaceChildren(kiri, h('aside', { class: 'prv' }, h('div', { id: 'prv', class: 'prv-k' })), h('button', { type: 'button', class: 'lihat', onclick: intip }, 'Lihat kartu'));
   segar(0);
@@ -218,6 +221,68 @@ async function unduhGambar(e) {
   finally { w.remove(); b.disabled = false; b.textContent = teks; }
 }
 
+/* ───── Terbitkan ke link pendek (Apps Script QCode) ───── */
+// Minta PIN admin portal sekali; hasilnya token sesi
+function mintaPin() {
+  return new Promise((ok) => {
+    const inp = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password', required: true }), er = h('p', { class: 'er', role: 'alert' }), b = h('button', { type: 'submit', class: 'bt utama' }, 'Lanjut'); let hasil = '';
+    const dlg = h('dialog', { class: 'pin', onclose: () => { dlg.remove(); ok(hasil); } }, h('form', { onsubmit: async (e) => { e.preventDefault(); b.disabled = true; b.textContent = 'Memeriksa…'; er.textContent = ''; try { hasil = (await api('adminLogin', inp.value)).token; token.set(hasil); dlg.close(); } catch (x) { er.textContent = x.message; inp.select(); } finally { b.disabled = false; b.textContent = 'Lanjut'; } } },
+      h('h3', {}, 'PIN admin'), h('label', { class: 'fl' }, h('span', {}, 'Sama dengan PIN Mode admin di portal QCode'), inp), er, h('div', { class: 'aks' }, b, tombol('Batal', () => dlg.close()))));
+    document.body.append(dlg); dlg.showModal(); inp.focus();
+  });
+}
+// Jalankan perintah admin; bila sesi habis, minta PIN lagi lalu ulangi sekali
+async function admin(fn, ...args) {
+  for (let i = 0; i < 2; i++) {
+    const t = token.get() || await mintaPin(); if (!t) throw new Error('BATAL');
+    try { return await api(fn, t, ...args); } catch (e) { if (e.message !== 'SESSION_EXPIRED') throw e; token.set(''); }
+  }
+  throw new Error('Sesi admin habis. Coba lagi.');
+}
+const sidik = async (t) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))].slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+async function terbitkan(slug, kabar) {
+  const d = S.d, media = {}, antre = [...d.fotoHp.map((f, i) => [`foto-${i + 1}`, f]), ...['a', 'b'].filter(k => d.fotoMuka[k]).map(k => [`mempelai-${k}`, d.fotoMuka[k]]), ...(d.laguHp && d.musik ? [['lagu', d.laguHp]] : [])], ref = {};
+  const lama = d.terbit === slug ? d.media : {};   // file yang tidak berubah tidak diunggah ulang
+  for (const [i, [nama, isi]] of antre.entries()) { const s = await sidik(isi); if (!lama[s] && !media[s]) kabar(`Mengunggah ${nama === 'lagu' ? 'lagu' : 'foto'} (${i + 1}/${antre.length})…`); media[s] ||= lama[s] || await admin('undUnggah', slug, nama, isi); ref[nama] = media[s]; }
+  kabar('Menerbitkan…');
+  const x = rapikan(d); x.foto = [...d.fotoHp.map((_, i) => ref[`foto-${i + 1}`]), ...x.foto].slice(0, 10);
+  ['a', 'b'].forEach(k => { if (ref[`mempelai-${k}`]) x[k].foto = ref[`mempelai-${k}`]; }); if (ref.lagu) x.lagu = ref.lagu;
+  await admin('undTerbit', slug, x, d.id);
+  Object.assign(d, { slug, terbit: slug, media }); S.semua[d.id] = d; clearTimeout(tSimpan); tulis();
+}
+function kartuTerbit() {
+  const d = S.d, usul = berkas().replace(/-dan-/g, '-').slice(0, 40), inp = h('input', { type: 'text', maxlength: '60', autocapitalize: 'none', spellcheck: 'false', readOnly: sudahTerbit() }), alamat = h('small'), er = h('p', { class: 'er', role: 'alert' });
+  inp.value = d.slug || usul; const lihat = () => { alamat.textContent = `${location.host}${location.pathname}?u=${inp.value.trim().toLowerCase() || '…'}`; }; inp.addEventListener('input', lihat); lihat();
+  const btn = tombol(sudahTerbit() ? 'Perbarui undangan' : 'Terbitkan undangan', async () => {
+    const slug = inp.value.trim().toLowerCase(), teks = btn.textContent; er.textContent = '';
+    if (!slugOk(slug)) { er.textContent = 'Nama pendek: huruf kecil, angka, dan tanda - saja, minimal 2 huruf.'; return; }
+    btn.disabled = true;
+    try { await terbitkan(slug, t => { btn.textContent = t; }); toast(teks.startsWith('Perbarui') ? 'Undangan diperbarui' : 'Undangan sudah tayang'); if (S.d === d && S.langkah === 'online') kirim(); }
+    catch (e) { if (e.message !== 'BATAL') er.textContent = e.message; btn.disabled = false; btn.textContent = teks; }
+  }, 'utama');
+  const turun = sudahTerbit() && tombol('Turunkan', async () => {
+    if (!turun.dataset.y) { turun.dataset.y = '1'; turun.textContent = 'Pencet lagi, link akan mati'; setTimeout(() => { delete turun.dataset.y; turun.textContent = 'Turunkan'; }, 3500); return; }
+    turun.disabled = true; try { await admin('undHapus', d.slug, d.id); Object.assign(d, { terbit: '', media: {} }); simpan(); toast('Undangan diturunkan'); kirim(); } catch (e) { if (e.message !== 'BATAL') er.textContent = e.message; turun.disabled = false; }
+  }, 'bahaya');
+  return h('section', { class: 'fg' }, h('h3', {}, 'Link pendek'), h('p', {}, sudahTerbit() ? 'Undangan sudah tayang. Semua link di bawah memakai alamat pendek ini.' : `Terbitkan supaya link-nya pendek${belumIkut().length ? `, ${belumIkut().join(', ')} ikut tampil,` : ''} dan buku tamu aktif.`),
+    h('label', { class: 'fl' }, h('span', {}, 'Nama pendek'), inp, alamat), er, h('div', { class: 'aks' }, btn, turun));
+}
+function kartuBuku() {
+  const d = S.d, list = h('div', { class: 'tm' }), btn = tombol('Lihat ucapan & kehadiran', () => muatBuku());
+  const csv = (u) => { const q = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`; unduh(new Blob(['\ufeff' + [['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan'], ...u.map(x => [new Date(x.waktu).toLocaleString('id-ID'), x.nama, x.hadir, x.jumlah, x.ucapan])].map(b => b.map(q).join(';')).join('\r\n')], { type: 'text/csv' }), `buku-tamu-${d.slug}.csv`); };
+  const muatBuku = async () => {
+    btn.disabled = true; btn.textContent = 'Memuat…';
+    try {
+      const u = await admin('undKelolaUcapan', d.slug), hadir = u.filter(x => x.hadir === 'Hadir');
+      list.replaceChildren(h('div', { class: 'bk' }, h('b', {}, `${hadir.reduce((n, x) => n + x.jumlah, 0)} orang akan hadir dari ${u.length} jawaban`), u.length > 0 && tombol('Unduh Excel', () => csv(u), 'kecil')),
+        h('ul', {}, u.map(x => { const b = tombol(x.tampil ? 'Sembunyikan' : 'Tampilkan', async () => { b.disabled = true; try { await admin('undTampilkan', d.slug, x.id, !x.tampil); x.tampil = !x.tampil; b.textContent = x.tampil ? 'Sembunyikan' : 'Tampilkan'; b.closest('li').classList.toggle('sm', !x.tampil); } catch (e) { if (e.message !== 'BATAL') toast(e.message); } b.disabled = false; }, 'kecil');
+          return h('li', { class: x.tampil ? '' : 'sm' }, h('span', {}, h('b', {}, x.nama), h('small', {}, `${x.hadir}${x.jumlah ? ` · ${x.jumlah} orang` : ''}${x.ucapan ? ` · ${x.ucapan}` : ''}`)), b); })));
+    } catch (e) { if (e.message !== 'BATAL') toast(e.message); }
+    btn.disabled = false; btn.textContent = 'Muat ulang';
+  };
+  return h('section', { class: 'fg' }, h('h3', {}, 'Buku tamu'), h('p', {}, 'Ucapan yang tidak pantas bisa disembunyikan dari undangan.'), btn, list);
+}
+
 /* ───── 4. Undangan online ───── */
 function kotakTamu(cb) { const t = h('textarea', { rows: '6', placeholder: 'Bapak Ahmad & Keluarga\nIbu Siti, 081234567890\nRekan kantor' }); t.value = S.d.tamu; t.addEventListener('input', () => { S.d.tamu = t.value; simpan(); cb?.(); }); return h('label', { class: 'fl' }, h('span', {}, 'Daftar tamu'), t, h('small', {}, 'Satu baris satu tamu. Tambahkan koma dan nomor WA bila ada.')); }
 function kirim() {
@@ -242,12 +307,11 @@ function kirim() {
   gambarPesan();
   $('#isi').className = 'pg dua'; $('#isi').replaceChildren(h('div', { class: 'frm' }, ingat(),
     d.maps && !https(d.maps) && h('p', { class: 'ingat' }, 'Link Google Maps belum benar. Harus diawali https://'),
-    h('section', { class: 'fg' }, h('h3', {}, 'Link pendek + foto & lagu'), h('p', {}, d.slug ? 'Semua link di bawah memakai nama pendek ini.' : belumIkut().length ? `Dari HP: ${belumIkut().join(', ')}. Ini belum ikut di link biasa. Supaya ikut, undangan perlu diterbitkan ke link pendek.` : 'Undangan bisa diterbitkan ke link pendek supaya foto dan lagu dari HP ikut tampil.'),
-      h('div', { class: 'aks' }, tombol('Unduh berkas untuk diterbitkan', () => unduh(new Blob([JSON.stringify({ ...S.d, tamu: '', pesan: '' })], { type: 'application/json' }), `terbit-${berkas()}.json`))),
-      (() => { const el = h('input', { type: 'text', maxlength: '60', placeholder: 'rina-dedi', autocapitalize: 'none', spellcheck: 'false' }); el.value = d.slug; el.addEventListener('change', () => { const v = el.value.trim().toLowerCase(); if (v && !slugOk(v)) { toast('Pakai huruf kecil, angka, dan tanda - saja.'); return; } d.slug = v; simpan(); kirim(); }); return h('label', { class: 'fl' }, h('span', {}, 'Nama pendek (isi setelah diterbitkan)'), el, h('small', {}, `${location.host}${location.pathname}?u=${d.slug || 'rina-dedi'}`)); })()),
+    kartuTerbit(),
     h('section', { class: 'fg' }, h('h3', {}, 'Kata-kata undangan WA'), h('p', {}, 'Pilih gayanya. Untuk teman, ganti ke Santai dulu sebelum pencet Kirim WA.'), kotakPesan),
     h('section', { class: 'fg' }, h('h3', {}, 'Link umum'), h('p', {}, 'Untuk grup atau status, tanpa nama tamu.'), h('div', { class: 'aks' }, tombol('Salin link', () => salin(linkTamu(), 'Link tersalin'), 'utama'), waUmum, h('a', { class: 'bt', href: linkTamu(), target: '_blank', rel: 'noopener' }, 'Buka undangan'))),
     h('section', { class: 'fg' }, h('h3', {}, 'Link per tamu'), h('p', {}, 'Nama tamu muncul di halaman depan undangannya.'), kotakTamu(segarPesan), isiTamu),
-    h('p', { class: 'ket' }, lokal ? 'Link ini hanya jalan di komputer ini.' : d.slug ? 'Kalau datanya diubah, terbitkan ulang berkasnya. Link-nya tetap sama.' : 'Isi undangan tersimpan di dalam link. Kalau datanya diubah, kirim ulang link yang baru.')),
+    sudahTerbit() && d.buku && kartuBuku(),
+    h('p', { class: 'ket' }, lokal ? 'Link ini hanya jalan di komputer ini.' : sudahTerbit() ? 'Kalau datanya diubah, pencet Perbarui. Link yang sudah dikirim tetap sama.' : 'Isi undangan tersimpan di dalam link. Kalau datanya diubah, kirim ulang link yang baru.')),
     h('aside', { class: 'prv' }, h('div', { class: 'hp' }, bingkai)));
 }
