@@ -94,3 +94,8 @@ html.kunci,html.kunci body{overflow:hidden}
 @media (max-height:700px){.t-islami .ol-cover .ol-ci,.t-islami .ol-hero .ol-ci{padding-top:9dvh}.ol-dpn{height:22dvh}}
 
 .t-pinisi .k-nama,.t-betawi .k-nama,.t-boho .k-nama,.t-marmer .k-nama,.t-ketupat .k-nama{font-style:italic}
+.ol-wjh{width:148px;height:148px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 5px var(--bg),0 0 0 7px var(--acc)}
+.ol-ig{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--act);font:500 16px 'Jost',sans-serif;text-underline-offset:4px}
+.ol-tl{list-style:none;margin:6px 0 0;padding:0 0 0 30px;width:min(100%,380px);text-align:left;position:relative;display:grid;gap:30px}.ol-tl::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:1.5px;background:var(--acc)}
+.ol-tl li{position:relative;display:grid;gap:4px}.ol-tl li::before{content:"";position:absolute;left:-28px;top:7px;width:11px;height:11px;transform:rotate(45deg);background:var(--act);box-shadow:0 0 0 4px var(--bg)}
+.ol-tl small{color:var(--act);font:500 15px 'Jost',sans-serif}.ol-tl h3{margin:0;font:600 21px/1.25 var(--ft),serif}.ol-tl p{max-width:none;white-space:pre-line}

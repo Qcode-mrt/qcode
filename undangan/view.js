@@ -1,5 +1,5 @@
 // Tampilan undangan: kartu cetak + undangan online. Semua teks dipasang lewat textContent (aman dari HTML titipan).
-import { JENIS, tglPanjang, tglBagian, jam, waktu, https, fotoUrl, noWa, namaAcara } from './data.js';
+import { JENIS, tglPanjang, tglBagian, jam, waktu, https, fotoUrl, laguUrl, igNama, noWa, namaAcara } from './data.js';
 import { ornament, themeVars, themeOf, paletteOf } from './ornamen.js';
 
 export const h = (tag, attrs = {}, ...kids) => {
@@ -68,7 +68,7 @@ export function online(root, d, tamu) {
 
   const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => (e.target.closest('figure') || e.target).remove(), ...lain });
   const depan = () => fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)); if (fotos[0]) root.classList.add('berfoto');
-  const lagu = musik();
+  const lagu = musik(laguUrl(d.lagu));
   const btnMusik = h('button', { class: 'ol-msk', type: 'button', 'aria-label': 'Nyalakan atau matikan musik', 'aria-pressed': 'false', hidden: true, onclick: () => setMusik(!lagu.jalan) }, h('i'), h('i'), h('i'), h('i'));
   const setMusik = (on) => { on ? lagu.mulai() : lagu.henti(); btnMusik.setAttribute('aria-pressed', String(on)); };
   const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' }, !fotos[0] && mono(d),
@@ -89,7 +89,11 @@ export function online(root, d, tamu) {
   const peta = (e) => https(d.maps) || (e.alamat || e.tempat ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: 1, query: `${e.tempat} ${e.alamat}` })}` : '');
   const link = (href, txt, cls = 'ol-btn grs') => href && h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, txt);
   const salin = (txt) => async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(txt); b.textContent = 'Tersalin ✓'; } catch { b.textContent = txt; } setTimeout(() => { b.textContent = 'Salin nomor'; }, 1800); };
-  const profil = (o) => up(h('div', { class: 'ol-pf' }, h('span', { class: 'ol-ini', 'aria-hidden': 'true' }, (o.panggil || o.nama || '?').trim()[0].toUpperCase()), h('b', { class: 'k-nama' }, h('span', {}, o.panggil || o.nama)), o.nama && o.nama !== o.panggil && h('strong', {}, o.nama), o.ortu && h('small', {}, o.ortu)));
+  const inisial = (o) => h('span', { class: 'ol-ini', 'aria-hidden': 'true' }, (o.panggil || o.nama || '?').trim()[0].toUpperCase());
+  const wajah = (o) => { const f = fotoUrl(o.foto); return f ? h('img', { class: 'ol-wjh', src: f, alt: `Foto ${o.panggil || o.nama}`, referrerpolicy: 'no-referrer', onerror: (e) => e.target.replaceWith(inisial(o)) }) : inisial(o); };
+  const profil = (o) => up(h('div', { class: 'ol-pf' }, wajah(o), h('b', { class: 'k-nama' }, h('span', {}, o.panggil || o.nama)), o.nama && o.nama !== o.panggil && h('strong', {}, o.nama), o.ortu && h('small', {}, o.ortu), igNama(o.ig) && link(`https://www.instagram.com/${igNama(o.ig)}/`, `@${igNama(o.ig)}`, 'ol-ig')));
+  const live = https(d.live), layanan = live && ([[/instagram\.com/, 'Instagram'], [/youtu\.?be/, 'YouTube'], [/zoom\.us/, 'Zoom'], [/tiktok\.com/, 'TikTok'], [/meet\.google/, 'Google Meet'], [/facebook\.com|fb\.watch/, 'Facebook']].find(([r]) => r.test(new URL(live).hostname))?.[1] || '');
+  const kisah = d.kisah.filter(k => k.judul || k.isi);
 
   const no = noWa(d.wa), form = no && h('form', { class: 'ol-frm', onsubmit: (e) => {
     e.preventDefault(); const f = new FormData(e.target), hadir = f.get('hadir');
@@ -105,6 +109,8 @@ export function online(root, d, tamu) {
     sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a), JENIS[d.jenis].dua && d.b.panggil && [h('i', { class: 'ol-dan' }, '&'), profil(d.b)])),
     belum && sect('ol-cd alt', jdl('Menuju hari bahagia'), up(h('div', { class: 'ol-kt' }, kotak.map(([l, b]) => h('div', {}, b, h('small', {}, l)))))),
     d.acara.length > 0 && sect('ol-acr', jdl('Waktu & tempat'), d.acara.map(e => { const g = tglBagian(e.tgl); return up(h('div', { class: 'ol-krt' }, h('h3', {}, e.nama), g && h('div', { class: 'ol-kal' }, h('span', {}, g.hari), h('b', {}, g.tgl), h('span', {}, `${g.bln} ${g.thn}`)), h('div', { class: 'ol-jam' }, jam(e, d.zona)), h('strong', {}, e.tempat), h('small', {}, e.alamat), h('div', { class: 'ol-aksi' }, link(peta(e), 'Buka peta', 'ol-btn'), link(kal(e), 'Simpan ke kalender')))); })),
+    live && sect('ol-live alt', jdl('Siaran langsung'), up(h('p', {}, 'Bagi yang belum bisa hadir, acara kami dapat disaksikan secara langsung.')), d.liveKet && up(h('strong', {}, d.liveKet)), up(link(live, layanan ? `Tonton di ${layanan}` : 'Tonton siaran', 'ol-btn'))),
+    kisah.length > 0 && sect('ol-ksh', jdl(JENIS[d.jenis].dua ? 'Kisah kami' : 'Cerita singkat'), h('ol', { class: 'ol-tl' }, kisah.map(k => up(h('li', {}, k.waktu && h('small', {}, k.waktu), k.judul && h('h3', {}, k.judul), k.isi && h('p', {}, k.isi)))))),
     fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), up(h('div', { class: 'ol-ft' }, fotos.map((f, i) => h('figure', {}, h('button', { type: 'button', 'aria-label': `Perbesar foto ${i + 1}`, onclick: () => besar(fotos, i) }, img(f, `Foto ${i + 1}`))))))),
     form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
     (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
@@ -132,7 +138,7 @@ function hujan(root, bentuk, d) {
 }
 
 // Musik lembut buatan sendiri (WebAudio): kotak musik dengan akor pelan, tanpa berkas lagu
-function musik() {
+function musik(url) {
   let ctx, out, timer, langkah = 0, next = 0;
   const AKOR = [[60, 64, 67, 72, 76], [57, 60, 64, 69, 72], [65, 69, 72, 77, 81], [55, 59, 62, 67, 74]], POLA = [0, 2, 3, 4, 3, 2, 1, 3], TEMPO = .46;
   const nada = (m, at, v, dur) => [1, 2, 4].forEach((k, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 440 * 2 ** ((m - 69) / 12) * k; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v / (1 + i * 3), at + .012); g.gain.exponentialRampToValueAtTime(.0001, at + dur / (1 + i * .6)); o.connect(g).connect(out); o.start(at); o.stop(at + dur); });
@@ -140,5 +146,11 @@ function musik() {
   const M = { jalan: false, jeda: false,
     mulai() { try { if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.connect(ctx.destination); } ctx.resume(); out.gain.setTargetAtTime(.9, ctx.currentTime, .4); next = ctx.currentTime + .15; clearInterval(timer); timer = setInterval(isi, 250); isi(); M.jalan = true; } catch { /* peramban tanpa WebAudio: undangan tetap jalan */ } },
     henti() { clearInterval(timer); if (ctx) { out.gain.setTargetAtTime(0, ctx.currentTime, .12); setTimeout(() => { if (!M.jalan) ctx.suspend(); }, 700); } M.jalan = false; } };
-  return M;
+  if (!url) return M;
+  // Lagu pilihan sendiri; kalau gagal dimuat, kembali ke musik bawaan
+  const au = new Audio(url); au.loop = true; au.preload = 'auto'; au.volume = .75; let gagal = false;
+  const L = { jalan: false, jeda: false,
+    mulai() { L.jalan = true; if (gagal) return M.mulai(); au.play().catch((e) => { if (e.name !== 'AbortError' && L.jalan && !gagal) { gagal = true; M.mulai(); } }); },
+    henti() { L.jalan = false; au.pause(); M.henti(); } };
+  return L;
 }
