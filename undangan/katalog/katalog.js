@@ -8,8 +8,18 @@ const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const S = { jenis: 'nikah', kat: 'semua', warna: {} };
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
 
-const contohKartu = (t, w, jenis = S.jenis) => kartu(contoh(jenis, t, w), 'sampul', '', { polos: true });
-$('#kipas').append(...[['songket', 0, 'nikah'], ['mawar', 0, 'nikah'], ['roket', 0, 'sunat']].map(([t, w, j]) => h('div', {}, contohKartu(t, w, j))));
+const contohKartu = (t, w) => kartu(contoh(S.jenis, t, w), 'sampul', '', { polos: true });
+
+// Video promo: berputar tanpa suara saat terlihat, berhenti saat lewat (hemat kuota)
+{
+  const v = $('#promo'), putar = $('#vPutar'), suara = $('#vSuara'); let dijeda = matchMedia('(prefers-reduced-motion:reduce)').matches || navigator.connection?.saveData === true;
+  const tulis = () => { putar.textContent = v.paused ? 'Putar video' : 'Jeda'; suara.textContent = v.muted ? 'Nyalakan suara' : 'Matikan suara'; suara.setAttribute('aria-pressed', String(!v.muted)); };
+  const main = () => v.play().catch(() => {});   // sebagian HP menolak putar otomatis: tombol tetap bisa dipakai
+  putar.addEventListener('click', () => { dijeda = !v.paused; dijeda ? v.pause() : main(); });
+  suara.addEventListener('click', () => { v.muted = !v.muted; if (!v.muted) { if (v.paused) v.currentTime = 0; dijeda = false; main(); } });
+  ['play', 'pause', 'volumechange'].forEach(e => v.addEventListener(e, tulis)); tulis();
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!dijeda) main(); }, { threshold: .25 }).observe(v);
+}
 
 let mata;
 function gambar() {

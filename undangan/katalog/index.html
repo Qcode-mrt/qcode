@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Katalog Undangan QCode</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; media-src 'self'; base-uri 'self'; form-action 'none'">
 <meta name="description" content="Pilih desain undangan pernikahan, sunatan, aqiqah, ulang tahun, dan syukuran. Bisa dicetak dan dikirim online lewat WhatsApp.">
 <meta property="og:title" content="Katalog Undangan QCode">
 <meta property="og:description" content="Pilih desainnya, lihat contohnya, lalu pesan lewat WhatsApp.">
@@ -21,7 +21,10 @@
     <p>Untuk pernikahan, sunatan, aqiqah, ulang tahun, dan syukuran. Desain yang sama bisa dibuka online dan dicetak.</p>
     <div class="btns"><a class="b" href="#desain">Pilih desain</a><a class="b g" data-wa="Halo QCode, saya mau tanya soal undangan." href="#">Tanya lewat WhatsApp</a></div>
   </div>
-  <div class="kipas" id="kipas" aria-hidden="true"></div>
+  <div class="vid">
+    <video id="promo" src="promo.mp4" poster="promo.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Video contoh desain undangan QCode"></video>
+    <div class="vk"><button type="button" id="vPutar">Putar video</button><button type="button" id="vSuara" aria-pressed="false">Nyalakan suara</button></div>
+  </div>
 </header>
 <main>
   <section class="isi" aria-labelledby="t1">

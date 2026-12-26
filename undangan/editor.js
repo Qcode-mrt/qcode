@@ -85,7 +85,8 @@ function desain() {
     malas.observe(kotak); kotak.gambar = () => gambar(S.galWarna[t.id] ?? w); return el;
   }));
   $('#isi').className = 'pg'; $('#isi').replaceChildren(
-    h('div', { class: 'kep' }, h('h2', {}, 'Mau bikin undangan apa?'), h('p', {}, `${THEMES.length} desain, masing-masing 3 warna. Satu desain bisa dicetak dan sekaligus jadi undangan online.`)),
+    h('div', { class: 'kep' }, h('h2', {}, 'Mau bikin undangan apa?'), h('p', {}, `${THEMES.length} desain, masing-masing 3 warna. Satu desain bisa dicetak dan sekaligus jadi undangan online.`),
+      h('div', { class: 'aks ktl' }, h('a', { class: 'bt', href: 'katalog/', target: '_blank', rel: 'noopener' }, 'Buka katalog & video'), tombol('Salin link katalog', () => salin(new URL('katalog/', location.href.split('#')[0]).href, 'Link katalog tersalin')))),
     h('div', { class: 'cps', role: 'group', 'aria-label': 'Jenis acara' }, Object.entries(JENIS).map(([k, j]) => h('button', { type: 'button', 'aria-pressed': String(k === S.jenis), onclick: () => { S.jenis = k; desain(); } }, j.label)),
       S.d?.jenis === S.jenis && h('button', { type: 'button', class: 'plus', onclick: () => { baru(S.jenis, S.d.tema, S.d.warna); toast('Undangan baru dibuat'); ke('isi'); } }, `+ Undangan ${JENIS[S.jenis].label.toLowerCase()} baru`)),
     h('div', { class: 'cps gaya', role: 'group', 'aria-label': 'Gaya desain' }, Object.entries(KAT).map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === S.kat), onclick: () => { S.kat = k; desain(); } }, l, h('small', {}, String(k === 'semua' ? THEMES.length : THEMES.filter(t => t.kat === k).length))))), gal);
