@@ -1,0 +1,132 @@
+// Tampilan undangan: kartu cetak + undangan online. Semua teks dipasang lewat textContent (aman dari HTML titipan).
+import { JENIS, tglPanjang, tglBagian, jam, waktu, https, fotoUrl, noWa, namaAcara } from './data.js';
+import { ornament, themeVars, themeOf, paletteOf } from './ornamen.js';
+
+export const h = (tag, attrs = {}, ...kids) => {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v); else if (k === 'class') el.className = v; else if (k in el && typeof v !== 'string') el[k] = v; else el.setAttribute(k, v === true ? '' : v);
+  }
+  el.append(...kids.flat(9).filter(x => x != null && x !== false)); return el;
+};
+const frag = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };   // hanya untuk SVG milik kita
+const pakai = (el, d) => { for (const [k, v] of Object.entries(themeVars(d))) el.style.setProperty(k, v); return el; };
+const hias = (d, kecil) => ornament(d, kecil).map(frag);
+const BISMILLAH = 'بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ';
+const salam = (d, i) => d.nuansa === 'islami' ? ["Assalamu'alaikum Wr. Wb.", "Wassalamu'alaikum Wr. Wb."][i] : '';
+
+/* ═══════ KARTU CETAK ═══════ */
+export const qr = (text) => {
+  try { const q = qrcode(0, 'M'); q.addData(text); q.make(); const n = q.getModuleCount(); let p = '';
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) p += `M${x} ${y}h1v1h-1z`;
+    return frag(`<svg class="qr" viewBox="-2 -2 ${n + 4} ${n + 4}" shape-rendering="crispEdges" aria-hidden="true"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#fff"/><path d="${p}" fill="#111"/></svg>`);
+  } catch { return null; }   // teks terlalu panjang untuk QR
+};
+const nama = (d, cls = 'k-nama') => JENIS[d.jenis].dua && d.b.panggil
+  ? h('div', { class: `${cls} dua` }, h('span', {}, d.a.panggil), h('i', {}, '&'), h('span', {}, d.b.panggil)) : h('div', { class: cls }, h('span', {}, d.a.panggil || d.a.nama));
+const orang = (o) => o.nama || o.ortu ? h('div', { class: 'k-org' }, o.nama && h('b', {}, o.nama), o.ortu && h('small', {}, o.ortu)) : null;
+const garis = () => h('div', { class: 'k-grs', 'aria-hidden': 'true' }, h('i'));
+const yth = (d, tamu) => h('div', { class: 'k-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Untuk:' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || '\u00a0'), !tamu && h('u'));
+const acara = (d) => h('div', { class: `k-acr n${d.acara.length}` }, d.acara.map((e, i) => {
+  const sama = i > 0 && e.tempat === d.acara[0].tempat && e.alamat === d.acara[0].alamat;
+  return h('div', {}, h('b', {}, e.nama), h('span', {}, tglPanjang(e.tgl)), h('span', {}, jam(e, d.zona)), !sama && !(d.acara.length > 1 && d.acara.every(x => x.tempat === e.tempat && x.alamat === e.alamat)) && [h('strong', {}, e.tempat), h('small', {}, e.alamat)]);
+}), d.acara.length > 1 && d.acara.every(x => x.tempat === d.acara[0].tempat && x.alamat === d.acara[0].alamat) && h('div', { class: 'k-tmp' }, h('strong', {}, d.acara[0].tempat), h('small', {}, d.acara[0].alamat)));
+const maps = (d) => { const u = https(d.maps), q = u && qr(u); return q ? h('div', { class: 'k-qr' }, q, h('small', {}, 'Peta lokasi')) : null; };
+
+const kaki = (d) => h('div', { class: 'k-kaki' }, maps(d), d.keluarga && h('div', { class: 'k-klg' }, h('small', {}, 'Kami yang mengundang'), h('b', {}, d.keluarga)));
+
+// sisi: 'satu' (semua di satu halaman) · 'sampul' · 'isi'
+export const kartu = (d, sisi = 'satu', tamu = '', { polos = false } = {}) => {
+  const [t, b] = hias(d, sisi !== 'sampul'), e0 = d.acara[0], foto = d.fotoCetak && /^data:image\//.test(d.fotoCetak) ? h('div', { class: 'k-foto' }, h('img', { src: d.fotoCetak, alt: '' })) : null;
+  const bis = d.nuansa === 'islami' && h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH);
+  const isi = {
+    satu: () => [bis, h('div', { class: 'k-jdl' }, d.judul), !JENIS[d.jenis].dua && foto, d.pembuka && h('p', {}, d.pembuka), nama(d), h('div', { class: 'k-org2' }, orang(d.a), JENIS[d.jenis].dua && orang(d.b)), garis(), acara(d), kaki(d), !polos && yth(d, tamu)],
+    sampul: () => [h('div', { class: 'k-jdl' }, d.judul), foto, nama(d, 'k-nama besar'), e0 && h('div', { class: 'k-tgl' }, tglPanjang(e0.tgl)), !polos && yth(d, tamu)],
+    isi: () => [bis, h('p', {}, h('em', {}, salam(d, 0)), ' ', d.pembuka), h('div', { class: 'k-org2 lega' }, orang(d.a), JENIS[d.jenis].dua && d.b.nama && h('i', { class: 'k-dan' }, '&'), JENIS[d.jenis].dua && orang(d.b)), garis(), acara(d), d.penutup && h('p', { class: 'kcl' }, d.penutup), d.turut && h('p', { class: 'kcl' }, h('b', {}, 'Turut mengundang: '), d.turut), kaki(d)],
+  }[sisi]();
+  return pakai(h('article', { class: `kc kc-${sisi} t-${themeOf(d.tema).id}` }, t, b, h('div', { class: 'kc-in' }, h('div', { class: 'kc-isi' }, isi))), d);
+};
+// Kecilkan huruf sedikit demi sedikit sampai isi muat (dipanggil setelah kartu ada di halaman)
+export const muat = (root) => root.querySelectorAll('.kc').forEach(k => {
+  const box = k.querySelector('.kc-in'), isi = k.querySelector('.kc-isi'); let s = 1; k.style.setProperty('--s', s);
+  const cs = getComputedStyle(box), ruang = () => box.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+  if (!box.clientHeight) return;
+  while (s > .5 && (isi.offsetHeight > ruang() + 1 || isi.scrollWidth > isi.clientWidth + 1)) { s -= .025; k.style.setProperty('--s', s.toFixed(3)); }
+});
+
+/* ═══════ UNDANGAN ONLINE ═══════ */
+export function online(root, d, tamu) {
+  const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches, t = themeOf(d.tema);
+  pakai(root, d); root.className = `ol t-${t.id}`;
+  document.title = `${d.judul} · ${namaAcara(d)}`;
+  const sect = (cls, ...k) => h('section', { class: `ol-s ${cls}` }, ...k), up = (el) => { el.classList.add('up'); return el; };
+  const [ct, cb] = hias(d), [ht, hb] = hias(d), [, pb] = hias(d), e0 = d.acara[0];
+  const jdl = (s) => up(h('h2', {}, s));
+
+  const lagu = musik();
+  const btnMusik = h('button', { class: 'ol-msk', type: 'button', 'aria-label': 'Nyalakan atau matikan musik', 'aria-pressed': 'false', hidden: true, onclick: () => setMusik(!lagu.jalan) }, h('i'), h('i'), h('i'), h('i'));
+  const setMusik = (on) => { on ? lagu.mulai() : lagu.henti(); btnMusik.setAttribute('aria-pressed', String(on)); };
+  const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' },
+    h('small', { class: 'ol-k' }, d.judul), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)),
+    h('div', { class: 'ol-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Spesial untuk' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || 'Tamu Undangan')),
+    h('button', { class: 'ol-btn', type: 'button', onclick: () => {
+      sampul.classList.add('buka'); document.documentElement.classList.remove('kunci'); isi.inert = false; scrollTo(0, 0);
+      setTimeout(() => sampul.remove(), tenang ? 0 : 1150); if (d.musik) { btnMusik.hidden = false; setMusik(true); }
+      if (!tenang) hujan(root, t.drift, d);
+    } }, 'Buka Undangan')));
+
+  const hitung = waktu(e0, d.zona), kotak = ['Hari', 'Jam', 'Menit', 'Detik'].map(l => [l, h('b', {}, '0')]);
+  const detak = () => { const s = Math.max(0, Math.floor((hitung - Date.now()) / 1000)); [s / 86400, s / 3600 % 24, s / 60 % 60, s % 60].forEach((v, i) => { kotak[i][1].textContent = String(Math.floor(v)).padStart(2, '0'); }); };
+  const belum = hitung && hitung > Date.now(); if (belum) { detak(); setInterval(detak, 1000); }
+
+  const utc = (x) => x.toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const kal = (e) => { const a = waktu(e, d.zona); if (!a) return ''; const z = e.selesai ? waktu(e, d.zona, 1) : new Date(+a + 72e5); return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `${e.nama} · ${namaAcara(d)}`, dates: `${utc(a)}/${utc(z)}`, location: `${e.tempat}, ${e.alamat}` })}`; };
+  const peta = (e) => https(d.maps) || (e.alamat || e.tempat ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: 1, query: `${e.tempat} ${e.alamat}` })}` : '');
+  const link = (href, txt, cls = 'ol-btn grs') => href && h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, txt);
+  const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt) => h('img', { src, alt, loading: 'lazy', referrerpolicy: 'no-referrer', onerror: (e) => (e.target.closest('figure') || e.target).remove() });
+  const salin = (txt) => async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(txt); b.textContent = 'Tersalin ✓'; } catch { b.textContent = txt; } setTimeout(() => { b.textContent = 'Salin nomor'; }, 1800); };
+  const profil = (o) => up(h('div', { class: 'ol-pf' }, h('span', { class: 'ol-ini', 'aria-hidden': 'true' }, (o.panggil || o.nama || '?').trim()[0].toUpperCase()), h('b', { class: 'k-nama' }, h('span', {}, o.panggil || o.nama)), o.nama && o.nama !== o.panggil && h('strong', {}, o.nama), o.ortu && h('small', {}, o.ortu)));
+
+  const no = noWa(d.wa), form = no && h('form', { class: 'ol-frm', onsubmit: (e) => {
+    e.preventDefault(); const f = new FormData(e.target), hadir = f.get('hadir');
+    const teks = [`Konfirmasi undangan *${namaAcara(d)}*`, `Nama: ${f.get('nama')}`, `Kehadiran: ${hadir}`, hadir === 'Hadir' && `Jumlah: ${f.get('jml')} orang`, f.get('ucap') && `Ucapan: ${f.get('ucap')}`].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${no}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+  } }, h('label', {}, 'Nama', h('input', { name: 'nama', required: true, maxlength: '60', value: tamu || '', autocomplete: 'name' })),
+    h('div', { class: 'ol-2' }, h('label', {}, 'Kehadiran', h('select', { name: 'hadir' }, ['Hadir', 'Belum pasti', 'Tidak bisa hadir'].map(x => h('option', {}, x)))), h('label', {}, 'Jumlah', h('select', { name: 'jml' }, [1, 2, 3, 4, 5].map(x => h('option', {}, String(x)))))),
+    h('label', {}, 'Ucapan & doa', h('textarea', { name: 'ucap', rows: '3', maxlength: '400' })), h('button', { class: 'ol-btn', type: 'submit' }, 'Kirim lewat WhatsApp'));
+
+  const isi = h('main', { class: 'ol-isi' },
+    sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), up(nama(d, 'k-nama besar')), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
+    d.kutip && sect('ol-kutip alt', up(h('p', {}, d.kutip)), d.sumber && up(h('small', {}, d.sumber))),
+    sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a), JENIS[d.jenis].dua && d.b.panggil && [h('i', { class: 'ol-dan' }, '&'), profil(d.b)])),
+    belum && sect('ol-cd alt', jdl('Menuju hari bahagia'), up(h('div', { class: 'ol-kt' }, kotak.map(([l, b]) => h('div', {}, b, h('small', {}, l)))))),
+    d.acara.length > 0 && sect('ol-acr', jdl('Waktu & tempat'), d.acara.map(e => { const g = tglBagian(e.tgl); return up(h('div', { class: 'ol-krt' }, h('h3', {}, e.nama), g && h('div', { class: 'ol-kal' }, h('span', {}, g.hari), h('b', {}, g.tgl), h('span', {}, `${g.bln} ${g.thn}`)), h('div', { class: 'ol-jam' }, jam(e, d.zona)), h('strong', {}, e.tempat), h('small', {}, e.alamat), h('div', { class: 'ol-aksi' }, link(peta(e), 'Buka peta', 'ol-btn'), link(kal(e), 'Simpan ke kalender')))); })),
+    fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), up(h('div', { class: `ol-ft n${Math.min(fotos.length, 6)}` }, fotos.map((f, i) => h('figure', {}, img(f, `Foto ${i + 1}`)))))),
+    form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
+    (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
+    sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d)), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
+  isi.inert = true; document.documentElement.classList.add('kunci');
+  root.replaceChildren(isi, sampul, btnMusik);
+  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  root.querySelectorAll('.up').forEach(el => tenang ? el.classList.add('in') : io.observe(el));
+  document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });
+}
+
+// Kelopak / daun / bintang jatuh pelan
+function hujan(root, bentuk, d) {
+  const p = paletteOf(d), warna = [p.acc, p.r1 || p.c2 || p.acc, p.c1 && !p.dark ? p.c1 : p.acc];
+  root.append(h('div', { class: `ol-hj ${bentuk}`, 'aria-hidden': 'true' }, Array.from({ length: 14 }, (_, i) => h('i', { style: `left:${(i * 37 + 5) % 100}%;--w:${warna[i % 3]};--z:${.6 + (i * 7 % 10) / 12};animation-duration:${9 + i * 5 % 8}s,${3 + i % 3}s;animation-delay:${-(i * 1.7)}s,${-i}s` }))));
+}
+
+// Musik lembut buatan sendiri (WebAudio): kotak musik dengan akor pelan, tanpa berkas lagu
+function musik() {
+  let ctx, out, timer, langkah = 0, next = 0;
+  const AKOR = [[60, 64, 67, 72, 76], [57, 60, 64, 69, 72], [65, 69, 72, 77, 81], [55, 59, 62, 67, 74]], POLA = [0, 2, 3, 4, 3, 2, 1, 3], TEMPO = .46;
+  const nada = (m, at, v, dur) => [1, 2, 4].forEach((k, i) => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 440 * 2 ** ((m - 69) / 12) * k; g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(v / (1 + i * 3), at + .012); g.gain.exponentialRampToValueAtTime(.0001, at + dur / (1 + i * .6)); o.connect(g).connect(out); o.start(at); o.stop(at + dur); });
+  const isi = () => { while (next < ctx.currentTime + 1) { const a = AKOR[Math.floor(langkah / 8) % 4], i = langkah % 8; if (!i) nada(a[0] - 12, next, .09, 3.6); nada(a[POLA[i]] + 12, next, i % 4 ? .045 : .065, 2.2); langkah++; next += TEMPO; } };
+  const M = { jalan: false, jeda: false,
+    mulai() { try { if (!ctx) { ctx = new AudioContext(); out = ctx.createGain(); out.connect(ctx.destination); } ctx.resume(); out.gain.setTargetAtTime(.9, ctx.currentTime, .4); next = ctx.currentTime + .15; clearInterval(timer); timer = setInterval(isi, 250); isi(); M.jalan = true; } catch { /* peramban tanpa WebAudio: undangan tetap jalan */ } },
+    henti() { clearInterval(timer); if (ctx) { out.gain.setTargetAtTime(0, ctx.currentTime, .12); setTimeout(() => { if (!M.jalan) ctx.suspend(); }, 700); } M.jalan = false; } };
+  return M;
+}

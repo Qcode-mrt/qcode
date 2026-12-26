@@ -1962,7 +1962,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 @media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand svg{animation:none}}
 /* ===== Sidebar: ubin ikon berwarna + animasi pencet ===== */
 .d-ni[data-an]{--k:#7c3aed;min-height:50px;padding:7px 10px;gap:12px;font-size:15px;border-radius:15px!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}
+.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}.d-ni[data-an=undangan]{--k:#c026a3}
 .d-ni[data-an=poster]{--k:#f97316}.d-ni[data-an=admin]{--k:#64748b}.d-ni[data-an=bio]{--k:#0d9488}.d-ni[data-an=lock]{--k:#e11d48}
 .d-ni[data-an]>svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);transition:background .25s,color .25s,box-shadow .25s;animation:none!important}
 .d-foot .d-ni[data-an]{min-height:44px;padding:5px 10px}.d-foot .d-ni[data-an]>svg{width:32px;height:32px;padding:7px;border-radius:10px}
@@ -2693,6 +2693,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
+    amplop:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.500 7.500 8.500 6 8.500-6"/>',
     xls:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M4 15h16M10 3v18"/>',
     moon:'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>',
     sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
@@ -2711,6 +2712,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     fav:[{ transform:'none' }, { transform:'scale(1.35) rotate(145deg)' }, { transform:'scale(.92) rotate(300deg)' }, { transform:'rotate(360deg)' }],
     all:[{ transform:'none' }, { transform:'scale(.6) rotate(-90deg)' }, { transform:'scale(1.22) rotate(-190deg)' }, { transform:'rotate(-180deg)' }],
     excel:[{ transform:'perspective(200px)' }, { transform:'perspective(200px) rotateY(180deg) scale(1.15)' }, { transform:'perspective(200px) rotateY(360deg)' }],
+    undangan:[{ transform:'none' }, { transform:'translateY(-7px) rotate(-9deg) scale(1.14)' }, { transform:'translateY(-3px) rotate(8deg) scale(1.14)' }, { transform:'rotate(-4deg)' }, { transform:'none' }],
     poster:[{ transform:'none' }, { transform:'rotate(-16deg) scale(1.15)' }, { transform:'rotate(13deg) scale(1.12)' }, { transform:'rotate(-6deg)' }, { transform:'none' }],
     admin:[{ transform:'none' }, { transform:'rotate(210deg) scale(1.15)' }, { transform:'rotate(180deg)' }],
     bio:[{ transform:'none' }, { transform:'scale(1.25)' }, { transform:'scale(.9)' }, { transform:'scale(1.12)' }, { transform:'none' }],
@@ -3288,7 +3290,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       ...[['home', 'Beranda', 'home', null, () => showPage('home')],
         ['fav', 'Favorit', 'star', state.fav.size, () => toAll('fav')],
         ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')],
-        ['excel', 'Template Excel', 'xls', EXCEL.length, () => showPage('excel')]]
+        ['excel', 'Template Excel', 'xls', EXCEL.length, () => showPage('excel')],
+        ['undangan', 'Undangan', 'amplop', null, () => { closeDrawer(); window.open(UNDANGAN_URL, '_blank', 'noopener'); }]]
         .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
           dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
@@ -3925,6 +3928,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   /* ===== 8. DATA ===== */
   // Cover bawaan dari screenshot aplikasi (dipakai hanya bila cover di Sheets masih kosong)
+  const UNDANGAN_URL = 'https://qcode-mrt.vercel.app/undangan/';   // pembuat undangan cetak & online
   const COVER_BASE = 'https://qcode-mrt.vercel.app/covers/';
   const LOCAL_COVERS = [[/outbound/i, 'outbound'], [/wms/i, 'wms'], [/forklift/i, 'forklift'], [/antr[ei]an/i, 'antrean'], [/pempek|tekwan|mama qai/i, 'pempek']];
   const withCover = (a) => {
