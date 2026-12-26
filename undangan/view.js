@@ -64,11 +64,13 @@ export function online(root, d, tamu) {
   const [ct, cb] = hias(d), [ht, hb] = hias(d), [, pb] = hias(d), e0 = d.acara[0];
   const jdl = (s) => up(h('h2', {}, s));
 
+  const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => (e.target.closest('figure') || e.target).remove(), ...lain });
+  const depan = () => fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)); if (fotos[0]) root.classList.add('berfoto');
   const lagu = musik();
   const btnMusik = h('button', { class: 'ol-msk', type: 'button', 'aria-label': 'Nyalakan atau matikan musik', 'aria-pressed': 'false', hidden: true, onclick: () => setMusik(!lagu.jalan) }, h('i'), h('i'), h('i'), h('i'));
   const setMusik = (on) => { on ? lagu.mulai() : lagu.henti(); btnMusik.setAttribute('aria-pressed', String(on)); };
   const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' },
-    h('small', { class: 'ol-k' }, d.judul), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)),
+    h('small', { class: 'ol-k' }, d.judul), depan(), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)),
     h('div', { class: 'ol-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Spesial untuk' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || 'Tamu Undangan')),
     h('button', { class: 'ol-btn', type: 'button', onclick: () => {
       sampul.classList.add('buka'); document.documentElement.classList.remove('kunci'); isi.inert = false; scrollTo(0, 0);
@@ -84,7 +86,6 @@ export function online(root, d, tamu) {
   const kal = (e) => { const a = waktu(e, d.zona); if (!a) return ''; const z = e.selesai ? waktu(e, d.zona, 1) : new Date(+a + 72e5); return `https://calendar.google.com/calendar/render?${new URLSearchParams({ action: 'TEMPLATE', text: `${e.nama} · ${namaAcara(d)}`, dates: `${utc(a)}/${utc(z)}`, location: `${e.tempat}, ${e.alamat}` })}`; };
   const peta = (e) => https(d.maps) || (e.alamat || e.tempat ? `https://www.google.com/maps/search/?${new URLSearchParams({ api: 1, query: `${e.tempat} ${e.alamat}` })}` : '');
   const link = (href, txt, cls = 'ol-btn grs') => href && h('a', { class: cls, href, target: '_blank', rel: 'noopener noreferrer' }, txt);
-  const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt) => h('img', { src, alt, loading: 'lazy', referrerpolicy: 'no-referrer', onerror: (e) => (e.target.closest('figure') || e.target).remove() });
   const salin = (txt) => async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(txt); b.textContent = 'Tersalin ✓'; } catch { b.textContent = txt; } setTimeout(() => { b.textContent = 'Salin nomor'; }, 1800); };
   const profil = (o) => up(h('div', { class: 'ol-pf' }, h('span', { class: 'ol-ini', 'aria-hidden': 'true' }, (o.panggil || o.nama || '?').trim()[0].toUpperCase()), h('b', { class: 'k-nama' }, h('span', {}, o.panggil || o.nama)), o.nama && o.nama !== o.panggil && h('strong', {}, o.nama), o.ortu && h('small', {}, o.ortu)));
 
@@ -97,12 +98,12 @@ export function online(root, d, tamu) {
     h('label', {}, 'Ucapan & doa', h('textarea', { name: 'ucap', rows: '3', maxlength: '400' })), h('button', { class: 'ol-btn', type: 'submit' }, 'Kirim lewat WhatsApp'));
 
   const isi = h('main', { class: 'ol-isi' },
-    sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), up(nama(d, 'k-nama besar')), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
+    sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), fotos[0] && up(depan()), up(nama(d, 'k-nama besar')), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
     d.kutip && sect('ol-kutip alt', up(h('p', {}, d.kutip)), d.sumber && up(h('small', {}, d.sumber))),
     sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a), JENIS[d.jenis].dua && d.b.panggil && [h('i', { class: 'ol-dan' }, '&'), profil(d.b)])),
     belum && sect('ol-cd alt', jdl('Menuju hari bahagia'), up(h('div', { class: 'ol-kt' }, kotak.map(([l, b]) => h('div', {}, b, h('small', {}, l)))))),
     d.acara.length > 0 && sect('ol-acr', jdl('Waktu & tempat'), d.acara.map(e => { const g = tglBagian(e.tgl); return up(h('div', { class: 'ol-krt' }, h('h3', {}, e.nama), g && h('div', { class: 'ol-kal' }, h('span', {}, g.hari), h('b', {}, g.tgl), h('span', {}, `${g.bln} ${g.thn}`)), h('div', { class: 'ol-jam' }, jam(e, d.zona)), h('strong', {}, e.tempat), h('small', {}, e.alamat), h('div', { class: 'ol-aksi' }, link(peta(e), 'Buka peta', 'ol-btn'), link(kal(e), 'Simpan ke kalender')))); })),
-    fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), up(h('div', { class: `ol-ft n${Math.min(fotos.length, 6)}` }, fotos.map((f, i) => h('figure', {}, img(f, `Foto ${i + 1}`)))))),
+    fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), up(h('div', { class: 'ol-ft' }, fotos.map((f, i) => h('figure', {}, h('button', { type: 'button', 'aria-label': `Perbesar foto ${i + 1}`, onclick: () => besar(fotos, i) }, img(f, `Foto ${i + 1}`))))))),
     form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
     (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
     sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d)), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
@@ -111,6 +112,15 @@ export function online(root, d, tamu) {
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   root.querySelectorAll('.up').forEach(el => tenang ? el.classList.add('in') : io.observe(el));
   document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });
+}
+
+// Foto layar penuh: geser atau pencet panah
+function besar(fotos, i) {
+  const im = h('img', { alt: '', referrerpolicy: 'no-referrer' }), no = h('span'), ke = (n) => { i = (n + fotos.length) % fotos.length; im.src = fotos[i]; no.textContent = `${i + 1} / ${fotos.length}`; }; let x0 = null;
+  const dlg = h('dialog', { class: 'ol-bsr', 'aria-label': 'Galeri foto', onclose: () => dlg.remove(), onclick: (e) => { if (e.target === dlg) dlg.close(); }, onkeydown: (e) => { if (e.key === 'ArrowRight') ke(i + 1); if (e.key === 'ArrowLeft') ke(i - 1); },
+    ontouchstart: (e) => { x0 = e.touches[0].clientX; }, ontouchend: (e) => { const g = e.changedTouches[0].clientX - x0; if (Math.abs(g) > 45) ke(i + (g < 0 ? 1 : -1)); } },
+  im, h('div', {}, h('button', { type: 'button', 'aria-label': 'Foto sebelumnya', onclick: () => ke(i - 1) }, '‹'), no, h('button', { type: 'button', 'aria-label': 'Foto berikutnya', onclick: () => ke(i + 1) }, '›'), h('button', { type: 'button', onclick: () => dlg.close() }, 'Tutup')));
+  document.body.append(dlg); ke(i); dlg.showModal();
 }
 
 // Kelopak / daun / bintang jatuh pelan

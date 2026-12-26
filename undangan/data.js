@@ -65,11 +65,12 @@ export const waktu = (e, zona, akhir) => { const d = tglObj(e?.tgl); if (!d) ret
 
 /* ───── Aman-aman: hanya https, dan link foto Google Drive diubah ke bentuk gambar ───── */
 export const https = (u) => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' ? x.href : ''; } catch { return ''; } };
-export const fotoUrl = (u) => { const s = https(u), m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/.exec(s); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : s; };
+export const fotoUrl = (u) => { if (/^u\/[a-z0-9-]+\/\d+\.jpg$/.test(u) || /^data:image\/jpeg;base64,/.test(u)) return u; const s = https(u), m = /drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]{20,})/.exec(s); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200` : s; };
+export const slugOk = (s) => /^[a-z0-9-]{2,60}$/.test(s || '');
 export const noWa = (s) => { const n = String(s || '').replace(/\D/g, ''); return n.startsWith('0') ? `62${n.slice(1)}` : n.startsWith('8') ? `62${n}` : n; };
 
 /* ───── Isi undangan → kode di link. Letaknya setelah tanda #, jadi tidak pernah terkirim ke server ───── */
-const LOKAL = ['id', 'tamu', 'pesan', 'fotoCetak', 'ubah'];   // hanya untuk editor, tidak ikut ke tamu
+const LOKAL = ['id', 'tamu', 'pesan', 'fotoCetak', 'fotoHp', 'slug', 'ubah'];   // hanya untuk editor, tidak ikut ke tamu
 const ramping = (o) => Array.isArray(o) ? o.map(ramping) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).filter(([, v]) => v !== '' && v != null && !(Array.isArray(v) && !v.length)).map(([k, v]) => [k, ramping(v)])) : o;
 export const kemas = (d) => LZString.compressToEncodedURIComponent(JSON.stringify(ramping(Object.fromEntries(Object.entries(d).filter(([k]) => !LOKAL.includes(k)))))).replaceAll('+', '_').replaceAll('$', '');
 export const buka = (s) => { try { return rapikan(JSON.parse(LZString.decompressFromEncodedURIComponent(s.replaceAll('_', '+')))); } catch { return null; } };
@@ -83,7 +84,7 @@ export function rapikan(x) {
   return { v: 1, jenis: x.jenis, tema: str(x.tema, 20), warna: [0, 1, 2].includes(x.warna) ? x.warna : 0, nuansa: x.nuansa === 'umum' ? 'umum' : 'islami',
     judul: str(x.judul, 80), pembuka: str(x.pembuka, 500), kutip: str(x.kutip, 500), sumber: str(x.sumber, 80), penutup: str(x.penutup, 500), a: org(x.a), b: org(x.b),
     acara: arr(x.acara, 3).map(e => ({ nama: str(e?.nama, 60), tgl: str(e?.tgl, 10), mulai: str(e?.mulai, 5), selesai: str(e?.selesai, 5), tempat: str(e?.tempat, 120), alamat: str(e?.alamat, 300) })),
-    maps: str(x.maps, 600), wa: str(x.wa, 20), rek: arr(x.rek, 3).map(r => ({ bank: str(r?.bank, 40), no: str(r?.no, 40), an: str(r?.an, 60) })), foto: arr(x.foto, 6).map(f => str(f, 600)),
+    maps: str(x.maps, 600), wa: str(x.wa, 20), rek: arr(x.rek, 3).map(r => ({ bank: str(r?.bank, 40), no: str(r?.no, 40), an: str(r?.an, 60) })), foto: arr(x.foto, 10).map(f => str(f, 600)),
     turut: str(x.turut, 600), keluarga: str(x.keluarga, 160), zona: Z[x.zona] ? x.zona : 'WIB', musik: x.musik !== false, alamatKado: str(x.alamatKado, 300) };
 }
 export const namaAcara = (d) => JENIS[d.jenis].dua && d.b.panggil ? `${d.a.panggil} & ${d.b.panggil}` : d.a.panggil || d.a.nama;
