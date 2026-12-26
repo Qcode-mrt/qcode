@@ -25,6 +25,8 @@ export const qr = (text) => {
 };
 const nama = (d, cls = 'k-nama') => JENIS[d.jenis].dua && d.b.panggil
   ? h('div', { class: `${cls} dua` }, h('span', {}, d.a.panggil), h('i', {}, '&'), h('span', {}, d.b.panggil)) : h('div', { class: cls }, h('span', {}, d.a.panggil || d.a.nama));
+// Lambang inisial untuk tema mewah
+const mono = (d) => { if (!themeOf(d.tema).mono) return null; const i = (o) => (o.panggil || o.nama || '').trim()[0]?.toUpperCase(); return h('div', { class: 'k-mono', 'aria-hidden': 'true' }, [i(d.a), JENIS[d.jenis].dua && i(d.b)].filter(Boolean).map(x => h('span', {}, x))); };
 const orang = (o) => o.nama || o.ortu ? h('div', { class: 'k-org' }, o.nama && h('b', {}, o.nama), o.ortu && h('small', {}, o.ortu)) : null;
 const garis = () => h('div', { class: 'k-grs', 'aria-hidden': 'true' }, h('i'));
 const yth = (d, tamu) => h('div', { class: 'k-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Untuk:' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || '\u00a0'), !tamu && h('u'));
@@ -38,14 +40,14 @@ const kaki = (d) => h('div', { class: 'k-kaki' }, maps(d), d.keluarga && h('div'
 
 // sisi: 'satu' (semua di satu halaman) · 'sampul' · 'isi'
 export const kartu = (d, sisi = 'satu', tamu = '', { polos = false } = {}) => {
-  const [t, b] = hias(d, sisi !== 'sampul'), e0 = d.acara[0], foto = d.fotoCetak && /^data:image\//.test(d.fotoCetak) ? h('div', { class: 'k-foto' }, h('img', { src: d.fotoCetak, alt: '' })) : null;
+  const [t, b, m] = hias(d, sisi !== 'sampul'), e0 = d.acara[0], foto = d.fotoCetak && /^data:image\//.test(d.fotoCetak) ? h('div', { class: 'k-foto' }, h('img', { src: d.fotoCetak, alt: '' })) : null;
   const bis = d.nuansa === 'islami' && h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH);
   const isi = {
     satu: () => [bis, h('div', { class: 'k-jdl' }, d.judul), !JENIS[d.jenis].dua && foto, d.pembuka && h('p', {}, d.pembuka), nama(d), h('div', { class: 'k-org2' }, orang(d.a), JENIS[d.jenis].dua && orang(d.b)), garis(), acara(d), kaki(d), !polos && yth(d, tamu)],
-    sampul: () => [h('div', { class: 'k-jdl' }, d.judul), foto, nama(d, 'k-nama besar'), e0 && h('div', { class: 'k-tgl' }, tglPanjang(e0.tgl)), !polos && yth(d, tamu)],
+    sampul: () => [!foto && mono(d), h('div', { class: 'k-jdl' }, d.judul), foto, nama(d, 'k-nama besar'), e0 && h('div', { class: 'k-tgl' }, tglPanjang(e0.tgl)), !polos && yth(d, tamu)],
     isi: () => [bis, h('p', {}, h('em', {}, salam(d, 0)), ' ', d.pembuka), h('div', { class: 'k-org2 lega' }, orang(d.a), JENIS[d.jenis].dua && d.b.nama && h('i', { class: 'k-dan' }, '&'), JENIS[d.jenis].dua && orang(d.b)), garis(), acara(d), d.penutup && h('p', { class: 'kcl' }, d.penutup), d.turut && h('p', { class: 'kcl' }, h('b', {}, 'Turut mengundang: '), d.turut), kaki(d)],
   }[sisi]();
-  return pakai(h('article', { class: `kc kc-${sisi} t-${themeOf(d.tema).id}` }, t, b, h('div', { class: 'kc-in' }, h('div', { class: 'kc-isi' }, isi))), d);
+  return pakai(h('article', { class: `kc kc-${sisi} t-${themeOf(d.tema).id}` }, t, sisi === 'sampul' && m, b, h('div', { class: 'kc-in' }, h('div', { class: 'kc-isi' }, isi))), d);
 };
 // Kecilkan huruf sedikit demi sedikit sampai isi muat (dipanggil setelah kartu ada di halaman)
 export const muat = (root) => root.querySelectorAll('.kc').forEach(k => {
@@ -69,7 +71,7 @@ export function online(root, d, tamu) {
   const lagu = musik();
   const btnMusik = h('button', { class: 'ol-msk', type: 'button', 'aria-label': 'Nyalakan atau matikan musik', 'aria-pressed': 'false', hidden: true, onclick: () => setMusik(!lagu.jalan) }, h('i'), h('i'), h('i'), h('i'));
   const setMusik = (on) => { on ? lagu.mulai() : lagu.henti(); btnMusik.setAttribute('aria-pressed', String(on)); };
-  const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' },
+  const sampul = h('div', { class: 'ol-cover' }, ct, cb, h('div', { class: 'ol-ci' }, !fotos[0] && mono(d),
     h('small', { class: 'ol-k' }, d.judul), depan(), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)),
     h('div', { class: 'ol-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Spesial untuk' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || 'Tamu Undangan')),
     h('button', { class: 'ol-btn', type: 'button', onclick: () => {

@@ -1,6 +1,6 @@
 // Pembuat undangan: pilih desain → isi data → cetak / kirim online. Semua data disimpan di peramban ini saja.
 import { JENIS, KALIMAT, PENUTUP, PESAN_WA, contoh, kemas, rapikan, noWa, namaAcara, https, slugOk } from './data.js';
-import { THEMES, themeOf } from './ornamen.js';
+import { THEMES, themeOf, KAT } from './ornamen.js';
 import { h, kartu, muat } from './view.js';
 import { ambil as ambilFotoHp, taruh, kecilkan, saring } from './foto.js';
 
@@ -11,8 +11,8 @@ const UKURAN = {
   'a4-2':  { label: 'A4 · 2 kartu ukuran A5', page: '297mm 210mm', w: 297, ht: 210, per: 2, kol: 2 },
   'a4-4':  { label: 'A4 · 4 kartu ukuran A6', page: '210mm 297mm', w: 210, ht: 297, per: 4, kol: 2 },
 };
-const S = { langkah: 'desain', jenis: 'nikah', galWarna: {}, d: null, semua: {}, ukuran: 'a4-4', sisi: 1, tamuMode: 'kosong' };
-let app, tSimpan, tPrev;
+const S = { langkah: 'desain', jenis: 'nikah', kat: 'semua', galWarna: {}, d: null, semua: {}, ukuran: 'a4-4', sisi: 1, tamuMode: 'kosong' };
+let app, tSimpan, tPrev, malas;
 
 /* ───── Penyimpanan ───── */
 const baca = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
@@ -64,7 +64,9 @@ function daftar() {
 
 /* ───── 1. Galeri desain ───── */
 function desain() {
-  const list = [...THEMES].sort((a, b) => b.cocok.includes(S.jenis) - a.cocok.includes(S.jenis));
+  const list = THEMES.filter(t => S.kat === 'semua' || t.kat === S.kat).sort((a, b) => b.cocok.includes(S.jenis) - a.cocok.includes(S.jenis));
+  // Kartu baru digambar saat hampir terlihat, supaya galeri tetap ringan di HP
+  malas?.disconnect(); malas = new IntersectionObserver((es) => es.forEach(x => { if (x.isIntersecting) { malas.unobserve(x.target); x.target.gambar(); } }), { rootMargin: '500px' });
   const gal = h('div', { class: 'gal' }, list.map(t => {
     const punya = S.d?.jenis === S.jenis, dipakai = punya && S.d.tema === t.id, w = S.galWarna[t.id] ?? (dipakai ? S.d.warna : 0);
     const kotak = h('div', { class: 'gk' }), gambar = (i) => { const c = contoh(S.jenis, t.id, i); if (punya && S.d.ubah) Object.assign(c, { a: S.d.a, b: S.d.b, acara: S.d.acara, judul: S.d.judul }); kotak.replaceChildren(kartu(c, 'sampul', '', { polos: true })); muat(kotak); };
@@ -73,12 +75,13 @@ function desain() {
     const el = h('article', { class: `gc${dipakai ? ' on' : ''}` }, h('button', { type: 'button', class: 'gb', onclick: pilih, 'aria-label': `Pakai desain ${t.nama}` }, kotak),
       h('div', { class: 'gi' }, h('div', {}, h('h3', {}, t.nama), ket),
         h('div', { class: 'gw', role: 'group', 'aria-label': `Warna ${t.nama}` }, t.warna.map((c, i) => h('button', { type: 'button', 'aria-pressed': String(i === w), title: c.n, 'aria-label': `Warna ${c.n}`, style: `--a:${c.dark ? c.bg : c.c1 || c.bg2};--b:${c.r1 || c.acc}`, onclick: (e) => { S.galWarna[t.id] = i; gambar(i); ket.textContent = c.n; e.currentTarget.parentElement.querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i))); } })))));
-    queueMicrotask(() => gambar(w)); return el;
+    malas.observe(kotak); kotak.gambar = () => gambar(S.galWarna[t.id] ?? w); return el;
   }));
   $('#isi').className = 'pg'; $('#isi').replaceChildren(
     h('div', { class: 'kep' }, h('h2', {}, 'Mau bikin undangan apa?'), h('p', {}, `${THEMES.length} desain, masing-masing 3 warna. Satu desain bisa dicetak dan sekaligus jadi undangan online.`)),
     h('div', { class: 'cps', role: 'group', 'aria-label': 'Jenis acara' }, Object.entries(JENIS).map(([k, j]) => h('button', { type: 'button', 'aria-pressed': String(k === S.jenis), onclick: () => { S.jenis = k; desain(); } }, j.label)),
-      S.d?.jenis === S.jenis && h('button', { type: 'button', class: 'plus', onclick: () => { baru(S.jenis, S.d.tema, S.d.warna); toast('Undangan baru dibuat'); ke('isi'); } }, `+ Undangan ${JENIS[S.jenis].label.toLowerCase()} baru`)), gal);
+      S.d?.jenis === S.jenis && h('button', { type: 'button', class: 'plus', onclick: () => { baru(S.jenis, S.d.tema, S.d.warna); toast('Undangan baru dibuat'); ke('isi'); } }, `+ Undangan ${JENIS[S.jenis].label.toLowerCase()} baru`)),
+    h('div', { class: 'cps gaya', role: 'group', 'aria-label': 'Gaya desain' }, Object.entries(KAT).map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === S.kat), onclick: () => { S.kat = k; desain(); } }, l, h('small', {}, String(k === 'semua' ? THEMES.length : THEMES.filter(t => t.kat === k).length))))), gal);
 }
 
 /* ───── 2. Formulir ───── */
