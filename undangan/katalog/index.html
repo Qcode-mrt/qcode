@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog Undangan QCode</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="Pilih desain undangan pernikahan, sunatan, aqiqah, ulang tahun, dan syukuran. Bisa dicetak dan dikirim online lewat WhatsApp.">
+<meta property="og:title" content="Katalog Undangan QCode">
+<meta property="og:description" content="Pilih desainnya, lihat contohnya, lalu pesan lewat WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://qcode-mrt.vercel.app/undangan/katalog/og.jpg">
+<link rel="stylesheet" href="../kartu.css">
+<link rel="stylesheet" href="katalog.css">
+</head>
+<body>
+<header class="hero">
+  <div class="hero-t">
+    <p class="mrk">QCode Undangan</p>
+    <h1>Undangan cantik, tinggal kirim lewat WhatsApp</h1>
+    <p>Untuk pernikahan, sunatan, aqiqah, ulang tahun, dan syukuran. Desain yang sama bisa dibuka online dan dicetak.</p>
+    <div class="btns"><a class="b" href="#desain">Pilih desain</a><a class="b g" data-wa="Halo QCode, saya mau tanya soal undangan." href="#">Tanya lewat WhatsApp</a></div>
+  </div>
+  <div class="kipas" id="kipas" aria-hidden="true"></div>
+</header>
+<main>
+  <section class="isi" aria-labelledby="t1">
+    <h2 id="t1">Isi undangan online</h2>
+    <ul class="ft">
+      <li><b>Nama tiap tamu</b>Tamu melihat namanya sendiri di halaman depan.</li>
+      <li><b>Foto dan musik</b>Sampai 10 foto, dengan lagu pilihan Anda.</li>
+      <li><b>Peta dan hitung mundur</b>Lokasi terbuka langsung di Google Maps.</li>
+      <li><b>Ucapan dan kehadiran</b>Tamu mengisi langsung di undangan.</li>
+      <li><b>Kisah dan siaran langsung</b>Untuk cerita berdua dan keluarga yang jauh.</li>
+      <li><b>Versi cetak</b>PDF siap cetak ukuran A5 atau A6.</li>
+    </ul>
+  </section>
+  <section id="desain" aria-labelledby="t2">
+    <h2 id="t2">Pilih desain</h2>
+    <div class="cp" id="jenis" role="group" aria-label="Jenis acara"></div>
+    <div class="cp k" id="gaya" role="group" aria-label="Gaya desain"></div>
+    <div class="gal" id="gal"></div>
+  </section>
+  <section class="cara" aria-labelledby="t3">
+    <h2 id="t3">Cara pesan</h2>
+    <ol>
+      <li><b>Pilih desain</b>Pencet "Pesan" di desain yang disukai. Nama desainnya ikut terkirim.</li>
+      <li><b>Kirim data acara</b>Nama, tanggal, tempat, dan foto lewat WhatsApp.</li>
+      <li><b>Cek lalu bagikan</b>Anda periksa hasilnya dulu sebelum dikirim ke tamu.</li>
+    </ol>
+    <a class="b" data-wa="Halo QCode, saya mau pesan undangan." href="#">Pesan lewat WhatsApp</a>
+  </section>
+</main>
+<footer>QCode Undangan · WhatsApp 0852-1705-8280<br><small>Nama, tanggal, dan alamat di semua contoh adalah karangan.</small></footer>
+<script src="../lib/lz-string.min.js"></script>
+<script type="module" src="katalog.js"></script>
+</body>
+</html>
