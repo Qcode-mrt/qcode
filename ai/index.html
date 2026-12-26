@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Qcode AI</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#fff7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1d1022" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="q.svg">
+<link rel="stylesheet" href="ai.css">
+</head>
+<body>
+<header class="atas">
+  <button class="ik" id="bRiwayat" type="button" aria-label="Riwayat obrolan"></button>
+  <span class="nama"><span class="q" data-q></span><b>Qcode AI</b></span>
+  <button class="ik" id="bBaru" type="button" aria-label="Obrolan baru"></button>
+  <button class="ik" id="bAtur" type="button" aria-label="Pengaturan"></button>
+</header>
+<main id="isi"></main>
+<form class="tulis" id="tulis" hidden>
+  <div class="lampiran" id="lampiran" hidden></div>
+  <div class="kotak">
+    <button class="ik" id="bFoto" type="button" aria-label="Lampirkan foto atau PDF"></button>
+    <textarea id="teks" rows="1" placeholder="Suruh apa saja…" aria-label="Tulis perintah" enterkeyhint="send"></textarea>
+    <button class="ik" id="bMik" type="button" aria-label="Bicara" hidden></button>
+    <button class="kirim" id="bKirim" type="submit" aria-label="Kirim"></button>
+  </div>
+  <input type="file" id="berkas" accept="image/*,application/pdf" hidden>
+</form>
+<dialog id="lembar" aria-labelledby="lembarJudul"></dialog>
+<noscript>Aktifkan JavaScript untuk memakai Qcode AI.</noscript>
+<script type="module" src="ai.js"></script>
+</body>
+</html>
