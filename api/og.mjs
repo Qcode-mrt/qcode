@@ -12,5 +12,5 @@ export default async function handler(req, res) {
     // ?v= berisi id file, jadi gambar baru selalu punya alamat baru dan yang ini aman disimpan lama
     res.setHeader('Content-Type', 'image/jpeg'); res.setHeader('Cache-Control', req.query.v === id ? 'public, max-age=86400, s-maxage=31536000' : 'public, s-maxage=300');
     res.status(200).send(Buffer.from(m[1], 'base64'));
-  } catch { res.setHeader('Cache-Control', 'no-store'); res.setHeader('Location', '/undangan/og.jpg'); res.status(302).end(); }
+  } catch (e) { console.warn("gambar", slug, e.message); res.setHeader('Cache-Control', 'no-store'); res.setHeader('Location', '/undangan/og.jpg'); res.status(302).end(); }
 }

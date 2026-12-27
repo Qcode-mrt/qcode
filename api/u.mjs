@@ -24,7 +24,7 @@ export default async function handler(req, res) {
   let html = HALAMAN.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="/undangan/">'), simpan = 'no-store';
   if (slugOk(slug)) {
     // Gagal atau terlalu lama: halaman tetap dibuka, hanya gambar WA-nya yang umum
-    try { html = isiMeta(html, await gas('undAmbil', [slug], 7000), slug, asal); simpan = 'public, max-age=0, s-maxage=300, stale-while-revalidate=2592000'; } catch { /* lanjut */ }
+    try { html = isiMeta(html, await gas('undAmbil', [slug], 7000), slug, asal); simpan = 'public, max-age=0, s-maxage=300, stale-while-revalidate=2592000'; } catch (e) { console.warn("undangan", slug, e.message); }
   }
   res.setHeader('Content-Type', 'text/html; charset=utf-8'); res.setHeader('Cache-Control', simpan);
   res.status(200).send(html);
