@@ -31,5 +31,8 @@ if (kode || slug) {
     document.body.style.background = getComputedStyle(app.querySelector('.ol') || app).getPropertyValue('--bg2'); }
   else app.replaceChildren(h('div', { class: 'rusak' }, h('h1', {}, 'Undangan tidak bisa dibuka'), h('p', {}, pesanGagal)));
 } else {
-  (await import('./editor.js')).mulai(app);
+  // Isian dari Admin Undangan di Kantor AI (#isi=…): jadi undangan baru di editor
+  let isi = null; try { isi = P.get('isi') && JSON.parse(LZString.decompressFromEncodedURIComponent(P.get('isi').replaceAll('_', '+'))); } catch { /* link terpotong */ }
+  if (isi) history.replaceState(null, '', location.pathname);
+  (await import('./editor.js')).mulai(app, isi);
 }

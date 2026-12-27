@@ -1,0 +1,126 @@
+// Kantor AI: menyambungkan dunia 3D dengan tim karyawan.
+import { api, sesi } from '../ai/api.js';
+import { jari } from '../ai/bio.js';
+import { h, markdown } from '../ai/teks.js';
+import { Dunia, T } from './dunia.js';
+import { kantorQcode, gudangGdsp } from './denah.js';
+import { Tim } from './tim.js';
+
+const $ = (s) => document.querySelector(s), lebar = matchMedia('(min-width:900px)');
+const IK = { balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
+const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
+$('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh'));
+const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
+const LOKASI = ['qcode', 'gdsp'], KL = 'qcode-kantor-lokasi';
+let lokasi = 'qcode', tim, dunia, terbuka = null, siapServer = false, pesanServer = '';
+try { const l = localStorage.getItem(KL); if (LOKASI.includes(l)) lokasi = l; } catch { /* penyimpanan terblokir */ }
+
+let denah = {};
+
+function pindah(k, awal) {
+  if (k === lokasi && !awal) return; lokasi = k; try { localStorage.setItem(KL, k); } catch { /* abaikan */ }
+  document.querySelectorAll('.lokasi button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
+  dunia?.pindah(k);
+  $('#label').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, d.nama.replace('Pak ', '')[0]), h('span', {}, d.nama), h('small', {}, d.jabatan))));
+  $('#barisan').scrollLeft = 0;
+  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); denah[k].tim.forEach((d) => berubah(d.id));
+}
+document.querySelectorAll('.lokasi button').forEach((b) => { b.onclick = () => pindah(b.dataset.l); });
+$('#bUtuh').onclick = () => { tutupPanel(); dunia?.utuh(); };
+
+/* ═══════ Status di kantor ═══════ */
+const redaSelesai = {};
+function berubah(id) {
+  if (!tim) return; const x = tim.a[id], o = dunia?.kini?.orang.find((q) => q.data.id === id);
+  if (o) { o.setKerja(['kerja', 'antre'].includes(x.status)); o.izin = x.status === 'izin'; if (o.izin) o.kembali(2.4); }
+  document.querySelectorAll(`[data-id="${id}"]`).forEach((e) => { e.dataset.s = x.status; e.setAttribute('aria-label', `${x.nama}, ${x.jabatan}, ${NAMA_STATUS[x.status]}`); });
+  clearTimeout(redaSelesai[id]); if (x.status === 'selesai') redaSelesai[id] = setTimeout(() => { if (x.status === 'selesai') tim.set(x, 'siap'); }, terbuka?.id === id ? 2500 : 20000);
+  const acc = tim.menungguAcc(), b = $('#bAcc'); b.hidden = !acc.length || (terbuka && acc.length === 1 && acc[0].id === terbuka.id); if (acc.length) { b.replaceChildren(h('b', {}, '!'), acc.length === 1 ? `${acc[0].nama} butuh ACC` : `${acc.length} butuh ACC`); b.onclick = () => { const y = acc.find((q) => q.kantor === lokasi) || acc[0]; pindah(y.kantor); bukaOrang(y.id); }; }
+  document.querySelectorAll('.lokasi button').forEach((t) => t.classList.toggle('acc', acc.some((q) => q.kantor === t.dataset.l && q.kantor !== lokasi)));
+  if (terbuka?.id === id) gambarPercakapan(); if (terbuka?.papan) isiPapan();
+}
+const v3 = new T.Vector3();
+function gambarLabel(orang, proyeksi, jarak) {
+  const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d; e.classList.toggle('jauh', jauh); }
+}
+
+/* ═══════ Panel ═══════ */
+const panel = $('#panel'); let badan, tulis, foto = [];
+function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala', style: `--w:${warna}` }, h('div', {}, h('h2', {}, judul), h('p', {}, ket)), ...tombol, h('button', { class: 'ik', type: 'button', 'aria-label': 'Tutup', onclick: tutupPanel }, ikon('tutup'))); }
+function tampilPanel() { panel.hidden = false; document.body.classList.add('ada-panel'); }
+function tutupPanel() { terbuka = null; foto = []; panel.hidden = true; document.body.classList.remove('ada-panel'); document.querySelectorAll('.pilih').forEach((e) => e.classList.remove('pilih')); if (tim) berubah(denah[lokasi].tim[0].id); }
+function bukaOrang(id) {
+  const x = tim.a[id]; if (x.kantor !== lokasi) pindah(x.kantor); terbuka = { id }; foto = []; document.querySelectorAll('.pilih').forEach((e) => e.classList.remove('pilih')); document.querySelectorAll(`[data-id="${id}"]`).forEach((e) => e.classList.add('pilih'));
+  badan = h('div', { class: 'badan' }); const teks = h('textarea', { rows: '1', placeholder: `Tugas untuk ${x.nama}…`, 'aria-label': `Tugas untuk ${x.nama}` }), lamp = h('div', { class: 'lamp', hidden: true }), berkas = h('input', { type: 'file', accept: 'image/*', hidden: true, onchange: async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { foto = [await kecilkan(f)]; } catch (er) { lamp.hidden = false; lamp.replaceChildren(er.message); return; } gambarLamp(); } });
+  const gambarLamp = () => { lamp.hidden = !foto.length; lamp.replaceChildren(...foto.map((u) => h('span', {}, h('img', { src: u, alt: 'Foto terlampir' }), h('button', { type: 'button', 'aria-label': 'Buang foto', onclick: () => { foto = []; gambarLamp(); } }, ikon('tutup'))))); };
+  const tinggi = () => { teks.style.height = 'auto'; teks.style.height = `${Math.min(teks.scrollHeight, 130)}px`; }, kirim = h('button', { class: 'kirim', type: 'submit' });
+  const suruh = (t) => { t = t.trim(); if (!t && !foto.length) return; if (!siapServer) return layarMasuk(); const f = foto; foto = []; gambarLamp(); teks.value = ''; tinggi(); tim.tugas(id, t, { foto: f }); badan.scrollTop = badan.scrollHeight; };
+  teks.oninput = tinggi; teks.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); suruh(teks.value); } };
+  tulis = { kirim, contoh: (t) => { teks.value = t; tinggi(); teks.focus(); } };
+  panel.replaceChildren(kepala(x.nama, x.jabatan, x.warna, h('button', { class: 'ik', type: 'button', 'aria-label': 'Hapus percakapan', onclick: (e) => { const b = e.currentTarget; if (b.dataset.y) { tim.bersihkan(id); delete b.dataset.y; b.replaceChildren(ikon('sampah')); return; } b.dataset.y = '1'; b.textContent = 'Hapus?'; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.replaceChildren(ikon('sampah')); } }, 2600); } }, ikon('sampah'))), badan,
+    h('form', { class: 'tulis', onsubmit: (e) => { e.preventDefault(); if (tim.a[id].jalan && !teks.value.trim() && !foto.length) tim.henti(id); else suruh(teks.value); } }, lamp, h('div', {}, h('button', { class: 'ik', type: 'button', 'aria-label': 'Lampirkan foto', onclick: () => berkas.click() }, ikon('foto')), teks, kirim), berkas));
+  teks.addEventListener('input', tombolKirim); tampilPanel(); gambarPercakapan(true); requestAnimationFrame(() => dunia?.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0)); berubah(id);
+  function tombolKirim() { const hentikan = !!tim.a[id].jalan && !teks.value.trim(); if (kirim.dataset.h !== String(hentikan)) { kirim.dataset.h = String(hentikan); kirim.replaceChildren(ikon(hentikan ? 'henti' : 'kirim')); kirim.setAttribute('aria-label', hentikan ? 'Hentikan' : 'Kirim'); } } tulis.segar = tombolKirim; tombolKirim();
+}
+const LINK_UNDANGAN = (d) => `../undangan/#isi=${LZString.compressToEncodedURIComponent(JSON.stringify(d)).replaceAll('+', '_').replaceAll('$', '')}`;
+function gambarPercakapan(paksa) {
+  const x = tim.a[terbuka.id], bawah = paksa || badan.scrollHeight - badan.scrollTop - badan.clientHeight < 120; tulis.segar?.();
+  if (!x.pesan.length) { badan.replaceChildren(h('div', { class: 'awal' }, h('p', {}, x.bisa), h('b', {}, 'Contoh tugas'), x.contoh.map((t) => h('button', { type: 'button', onclick: () => tulis.contoh(t) }, t)))); return; }
+  badan.replaceChildren(...x.pesan.map((p, i) => p.dari !== 'agen'
+    ? h('div', { class: 'saya' + (p.dari === 'pemilik' ? '' : ' dalam') }, p.dari !== 'pemilik' && h('small', {}, `Dari ${p.dari}`), p.foto?.map((u) => h('img', { src: u, alt: 'Foto dari Anda' })), !p.foto?.length && p.jumlahFoto && h('small', {}, 'Dengan foto'), p.teks && h('p', {}, p.teks))
+    : h('article', { class: 'ai' }, p.langkah.length > 0 && h('ul', { class: 'jejak' }, p.langkah.map((l) => h('li', { class: l.gagal ? 'gagal' : l.jalan ? 'jalan' : '' }, l.jalan ? h('i') : ikon(l.gagal ? 'tutup' : 'cek'), l.ke ? h('button', { type: 'button', onclick: () => bukaOrang(l.ke) }, l.label) : h('span', {}, l.label), l.gagal && h('small', {}, l.gagal)))),
+      p.teks && markdown(p.teks), kartu(p), i === x.pesan.length - 1 && x.izin[0] && kartuAcc(x), p.galat && h('div', { class: 'galat', role: 'alert' }, h('span', {}, p.galat), p.ulang && h('button', { type: 'button', onclick: () => p.ulang() }, 'Coba lagi')),
+      !p.selesai && !p.galat && !(i === x.pesan.length - 1 && x.izin[0]) && h('p', { class: 'sedang' }, h('i'), p === x.jawab && x.jalan ? { antre: 'Menunggu giliran…', menunggu: 'Menunggu hasil tim…' }[x.status] || 'Sedang dikerjakan…' : 'Menunggu tugas sebelumnya…'),
+      p.selesai && p.teks && h('button', { type: 'button', class: 'salin', onclick: async (e) => { const s = e.currentTarget.lastChild; try { await navigator.clipboard.writeText(p.teks); s.textContent = 'Tersalin'; } catch { s.textContent = 'Tidak bisa menyalin'; } setTimeout(() => { s.textContent = 'Salin'; }, 1600); } }, ikon('salin'), h('span', {}, 'Salin')))));
+  if (bawah) badan.scrollTop = badan.scrollHeight;
+}
+function kartu(p) { const k = p.langkah.flatMap((l) => l.kartu || []).filter((c) => c.undangan || /^https:\/\//.test(c.url)).slice(0, 8); return k.length > 0 && h('div', { class: 'kartu' }, k.map((c) => h('a', { href: c.undangan ? LINK_UNDANGAN(c.undangan) : c.url, target: '_blank', rel: 'noopener noreferrer', class: c.wa || c.undangan ? 'utama2' : '' }, h('span', {}, h('b', {}, c.judul), c.ket && h('small', {}, c.ket)), ikon('buka')))); }
+/** Hanya ketukan di sini yang menjalankan tindakan. */
+const kartuAcc = (x) => { const z = x.izin[0]; return h('div', { class: 'acc', role: 'group', 'aria-label': z.judul }, h('b', {}, `${z.judul}?`), h('dl', {}, z.rinci.map(([a, b]) => [h('dt', {}, a), h('dd', {}, b)])), h('div', {}, h('button', { type: 'button', onclick: () => tim.acc(x.id, false) }, 'Tolak'), h('button', { type: 'button', class: 'utama', onclick: () => tim.acc(x.id, true) }, 'ACC'))); };
+async function kecilkan(f) {
+  const g = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => { throw new Error('Foto ini tidak bisa dibuka.'); }), s = Math.min(1, 1600 / Math.max(g.width, g.height)), c = document.createElement('canvas'); c.width = Math.round(g.width * s); c.height = Math.round(g.height * s);
+  const k = c.getContext('2d'); k.fillStyle = '#fff'; k.fillRect(0, 0, c.width, c.height); k.drawImage(g, 0, 0, c.width, c.height); g.close(); return c.toDataURL('image/jpeg', .82);
+}
+
+/* ═══════ Papan kerja ═══════ */
+$('#bPapan').onclick = () => { terbuka = { papan: true }; badan = h('div', { class: 'badan' }); panel.replaceChildren(kepala('Papan kerja', 'Semua tugas, yang terbaru di atas', '#4a1d5e'), badan); tampilPanel(); isiPapan(); };
+function isiPapan() {
+  const t = tim.papan(), jam = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  const st = (q) => q.jawab.selesai ? ['Selesai', 'ok'] : q.jawab.galat ? ['Terhenti', 'no'] : q.x.izin[0] && q.jawab === q.x.jawab ? ['Butuh ACC', 'acc'] : ['Berjalan', 'jalan'];
+  badan.replaceChildren(t.length ? h('ul', { class: 'papan' }, t.map((q) => { const [n, c] = st(q); return h('li', {}, h('button', { type: 'button', style: `--w:${q.x.warna}`, onclick: () => { pindah(q.x.kantor); bukaOrang(q.x.id); } }, h('i', {}, q.x.nama.replace('Pak ', '')[0]), h('span', {}, h('b', {}, q.minta.teks || 'Foto'), h('small', {}, `${q.x.nama} · ${jam.format(q.minta.waktu)}${q.minta.dari === 'pemilik' ? '' : ` · dari ${q.minta.dari}`}`)), h('em', { class: c }, n))); })) : h('div', { class: 'awal' }, h('p', {}, 'Belum ada tugas. Ketuk salah satu karyawan, atau beri perintah ke manajernya supaya dibagikan ke tim.')));
+}
+
+/* ═══════ Masuk ═══════ */
+let janjiMasuk = null;
+function layarMasuk(pesan = '') {
+  if (janjiMasuk) { $('#masuk').hidden = false; return janjiMasuk.p; }   // tadi ditutup lewat "Lihat-lihat dulu"
+  let ok; const p = new Promise((r) => { ok = r; }); janjiMasuk = { p }; const L = $('#masuk'); L.hidden = false;
+  const inp = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password', placeholder: 'PIN admin', 'aria-label': 'PIN admin' }), g = h('p', { class: 'merah', role: 'alert' }), tb = h('button', { class: 'utama', type: 'submit' }, 'Masuk kantor');
+  const beres = async () => { await cekServer(); L.hidden = true; L.replaceChildren(); janjiMasuk = null; ok(); };
+  const form = h('form', { onsubmit: async (e) => { e.preventDefault(); if (!inp.value.trim() || tb.disabled) return; tb.disabled = true; g.textContent = ''; try { await sesi.masuk(inp.value.trim()); await beres(); } catch (er) { g.textContent = er.message; inp.select(); } tb.disabled = false; } }, h('h2', {}, 'Kantornya masih terkunci'), h('p', {}, pesan || 'Pakai PIN admin QCode untuk menyuruh karyawan.'), inp, tb, g, h('button', { type: 'button', class: 'polos', onclick: () => { if (Object.keys(tim.a).some((i) => tim.a[i].jalan)) { for (const i in tim.a) tim.henti(i); } L.hidden = true; } }, 'Lihat-lihat dulu'));
+  L.replaceChildren(form);
+  jari.bisa().then((ya) => { if (!ya || !jari.aktif() || !form.isConnected) { if (matchMedia('(pointer:fine)').matches) inp.focus(); return; }
+    tb.after(h('button', { type: 'button', class: 'jari', onclick: async (e) => { const b = e.currentTarget; b.disabled = true; g.textContent = ''; try { const pin = await jari.buka(); await sesi.masuk(pin); await beres(); } catch (er) { if (/PIN salah/.test(er.message)) { await jari.matikan(); g.textContent = 'PIN sudah diganti. Masukkan PIN baru.'; } else g.textContent = jari.pesan(er); } b.disabled = false; } }, ikon('jari'), 'Pakai sidik jari')); });
+  return p;
+}
+async function cekServer() {
+  let s; try { s = await api('aiStatus'); } catch (e) { if (e.kode !== 'pasang') throw e; s = { kunci: false }; }
+  siapServer = true; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
+  document.querySelector('.kabar')?.remove(); if (pesanServer) $('#panggung').append(h('div', { class: 'kabar', role: 'alert' }, pesanServer));
+}
+
+/* ═══════ Mulai ═══════ */
+const logo = new Image(); logo.src = '../ai/q.svg';
+await Promise.allSettled([document.fonts.load('600 40px Fredoka'), logo.decode()]);
+denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp() };
+for (const [k, d] of Object.entries(denah)) d.tim.forEach((x) => { x.kantor = k; });
+const semua = Object.values(denah).flatMap((d) => d.tim);
+tim = new Tim(semua, { ubah: berubah, mintaPin: () => layarMasuk('Sesi habis. Masukkan PIN lagi, pekerjaannya dilanjutkan.'), datangi: (a, b) => { const o = dunia?.orang(a), r = dunia?.orang(b); if (o && r) o.datangi(r); } });
+try {
+  dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });
+  for (const [k, d] of Object.entries(denah)) dunia.tambah(k, () => d); $('#muat').remove();
+} catch (e) { console.error(e); $('#muat').textContent = 'HP atau browser ini tidak bisa menampilkan 3D. Karyawannya tetap bisa dipakai dari daftar di bawah.'; }
+pindah(lokasi, true);
+if (sesi.ada()) cekServer().catch((e) => layarMasuk(e.kode === 'sesi' ? '' : e.message)); else layarMasuk();
+addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) tutupPanel(); });

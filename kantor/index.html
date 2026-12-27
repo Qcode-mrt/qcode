@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Kantor AI · QCode</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#4a1d5e">
+<link rel="icon" href="../ai/q.svg">
+<link rel="stylesheet" href="kantor.css">
+</head>
+<body>
+<header class="atas">
+  <a class="ik" href="../" aria-label="Kembali ke QCode"></a>
+  <div class="lokasi" role="group" aria-label="Pilih lokasi">
+    <button type="button" data-l="qcode" aria-pressed="true">Kantor QCode</button>
+    <button type="button" data-l="gdsp" aria-pressed="false">Gudang GDSP</button>
+  </div>
+  <button class="ik" id="bPapan" type="button" aria-label="Papan kerja"></button>
+</header>
+<main id="panggung"><canvas id="kanvas" aria-label="Kantor 3D. Geser untuk berpindah, cubit untuk memperbesar, ketuk karyawan untuk memberi tugas."></canvas><div id="label"></div><p id="muat" role="status">Menyiapkan kantor…</p>
+  <div class="alat"><button class="ik" id="bUtuh" type="button" aria-label="Lihat seluruh kantor"></button></div><button id="bAcc" type="button" hidden></button></main>
+<nav id="barisan" aria-label="Karyawan"></nav>
+<aside id="panel" aria-label="Panel karyawan" hidden></aside>
+<div id="masuk" hidden></div>
+<noscript>Aktifkan JavaScript untuk membuka kantor.</noscript>
+<script src="../undangan/lib/lz-string.min.js"></script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

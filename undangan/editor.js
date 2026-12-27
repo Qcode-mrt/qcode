@@ -44,18 +44,27 @@ const sudahTerbit = () => !!(S.d.slug && S.d.terbit);
 const belumIkut = () => [S.d.fotoHp.length && `${S.d.fotoHp.length} foto`, (S.d.fotoMuka.a || S.d.fotoMuka.b) && 'foto mempelai', S.d.laguHp && 'lagu'].filter(Boolean);
 
 /* ───── Kerangka ───── */
-export function mulai(root) {
+/** Data dari Admin Undangan: undangan baru dengan isian itu, yang tidak diketahui dikosongkan (bukan contoh). */
+function dariIsian(x) {
+  if (!x || !JENIS[x.jenis]) return false;
+  baru(x.jenis, 'daun', 0);
+  const d = rapikan({ ...S.d, a: x.a, b: x.b, acara: x.acara, keluarga: x.keluarga, maps: x.maps, wa: x.wa, rek: [] });
+  if (!d.acara.length) d.acara = [{ nama: 'Acara', tgl: '', mulai: '', selesai: '', tempat: '', alamat: '' }];
+  Object.assign(S.d, d, { ubah: true }); S.jenis = d.jenis; simpan(); return true;
+}
+export function mulai(root, isian) {
   app = root; document.title = 'Undangan · QCode'; document.body.classList.add('ed');
   const db = baca();
   for (const [id, x] of Object.entries(db.semua || {})) { const d = rapikan(x); if (d) S.semua[id] = { ...d, id, ...lokal(x), ubah: !!x.ubah }; }
   S.d = S.semua[db.aktif] || null; if (S.d) { S.jenis = S.d.jenis; }
+  const terisi = dariIsian(isian);
   app.replaceChildren(
     h('header', { class: 'top' }, h('a', { class: 'balik', href: '../', 'aria-label': 'Kembali ke QCode' }, '←'), h('h1', {}, 'Undangan'), h('div', { class: 'sel', id: 'sel' })),
     h('nav', { class: 'stp', 'aria-label': 'Langkah' }, LANGKAH.map(([k, l], i) => h('button', { type: 'button', 'data-k': k, onclick: () => ke(k) }, h('b', {}, String(i + 1)), l))),
     h('main', { id: 'isi' }), h('div', { id: 'cetakan', 'aria-hidden': 'true' }));
   document.fonts.addEventListener?.('loadingdone', () => muat(document));
   addEventListener('resize', () => { clearTimeout(tPrev); tPrev = setTimeout(() => muat(app), 150); });
-  ke('desain');
+  ke('desain'); if (terisi) toast('Data pemesan sudah terisi. Tinggal pilih desainnya.');
   // Foto dimuat menyusul dari IndexedDB
   Promise.all(Object.values(S.semua).map(async d => { d.fotoHp = await ambilFotoHp(d.id); const l = await ambilLain(d.id); d.fotoMuka = l.muka; d.laguHp = l.lagu; })).then(() => { if (S.langkah !== 'desain') ke(S.langkah); });
 }

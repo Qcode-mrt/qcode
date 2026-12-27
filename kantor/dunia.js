@@ -1,0 +1,192 @@
+// Mesin kantor 3D: pembuat bangunan, karakter, pencari jalan, dan kamera. Semua bentuk dibuat dari kode.
+import * as T from './lib/tiga.js';
+
+const SEL = 0.5, acak = (a, b) => a + Math.random() * (b - a), tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const lerpSudut = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
+
+/* ═══════ PEMBUAT BANGUNAN ═══════ */
+export class Bangunan {
+  constructor([x0, z0, x1, z1]) {
+    Object.assign(this, { x0, z0, nx: Math.ceil((x1 - x0) / SEL), nz: Math.ceil((z1 - z0) / SEL) });
+    this.halang = new Uint8Array(this.nx * this.nz); this.tumpuk = { padat: [], kaca: [], nyala: [] }; this.grup = new T.Group(); this.tinggi = () => 0;
+  }
+  /** Tambah bentuk. y = dasar benda. halang: true menutup lantainya untuk pejalan. */
+  bentuk(g, x, y, z, warna, { ry = 0, rx = 0, rz = 0, jenis = 'padat' } = {}) {
+    g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv');
+    g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1)));
+    const c = new T.Color(warna), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3);
+    g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); this.tumpuk[jenis].push(g); return this;
+  }
+  kotak(x, y, z, w, h, d, warna, o = {}) {
+    const r = o.r ?? 0; this.bentuk(r ? new T.RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)) : new T.BoxGeometry(w, h, d), x, y + h / 2, z, warna, o);
+    if (o.halang) { const b = Math.abs(Math.sin(o.ry || 0)) > .7; this.tutup(x, z, b ? d : w, b ? w : d); } return this;
+  }
+  tabung(x, y, z, r, h, warna, o = {}) { this.bentuk(new T.CylinderGeometry(o.atas ?? r, r, h, o.sisi || 14), x, y + h / 2, z, warna, o); if (o.halang) this.tutup(x, z, r * 2, r * 2); return this; }
+  bola(x, y, z, r, warna, o = {}) { return this.bentuk(o.kasar ? new T.IcosahedronGeometry(r, 1) : new T.SphereGeometry(r, 14, 10), x, y, z, warna, o); }
+  tutup(x, z, w, d, nilai = 1) {
+    const m = nilai ? .12 : -.05;
+    for (let i = Math.floor((x - w / 2 - m - this.x0) / SEL); i <= Math.floor((x + w / 2 + m - this.x0 - 1e-6) / SEL); i++) for (let j = Math.floor((z - d / 2 - m - this.z0) / SEL); j <= Math.floor((z + d / 2 + m - this.z0 - 1e-6) / SEL); j++) if (i >= 0 && j >= 0 && i < this.nx && j < this.nz) this.halang[j * this.nx + i] = nilai;
+  }
+  /** Dinding lurus dengan celah pintu [posisi, lebar] di sepanjang sumbunya. */
+  dinding(x1, z1, x2, z2, h, warna, { pintu = [], tebal = .16, topi = '#5b3a24', y = 0, jenis } = {}) {
+    const datar = z1 === z2, a = datar ? x1 : z1, b = datar ? x2 : z2, titik = [a]; pintu.sort((p, q) => p[0] - q[0]).forEach(([p, l]) => titik.push(p - l / 2, p + l / 2)); titik.push(b);
+    for (let i = 0; i < titik.length; i += 2) { const L = titik[i + 1] - titik[i], c = (titik[i] + titik[i + 1]) / 2; if (L < .05) continue;
+      const p = datar ? [c, z1] : [x1, c], u = datar ? [L, tebal] : [tebal, L];
+      this.kotak(p[0], y, p[1], u[0], h, u[1], warna, { halang: true, jenis }); if (topi) this.kotak(p[0], y + h, p[1], u[0] + .04, .07, u[1] + .06, topi); }
+    return this;
+  }
+  /** Tulisan atau gambar di permukaan datar. rebah = di lantai. */
+  tulisan(teks, x, y, z, lebar, { warna = '#35153f', latar = '', ry = 0, rebah = false, rasio = 5, gambar, nyala = false, alfa = 1 } = {}) {
+    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 / rasio); const k = c.getContext('2d');
+    if (latar) { k.fillStyle = latar; k.beginPath(); k.roundRect(0, 0, c.width, c.height, 18); k.fill(); }
+    if (gambar) { const s = c.height * .92; k.drawImage(gambar, (c.width - s) / 2, c.height * .04, s, s); }
+    else { let f = c.height * .74; do { k.font = `600 ${f}px Fredoka, sans-serif`; f -= 2; } while (k.measureText(teks).width > c.width * .92); k.fillStyle = warna; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(teks, c.width / 2, c.height * .54); }
+    const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+    const M = nyala ? T.MeshBasicMaterial : T.MeshLambertMaterial, m = new T.Mesh(new T.PlaneGeometry(lebar, lebar / rasio), new M({ map: t, transparent: true, opacity: alfa, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+    m.position.set(x, y, z); if (rebah) m.rotation.set(-Math.PI / 2, 0, ry); else m.rotation.y = ry; m.receiveShadow = true; this.grup.add(m); return this;
+  }
+  selesai() {
+    const buat = (daftar, mat, bayang) => { if (!daftar.length) return; const m = new T.Mesh(T.mergeGeometries(daftar), mat); daftar.forEach((g) => g.dispose()); m.castShadow = bayang; m.receiveShadow = bayang; this.grup.add(m); };
+    buat(this.tumpuk.padat, new T.MeshLambertMaterial({ vertexColors: true }), true);
+    buat(this.tumpuk.kaca, new T.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .32, depthWrite: false }), false);
+    buat(this.tumpuk.nyala, new T.MeshBasicMaterial({ vertexColors: true }), false); this.tumpuk = null; return this;
+  }
+
+  /* ----- pencari jalan (A*) ----- */
+  sel(x, z) { return [T.MathUtils.clamp(Math.floor((x - this.x0) / SEL), 0, this.nx - 1), T.MathUtils.clamp(Math.floor((z - this.z0) / SEL), 0, this.nz - 1)]; }
+  bebas(x, z) {
+    const [ci, cj] = this.sel(x, z); let hasil = null, jarak = 1e9;
+    for (let r = 0; r < 9 && !hasil; r++) for (let i = ci - r; i <= ci + r; i++) for (let j = cj - r; j <= cj + r; j++) { if (i < 0 || j < 0 || i >= this.nx || j >= this.nz || this.halang[j * this.nx + i]) continue; const d = (i - ci) ** 2 + (j - cj) ** 2; if (d < jarak) { jarak = d; hasil = [i, j]; } }
+    return hasil;
+  }
+  jalur(ax, az, bx, bz) {
+    const A = this.bebas(ax, az), B = this.bebas(bx, bz); if (!A || !B) return null;
+    const N = this.nx, awal = A[1] * N + A[0], akhir = B[1] * N + B[0], g = new Map([[awal, 0]]), dari = new Map(), buka = [[0, awal]], tutup = new Set();
+    const h = (k) => Math.hypot((k % N) - B[0], Math.floor(k / N) - B[1]);
+    while (buka.length) {
+      let m = 0; for (let i = 1; i < buka.length; i++) if (buka[i][0] < buka[m][0]) m = i;
+      const [[, k]] = buka.splice(m, 1); if (k === akhir) { const p = []; for (let c = k; c != null; c = dari.get(c)) p.push([this.x0 + ((c % N) + .5) * SEL, this.z0 + (Math.floor(c / N) + .5) * SEL]); return p.reverse(); }
+      if (tutup.has(k)) continue; tutup.add(k); const i = k % N, j = Math.floor(k / N);
+      for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) {
+        if (!di && !dj) continue; const x = i + di, y = j + dj; if (x < 0 || y < 0 || x >= N || y >= this.nz || this.halang[y * N + x]) continue;
+        if (di && dj && (this.halang[j * N + x] || this.halang[y * N + i])) continue;   // jangan memotong sudut
+        const q = y * N + x, biaya = g.get(k) + Math.hypot(di, dj); if (biaya < (g.get(q) ?? 1e9)) { g.set(q, biaya); dari.set(q, k); buka.push([biaya + h(q), q]); }
+      }
+    }
+    return null;
+  }
+}
+
+/* ═══════ KARAKTER ═══════ */
+const bagian = (isi) => { const b = new Bangunan([0, 0, 1, 1]); isi(b); const g = T.mergeGeometries(b.tumpuk.padat); return new T.Mesh(g, BAHAN); };
+const BAHAN = new T.MeshLambertMaterial({ vertexColors: true });
+const MAT_BAYANG = new T.MeshBasicMaterial({ color: '#1a0f1f', transparent: true, opacity: .22, depthWrite: false });
+
+export class Karyawan {
+  constructor(data, b) {
+    Object.assign(this, { data, b, mode: 'duduk', fase: acak(0, 6), jalan: null, saat: 0, kerja: false, nantiSantai: acak(8, 40) });
+    const r = data.rupa, k = r.kulit || '#c98f65'; this.akar = new T.Group(); this.badan = new T.Group(); this.akar.add(this.badan);
+    this.torso = bagian((p) => { p.kotak(0, .5, 0, .46, .52, .3, r.baju, { r: .12 }); if (r.rompi) p.kotak(0, .52, .012, .48, .4, .3, r.rompi, { r: .1 }).kotak(0, .66, .165, .42, .05, .01, '#f4f0c8'); if (r.dasi) p.kotak(0, .62, .152, .07, .26, .02, r.dasi); if (r.kartu) p.kotak(.1, .7, .155, .1, .13, .02, '#fff'); });
+    this.kepala = bagian((p) => {
+      p.kotak(0, 0, 0, .44, .42, .4, k, { r: .16 }).kotak(-.095, .17, .2, .05, .075, .02, '#2a1a20', { r: .01 }).kotak(.095, .17, .2, .05, .075, .02, '#2a1a20', { r: .01 }).kotak(0, .085, .2, .09, .022, .02, '#8d4a3c');
+      const w = r.rambut || '#241a1e';
+      if (r.gaya === 'hijab') p.kotak(0, -.02, -.045, .52, .52, .42, w, { r: .2 }).kotak(0, -.17, -.02, .5, .16, .42, w, { r: .08 }).kotak(0, .34, .13, .4, .1, .16, w, { r: .05 });
+      else if (r.gaya === 'panjang') p.kotak(0, .24, -.03, .49, .23, .44, w, { r: .1 }).kotak(0, -.1, -.17, .47, .46, .14, w, { r: .07 });
+      else if (r.gaya === 'helm') p.kotak(0, .27, 0, .5, .22, .48, w, { r: .11 }).kotak(0, .27, .22, .44, .05, .18, w, { r: .02 });
+      else if (r.gaya === 'topi') p.kotak(0, .28, -.01, .48, .17, .45, w, { r: .08 }).kotak(0, .29, .27, .36, .05, .2, w, { r: .02 });
+      else p.kotak(0, .27, -.02, .48, .19, .44, w, { r: .09 }).kotak(0, .1, -.17, .46, .28, .1, w, { r: .05 });
+      if (r.kacamata) p.kotak(-.1, .16, .212, .14, .11, .012, '#2b1a33', { r: .02 }).kotak(.1, .16, .212, .14, .11, .012, '#2b1a33', { r: .02 }).kotak(-.1, .175, .216, .1, .075, .014, '#dfeaf0').kotak(.1, .175, .216, .1, .075, .014, '#dfeaf0').kotak(-.1, .185, .222, .045, .055, .014, '#2a1a20').kotak(.1, .185, .222, .045, .055, .014, '#2a1a20');
+      if (r.jenggot) p.kotak(0, .0, .06, .4, .1, .3, r.jenggot, { r: .05 });
+    });
+    this.kepala.position.y = 1.02;
+    const lengan = () => bagian((p) => p.kotak(0, -.34, 0, .13, .38, .14, r.baju, { r: .05 }).kotak(0, -.43, 0, .12, .12, .13, k, { r: .05 })), kaki = () => bagian((p) => p.kotak(0, -.4, 0, .17, .42, .19, r.celana || '#3b3045', { r: .05 }).kotak(0, -.5, .04, .18, .12, .28, r.sepatu || '#231a26', { r: .04 }));
+    [this.lk, this.ln] = [lengan(), lengan()]; [this.kk, this.kn] = [kaki(), kaki()];
+    this.lk.position.set(-.29, .97, 0); this.ln.position.set(.29, .97, 0); this.kk.position.set(-.115, .5, 0); this.kn.position.set(.115, .5, 0);
+    this.badan.add(this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn);
+    const by = new T.Mesh(new T.CircleGeometry(.36, 18), MAT_BAYANG); by.rotation.x = -Math.PI / 2; by.position.y = .025; this.akar.add(by);
+    this.badan.scale.setScalar(1.12); this.duduk();
+  }
+  get kursi() { return this.data.kursi; }
+  duduk() { const k = this.kursi; this.mode = 'duduk'; this.jalan = null; this.akar.position.set(k.x, this.b.tinggi(k.x, k.z), k.z); this.akar.rotation.y = k.arah; }
+  pergi(x, z, sampai, cepat = 1.5) {
+    const p = this.akar.position, j = this.b.jalur(p.x, p.z, x, z); if (!j) { sampai?.(); return; }
+    this.mode = 'jalan'; this.jalan = j; this.ke = 0; this.sampai = sampai; this.laju = cepat;
+  }
+  kembali(cepat = 1.5) { if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
+  setKerja(v) { this.kerja = v; if (v && this.mode !== 'duduk' && !this.bertamu) this.kembali(2.6); }
+  /** Mendatangi meja rekan untuk memberi tugas, lalu pulang. */
+  datangi(rekan) {
+    if (tenang) return; const k = rekan.kursi, sx = k.x + Math.sin(k.arah) * 1.9, sz = k.z + Math.cos(k.arah) * 1.9; this.bertamu = true; this.pulang = false;
+    this.pergi(sx, sz, () => { this.mode = 'berdiri'; this.hadap = Math.atan2(k.x - this.akar.position.x, k.z - this.akar.position.z); this.tahan = 2.2; }, 2.4);
+  }
+  langkah(dt, w, dunia) {
+    this.saat += dt; const t = this.saat + this.fase, p = this.akar.position, B = this.badan;
+    let ll = 0, lr = 0, kl = 0, kr = 0, y = 0, ky = 0, kx = 0, condong = 0;
+    if (this.mode === 'jalan') {
+      const tj = this.jalan[this.ke]; if (!tj) { const s = this.sampai; this.mode = 'berdiri'; this.sampai = null; s?.(); }
+      else { const dx = tj[0] - p.x, dz = tj[1] - p.z, d = Math.hypot(dx, dz), v = this.laju * dt; if (d <= v) { p.x = tj[0]; p.z = tj[1]; this.ke++; } else { p.x += dx / d * v; p.z += dz / d * v; } if (d > .01) this.akar.rotation.y = lerpSudut(this.akar.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 12)); }
+      p.y = this.b.tinggi(p.x, p.z); const a = Math.sin(t * 5.2 * this.laju / 1.5 * 1.25) * .62; kl = a; kr = -a; ll = -a * .8; lr = a * .8; y = Math.abs(Math.cos(t * 6.5)) * .035;
+    } else if (this.mode === 'duduk') {
+      y = -.1; kl = kr = -1.5;
+      if (this.kerja) { condong = .1; ll = -1.12 + Math.sin(t * 17) * .09; lr = -1.12 + Math.sin(t * 15 + 1.4) * .09; kx = .16 + Math.sin(t * 1.7) * .04; ky = Math.sin(t * .9) * .1; }
+      else { ll = lr = -.85; ky = Math.sin(t * .45) * .38; kx = Math.sin(t * .8) * .05; }
+      if (dunia.bolehSantai && !this.kerja && !this.izin && !tenang && (this.nantiSantai -= dt) < 0) { this.nantiSantai = acak(25, 70); dunia.ajakSantai(this); }
+    } else {
+      if (this.hadap != null) this.akar.rotation.y = lerpSudut(this.akar.rotation.y, this.hadap, Math.min(1, dt * 8));
+      ky = Math.sin(t * .7) * .25; if (this.bertamu) { lr = -1.1 + Math.sin(t * 6) * .25; }
+      if ((this.tahan -= dt) < 0) { this.hadap = null; this.bertamu = false; this.pulang = false; this.kembali(this.kerja ? 2.4 : 1.4); }
+    }
+    if (this.izin) { lr = -2.9 + Math.sin(t * 7) * .22; kx = -.1; }   // angkat tangan minta ACC
+    const n = Math.min(1, dt * 14), g = (o, s, v) => { o.rotation[s] += (v - o.rotation[s]) * n; };
+    g(this.lk, 'x', ll); g(this.ln, 'x', lr); g(this.kk, 'x', kl); g(this.kn, 'x', kr); g(this.kepala, 'y', ky); g(this.kepala, 'x', kx); g(this.torso, 'x', condong);
+    B.position.y += (y + Math.sin(t * 2) * .006 - B.position.y) * n;
+  }
+  titikLabel(v) { return v.copy(this.akar.position).setY(this.akar.position.y + (this.mode === 'duduk' ? 1.62 : 1.8)); }
+}
+
+/* ═══════ DUNIA ═══════ */
+const WAKTU = { siang: ['#dbe8cf', '#ffffff', '#b9a68c', 1.55, '#fff3dc', 2.5], sore: ['#f3c9a0', '#ffe4cc', '#a07a72', 1.45, '#ffb676', 2.3], malam: ['#231a3a', '#a9a2d8', '#4a3a55', 1.7, '#b9b4ff', .9] };
+export const suasana = () => { const j = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24; return j >= 18 || j < 5 ? 'malam' : j >= 16 || j < 6 ? 'sore' : 'siang'; };
+
+export class Dunia {
+  constructor(kanvas, { klik, gambar }) {
+    this.k = kanvas; this.gambarUlang = gambar; this.lokasi = {}; this.bolehSantai = true;
+    const r = this.r = new T.WebGLRenderer({ canvas: kanvas, antialias: true, powerPreference: 'low-power' }); r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false;
+    this.s = new T.Scene(); this.c = new T.PerspectiveCamera(26, 1, 1, 240);
+    this.langit = new T.HemisphereLight(); this.matahari = new T.DirectionalLight(); const m = this.matahari; m.castShadow = true; m.shadow.mapSize.set(2048, 2048); m.shadow.bias = -.0006; m.shadow.normalBias = .04; Object.assign(m.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 100 }); this.s.add(this.langit, m, m.target);
+    const o = this.o = new T.MapControls(this.c, kanvas); Object.assign(o, { enableDamping: true, dampingFactor: .12, minDistance: 9, maxDistance: 90, minPolarAngle: .45, maxPolarAngle: 1.2, screenSpacePanning: false, zoomToCursor: true });
+    o.addEventListener('start', () => { this.terbang = null; });
+    // Ketuk (bukan geser) pada karakter
+    let tk; kanvas.addEventListener('pointerdown', (e) => { tk = [e.clientX, e.clientY, performance.now()]; });
+    kanvas.addEventListener('pointerup', (e) => { if (!tk || Math.hypot(e.clientX - tk[0], e.clientY - tk[1]) > 8 || performance.now() - tk[2] > 500) return; const q = kanvas.getBoundingClientRect(), rc = new T.Raycaster(); rc.setFromCamera(new T.Vector2((e.clientX - q.left) / q.width * 2 - 1, -(e.clientY - q.top) / q.height * 2 + 1), this.c); const kena = this.kini.orang.map((x) => [x, rc.intersectObject(x.badan, true)[0]]).filter((x) => x[1]).sort((a, b) => a[1].distance - b[1].distance)[0]; klik(kena ? kena[0].data.id : null); });
+    new ResizeObserver(() => this.ukur()).observe(kanvas.parentNode); this.waktu();
+    const hp = matchMedia('(pointer:coarse)').matches; let lalu = 0; const jeda = hp ? 1000 / 31 : 1000 / 61;
+    const putar = (t) => { requestAnimationFrame(putar); if (document.hidden || t - lalu < jeda || !this.kini) return; const dt = Math.min(.08, (t - lalu) / 1000); lalu = t; this.bingkai(dt, t / 1000); }; requestAnimationFrame(putar);
+    setInterval(() => this.waktu(), 6e4);
+  }
+  waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; }
+  ukur() { const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
+  tambah(id, buat) { this.lokasi[id] = buat; }
+  pindah(id) {
+    if (this.kini) this.s.remove(this.kini.grup);
+    let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); L.grup.add(o.akar); return o; }); }
+    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16, 34, z + 6); this.matahari.target.position.set(x, 0, z); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
+  }
+  orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
+  /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
+  utuh(langsung) { const L = this.kini, a = this.c.aspect || 1, lebar = L.lebar * (a < 1 ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(L.tengah[0], 0, L.tengah[1]), Math.min(88, d), langsung); }
+  dekati(id, sisaBawah = 0, sisaKanan = 0) { const o = this.orang(id); if (!o) return; const p = o.kerja || o.mode === 'duduk' ? new T.Vector3(o.kursi.x, this.kini.b.tinggi(o.kursi.x, o.kursi.z), o.kursi.z) : o.akar.position.clone(); this.ke(p.setY(p.y + .8), 19, false, sisaBawah, sisaKanan); }
+  ke(titik, jarak, langsung, sisaBawah = 0, sisaKanan = 0) {
+    const arah = langsung || !this.c.position.lengthSq() ? new T.Vector3(.72, .86, 1).normalize() : this.c.position.clone().sub(this.o.target).normalize(), t = 2 * jarak * Math.tan(this.c.fov * Math.PI / 360);
+    // Geser sasaran supaya karakter tampak di bagian layar yang tidak tertutup panel
+    const datar = new T.Vector3(arah.x, 0, arah.z).normalize(), kanan = new T.Vector3(datar.z, 0, -datar.x); titik = titik.clone().addScaledVector(datar, t * sisaBawah / 2 / arah.y).addScaledVector(kanan, t * this.c.aspect * sisaKanan / 2);
+    const pos = titik.clone().addScaledVector(arah, jarak); if (langsung || tenang) { this.o.target.copy(titik); this.c.position.copy(pos); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b: pos, c: this.o.target.clone(), d: titik, t: 0 };
+  }
+  ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => x.mode !== 'duduk').length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
+  bingkai(dt, t) {
+    if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / .85); const e = 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
+    const L = this.kini, q = this.o.target; q.x = T.MathUtils.clamp(q.x, L.tengah[0] - 24, L.tengah[0] + 24); q.z = T.MathUtils.clamp(q.z, L.tengah[1] - 24, L.tengah[1] + 24);
+    this.o.update(); for (const o of L.orang) o.langkah(dt, t, this); L.gerak?.(t, dt); this.r.render(this.s, this.c); this.gambarUlang(L.orang, (v) => { v.project(this.c); return [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h, v.z < 1]; }, this.c.position.distanceTo(this.o.target));
+  }
+}
+export { T };
