@@ -13,7 +13,7 @@ function penuhiLayar() {
 }
 addEventListener('hashchange', () => location.reload());
 
-const kode = P.get('u'), slug = Q.get('u');
+const kode = P.get('u'), slug = /^\/u\/([^/]+)\/?$/.exec(location.pathname)?.[1] || Q.get('u');   // /u/nama (baru) atau ?u=nama (lama)
 if (kode || slug) {
   let d = kode && buka(kode), pesanGagal = slug ? 'Undangan ini sudah tidak tersedia, atau link-nya salah ketik.' : 'Link-nya terpotong atau tidak lengkap. Minta pengirim mengirim ulang link undangannya.';
   // Link pendek: isi undangan diambil dari Apps Script QCode

@@ -1,0 +1,4 @@
+{
+  "rewrites": [{ "source": "/u/:slug", "destination": "/api/u?slug=:slug" }],
+  "functions": { "api/u.mjs": { "includeFiles": "undangan/index.html" } }
+}

@@ -59,6 +59,17 @@ export const muat = (root) => root.querySelectorAll('.kc').forEach(k => {
 });
 
 /* ═══════ UNDANGAN ONLINE ═══════ */
+/** Layar pendek: kecilkan isi, lalu geser ornamen ke tepi, supaya tulisan tidak menabrak hiasan. */
+function muatLayar(el) {
+  const ci = el.querySelector('.ol-ci'), cs = getComputedStyle(el), W = el.clientWidth, H = el.clientHeight, sisi = (v) => parseFloat(cs.getPropertyValue(v)) * W / 100 || 0;
+  ci.style.zoom = ''; ci.style.top = ''; el.style.setProperty('--geser', '0px');
+  const at = sisi('--pt') + W * .02, bw = sisi('--pb') + W * .02, tinggi = () => ci.getBoundingClientRect().height / skala(el), maks = W * .09; let s = 1;
+  while (s > .62 && tinggi() + at + bw > H + maks * 2) { s -= .03; ci.style.zoom = s; }
+  const g = Math.min(maks, Math.max(0, (tinggi() + at + bw - H) / 2)); el.style.setProperty('--geser', `${g}px`);
+  // Tengah-tengah, kecuali kalau itu menabrak hiasan atas atau bawah
+  const awal = (H - tinggi()) / 2, a = at - g, b = H - (bw - g) - tinggi(), t = Math.max(Math.min(awal, Math.max(a, b)), Math.min(a, b)); ci.style.top = `${(t - awal) / s}px`;
+}
+const skala = (el) => el.getBoundingClientRect().width / el.offsetWidth || 1;   // koreksi bila halaman sedang diperbesar
 export function online(root, d, tamu) {
   const tenang = matchMedia('(prefers-reduced-motion:reduce)').matches, t = themeOf(d.tema);
   pakai(root, d); root.className = `ol t-${t.id}`;
@@ -122,6 +133,7 @@ export function online(root, d, tamu) {
     sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d)), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
   isi.inert = true; document.documentElement.classList.add('kunci');
   root.replaceChildren(isi, sampul, btnMusik);
+  const pas = () => [sampul, isi.querySelector('.ol-hero')].forEach(el => el.isConnected && muatLayar(el)); pas(); document.fonts.ready.then(pas); addEventListener('resize', pas); root.querySelectorAll('.ol-dpn img').forEach(i => i.addEventListener('load', pas));
   const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   root.querySelectorAll('.up').forEach(el => tenang ? el.classList.add('in') : io.observe(el));
   document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });

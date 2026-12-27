@@ -33,7 +33,9 @@ const berkas = () => (namaAcara(S.d) || 'undangan').toLowerCase().replace(/&/g, 
 /* ───── Tamu & link ───── */
 // Satu baris = satu tamu: "Nama" atau "Nama, 0812…"
 const tamu = () => (S.d.tamu || '').split('\n').map(b => b.trim()).filter(Boolean).slice(0, 1000).map(b => { const m = /^(.*?)[,;\t]\s*(\+?[\d\s()-]{8,})$/.exec(b); return m ? { nama: m[1].trim().slice(0, 80), no: noWa(m[2]) } : { nama: b.slice(0, 80), no: '' }; });
-const linkTamu = (n = '') => { const to = n ? `&to=${encodeURIComponent(n)}` : ''; return `${location.origin}${location.pathname}${sudahTerbit() ? `?u=${S.d.slug}${to}` : `#u=${kemas(S.d)}${to}`}`; };
+// Nama tamu ditaruh setelah # supaya tidak terkirim ke server dan halamannya cepat dibuka
+const alamatPendek = (slug) => /\.github\.io$/.test(location.hostname) ? `${location.host}${location.pathname}?u=${slug}` : `${location.host}/u/${slug}`;
+const linkTamu = (n = '') => { const to = n ? `to=${encodeURIComponent(n)}` : ''; return sudahTerbit() ? `${location.protocol}//${alamatPendek(S.d.slug)}${to && `#${to}`}` : `${location.origin}${location.pathname}#u=${kemas(S.d)}${to && `&${to}`}`; };
 const linkCoba = (n) => `${location.origin}${location.pathname}#u=${kemas(S.d)}&hp=${S.d.id}${n ? `&to=${encodeURIComponent(n)}` : ''}`;   // pratinjau di perangkat ini, lengkap dengan foto
 const gayaWa = () => S.d.gayaWa || (S.d.nuansa === 'islami' ? 'islami' : 'formal');
 const templat = () => S.d.pesan || pesanWa(S.d.jenis, gayaWa());
@@ -207,11 +209,24 @@ async function jalankanCetak() {
   print();
 }
 let libGambar;
+const muatLibGambar = () => libGambar ||= new Promise((ok, no) => { const s = h('script', { src: 'lib/html-to-image.js', onload: ok, onerror: no }); document.head.append(s); });
+/** Gambar 1200×630 untuk pratinjau WhatsApp: sampul desain yang dipilih + nama & tanggal. */
+async function gambarWa(d) {
+  const k = kartu({ ...d, fotoCetak: d.fotoHp[0] || d.fotoCetak }, 'sampul', '', { polos: true }), w = h('div', { class: 'jepret' }), e0 = d.acara[0];
+  const og = h('div', { class: `og t-${d.tema}`, style: k.getAttribute('style') }, h('div', { class: 'og-k' }, k),
+    h('div', { class: 'og-t' }, h('small', {}, d.judul), h('b', {}, namaAcara(d)), e0?.tgl && h('span', {}, tglPanjang(e0.tgl)), h('em', {}, 'Buka undangan')));
+  w.append(og); document.body.append(w);
+  try {
+    await muatLibGambar(); await document.fonts.ready; muat(w);
+    const b = og.querySelector('b'); for (let s = 104; s > 40 && (b.offsetHeight > 270 || b.scrollWidth > b.clientWidth + 1); s -= 4) b.style.fontSize = `${s}px`;
+    return await htmlToImage.toJpeg(og, { pixelRatio: 1, quality: .86, width: 1200, height: 630 });
+  } catch { libGambar = null; return ''; } finally { w.remove(); }
+}
 async function unduhGambar(e) {
   const b = e.currentTarget, teks = b.textContent; b.disabled = true; b.textContent = 'Menyiapkan…';
   const w = h('div', { class: 'jepret' });
   try {
-    await (libGambar ||= new Promise((ok, no) => { const s = h('script', { src: 'lib/html-to-image.js', onload: ok, onerror: no }); document.head.append(s); }));
+    await muatLibGambar();
     document.body.append(w); const n = kosongTamu() ? '' : tamu()[0].nama;
     for (const sisi of S.sisi === 1 ? ['satu'] : ['sampul', 'isi']) {
       const k = kartu(S.d, sisi, n, { polos: !n }); w.replaceChildren(k); await document.fonts.ready; muat(w);
@@ -245,15 +260,19 @@ async function terbitkan(slug, kabar) {
   const d = S.d, media = {}, antre = [...d.fotoHp.map((f, i) => [`foto-${i + 1}`, f]), ...['a', 'b'].filter(k => d.fotoMuka[k]).map(k => [`mempelai-${k}`, d.fotoMuka[k]]), ...(d.laguHp && d.musik ? [['lagu', d.laguHp]] : [])], ref = {};
   const lama = d.terbit === slug ? d.media : {};   // file yang tidak berubah tidak diunggah ulang
   for (const [i, [nama, isi]] of antre.entries()) { const s = await sidik(isi); if (!lama[s] && !media[s]) kabar(`Mengunggah ${nama === 'lagu' ? 'lagu' : 'foto'} (${i + 1}/${antre.length})…`); media[s] ||= lama[s] || await admin('undUnggah', slug, nama, isi); ref[nama] = media[s]; }
+  kabar('Membuat gambar untuk WhatsApp…');
+  const og = await gambarWa(d); if (og) { const s = await sidik(og); media[s] = lama[s] || await admin('undUnggah', slug, 'pratinjau-wa', og); ref.og = media[s]; }
   kabar('Menerbitkan…');
   const x = rapikan(d); x.foto = [...d.fotoHp.map((_, i) => ref[`foto-${i + 1}`]), ...x.foto].slice(0, 10);
-  ['a', 'b'].forEach(k => { if (ref[`mempelai-${k}`]) x[k].foto = ref[`mempelai-${k}`]; }); if (ref.lagu) x.lagu = ref.lagu;
+  ['a', 'b'].forEach(k => { if (ref[`mempelai-${k}`]) x[k].foto = ref[`mempelai-${k}`]; }); if (ref.lagu) x.lagu = ref.lagu; if (ref.og) x.og = ref.og;
   await admin('undTerbit', slug, x, d.id);
   Object.assign(d, { slug, terbit: slug, media }); S.semua[d.id] = d; clearTimeout(tSimpan); tulis();
+  // Buka sekali dari sini supaya pratinjau WhatsApp sudah siap saat link dikirim
+  if (ref.og && !/\.github\.io$/.test(location.hostname)) { kabar('Menyiapkan pratinjau WhatsApp…'); await Promise.race([Promise.allSettled([fetch(`/u/${slug}`), fetch(`/api/og?u=${slug}&v=${ref.og.slice(6)}`)]), new Promise(r => setTimeout(r, 12e3))]); }
 }
 function kartuTerbit(selesai) {
   const d = S.d, usul = berkas().replace(/-dan-/g, '-').slice(0, 40), inp = h('input', { type: 'text', maxlength: '60', autocapitalize: 'none', spellcheck: 'false', readOnly: sudahTerbit() }), alamat = h('small'), er = h('p', { class: 'er', role: 'alert' });
-  inp.value = d.slug || usul; const lihat = () => { alamat.textContent = `${location.host}${location.pathname}?u=${inp.value.trim().toLowerCase() || '…'}`; }; inp.addEventListener('input', lihat); lihat();
+  inp.value = d.slug || usul; const lihat = () => { alamat.textContent = alamatPendek(inp.value.trim().toLowerCase() || '…'); }; inp.addEventListener('input', lihat); lihat();
   const btn = tombol(sudahTerbit() ? 'Perbarui undangan' : 'Terbitkan undangan', async () => {
     const slug = inp.value.trim().toLowerCase(), teks = btn.textContent; er.textContent = '';
     if (!slugOk(slug)) { er.textContent = 'Nama pendek: huruf kecil, angka, dan tanda - saja, minimal 2 huruf.'; return; }
@@ -265,7 +284,7 @@ function kartuTerbit(selesai) {
     if (!turun.dataset.y) { turun.dataset.y = '1'; turun.textContent = 'Pencet lagi, link akan mati'; setTimeout(() => { delete turun.dataset.y; turun.textContent = 'Turunkan'; }, 3500); return; }
     turun.disabled = true; try { await admin('undHapus', d.slug, d.id); Object.assign(d, { terbit: '', media: {} }); simpan(); toast('Undangan diturunkan'); kirim(); } catch (e) { if (e.message !== 'BATAL') er.textContent = e.message; turun.disabled = false; }
   }, 'bahaya');
-  return h('section', { class: 'fg' }, h('h3', {}, 'Link pendek'), h('p', {}, sudahTerbit() ? 'Undangan sudah tayang. Semua link di bawah memakai alamat pendek ini.' : `Terbitkan supaya link-nya pendek${belumIkut().length ? `, ${belumIkut().join(', ')} ikut tampil,` : ''} dan buku tamu aktif.`),
+  return h('section', { class: 'fg' }, h('h3', {}, 'Link pendek'), h('p', {}, sudahTerbit() ? 'Undangan sudah tayang. Semua link di bawah memakai alamat pendek ini.' : `Terbitkan supaya link-nya pendek, gambar di WhatsApp ikut desain ini${belumIkut().length ? `, ${belumIkut().join(', ')} ikut tampil,` : ''} dan buku tamu aktif.`),
     h('label', { class: 'fl' }, h('span', {}, 'Nama pendek'), inp, alamat), er, h('div', { class: 'aks' }, btn, turun));
 }
 /** Sebelum dibagikan: buat link pendek dulu. buat(teks, tutup) mengembalikan tombol aksi dengan link terbaru. */
@@ -328,4 +347,7 @@ function kirim() {
     sudahTerbit() && d.buku && kartuBuku(),
     h('p', { class: 'ket' }, lokal ? 'Link ini hanya jalan di komputer ini.' : sudahTerbit() ? 'Kalau datanya diubah, pencet Perbarui. Link yang sudah dikirim tetap sama.' : 'Link masih panjang karena undangannya belum diterbitkan.')),
     h('aside', { class: 'prv' }, h('div', { class: 'hp' }, bingkai)));
+  // Pratinjau digambar seukuran HP sungguhan lalu dikecilkan, supaya sama dengan yang dilihat tamu
+  const pas = () => { const k = bingkai.parentNode; if (k?.clientWidth) { const s = k.clientWidth / 390; Object.assign(bingkai.style, { width: '390px', height: `${k.clientHeight / s}px`, transform: `scale(${s})` }); } };
+  new ResizeObserver(pas).observe(bingkai.parentNode); pas();
 }

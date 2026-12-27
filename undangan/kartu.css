@@ -56,7 +56,8 @@ html.kunci,html.kunci body{overflow:hidden}
 .ol-tg{font:500 calc(4.5*var(--u))/1.4 var(--ft),serif}
 .ol-ci{position:relative;display:grid;justify-items:center;gap:16px;width:100%;padding:0 calc(var(--px)*1cqw)}
 .ol-cover,.ol-hero{height:calc(100*var(--vh));min-height:560px;display:grid;place-items:center;background:linear-gradient(175deg,var(--bg),var(--bg2))}
-.ol-cover{position:fixed;z-index:20;top:0;left:50%;width:min(100%,480px);margin-left:max(calc(-50*var(--vw)),-240px);overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .4s .75s}
+.ol-cover>.or-t,.ol-hero>.or-t{translate:0 calc(-1*var(--geser,0px))}.ol-cover>.or-b,.ol-hero>.or-b{translate:0 var(--geser,0px)}
+.ol-cover{min-height:0;position:fixed;z-index:20;top:0;left:50%;width:min(100%,480px);margin-left:max(calc(-50*var(--vw)),-240px);overflow:hidden;transition:transform 1.1s cubic-bezier(.7,0,.2,1),opacity .4s .75s}
 .ol-cover.buka{transform:translateY(-102%);opacity:.2}
 .ol-cover .k-nama,.ol-cover .ol-k,.ol-cover .ol-tg,.ol-cover .ol-yth,.ol-cover .ol-btn{animation:olin .9s cubic-bezier(.2,.8,.2,1) both}.ol-cover .k-nama{animation-delay:.15s}.ol-cover .ol-tg{animation-delay:.3s}.ol-cover .ol-yth{animation-delay:.45s}.ol-cover .ol-btn{animation-delay:.6s}
 @keyframes olin{from{opacity:0;transform:translateY(22px)}}
