@@ -113,13 +113,20 @@ export class Karyawan {
     this.mode = 'jalan'; this.jalan = j; this.ke = 0; this.sampai = sampai; this.laju = cepat;
   }
   kembali(cepat = 1.5) { if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
-  setKerja(v) { this.kerja = v; if (v && this.mode !== 'duduk' && !this.bertamu) this.kembali(2.6); }
+  /** Pulang lewat pintu, atau datang lagi. langsung = tanpa berjalan. */
+  setHadir(v, langsung) {
+    if (v === (this.hadir ?? true)) return; this.hadir = v; const [px, pz] = this.pintu;
+    if (v) { this.akar.visible = true; if (langsung) return this.duduk(); this.mode = 'berdiri'; this.pulang = false; this.akar.position.set(px, 0, pz); this.kembali(2.4); }
+    else { const hilang = () => { if (this.hadir) return; this.akar.visible = false; this.mode = 'pulang'; }; if (langsung) hilang(); else { this.pulang = false; this.pergi(px, pz, hilang, 1.8); } }
+  }
+  setKerja(v) { if (v) this.setHadir(true); this.kerja = v; if (v && this.mode !== 'duduk' && !this.bertamu) this.kembali(2.6); }
   /** Mendatangi meja rekan untuk memberi tugas, lalu pulang. */
   datangi(rekan) {
     if (tenang) return; const k = rekan.kursi, sx = k.x + Math.sin(k.arah) * 1.9, sz = k.z + Math.cos(k.arah) * 1.9; this.bertamu = true; this.pulang = false;
     this.pergi(sx, sz, () => { this.mode = 'berdiri'; this.hadap = Math.atan2(k.x - this.akar.position.x, k.z - this.akar.position.z); this.tahan = 2.2; }, 2.4);
   }
   langkah(dt, w, dunia) {
+    if (this.mode === 'pulang') return;
     this.saat += dt; const t = this.saat + this.fase, p = this.akar.position, B = this.badan;
     let ll = 0, lr = 0, kl = 0, kr = 0, y = 0, ky = 0, kx = 0, condong = 0;
     if (this.mode === 'jalan') {
@@ -169,7 +176,7 @@ export class Dunia {
   tambah(id, buat) { this.lokasi[id] = buat; }
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
-    let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); L.grup.add(o.akar); return o; }); }
+    let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); o.pintu = L.pintu || [0, 0]; L.grup.add(o.akar); return o; }); }
     this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16, 34, z + 6); this.matahari.target.position.set(x, 0, z); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
@@ -182,7 +189,7 @@ export class Dunia {
     const datar = new T.Vector3(arah.x, 0, arah.z).normalize(), kanan = new T.Vector3(datar.z, 0, -datar.x); titik = titik.clone().addScaledVector(datar, t * sisaBawah / 2 / arah.y).addScaledVector(kanan, t * this.c.aspect * sisaKanan / 2);
     const pos = titik.clone().addScaledVector(arah, jarak); if (langsung || tenang) { this.o.target.copy(titik); this.c.position.copy(pos); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b: pos, c: this.o.target.clone(), d: titik, t: 0 };
   }
-  ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => x.mode !== 'duduk').length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
+  ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => !['duduk', 'pulang'].includes(x.mode)).length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
   bingkai(dt, t) {
     if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / .85); const e = 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
     const L = this.kini, q = this.o.target; q.x = T.MathUtils.clamp(q.x, L.tengah[0] - 24, L.tengah[0] + 24); q.z = T.MathUtils.clamp(q.z, L.tengah[1] - 24, L.tengah[1] + 24);

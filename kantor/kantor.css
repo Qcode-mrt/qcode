@@ -60,3 +60,4 @@ h2{margin:0;font:600 21px/1.2 var(--judul)}
 @media (min-width:900px){#panel{left:auto;right:14px;top:74px;bottom:14px;width:410px;height:auto;border-radius:22px}#masuk{place-items:center}.ada-panel #bAcc{left:calc(50% - 210px)}.ada-panel .alat{right:438px}#barisan{justify-content:center}.ada-panel #barisan{padding-right:436px}#barisan button{flex:0 0 118px;margin:0}}
 @media (max-width:899px){.ada-panel #bAcc{bottom:auto;top:12px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
+#barisan [data-pulang]{opacity:.55}#barisan [data-pulang][data-s=siap]::after{background:#9d8fa5}

@@ -15,17 +15,30 @@ const LOKASI = ['qcode', 'gdsp'], KL = 'qcode-kantor-lokasi';
 let lokasi = 'qcode', tim, dunia, terbuka = null, siapServer = false, pesanServer = '';
 try { const l = localStorage.getItem(KL); if (LOKASI.includes(l)) lokasi = l; } catch { /* penyimpanan terblokir */ }
 
-let denah = {};
+let denah = {}, semua = [];
 
 function pindah(k, awal) {
   if (k === lokasi && !awal) return; lokasi = k; try { localStorage.setItem(KL, k); } catch { /* abaikan */ }
   document.querySelectorAll('.lokasi button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
   dunia?.pindah(k);
-  $('#label').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
-  $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, d.nama.replace('Pak ', '')[0]), h('span', {}, d.nama), h('small', {}, d.jabatan))));
-  $('#barisan').scrollLeft = 0;
-  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); denah[k].tim.forEach((d) => berubah(d.id));
+  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true);
 }
+function gambarBarisan(k) {
+  $('#label').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, huruf(d.nama)), h('span', {}, d.nama), h('small', {}, d.jabatan))));
+  if (terbuka) document.querySelectorAll(`[data-id="${terbuka.id}"]`).forEach((e) => e.classList.add('pilih')); denah[k].tim.forEach((d) => berubah(d.id));
+}
+const huruf = (n) => /shift (\d)/i.exec(n)?.[1] || n.replace(/^(Pak|Bu) /, '')[0];
+
+/* Shift: admin yang sedang tidak bertugas pulang; tetap bisa dipanggil lewat barisan di bawah */
+const JAM_SHIFT = { 1: [7, 15], 2: [15, 23], 3: [23, 7] };
+const jamKini = () => Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24;
+const bertugas = (d) => { if (!d.shift) return true; const [a, b] = JAM_SHIFT[d.shift], j = jamKini(); return a < b ? j >= a && j < b : j >= a || j < b; };
+function aturShift(langsung) {
+  for (const d of denah[lokasi].tim) { if (!d.shift) continue; const ada = bertugas(d), x = tim.a[d.id], o = dunia?.orang(d.id), e = $(`#barisan [data-id="${d.id}"]`), [a, b] = JAM_SHIFT[d.shift].map((n) => String(n).padStart(2, '0'));
+    if (e) { e.toggleAttribute('data-pulang', !ada); e.lastChild.textContent = `Jam ${a}–${b}`; } if (o && (ada || ['siap', 'selesai', 'gagal'].includes(x.status))) o.setHadir(ada, langsung); }
+}
+setInterval(() => aturShift(false), 3e4);
 document.querySelectorAll('.lokasi button').forEach((b) => { b.onclick = () => pindah(b.dataset.l); });
 $('#bUtuh').onclick = () => { tutupPanel(); dunia?.utuh(); };
 
@@ -42,7 +55,7 @@ function berubah(id) {
 }
 const v3 = new T.Vector3();
 function gambarLabel(orang, proyeksi, jarak) {
-  const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d; e.classList.toggle('jauh', jauh); }
+  const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d || !o.akar.visible; e.classList.toggle('jauh', jauh); }
 }
 
 /* ═══════ Panel ═══════ */
@@ -88,7 +101,7 @@ $('#bPapan').onclick = () => { terbuka = { papan: true }; badan = h('div', { cla
 function isiPapan() {
   const t = tim.papan(), jam = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
   const st = (q) => q.jawab.selesai ? ['Selesai', 'ok'] : q.jawab.galat ? ['Terhenti', 'no'] : q.x.izin[0] && q.jawab === q.x.jawab ? ['Butuh ACC', 'acc'] : ['Berjalan', 'jalan'];
-  badan.replaceChildren(t.length ? h('ul', { class: 'papan' }, t.map((q) => { const [n, c] = st(q); return h('li', {}, h('button', { type: 'button', style: `--w:${q.x.warna}`, onclick: () => { pindah(q.x.kantor); bukaOrang(q.x.id); } }, h('i', {}, q.x.nama.replace('Pak ', '')[0]), h('span', {}, h('b', {}, q.minta.teks || 'Foto'), h('small', {}, `${q.x.nama} · ${jam.format(q.minta.waktu)}${q.minta.dari === 'pemilik' ? '' : ` · dari ${q.minta.dari}`}`)), h('em', { class: c }, n))); })) : h('div', { class: 'awal' }, h('p', {}, 'Belum ada tugas. Ketuk salah satu karyawan, atau beri perintah ke manajernya supaya dibagikan ke tim.')));
+  badan.replaceChildren(t.length ? h('ul', { class: 'papan' }, t.map((q) => { const [n, c] = st(q); return h('li', {}, h('button', { type: 'button', style: `--w:${q.x.warna}`, onclick: () => { pindah(q.x.kantor); bukaOrang(q.x.id); } }, h('i', {}, huruf(q.x.nama)), h('span', {}, h('b', {}, q.minta.teks || 'Foto'), h('small', {}, `${q.x.nama} · ${jam.format(q.minta.waktu)}${q.minta.dari === 'pemilik' ? '' : ` · dari ${q.minta.dari}`}`)), h('em', { class: c }, n))); })) : h('div', { class: 'awal' }, h('p', {}, 'Belum ada tugas. Ketuk salah satu karyawan, atau beri perintah ke manajernya supaya dibagikan ke tim.')));
 }
 
 /* ═══════ Masuk ═══════ */
@@ -106,6 +119,7 @@ function layarMasuk(pesan = '') {
 }
 async function cekServer() {
   let s; try { s = await api('aiStatus'); } catch (e) { if (e.kode !== 'pasang') throw e; s = { kunci: false }; }
+  if (s.nama) { for (const d of semua) if (s.nama[d.id]) d.nama = tim.a[d.id].nama = s.nama[d.id]; gambarBarisan(lokasi); aturShift(true); }
   siapServer = true; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
   document.querySelector('.kabar')?.remove(); if (pesanServer) $('#panggung').append(h('div', { class: 'kabar', role: 'alert' }, pesanServer));
 }
@@ -115,7 +129,7 @@ const logo = new Image(); logo.src = '../ai/q.svg';
 await Promise.allSettled([document.fonts.load('600 40px Fredoka'), logo.decode()]);
 denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp() };
 for (const [k, d] of Object.entries(denah)) d.tim.forEach((x) => { x.kantor = k; });
-const semua = Object.values(denah).flatMap((d) => d.tim);
+semua = Object.values(denah).flatMap((d) => d.tim);
 tim = new Tim(semua, { ubah: berubah, mintaPin: () => layarMasuk('Sesi habis. Masukkan PIN lagi, pekerjaannya dilanjutkan.'), datangi: (a, b) => { const o = dunia?.orang(a), r = dunia?.orang(b); if (o && r) o.datangi(r); } });
 try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });

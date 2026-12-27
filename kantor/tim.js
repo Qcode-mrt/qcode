@@ -64,7 +64,7 @@ export class Tim {
   /** Manajer memberi tugas: rekannya bekerja, hasilnya kembali sebagai jawaban alat. */
   async bagikan(x, c, jawab, asli, ini) {
     const ke = this.a[c.args.ke], bungkus = (response) => ({ functionResponse: { ...(c.id ? { id: c.id } : {}), name: c.name, response } });
-    if (!ke || ke.kantor !== x.kantor || ke.id === x.id || !c.args.tugas) return bungkus({ gagal: 'Karyawan tidak ada.' });
+    if (!ke || ke.kantor !== x.kantor || ke.id === x.id || (x.anak && !x.anak.includes(ke.id)) || !c.args.tugas) return bungkus({ gagal: 'Karyawan tidak ada.' });
     const l = { label: `Tugas ke ${ke.nama}: ${String(c.args.tugas).slice(0, 90)}`, ke: ke.id, jalan: true }; jawab.langkah.push(l); this.set(x, 'menunggu'); this.datangi(x.id, ke.id);
     const h = await this.tugas(ke.id, String(c.args.tugas).slice(0, 4000), { dari: x.nama, asli, induk: ini }); l.jalan = false; if (h?.gagal) l.gagal = h.gagal; this.ubah(x.id);
     return bungkus(h?.gagal ? { gagal: h.gagal } : { hasil: h });
