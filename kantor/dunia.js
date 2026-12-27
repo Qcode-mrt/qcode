@@ -10,10 +10,12 @@ export class Bangunan {
     Object.assign(this, { x0, z0, nx: Math.ceil((x1 - x0) / SEL), nz: Math.ceil((z1 - z0) / SEL) });
     this.halang = new Uint8Array(this.nx * this.nz); this.tumpuk = { padat: [], kaca: [], nyala: [] }; this.grup = new T.Group(); this.tinggi = () => 0;
   }
+  /** Gambar satu blok di tempat lain: isi() memakai koordinat blok, lalu digeser (dan diputar kelipatan 90°). */
+  blok(x, z, putar, isi) { this.luar = new T.Matrix4().makeRotationY(putar).setPosition(x, 0, z); this.siku = Math.abs(Math.sin(putar)) > .7; isi(); this.luar = null; this.siku = false; return this; }
   /** Tambah bentuk. y = dasar benda. halang: true menutup lantainya untuk pejalan. */
   bentuk(g, x, y, z, warna, { ry = 0, rx = 0, rz = 0, jenis = 'padat' } = {}) {
     g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv');
-    g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1)));
+    g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1))); if (this.luar) g.applyMatrix4(this.luar);
     const c = new T.Color(warna), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3);
     g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); this.tumpuk[jenis].push(g); return this;
   }
@@ -24,6 +26,7 @@ export class Bangunan {
   tabung(x, y, z, r, h, warna, o = {}) { this.bentuk(new T.CylinderGeometry(o.atas ?? r, r, h, o.sisi || 14), x, y + h / 2, z, warna, o); if (o.halang) this.tutup(x, z, r * 2, r * 2); return this; }
   bola(x, y, z, r, warna, o = {}) { return this.bentuk(o.kasar ? new T.IcosahedronGeometry(r, 1) : new T.SphereGeometry(r, 14, 10), x, y, z, warna, o); }
   tutup(x, z, w, d, nilai = 1) {
+    if (this.luar) { const v = new T.Vector3(x, 0, z).applyMatrix4(this.luar); x = v.x; z = v.z; if (this.siku) [w, d] = [d, w]; }
     const m = nilai ? .12 : -.05;
     for (let i = Math.floor((x - w / 2 - m - this.x0) / SEL); i <= Math.floor((x + w / 2 + m - this.x0 - 1e-6) / SEL); i++) for (let j = Math.floor((z - d / 2 - m - this.z0) / SEL); j <= Math.floor((z + d / 2 + m - this.z0 - 1e-6) / SEL); j++) if (i >= 0 && j >= 0 && i < this.nx && j < this.nz) this.halang[j * this.nx + i] = nilai;
   }
@@ -43,7 +46,7 @@ export class Bangunan {
     else { let f = c.height * .74; do { k.font = `600 ${f}px Fredoka, sans-serif`; f -= 2; } while (k.measureText(teks).width > c.width * .92); k.fillStyle = warna; k.textAlign = 'center'; k.textBaseline = 'middle'; k.fillText(teks, c.width / 2, c.height * .54); }
     const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
     const M = nyala ? T.MeshBasicMaterial : T.MeshLambertMaterial, m = new T.Mesh(new T.PlaneGeometry(lebar, lebar / rasio), new M({ map: t, transparent: true, opacity: alfa, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
-    m.position.set(x, y, z); if (rebah) m.rotation.set(-Math.PI / 2, 0, ry); else m.rotation.y = ry; m.receiveShadow = true; this.grup.add(m); return this;
+    m.position.set(x, y, z); if (rebah) m.rotation.set(-Math.PI / 2, 0, ry); else m.rotation.y = ry; m.receiveShadow = true; if (this.luar) m.applyMatrix4(this.luar); this.grup.add(m); return this;
   }
   selesai() {
     const buat = (daftar, mat, bayang) => { if (!daftar.length) return; const m = new T.Mesh(T.mergeGeometries(daftar), mat); daftar.forEach((g) => g.dispose()); m.castShadow = bayang; m.receiveShadow = bayang; this.grup.add(m); };
@@ -177,14 +180,14 @@ export class Dunia {
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
     let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); o.pintu = L.pintu || [0, 0]; L.grup.add(o.akar); return o; }); }
-    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16, 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
+    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16 * (L.sisi || 1), 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
-  utuh(langsung) { const L = this.kini, a = this.c.aspect || 1, lebar = L.lebar * (a < 1 ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(L.tengah[0], 0, L.tengah[1]), Math.min(88, d), langsung); }
+  utuh(langsung) { const L = this.kini, a = this.c.aspect || 1, tegak = a < 1, tengah = (tegak && L.hp?.tengah) || L.tengah, lebar = L.lebar * (tegak ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(tengah[0], 0, tengah[1]), Math.min(88, d * ((tegak && L.hp?.jauh) || 1)), langsung); }
   dekati(id, sisaBawah = 0, sisaKanan = 0) { const o = this.orang(id); if (!o) return; const p = o.kerja || o.mode === 'duduk' ? new T.Vector3(o.kursi.x, this.kini.b.tinggi(o.kursi.x, o.kursi.z), o.kursi.z) : o.akar.position.clone(); this.ke(p.setY(p.y + .8), 19, false, sisaBawah, sisaKanan); }
   ke(titik, jarak, langsung, sisaBawah = 0, sisaKanan = 0) {
-    const arah = langsung || !this.c.position.lengthSq() ? new T.Vector3(.72, .86, 1).normalize() : this.c.position.clone().sub(this.o.target).normalize(), t = 2 * jarak * Math.tan(this.c.fov * Math.PI / 360);
+    const arah = langsung || !this.c.position.lengthSq() ? new T.Vector3(.72 * (this.kini.sisi || 1), .86, 1).normalize() : this.c.position.clone().sub(this.o.target).normalize(), t = 2 * jarak * Math.tan(this.c.fov * Math.PI / 360);
     // Geser sasaran supaya karakter tampak di bagian layar yang tidak tertutup panel
     const datar = new T.Vector3(arah.x, 0, arah.z).normalize(), kanan = new T.Vector3(datar.z, 0, -datar.x); titik = titik.clone().addScaledVector(datar, t * sisaBawah / 2 / arah.y).addScaledVector(kanan, t * this.c.aspect * sisaKanan / 2);
     const pos = titik.clone().addScaledVector(arah, jarak); if (langsung || tenang) { this.o.target.copy(titik); this.c.position.copy(pos); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b: pos, c: this.o.target.clone(), d: titik, t: 0 };
