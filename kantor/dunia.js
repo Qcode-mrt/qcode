@@ -177,7 +177,7 @@ export class Dunia {
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
     let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); o.pintu = L.pintu || [0, 0]; L.grup.add(o.akar); return o; }); }
-    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16, 34, z + 6); this.matahari.target.position.set(x, 0, z); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
+    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16, 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
@@ -192,7 +192,7 @@ export class Dunia {
   ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => !['duduk', 'pulang'].includes(x.mode)).length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
   bingkai(dt, t) {
     if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / .85); const e = 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
-    const L = this.kini, q = this.o.target; q.x = T.MathUtils.clamp(q.x, L.tengah[0] - 24, L.tengah[0] + 24); q.z = T.MathUtils.clamp(q.z, L.tengah[1] - 24, L.tengah[1] + 24);
+    const L = this.kini, q = this.o.target, j = L.jelajah || 24; q.x = T.MathUtils.clamp(q.x, L.tengah[0] - j, L.tengah[0] + j); q.z = T.MathUtils.clamp(q.z, L.tengah[1] - 24, L.tengah[1] + 24);
     this.o.update(); for (const o of L.orang) o.langkah(dt, t, this); L.gerak?.(t, dt); this.r.render(this.s, this.c); this.gambarUlang(L.orang, (v) => { v.project(this.c); return [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h, v.z < 1]; }, this.c.position.distanceTo(this.o.target));
   }
 }

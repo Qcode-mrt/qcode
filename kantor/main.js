@@ -24,7 +24,7 @@ function pindah(k, awal) {
   if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true);
 }
 function gambarBarisan(k) {
-  $('#label').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = h('b', { class: 'rg' }, r[0])), ...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
   $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, huruf(d.nama)), h('span', {}, d.nama), h('small', {}, d.jabatan))));
   if (terbuka) document.querySelectorAll(`[data-id="${terbuka.id}"]`).forEach((e) => e.classList.add('pilih')); denah[k].tim.forEach((d) => berubah(d.id));
 }
@@ -55,6 +55,7 @@ function berubah(id) {
 }
 const v3 = new T.Vector3();
 function gambarLabel(orang, proyeksi, jarak) {
+  for (const r of denah[lokasi].ruang || []) { if (!r.el) continue; const [x, y, d] = proyeksi(v3.set(r[1], r[2], r[3])); r.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; r.el.hidden = !d || jarak < 24; }
   const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d || !o.akar.visible; e.classList.toggle('jauh', jauh); }
 }
 
