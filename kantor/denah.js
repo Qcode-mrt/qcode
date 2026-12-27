@@ -98,7 +98,6 @@ function forklift(b, x, z, arah, w1 = KUNYIT, w2 = '#e8890c') {
   for (const i of [-1, 1]) { for (const j of [-.62, .55]) p(i * .42, j, (a, c) => b.kotak(a, .7, c, .06, 1.35, .06, GELAP, o)); for (const j of [-.5, .5]) p(i * .5, j, (a, c) => b.bentuk(new T.CylinderGeometry(.26, .26, .2, 16), a, .26, c, '#211b26', { rz: Math.PI / 2, ry: Math.abs(S(arah)) > .7 ? Math.PI / 2 : 0 })); p(i * .3, .86, (a, c) => b.kotak(a, .05, c, .08, 2.2, .08, '#4b4152', o)); p(i * .28, 1.4, (a, c) => b.kotak(a, .1, c, .12, .05, 1, '#6d6475', o)); }
   p(0, -.04, (a, c) => b.kotak(a, 2.03, c, 1, .06, 1.35, GELAP, o)); p(0, .92, (a, c) => b.kotak(a, .5, c, .8, .3, .05, '#4b4152', o)); p(0, .4, (a, c) => b.kotak(a, .9, c, .35, .05, .3, GELAP, { ry: arah, rx: .6 })); p(0, -.6, (a, c) => b.kotak(a, 2.09, c, .14, .1, .14, '#ff8a3c', { ...o, jenis: 'nyala' }));
 }
-const LISTRIK = ['#3fae49', '#1f7fc4', '#e8590c', '#c2255c'];
 /** Pot dari drum bekas yang dicat, seperti di selasar pabrik. */
 const potDrum = (b, x, z, w) => { b.tabung(x, 0, z, .21, .17, w, { atas: .22 }).tabung(x, .17, z, .222, .13, PUTIH).tabung(x, .3, z, .222, .15, w, { atas: .24, halang: true }); for (let i = 0; i < 6; i++) { const a = i * 1.05; b.bentuk(new T.BoxGeometry(.1, .03, .5), x + S(a) * .16, .62, z + C(a) * .16, i % 3 ? '#4f9a4c' : '#b8b340', { ry: a, rx: -.85 }); } };
 /** Dinding krem dengan pita oranye. */
@@ -200,7 +199,6 @@ export function gudangGdsp() {
   });
   // ===== Selasar: lantai hijau, garis kuning, tiang warna-warni =====
   b.kotak(7.7, -.02, 15.35, 43.4, .05, 2.5, '#5f9488'); for (let i = 0; i < 36; i++) b.kotak(-13.8 + i * 1.22, .031, 15.35, .012, .004, 2.4, '#527f75'); for (const z of [14.25, 16.45]) b.kotak(7.7, .032, z, 43.4, .006, .13, '#f5c518');
-  for (let i = 0; i < 11; i++) { const x = -13.8 + i * 4.28; b.kotak(x, 0, 16.65, .17, 3, .17, LISTRIK[i % 4], { halang: true }).kotak(x, 3, 15.35, .12, .14, 2.8, '#3fae49'); } for (const z of [14.1, 15.35, 16.65]) b.kotak(7.6, 3.12, z, 43, .08, .08, '#3fae49');
   const bukaan = [-10.5, -3.5, 17.8, 25.6];
   for (let i = 0, x = -13; x < 28.5; x += 2.25) if (!bukaan.some((p) => Math.abs(p - x) < 1.2)) potDrum(b, x, 16.25, ['#e8731c', '#1f7fc4', '#3fae49'][i++ % 3]);
   b.tulisan('Jalur pejalan kaki', 11, .04, 15.35, 3, { rebah: true, rasio: 9, warna: '#e9f3ee' });
