@@ -12,8 +12,8 @@ const KODE = {
 const kirim = async (fn, args) => {
   let r, j;
   // text/plain: Apps Script tidak bisa menjawab preflight CORS
-  try { r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) }); }
-  catch { throw new Galat('net', 'Tidak bisa terhubung ke server. Cek internetnya.'); }
+  try { r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }), signal: AbortSignal.timeout?.(90e3) }); }
+  catch (e) { if (e.name === 'TimeoutError') throw new Galat('net', 'Servernya terlalu lama menjawab. Coba lagi.'); throw new Galat('net', 'Tidak bisa terhubung ke server. Cek internetnya.'); }
   try { j = await r.json(); } catch { throw new Galat('net', 'Server sedang bermasalah. Coba lagi sebentar.'); }
   if (!j.ok) throw new Galat(...(KODE[j.error] || ['umum', j.error || 'Terjadi kesalahan di server.']));
   return j.data;

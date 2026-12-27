@@ -125,7 +125,7 @@ function balonAI(p) {
   const el = h('article', { class: 'ai' }, jejak, teks, kartu, aksi);
   const api_ = {
     el, tunggu: null,
-    sibuk(s) { this.tunggu?.remove(); this.tunggu = s ? h('li', { class: 'jalan' }, h('i'), s) : null; if (this.tunggu) jejak.append(this.tunggu); keBawah(); },
+    sibuk(s) { this.tunggu?.remove(); clearTimeout(this.jam); const t = h('span', {}, s); this.tunggu = s ? h('li', { class: 'jalan' }, h('i'), t) : null; if (this.tunggu) { jejak.append(this.tunggu); this.jam = setTimeout(() => { t.textContent = 'Masih dikerjakan, servernya agak lambat…'; }, 12e3); } keBawah(); },
     segar() {
       this.sibuk('');
       jejak.replaceChildren(...p.langkah.map((l) => h('li', { class: l.gagal ? 'gagal' : '' }, ikon(l.gagal ? 'silang' : 'cek'), h('span', {}, l.label, l.gagal ? h('small', {}, l.gagal) : null))));
