@@ -251,14 +251,14 @@ async function terbitkan(slug, kabar) {
   await admin('undTerbit', slug, x, d.id);
   Object.assign(d, { slug, terbit: slug, media }); S.semua[d.id] = d; clearTimeout(tSimpan); tulis();
 }
-function kartuTerbit() {
+function kartuTerbit(selesai) {
   const d = S.d, usul = berkas().replace(/-dan-/g, '-').slice(0, 40), inp = h('input', { type: 'text', maxlength: '60', autocapitalize: 'none', spellcheck: 'false', readOnly: sudahTerbit() }), alamat = h('small'), er = h('p', { class: 'er', role: 'alert' });
   inp.value = d.slug || usul; const lihat = () => { alamat.textContent = `${location.host}${location.pathname}?u=${inp.value.trim().toLowerCase() || '…'}`; }; inp.addEventListener('input', lihat); lihat();
   const btn = tombol(sudahTerbit() ? 'Perbarui undangan' : 'Terbitkan undangan', async () => {
     const slug = inp.value.trim().toLowerCase(), teks = btn.textContent; er.textContent = '';
     if (!slugOk(slug)) { er.textContent = 'Nama pendek: huruf kecil, angka, dan tanda - saja, minimal 2 huruf.'; return; }
     btn.disabled = true;
-    try { await terbitkan(slug, t => { btn.textContent = t; }); toast(teks.startsWith('Perbarui') ? 'Undangan diperbarui' : 'Undangan sudah tayang'); if (S.d === d && S.langkah === 'online') kirim(); }
+    try { await terbitkan(slug, t => { btn.textContent = t; }); toast(teks.startsWith('Perbarui') ? 'Undangan diperbarui' : 'Undangan sudah tayang'); if (S.d === d && S.langkah === 'online') kirim(); selesai?.(); }
     catch (e) { if (e.message !== 'BATAL') er.textContent = e.message; btn.disabled = false; btn.textContent = teks; }
   }, 'utama');
   const turun = sudahTerbit() && tombol('Turunkan', async () => {
@@ -268,6 +268,19 @@ function kartuTerbit() {
   return h('section', { class: 'fg' }, h('h3', {}, 'Link pendek'), h('p', {}, sudahTerbit() ? 'Undangan sudah tayang. Semua link di bawah memakai alamat pendek ini.' : `Terbitkan supaya link-nya pendek${belumIkut().length ? `, ${belumIkut().join(', ')} ikut tampil,` : ''} dan buku tamu aktif.`),
     h('label', { class: 'fl' }, h('span', {}, 'Nama pendek'), inp, alamat), er, h('div', { class: 'aks' }, btn, turun));
 }
+/** Sebelum dibagikan: buat link pendek dulu. buat(teks, tutup) mengembalikan tombol aksi dengan link terbaru. */
+function tawarPendek(buat) {
+  const tutup = () => dlg.close(), dlg = h('dialog', { class: 'pin', onclose: () => dlg.remove() });
+  const jadi = () => dlg.replaceChildren(h('h3', {}, 'Link pendek sudah jadi'), h('p', { class: 'lk' }, linkTamu()), h('div', { class: 'aks' }, buat('', tutup), tombol('Tutup', tutup)));
+  dlg.append(kartuTerbit(jadi), h('div', { class: 'aks' }, buat('Pakai link panjang', tutup), tombol('Batal', tutup)));
+  document.body.append(dlg); dlg.showModal();
+}
+/** Tombol yang membagikan link; selama belum terbit, tawarkan link pendek dulu. */
+const tblSalin = (teks, isi, kabar, k) => tombol(teks, () => sudahTerbit() ? salin(isi(), kabar) : tawarPendek((t, tutup) => tombol(t || 'Salin', () => { salin(isi(), kabar); tutup(); }, t ? '' : 'utama')), k);
+const tblWa = (teks, href) => h('a', { class: 'bt wa', href: href(), target: '_blank', rel: 'noopener noreferrer', onclick: (e) => {
+  if (sudahTerbit()) { e.currentTarget.href = href(); e.currentTarget.classList.add('sudah'); return; }
+  e.preventDefault(); tawarPendek((t, tutup) => h('a', { class: t ? 'bt' : 'bt wa', href: href(), target: '_blank', rel: 'noopener noreferrer', onclick: tutup }, t || 'Kirim ke WA'));
+} }, teks);
 function kartuBuku() {
   const d = S.d, list = h('div', { class: 'tm' }), btn = tombol('Lihat ucapan & kehadiran', () => muatBuku());
   const csv = (u) => { const q = (v) => `"${String(v).replace(/^[=+\-@]/, "'$&").replace(/"/g, '""')}"`; unduh(new Blob(['\ufeff' + [['Waktu', 'Nama', 'Kehadiran', 'Jumlah', 'Ucapan'], ...u.map(x => [new Date(x.waktu).toLocaleString('id-ID'), x.nama, x.hadir, x.jumlah, x.ucapan])].map(b => b.map(q).join(';')).join('\r\n')], { type: 'text/csv' }), `buku-tamu-${d.slug}.csv`); };
@@ -289,10 +302,10 @@ function kotakTamu(cb) { const t = h('textarea', { rows: '6', placeholder: 'Bapa
 function kirim() {
   const d = S.d, bingkai = h('iframe', { title: 'Pratinjau undangan online', src: linkCoba(tamu()[0]?.nama || '') });
   const isiTamu = h('div', { class: 'tm' }); let tT;
-  const gambar = () => { const l = tamu(); isiTamu.replaceChildren(...(l.length ? [h('div', { class: 'bk' }, h('b', {}, `${l.length} tamu`), tombol('Salin semua link', () => salin(l.map(t => `${t.nama}\n${linkTamu(t.nama)}`).join('\n\n'), `${l.length} link tersalin`), 'kecil')),
-    h('ul', {}, l.map(t => h('li', {}, h('span', {}, h('b', {}, t.nama), t.no && h('small', {}, `+${t.no}`)), h('a', { class: 'bt wa', href: `https://wa.me/${t.no}?text=${encodeURIComponent(pesan(t))}`, target: '_blank', rel: 'noopener noreferrer', onclick: (e) => e.currentTarget.classList.add('sudah') }, 'Kirim WA'), tombol('Salin', () => salin(pesan(t), `Pesan untuk ${t.nama} tersalin`), 'kecil'))))] : [])); };
+  const gambar = () => { const l = tamu(); isiTamu.replaceChildren(...(l.length ? [h('div', { class: 'bk' }, h('b', {}, `${l.length} tamu`), tblSalin('Salin semua link', () => l.map(t => `${t.nama}\n${linkTamu(t.nama)}`).join('\n\n'), `${l.length} link tersalin`, 'kecil')),
+    h('ul', {}, l.map(t => h('li', {}, h('span', {}, h('b', {}, t.nama), t.no && h('small', {}, `+${t.no}`)), tblWa('Kirim WA', () => `https://wa.me/${t.no}?text=${encodeURIComponent(pesan(t))}`), tblSalin('Salin', () => pesan(t), `Pesan untuk ${t.nama} tersalin`, 'kecil'))))] : [])); };
   const hrefUmum = () => `https://wa.me/?text=${encodeURIComponent(pesan({ nama: 'Bapak/Ibu/Saudara/i', umum: 1 }).replace(/Bapak\/Ibu\/Saudara\/i\s*\n\*Bapak\/Ibu\/Saudara\/i\*/, '*Bapak/Ibu/Saudara/i*'))}`;
-  const waUmum = h('a', { class: 'bt wa', target: '_blank', rel: 'noopener noreferrer' }, 'Bagikan ke WA');
+  const waUmum = tblWa('Bagikan ke WA', hrefUmum);
   gambar();
   // Kotak pesan: gaya siap pakai, pratinjau seperti di WA, dan ubah sendiri
   const kotakPesan = h('div', { class: 'frm' }), balon = h('div', { class: 'wa-b' }), pertama = () => tamu()[0] || { nama: 'Bapak Ahmad & Keluarga', no: '' };
@@ -310,9 +323,9 @@ function kirim() {
     d.maps && !https(d.maps) && h('p', { class: 'ingat' }, 'Link Google Maps belum benar. Harus diawali https://'),
     kartuTerbit(),
     h('section', { class: 'fg' }, h('h3', {}, 'Kata-kata undangan WA'), h('p', {}, 'Pilih gayanya. Untuk teman, ganti ke Santai dulu sebelum pencet Kirim WA.'), kotakPesan),
-    h('section', { class: 'fg' }, h('h3', {}, 'Link umum'), h('p', {}, 'Untuk grup atau status, tanpa nama tamu.'), h('div', { class: 'aks' }, tombol('Salin link', () => salin(linkTamu(), 'Link tersalin'), 'utama'), waUmum, h('a', { class: 'bt', href: linkTamu(), target: '_blank', rel: 'noopener' }, 'Buka undangan'))),
+    h('section', { class: 'fg' }, h('h3', {}, 'Link umum'), h('p', {}, 'Untuk grup atau status, tanpa nama tamu.'), h('div', { class: 'aks' }, tblSalin('Salin link', () => linkTamu(), 'Link tersalin', 'utama'), waUmum, h('a', { class: 'bt', href: linkTamu(), target: '_blank', rel: 'noopener' }, 'Buka undangan'))),
     h('section', { class: 'fg' }, h('h3', {}, 'Link per tamu'), h('p', {}, 'Nama tamu muncul di halaman depan undangannya.'), kotakTamu(segarPesan), isiTamu),
     sudahTerbit() && d.buku && kartuBuku(),
-    h('p', { class: 'ket' }, lokal ? 'Link ini hanya jalan di komputer ini.' : sudahTerbit() ? 'Kalau datanya diubah, pencet Perbarui. Link yang sudah dikirim tetap sama.' : 'Isi undangan tersimpan di dalam link. Kalau datanya diubah, kirim ulang link yang baru.')),
+    h('p', { class: 'ket' }, lokal ? 'Link ini hanya jalan di komputer ini.' : sudahTerbit() ? 'Kalau datanya diubah, pencet Perbarui. Link yang sudah dikirim tetap sama.' : 'Link masih panjang karena undangannya belum diterbitkan.')),
     h('aside', { class: 'prv' }, h('div', { class: 'hp' }, bingkai)));
 }

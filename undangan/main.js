@@ -4,6 +4,13 @@ import { online, h } from './view.js';
 
 const app = document.getElementById('app');
 const P = new URLSearchParams(location.hash.slice(1)), Q = new URLSearchParams(location.search);
+/* HP yang membuka dalam mode "Situs desktop" memberi lebar palsu (±980px), jadi undangan tampak kecil di tengah.
+   Perbesar supaya tetap memenuhi layar HP. */
+function penuhiLayar() {
+  const E = document.documentElement, w = innerWidth, sentuh = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
+  const asli = screen.width < 600 ? screen.width : innerHeight / w > 1.65 ? 400 : 0, z = sentuh && asli && w > 600 ? w / asli : 1;
+  E.style.zoom = z === 1 ? '' : z; E.style.setProperty('--vh', `calc(1dvh / ${z})`); E.style.setProperty('--vw', `calc(1vw / ${z})`);
+}
 addEventListener('hashchange', () => location.reload());
 
 const kode = P.get('u'), slug = Q.get('u');
@@ -18,7 +25,10 @@ if (kode || slug) {
   }
   // Pratinjau di editor: pakai foto yang tersimpan di HP/laptop ini
   if (d && P.get('hp')) { const F = await import('./foto.js'), f = await F.ambil(P.get('hp')), x = await F.ambilLain(P.get('hp')); if (f.length) d.foto = [...f, ...d.foto].slice(0, 10); d.a.foto = x.muka.a || d.a.foto; d.b.foto = x.muka.b || d.b.foto; d.lagu = x.lagu || d.lagu; }
-  if (d) online(app, d, (P.get('to') || Q.get('to') || '').slice(0, 80));
+  penuhiLayar(); addEventListener('resize', penuhiLayar);
+  if (d) { online(app, d, (P.get('to') || Q.get('to') || '').slice(0, 80));
+    // Layar lebar: sisi kiri-kanan ikut warna undangan, bukan putih
+    document.body.style.background = getComputedStyle(app.querySelector('.ol') || app).getPropertyValue('--bg2'); }
   else app.replaceChildren(h('div', { class: 'rusak' }, h('h1', {}, 'Undangan tidak bisa dibuka'), h('p', {}, pesanGagal)));
 } else {
   (await import('./editor.js')).mulai(app);
