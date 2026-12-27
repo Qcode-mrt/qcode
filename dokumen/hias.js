@@ -1,4 +1,5 @@
 // Hiasan tiap desain: SVG yang dihitung dari ukuran kertas (w, h) dan skala s, jadi pas di A4, A5, maupun kuitansi.
+import { GAMBAR2 } from './hias2.js';
 const f = (n) => Math.round(n * 10) / 10;
 const P = (isi, w, extra = '') => `<path d="${isi}" fill="${w}" ${extra}/>`;
 const G = (isi, w, t, extra = '') => `<path d="${isi}" fill="none" stroke="${w}" stroke-width="${f(t)}" ${extra}/>`;
@@ -22,7 +23,7 @@ const GAMBAR = {
   elegan: (w, h, s, a, b) => { const m = 26 * s, L = 58 * s; let o = `<rect x="${m}" y="${m}" width="${w - 2 * m}" height="${h - 2 * m}" fill="none" stroke="${b}" stroke-width="1.200"/>`; for (const [x, y, p, q] of [[m, m, 1, 1], [w - m, m, -1, 1], [m, h - m, 1, -1], [w - m, h - m, -1, -1]]) o += `<g transform="translate(${x} ${y}) scale(${p * L / 58} ${q * L / 58})"><path d="M-3-3H34V34H-3Z" fill="#fff"/><path d="M0 58C0 26 10 10 58 0M0 40C4 22 22 4 40 0M8 8C22 10 26 14 28 28C14 26 10 22 8 8Z" fill="none" stroke="${b}" stroke-width="1.400"/><circle cx="6" cy="6" r="2.600" fill="${b}"/></g>`; return o; },
   titik: (w, h, s, a, b) => { let o = ''; const jarak = 15 * s; for (let i = 0; i < 17; i++) for (let j = 0; j < 12; j++) { const d = Math.hypot(i, j * 1.25) / 15; if (d > 1) continue; o += `<circle cx="${f(w - 6 * s - i * jarak - (j % 2) * jarak / 2)}" cy="${f(4 * s + j * jarak * .87)}" r="${f((1 - d) * 7.6 * s + .5)}" fill="${(i + j) % 5 === 0 ? b : a}"/>`; } return (h < 500 ? o : o + `<g transform="translate(0 ${h}) scale(.7) translate(0 ${-h})">${putar(o, w, h)}</g>`) + K(w * .5, h - 9 * s, w * .5, 9 * s, a) + K(w * .5, h - 9 * s, w * .09, 9 * s, b); },
 };
-export const hias = (id, w, h, s, a, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${GAMBAR[id](w, h, s, a, b)}</svg>`;
+export const hias = (id, w, h, s, a, b) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true">${(GAMBAR[id] || GAMBAR2[id])(w, h, s, a, b)}</svg>`;
 
 // Lambang sementara dari huruf depan, dipakai kalau logo belum diunggah
 const BENTUK = {

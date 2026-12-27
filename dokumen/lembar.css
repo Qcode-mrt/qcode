@@ -8,8 +8,10 @@
 @font-face{font-family:LoraQ;font-weight:600 800;src:url(fonts/lora-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:400 500;src:url(fonts/barlow-condensed-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:Barlow;font-weight:600 800;src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:Nunito;font-weight:600 800;src:url(fonts/nunito-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:DMSerif;font-weight:400 800;src:url(fonts/dm-serif-display-latin-400-normal.woff2) format("woff2")}
 .hal{position:relative;overflow:hidden;box-sizing:border-box;background:#fff;color:#232326;font:400 calc(13.5px*var(--s))/1.5 Albert,sans-serif;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.hal *{box-sizing:border-box}.hal p,.hal h2,.hal dl,.hal dd{margin:0}.hal em,.hal i{font-style:normal}.f-albert{--jd:Albert}.f-lora{--jd:LoraQ}.f-barlow{--jd:Barlow}.f-zilla{--jd:Zilla;font-family:Zilla,serif;font-size:calc(14.5px*var(--s))}
+.hal *{box-sizing:border-box}.hal p,.hal h2,.hal dl,.hal dd{margin:0}.hal em,.hal i{font-style:normal}.f-albert{--jd:Albert}.f-nunito{--jd:Nunito}.f-dm{--jd:DMSerif}.f-lora{--jd:LoraQ}.f-barlow{--jd:Barlow}.f-zilla{--jd:Zilla;font-family:Zilla,serif;font-size:calc(14.5px*var(--s))}
 .j-nota{font-size:calc(14.8px*var(--s))}.j-kuitansi{font-size:calc(17.500px*var(--s))}
 .hias{position:absolute;inset:0}.hias svg{display:block}.gh{opacity:.42}.gh .gh{opacity:1}.baris{white-space:pre-line}.titik{display:inline-block;min-width:7em;border-bottom:1.5px dotted #8b8b92;height:1.1em;vertical-align:bottom}.titik.lebar{min-width:14em}
 .badan{position:absolute;inset:var(--at) var(--kn) var(--bw) var(--kr);display:flex;flex-direction:column}.isi{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column}
@@ -42,3 +44,11 @@
 .j-kuitansi .kop-kiri{padding-right:20%}.j-kuitansi .kop-blok{height:auto;padding-bottom:1.5em}.t-samping.j-kuitansi .kw{margin-top:0}.j-kuitansi .kop-samping{padding:calc(26px*var(--s)) calc(20px*var(--s));gap:.7em}.j-kuitansi .kop-samping strong{font-size:1.3em}.j-kuitansi .kop-samping .kontak{margin-top:.9em}.j-kuitansi .kop-samping .kontak span{margin-top:.25em}.t-gelombang.j-kuitansi .kop{padding-top:.2em}
 .tb td:nth-child(n+3){white-space:nowrap}.f-zilla{font-variant-numeric:lining-nums}.f-zilla :is(.tb,.jml){font-variant-numeric:tabular-nums lining-nums}.j-nota:is(.t-lengkung,.t-pita,.t-daun,.t-titik,.t-baja) .judul{margin-top:1.9em}
 .jml.tulis .tot{background:none;color:var(--a);border:2px solid var(--a)}
+.f-dm .kop strong{font-size:2.25em}.f-dm .judul h2{font-size:3.2em}.j-nota.f-dm .judul h2{font-size:2.7em}.j-kuitansi.f-dm .kop strong{font-size:1.6em}
+.kop-kanan{flex-direction:row-reverse;text-align:right;padding-left:36%}.j-kuitansi .kop-kanan{padding-left:30%}
+.kk-kiri .kaki{justify-content:flex-start;text-align:left}.kk-tengah .kaki{justify-content:center;text-align:center}.t-mega .kaki,.t-gelembung .kaki{left:38%}
+:is(.t-parang,.t-jahit,.t-buku,.t-nadi,.t-gir) .kop-kiri{padding-right:26%}.t-dinding .kop-kiri{padding-right:0}:is(.t-gir,.t-mega,.t-kisi,.t-prisma,.t-biji,.t-sirkuit,.t-nadi,.t-gelembung,.t-lintas,.t-buku).j-nota .judul{margin-top:1.9em}
+.t-lintas .kaki{bottom:calc(66px*var(--s))}.t-tegas .kaki,.t-sirkuit .kaki,.t-prisma .kaki,.t-bentuk .kaki{bottom:calc(30px*var(--s))}.t-klise .kaki{bottom:calc(42px*var(--s))}.t-kisi .kaki{bottom:calc(38px*var(--s))}
+:is(.t-mega,.t-jahit,.t-gelembung,.t-prisma,.t-tegas,.t-bentuk,.t-biji,.t-klise,.t-kisi,.t-parang,.t-dinding) .kop em{color:#4b4b52}
+.t-tegas .kop strong{font-size:2.3em}:is(.t-kisi,.t-tegas) .tot{background:none;color:var(--a);border-top:2px solid var(--a);border-bottom:2px solid var(--a)}
+.j-kuitansi.t-tegas .kop strong{font-size:1.45em}.t-miring .kop{padding-right:14%}

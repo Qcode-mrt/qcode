@@ -61,7 +61,7 @@ export function susun(S, mode, ukur) {
       if (akhir) badan.append(penutup()); else badan.append(h('p', { class: 'lanjut' }, 'Bersambung ke halaman berikutnya'));
     }
     const [at, kn, bw, kr] = T.pad, s = J.s, k = pendek ? .62 : 1;
-    return h('article', { class: `hal t-${T.id} j-${S.jenis} f-${T.font}`, style: `width:${J.w}px;height:${J.h}px;--a:${a};--b:${b};--tinta:${tintaDi(a)};--s:${s};--at:${at * s * k}px;--kn:${kn * s}px;--bw:${bw * s * (pendek ? .58 : 1)}px;--kr:${kr * s}px` }, h('div', { class: 'hias', html: hias(T.id, J.w, J.h, s * (pendek && T.kop !== 'samping' ? .8 : 1), a, b) }), h('div', { class: 'badan' }, kepala(), ke === 0 ? judul() : null, badan), kaki());
+    return h('article', { class: `hal t-${T.id} kk-${T.kaki || 'kanan'} j-${S.jenis} f-${T.font}`, style: `width:${J.w}px;height:${J.h}px;--a:${a};--b:${b};--tinta:${tintaDi(a)};--s:${s};--at:${at * s * k}px;--kn:${kn * s}px;--bw:${bw * s * (pendek ? .58 : 1)}px;--kr:${kr * s}px` }, h('div', { class: 'hias', html: hias(T.id, J.w, J.h, s * (pendek && T.kop !== 'samping' ? .8 : 1), a, b) }), h('div', { class: 'badan' }, kepala(), ke === 0 ? judul() : null, badan), kaki());
   }
   const muat = (hal) => { ukur.replaceChildren(hal); const e = hal.querySelector('.isi'); return e.scrollHeight <= e.clientHeight + 1; };
   const hasil = []; let sisa = [...semuaUnit], n = 0;

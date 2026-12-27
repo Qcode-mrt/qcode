@@ -1,5 +1,5 @@
 // Pembuat nota, kop surat, invoice, dan kuitansi. Semua data tinggal di peramban ini (localStorage).
-import { JENIS, TEMA, WARNA, tema } from './data.js';
+import { JENIS, TEMA, WARNA, KATEGORI, tema } from './data.js';
 import { angka, ribu, nomor, hariIni, tambahHari, total, rp } from './hitung.js';
 import { susun, warnaDari, h } from './lembar.js';
 import { gambar, pdf, word, cetak } from './ekspor.js';
@@ -11,7 +11,7 @@ const baru = () => ({ id: Math.random().toString(36).slice(2, 9), tema: 'lengkun
 let G; try { G = JSON.parse(localStorage.getItem(KUNCI)); if (!Array.isArray(G.daftar) || !G.daftar.length) G = null; } catch { G = null; }
 if (!G) G = { aktif: 0, daftar: [baru()] };
 G.daftar = G.daftar.map((x) => { const b = baru(); return { ...b, ...x, jenis: JENIS[x.jenis] ? x.jenis : 'surat', usaha: { ...x.usaha }, dok: { ...b.dok, ...x.dok } }; });
-let S = G.daftar[G.aktif] || G.daftar[0], layar = 'galeri', tab = 'usaha';
+let S = G.daftar[G.aktif] || G.daftar[0], layar = 'galeri', tab = 'usaha', saring = 'semua';
 const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(G)); } catch { kabar('Penyimpanan peramban penuh. Hapus usaha yang tidak dipakai atau kecilkan logonya.'); } };
 let tk; const kabar = (t) => { const e = $('#kabar'); e.textContent = t; e.classList.add('ada'); clearTimeout(tk); tk = setTimeout(() => e.classList.remove('ada'), 3600); };
 const IKON = { kembali: 'M15 5l-7 7 7 7', wa: 'M4 20l1.300-4A8 8 0 1 1 8.500 19zM9 9.500c.3 2.800 2.700 5 5.500 5.500', pdf: 'M12 4v11m-4.500-4L12 15.500 16.500 11M5 20h14', cetak: 'M7 9V4h10v5M7 17H4.500V9h15v8H17M7 14h10v6H7z', gambar: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4', word: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12l1.300 5L12 13l1.700 4L15 12', tambah: 'M12 5v14M5 12h14', hapus: 'M6 6l12 12M18 6L6 18', lihat: 'M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12zM12 9.500a2.500 2.500 0 1 0 0 5 2.500 2.500 0 0 0 0-5z' };
@@ -28,8 +28,8 @@ const atas = () => h('header', { class: 'atas' }, layar === 'galeri' ? h('a', { 
 
 /* ---------- galeri desain ---------- */
 function galeri() {
-  const kartu = TEMA.map((t) => { const X = { ...S, tema: t.id, warna: null, dok: { ...S.dok, [S.jenis]: { ...S.dok[S.jenis], items: null, isi: '', kepada: '', dari: '', jumlah: '', untuk: '' } } }; return h('li', {}, h('button', { type: 'button', class: `kt${S.tema === t.id && S.usaha.nama ? ' on' : ''}`, onclick: () => { if (S.tema !== t.id) S.warna = null; S.tema = t.id; layar = 'edit'; tab = S.usaha.nama ? 'isi' : 'usaha'; simpan(); gambarUlang(); scrollTo(0, 0); } }, bingkai(susun(X, 'pamer', ukur)[0]), h('strong', {}, t.nama), h('span', {}, t.cocok))); });
-  return h('main', { class: 'gal' }, h('div', { class: 'gal-a' }, pilihJenis(), h('p', {}, S.usaha.nama ? `Desain di bawah sudah memakai data ${S.usaha.nama}.` : 'Pilih satu desain, lalu ganti isinya dengan data usaha Anda.')), h('ul', { class: `kts kts-${S.jenis}` }, kartu));
+  const kartu = TEMA.filter((t) => saring === 'semua' || t.kat === saring).map((t) => { const X = { ...S, tema: t.id, warna: null, dok: { ...S.dok, [S.jenis]: { ...S.dok[S.jenis], items: null, isi: '', kepada: '', dari: '', jumlah: '', untuk: '' } } }; return h('li', {}, h('button', { type: 'button', class: `kt${S.tema === t.id && S.usaha.nama ? ' on' : ''}`, onclick: () => { if (S.tema !== t.id) S.warna = null; S.tema = t.id; layar = 'edit'; tab = S.usaha.nama ? 'isi' : 'usaha'; simpan(); gambarUlang(); scrollTo(0, 0); } }, bingkai(susun(X, 'pamer', ukur)[0]), h('strong', {}, t.nama), h('span', {}, t.cocok))); });
+  return h('main', { class: 'gal' }, h('div', { class: 'gal-a' }, pilihJenis(), h('p', {}, S.usaha.nama ? `Desain di bawah sudah memakai data ${S.usaha.nama}.` : 'Pilih satu desain, lalu ganti isinya dengan data usaha Anda.')), h('div', { class: 'sar', role: 'group', 'aria-label': 'Saring desain' }, Object.entries(KATEGORI).map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(saring === k), onclick: () => { saring = k; const x = $('.sar').scrollLeft; gambarUlang(); $('.sar').scrollLeft = x; } }, l, ' ', h('small', {}, k === 'semua' ? TEMA.length : TEMA.filter((t) => t.kat === k).length)))), h('ul', { class: `kts kts-${S.jenis}` }, kartu));
 }
 
 /* ---------- formulir ---------- */
@@ -57,9 +57,9 @@ function formIsi() { const j = S.jenis, d = S.dok[j], no = [kol('Nomor', teks(d,
     invoice: () => [...no, kol('Jatuh tempo', teks(d, 'tempo', { type: 'date' })), kol('Ditagihkan kepada', teks(d, 'kepada', { max: 60, ph: 'Nama pelanggan' })), kol('Alamat pelanggan', teks(d, 'alamatKe', { max: 140 }), 1), formBarang(d), persen(d, 'diskon', 'Diskon (%)'), persen(d, 'ppn', 'PPN (%)'), uang(d, 'ongkir', 'Ongkos kirim (Rp)'), uang(d, 'dp', 'Sudah dibayar (Rp)'), kol('Catatan', teks(d, 'catatan', { baris: 2, max: 240 }), 1), centang(d)],
     kuitansi: () => [...no, kol('Sudah terima dari', teks(d, 'dari', { max: 70 }), 1), uang(d, 'jumlah', 'Jumlah uang (Rp)'), kol('Kota (di depan tanggal)', teks(d, 'kota', { max: 40 })), kol('Untuk pembayaran', teks(d, 'untuk', { max: 130 }), 1), centang(d)] };
   return [...F[j](), h('button', { type: 'button', class: 'tb2 lebar', onclick: () => { S.dok[j] = { ...dokBaru(j, (d.urut || 1) + 1), kota: d.kota, catatan: d.catatan, ppn: d.ppn }; simpan(); gambarUlang(); kabar(`${JENIS[j].nama} baru siap diisi, nomornya sudah lanjut.`); } }, ik('tambah'), `${JENIS[j].nama} berikutnya`)]; }
-function formDesain() { const w = warnaDari(S), daftar = [tema(S.tema).c, ...WARNA].filter((x, i, l) => l.findIndex((y) => y.join() === x.join()) === i), atur = (x) => { S.warna = x; berubah(); gambarPanel(); };
-  return [h('fieldset', { class: 'wr lebar' }, h('legend', {}, 'Warna'), daftar.map((x) => h('button', { type: 'button', 'aria-label': `Warna ${x.join(' dan ')}`, 'aria-pressed': String(x.join() === w.join()), style: `--p:${x[0]};--q:${x[1]}`, onclick: () => atur(x) }))), ...['Warna utama', 'Warna kedua'].map((l, i) => { const e = h('input', { type: 'color', value: w[i], oninput: () => { const x = [...warnaDari(S)]; x[i] = e.value; S.warna = x; berubah(); } }); return kol(l, e); }),
-    h('div', { class: 'ds lebar' }, h('b', {}, 'Desain'), h('ul', {}, TEMA.map((t) => h('li', {}, h('button', { type: 'button', 'aria-pressed': String(S.tema === t.id), onclick: () => { S.tema = t.id; S.warna = null; berubah(); gambarPanel(); } }, bingkai(susun({ ...S, tema: t.id, warna: null }, 'pamer', ukur)[0]), t.nama)))))]; }
+function formDesain() { const w = warnaDari(S), daftar = [tema(S.tema).c, ...WARNA].filter((x, i, l) => l.findIndex((y) => y.join() === x.join()) === i), atur = (x) => { S.warna = x; berubah(); tandai(); }, tandai = () => { const v = warnaDari(S); document.querySelectorAll('.wr button').forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.w === v.join()))); document.querySelectorAll('#panel input[type=color]').forEach((e, i) => { e.value = v[i]; }); document.querySelectorAll('.ds button').forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.d === S.tema))); };
+  return [h('fieldset', { class: 'wr lebar' }, h('legend', {}, 'Warna'), daftar.map((x) => h('button', { type: 'button', 'data-w': x.join(), 'aria-label': `Warna ${x.join(' dan ')}`, 'aria-pressed': String(x.join() === w.join()), style: `--p:${x[0]};--q:${x[1]}`, onclick: () => atur(x) }))), ...['Warna utama', 'Warna kedua'].map((l, i) => { const e = h('input', { type: 'color', value: w[i], oninput: () => { const x = [...warnaDari(S)]; x[i] = e.value; S.warna = x; berubah(); } }); return kol(l, e); }),
+    h('div', { class: 'ds lebar' }, h('b', {}, 'Desain'), h('ul', {}, TEMA.map((t) => h('li', {}, h('button', { type: 'button', 'data-d': t.id, 'aria-pressed': String(S.tema === t.id), onclick: () => { S.tema = t.id; S.warna = null; berubah(); tandai(); } }, bingkai(susun({ ...S, tema: t.id, warna: null }, 'pamer', ukur)[0]), t.nama)))))]; }
 
 /* ---------- layar edit ---------- */
 let jeda; const berubah = () => { clearTimeout(jeda); jeda = setTimeout(() => { simpan(); gambarHasil(); }, 140); };
@@ -88,5 +88,5 @@ function edit() {
 }
 function gambarUlang() { amati.disconnect(); app.replaceChildren(atas(), layar === 'galeri' ? galeri() : edit()); if (layar === 'edit') { gambarPanel(); gambarHasil(); } }
 // huruf harus siap dulu, karena pindah halaman dihitung dari ukuran tulisan
-await Promise.all(['400 14px Albert', '600 14px Albert', '800 14px Albert', '500 14px Zilla', '700 14px Zilla', '400 14px LoraQ', '600 14px LoraQ', '500 14px Barlow', '700 14px Barlow'].map((f) => document.fonts.load(f))).catch(() => {});
+await Promise.all(['400 14px Albert', '600 14px Albert', '800 14px Albert', '500 14px Zilla', '700 14px Zilla', '400 14px LoraQ', '600 14px LoraQ', '500 14px Barlow', '700 14px Barlow', '800 14px Nunito', '400 14px DMSerif'].map((f) => document.fonts.load(f))).catch(() => {});
 gambarUlang();
