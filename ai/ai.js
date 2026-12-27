@@ -119,7 +119,7 @@ const gagalMulai = (e) => e.kode === 'sesi' ? layarPin(e.message) : e.kode === '
 async function mulai() {
   status = await api('aiStatus');
   if (!status.kunci) return layarPasang('Kunci Gemini belum ada di Script Properties.');
-  tulisTampil(true); gambar();
+  tulisTampil(true); gambar(); samakan(status);
 }
 
 const CONTOH = [
@@ -380,6 +380,29 @@ function lembarTampil() {
     isiPilihan, ket);
 }
 $('#bTampil').onclick = lembarTampil;
+
+/* ===== Tampilan sama di semua perangkat: perubahan terakhir yang dipakai ===== */
+let sibukSama = false, jamSama = 0;
+async function samakan(st) {
+  if (sibukSama || !sesi.ada()) return;
+  sibukSama = true;
+  try {
+    const srv = (st || await api('aiStatus')).tampilan;
+    if (!srv) return;                          // Agent.gs di server masih versi lama
+    const s = Tema.sinkron();
+    if (s.kotor === 'ya' || (s.kotor === 'lama' && !srv.versi)) Tema.terkirim(await api('aiAtur', { tampilan: Tema.kiriman() }), s.urut);
+    else if (srv.versi && srv.versi !== s.versi) {
+      const foto = Tema.perluFoto(srv) ? (await api('aiStatus', { fotoLatar: true })).fotoLatar : '';
+      if (Tema.sinkron().urut === s.urut) Tema.terima(srv, foto);   // jangan menimpa kalau barusan diubah di sini
+    }
+  } catch { /* dicoba lagi di putaran berikutnya */ } finally { sibukSama = false; }
+  if (Tema.sinkron().kotor === 'ya') jadwalSama();
+}
+const jadwalSama = () => { clearTimeout(jamSama); jamSama = setTimeout(() => samakan(), 1500); };
+Tema.saatBerubah = jadwalSama;
+const cekSama = () => { if (document.visibilityState === 'visible' && !jalan && !$('#lembar').open) samakan(); };
+document.addEventListener('visibilitychange', cekSama);
+setInterval(cekSama, 45e3);
 $('#bRiwayat').onclick = lembarRiwayat;
 $('#bAtur').onclick = async () => { lembarAtur(); try { status = await api('aiStatus'); } catch (e) { if (e.kode === 'sesi') lembarPin(lembarAtur, () => {}); } };
 $('#bBaru').onclick = () => { hentikan(); obrolan = kosong(); gambar(); $('#teks').focus(); };
