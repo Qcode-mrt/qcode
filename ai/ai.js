@@ -1,5 +1,6 @@
 // Qcode AI: tampilan obrolan + putaran agent. Alat dijalankan di Agent.gs (Apps Script).
 import { api, sesi } from './api.js';
+import { jari } from './bio.js';
 import { h, markdown, polos } from './teks.js';
 
 const $ = (s) => document.querySelector(s);
@@ -12,10 +13,13 @@ const IK = {
   foto: '<path d="m20 11-8.2 8.2a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
   mik: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
   cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', silang: '<path d="M6 6l12 12M18 6 6 18"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
+  jari: '<path d="M12 10a2 2 0 0 0-2 2c0 1-.1 2.5-.3 4M14 13.1c0 2.4 0 6.4-1 8.9M17.3 21c.1-.6.4-2.3.5-3M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .1-5.4 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .3-2M8.7 22c.2-.7.4-1.3.6-2M9 6.8a6 6 0 0 1 9 5.2v2"/>',
+  tampil: '<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-.7-1.5-.7-2.5.8-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11.5h.01M10.5 7.5h.01M15 8h.01" stroke-width="3"/>',
+  kocok: '<path d="M4 7h3l9 10h4M4 17h3l2.5-2.8M13 9.8 16 7h4M18 4.5 20.5 7 18 9.5M18 14.5l2.5 2.5-2.5 2.5"/>',
   dengar: '<path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>',
 };
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
-for (const [id, n] of [['bRiwayat', 'riwayat'], ['bBaru', 'baru'], ['bAtur', 'atur'], ['bFoto', 'foto'], ['bMik', 'mik'], ['bKirim', 'kirim']]) $('#' + id).append(ikon(n));
+for (const [id, n] of [['bRiwayat', 'riwayat'], ['bBaru', 'baru'], ['bAtur', 'atur'], ['bTampil', 'tampil'], ['bFoto', 'foto'], ['bMik', 'mik'], ['bKirim', 'kirim']]) $('#' + id).append(ikon(n));
 
 /* Maskot Q disisipkan sebagai SVG hidup supaya matanya bisa bergerak saat berpikir */
 let svgQ = '';
@@ -26,10 +30,7 @@ const ls = {
   get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
   set: (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
 };
-const pilihan = { teliti: false, warna: 'jambu', ...ls.get(KP, {}) };
-const WARNA = { jambu: 'Jambu', jeruk: 'Jeruk', daun: 'Daun', anggur: 'Anggur' };
-const pakaiWarna = () => { document.documentElement.dataset.w = WARNA[pilihan.warna] ? pilihan.warna : 'jambu'; };
-pakaiWarna();
+const pilihan = { teliti: false, ...ls.get(KP, {}) };
 
 const kosong = () => ({ id: Date.now().toString(36), judul: '', waktu: 0, riwayat: [], pesan: [] });
 let obrolan = kosong(), berkas = [], jalan = null, status = null;
@@ -57,7 +58,7 @@ function simpan() {
 const isi = $('#isi');
 const dekatBawah = () => isi.scrollHeight - isi.scrollTop - isi.clientHeight < 160;
 const keBawah = (paksa) => { if (paksa || dekatBawah()) requestAnimationFrame(() => { isi.scrollTop = isi.scrollHeight; }); };
-const tulisTampil = (ya) => { $('#tulis').hidden = !ya; for (const id of ['bRiwayat', 'bBaru', 'bAtur']) $('#' + id).hidden = !ya; };
+const tulisTampil = (ya) => { $('#tulis').hidden = !ya; for (const id of ['bRiwayat', 'bBaru', 'bTampil', 'bAtur']) $('#' + id).hidden = !ya; };
 
 function layarPin(pesan = '') {
   tulisTampil(false);
@@ -66,11 +67,39 @@ function layarPin(pesan = '') {
   isi.replaceChildren(h('form', { class: 'tengah', onsubmit: async (e) => {
     e.preventDefault(); if (!inp.value.trim() || tb.disabled) return;
     tb.disabled = true; tb.textContent = 'Memeriksa…'; ket.textContent = '';
-    try { await sesi.masuk(inp.value.trim()); await mulai(); }
+    try { const pin = inp.value.trim(); await sesi.masuk(pin); await mulai(); tawarkanJari(pin); }
     catch (er) { ket.textContent = er.message; inp.select(); }
     finally { tb.disabled = false; tb.textContent = 'Masuk'; }
   } }, h('span', { class: 'q besar', 'data-q': true }), h('h1', {}, 'Masuk dulu'), h('p', { class: 'redup' }, 'Pakai PIN admin QCode. Berlaku sampai tab ini ditutup, paling lama 6 jam.'), inp, tb, ket));
-  pasangQ(isi); inp.focus();
+  pasangQ(isi);
+  jari.bisa().then((ya) => { if (ya && tb.isConnected) tb.after(tombolJari(ket, inp, () => mulai())); if (!(ya && jari.aktif())) inp.focus(); });
+}
+
+/** Tombol sidik jari (hanya muncul di HP yang punya sensornya). */
+function tombolJari(ket, inp, lanjut) {
+  const b = h('button', { type: 'button', class: 'jari', onclick: async () => {
+    ket.textContent = '';
+    if (!jari.aktif()) { ket.textContent = 'Masuk pakai PIN sekali dulu, nanti ada tawaran mengaktifkan sidik jari.'; mauJari = true; inp.focus(); return; }
+    b.disabled = true;
+    let pin; try { pin = await jari.buka(); } catch (e) { ket.textContent = jari.pesan(e); b.disabled = false; return; }
+    try { await sesi.masuk(pin); await lanjut(); }
+    catch (e) {
+      if (/PIN salah/.test(e.message)) { await jari.matikan(); mauJari = true; ket.textContent = 'PIN sudah diganti. Masukkan PIN baru, lalu aktifkan sidik jari lagi.'; inp.focus(); }
+      else ket.textContent = e.message;
+    }
+    b.disabled = false;
+  } }, ikon('jari'), h('span', {}, 'Masuk pakai sidik jari'));
+  return b;
+}
+let mauJari = false;
+/** Setelah PIN benar: tawarkan sekali, kecuali pengguna sendiri yang memintanya. */
+async function tawarkanJari(pin) {
+  if (!status?.kunci || jari.aktif() || (pilihan.tanpaJari && !mauJari) || !(await jari.bisa())) return;
+  mauJari = false;
+  const g = h('p', { class: 'galat', role: 'alert' });
+  buka('Aktifkan sidik jari?', h('div', { class: 'kolom tengahkan' }, h('span', { class: 'gambarJari' }, ikon('jari')), h('p', { class: 'redup' }, 'Lain kali cukup tempel jari, tidak perlu ketik PIN. PIN disimpan terenkripsi di HP ini saja.'),
+    h('button', { type: 'button', class: 'utama', onclick: async () => { try { await jari.nyalakan(pin); lembar.close(); } catch (e) { g.textContent = jari.pesan(e); } } }, 'Aktifkan'),
+    h('button', { type: 'button', class: 'polos', onclick: () => { pilihan.tanpaJari = true; ls.set(KP, pilihan); lembar.close(); } }, 'Nanti saja'), g));
 }
 
 function layarPasang(pesan) {
@@ -119,6 +148,7 @@ function gambar() {
 }
 const balonSaya = (p) => h('div', { class: 'saya' }, p.foto?.length ? h('div', { class: 'foto' }, p.foto.map((f) => f.url ? h('img', { src: f.url, alt: f.nama }) : h('span', { class: 'fail' }, f.nama))) : null, p.teks ? h('p', {}, p.teks) : null);
 
+const MODEL = { 'gemini-4-hydrogen': 'Gemini 4', 'gemini-3.8-flash': 'Gemini 3.8', 'gemini-3.5-flash-lite': 'Gemini 3.5 cepat' };
 /** Satu jawaban AI: jejak langkah, teks, tombol tautan. */
 function balonAI(p) {
   const jejak = h('ul', { class: 'jejak' }), teks = h('div'), kartu = h('div', { class: 'kartu' }), aksi = h('div', { class: 'aksi' });
@@ -134,7 +164,8 @@ function balonAI(p) {
       kartu.replaceChildren(...k.map((x) => h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', class: x.wa ? 'wa' : '' }, h('span', {}, h('b', {}, x.judul), x.ket ? h('small', {}, x.ket) : null), ikon('buka'))));
       aksi.replaceChildren(...(p.teks && p.selesai ? [
         h('button', { type: 'button', onclick: async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(p.teks); b.lastChild.textContent = 'Tersalin'; } catch { b.lastChild.textContent = 'Gagal menyalin'; } setTimeout(() => { b.lastChild.textContent = 'Salin'; }, 1600); } }, ikon('salin'), h('span', {}, 'Salin')),
-        'speechSynthesis' in window ? h('button', { type: 'button', onclick: () => dengarkan(p.teks) }, ikon('dengar'), h('span', {}, 'Dengar')) : null].filter(Boolean) : []));
+        'speechSynthesis' in window ? h('button', { type: 'button', onclick: () => dengarkan(p.teks) }, ikon('dengar'), h('span', {}, 'Dengar')) : null,
+        MODEL[p.model] ? h('small', {}, MODEL[p.model]) : null].filter(Boolean) : []));
       keBawah();
     },
     galat(pesan, ulang) { this.sibuk(''); el.append(h('div', { class: 'galatBox', role: 'alert' }, h('span', {}, pesan), h('button', { type: 'button', onclick: (e) => { e.currentTarget.parentNode.remove(); ulang(); } }, 'Coba lagi'))); keBawah(true); },
@@ -179,7 +210,7 @@ async function putar(pa, b) {
       const r = await api('aiLangkah', untukServer(), { teliti: pilihan.teliti });
       if (ini.stop) break;
       ob.riwayat.push(r.konten);
-      pa.langkah.push(...r.langkah);
+      pa.langkah.push(...r.langkah); pa.model = r.model;
       if (r.teks) pa.teks = r.teks;
       if (r.selesai) { pa.selesai = true; b.segar(); break; }
       b.segar();
@@ -220,16 +251,16 @@ function setSibuk(ya) {
 
 /* ===== Lampiran ===== */
 const bacaUrl = (b) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => no(new Error('Berkas tidak bisa dibaca.')); r.readAsDataURL(b); });
-async function olah(f) {
+async function olah(f, sisi = 1600, mutu = 0.82) {
   if (f.type === 'application/pdf') {
     if (f.size > 5e6) throw new Error('PDF paling besar 5 MB.');
     return { nama: f.name, mime: f.type, data: (await bacaUrl(f)).split(',')[1] };
   }
   const g = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => { throw new Error('Foto ini tidak bisa dibuka.'); });
-  const s = Math.min(1, 1600 / Math.max(g.width, g.height)), c = document.createElement('canvas');
+  const s = Math.min(1, sisi / Math.max(g.width, g.height)), c = document.createElement('canvas');
   c.width = Math.round(g.width * s); c.height = Math.round(g.height * s);
   const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(g, 0, 0, c.width, c.height); g.close();
-  const url = c.toDataURL('image/jpeg', 0.82);
+  const url = c.toDataURL('image/jpeg', mutu);
   return { nama: f.name, mime: 'image/jpeg', data: url.split(',')[1], url };
 }
 function gambarLampiran(pesan = '') {
@@ -276,6 +307,7 @@ function lembarPin(ok, batal) {
   buka('Sesi habis', h('form', { class: 'kolom', onsubmit: async (e) => { e.preventDefault(); try { await sesi.masuk(inp.value.trim()); beres = true; lembar.close(); ok(); } catch (er) { g.textContent = er.message; } } },
     h('p', { class: 'redup' }, 'Masukkan PIN lagi untuk melanjutkan tugas ini.'), inp, h('button', { class: 'utama', type: 'submit' }, 'Lanjutkan'), g));
   lembar.addEventListener('close', () => { if (!beres) batal(); }, { once: true }); inp.focus();
+  jari.bisa().then((ya) => { if (ya && jari.aktif() && g.isConnected) g.before(tombolJari(g, inp, () => { beres = true; lembar.close(); ok(); })); });
 }
 function lembarRiwayat() {
   const daftar = ls.get(KO, []), ul = h('ul', { class: 'daftar' });
@@ -292,17 +324,62 @@ function lembarAtur() {
   const teliti = h('input', { type: 'checkbox', id: 'aTeliti', class: 'saklar', onchange: (e) => { pilihan.teliti = e.target.checked; ls.set(KP, pilihan); } }); teliti.checked = pilihan.teliti;
   const ingat = h('ul', { class: 'daftar' }, status.ingatan.map((c) => h('li', {}, h('span', {}, c.teks), h('button', { type: 'button', class: 'ik', 'aria-label': 'Lupakan', onclick: async (e) => { const li = e.currentTarget.closest('li'); try { status = await api('aiHapusCatatan', c.id); li.remove(); } catch (er) { g.textContent = er.message; } } }, ikon('sampah')))));
   buka('Pengaturan',
-    h('div', { class: 'warna', role: 'group', 'aria-label': 'Warna' }, Object.entries(WARNA).map(([k, n]) => h('button', { type: 'button', 'data-w': k, 'aria-pressed': String(pilihan.warna === k), onclick: (e) => { pilihan.warna = k; ls.set(KP, pilihan); pakaiWarna(); e.currentTarget.parentNode.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.w === k))); } }, h('i'), n))),
-    h('label', { class: 'baris', for: 'aTeliti' }, h('span', {}, h('b', {}, 'Berpikir lebih lama'), h('small', {}, 'Lebih teliti, tapi lebih lambat')), teliti),
+    h('label', { class: 'baris', for: 'aTeliti' }, h('span', {}, h('b', {}, 'Berpikir lebih lama'), h('small', {}, 'Coba Gemini 4 dulu. Lebih teliti, tapi lebih lambat')), teliti),
     h('form', { class: 'kolom', onsubmit: async (e) => {
       e.preventDefault(); tb.disabled = true; g.className = 'redup'; g.textContent = 'Menyimpan…';
       try { status = await api('aiAtur', { kota: kota.value, pagi: pagi.checked, jam: Number(jam.value) }); kota.value = status.kota; g.textContent = 'Tersimpan.'; } catch (er) { g.className = 'galat'; g.textContent = er.message; }
       tb.disabled = false;
     } }, h('label', { for: 'aKota' }, 'Kota untuk cuaca dan sholat'), kota,
     h('label', { class: 'baris', for: 'aPagi' }, h('span', {}, h('b', {}, 'Laporan pagi ke email'), h('small', {}, 'Cuaca, sholat, jadwal, tugas, dan berita tiap hari')), pagi), jam, tb, g),
+    barisJari(g),
     h('h3', {}, 'Yang saya ingat'), status.ingatan.length ? ingat : h('p', { class: 'redup' }, 'Belum ada. Bilang saja "ingat ya, …" di obrolan.'),
     h('button', { type: 'button', class: 'keluar', onclick: () => { hentikan(); sesi.keluar(); lembar.close(); obrolan = kosong(); layarPin(); } }, 'Kunci Qcode AI'));
 }
+function barisJari(g) {
+  const kotak = h('div'), gambarUlang = async () => {
+    if (!(await jari.bisa())) return;
+    const s = h('input', { type: 'checkbox', class: 'saklar', id: 'aJari', onchange: async () => {
+      if (!s.checked) { await jari.matikan(); gambarUlang(); return; }
+      s.checked = false;
+      let cocok = ''; const inp = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'current-password', placeholder: 'PIN admin', 'aria-label': 'PIN admin' }), ket = h('p', { class: 'galat', role: 'alert' });
+      kotak.append(h('form', { class: 'kolom', onsubmit: async (e) => {
+        e.preventDefault(); ket.textContent = '';
+        // PIN dicek ke server sekali saja; bila sensor dibatalkan, tombol bisa ditekan lagi
+        try { const pin = inp.value.trim(); if (cocok !== pin) { await sesi.masuk(pin); cocok = pin; } await jari.nyalakan(pin); gambarUlang(); } catch (er) { ket.textContent = jari.pesan(er); }
+      } }, inp, h('button', { class: 'utama', type: 'submit' }, 'Aktifkan sidik jari'), ket)); inp.focus();
+    } });
+    s.checked = jari.aktif();
+    kotak.replaceChildren(h('label', { class: 'baris', for: 'aJari' }, h('span', {}, h('b', {}, 'Masuk pakai sidik jari'), h('small', {}, 'Khusus di HP ini')), s));
+  };
+  gambarUlang(); return kotak;
+}
+
+/* ===== Tampilan ===== */
+const JUDUL = { warna: 'Warna', latar: 'Latar', mode: 'Terang atau gelap', balon: 'Bentuk balon', huruf: 'Jenis huruf', ukuran: 'Ukuran huruf' };
+function lembarTampil() {
+  const ket = h('p', { class: 'galat', role: 'status' }), isiPilihan = h('div');
+  const segar = () => {
+    const kini = Tema.nilai();
+    isiPilihan.replaceChildren(...Object.entries(JUDUL).map(([k, judul]) => h('fieldset', { class: 'pilih p-' + k }, h('legend', {}, judul),
+      h('div', {}, Object.entries(Tema.PILIHAN[k]).map(([v, n]) => h('button', { type: 'button', 'data-v': v, 'aria-pressed': String(kini[k] === v), onclick: () => {
+        ket.textContent = '';
+        if (k === 'latar' && v === 'foto' && (!Tema.adaFoto() || kini.latar === 'foto')) return $('#fLatar').click();
+        Tema.ubah(k, v); tandai();
+      } }, k === 'warna' || k === 'latar' ? h('i') : null, n))))));
+  };
+  // Hanya menandai ulang, supaya fokus dan posisi gulir tidak hilang
+  const tandai = () => { const kini = Tema.nilai(); for (const k in JUDUL) isiPilihan.querySelectorAll(`.p-${k} button`).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === kini[k]))); };
+  $('#fLatar').onchange = async (e) => {
+    const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+    try { const g = await olah(f, 1400, 0.72); if (!g.url) throw new Error('Pilih foto, bukan PDF.'); if (!Tema.foto(g.url)) ket.textContent = 'Foto terpasang, tapi memori browser penuh jadi tidak tersimpan.'; segar(); } catch (er) { ket.textContent = er.message; }
+  };
+  segar();
+  buka('Tampilan', h('div', { class: 'contohChat', 'aria-hidden': 'true' }, h('div', { class: 'saya' }, h('p', {}, 'Cuaca besok gimana?')), h('p', {}, 'Cerah berawan, 24 sampai 32 derajat.')),
+    h('div', { class: 'dua sama' }, h('button', { type: 'button', onclick: () => { for (const k of ['warna', 'latar', 'balon']) { const v = Object.keys(Tema.PILIHAN[k]).filter((x) => x !== 'foto'); Tema.ubah(k, v[Math.floor(Math.random() * v.length)]); } tandai(); } }, ikon('kocok'), 'Kocok'),
+      h('button', { type: 'button', onclick: () => { Tema.awal(); segar(); } }, 'Kembali ke awal')),
+    isiPilihan, ket);
+}
+$('#bTampil').onclick = lembarTampil;
 $('#bRiwayat').onclick = lembarRiwayat;
 $('#bAtur').onclick = async () => { lembarAtur(); try { status = await api('aiStatus'); } catch (e) { if (e.kode === 'sesi') lembarPin(lembarAtur, () => {}); } };
 $('#bBaru').onclick = () => { hentikan(); obrolan = kosong(); gambar(); $('#teks').focus(); };

@@ -7,8 +7,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#fff7f3" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1d1022" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fff7f3">
+<script src="tema.js"></script>
 <link rel="icon" href="q.svg">
 <link rel="stylesheet" href="ai.css">
 </head>
@@ -17,6 +17,7 @@
   <button class="ik" id="bRiwayat" type="button" aria-label="Riwayat obrolan"></button>
   <span class="nama"><span class="q" data-q></span><b>Qcode AI</b></span>
   <button class="ik" id="bBaru" type="button" aria-label="Obrolan baru"></button>
+  <button class="ik" id="bTampil" type="button" aria-label="Ganti tampilan"></button>
   <button class="ik" id="bAtur" type="button" aria-label="Pengaturan"></button>
 </header>
 <main id="isi"></main>
@@ -28,6 +29,7 @@
     <button class="ik" id="bMik" type="button" aria-label="Bicara" hidden></button>
     <button class="kirim" id="bKirim" type="submit" aria-label="Kirim"></button>
   </div>
+  <input type="file" id="fLatar" accept="image/*" hidden>
   <input type="file" id="berkas" accept="image/*,application/pdf" hidden>
 </form>
 <dialog id="lembar" aria-labelledby="lembarJudul"></dialog>
