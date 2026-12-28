@@ -7,7 +7,7 @@ import { kantorQcode, gudangGdsp } from './denah.js';
 import { Tim } from './tim.js';
 
 const $ = (s) => document.querySelector(s), lebar = matchMedia('(min-width:900px)');
-const IK = { balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', waktu: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
+const IK = { balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', waktu: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', pena: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
 $('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh'));
 const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
@@ -68,7 +68,25 @@ function gambarLabel(orang, proyeksi, jarak) {
 
 /* ═══════ Panel ═══════ */
 const panel = $('#panel'); let badan, tulis, foto = [];
-function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala', style: `--w:${warna}` }, h('div', {}, h('h2', {}, judul), h('p', {}, ket)), ...tombol, h('button', { class: 'ik', type: 'button', 'aria-label': 'Tutup', onclick: tutupPanel }, ikon('tutup'))); }
+function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala', style: `--w:${warna}` }, h('div', {}, judul.nodeType ? judul : h('h2', {}, judul), h('p', {}, ket)), ...tombol, h('button', { class: 'ik', type: 'button', 'aria-label': 'Tutup', onclick: tutupPanel }, ikon('tutup'))); }
+/* Nama karyawan bisa diganti. Selalu tersimpan di perangkat ini; bila server mendukung, ikut di semua perangkat. */
+const KN = 'qcode-kantor-nama', bacaNama = () => { try { return JSON.parse(localStorage.getItem(KN)) || {}; } catch { return {}; } }, tulisNama = (o) => { try { localStorage.setItem(KN, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } };
+let namaDasar = {}, serverNama = false;
+function pakaiNama() { const u = bacaNama(); for (const d of semua) d.nama = tim.a[d.id].nama = u[d.id] || namaDasar[d.id]; if (tim) { gambarBarisan(lokasi); aturShift(true); } }
+async function kirimNama() { const u = bacaNama(); if (!serverNama || !Object.keys(u).length) return; const r = await api('aiAtur', { nama: u }); namaDasar = { ...namaDasar, ...r.nama }; tulisNama({}); }
+function judulNama(x) {
+  const wadah = h('h2', { class: 'nama' }), lihat = () => wadah.replaceChildren(h('button', { type: 'button', 'aria-label': `Ganti nama ${x.nama}`, title: 'Ganti nama', onclick: ubahNama }, h('span', {}, x.nama), ikon('pena')));
+  const selesai = async (baru) => {
+    baru = baru.replace(/[<>[\]{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 24); if (baru !== x.nama) { const u = bacaNama(); u[x.id] = baru; tulisNama(u); pakaiNama(); if (serverNama) { try { await kirimNama(); pakaiNama(); } catch { /* dikirim lagi saat masuk berikutnya */ } } }
+    lihat(); const t = panel.querySelector('.tulis textarea'); if (t && terbuka?.id === x.id) t.placeholder = `Tugas untuk ${x.nama}…`;
+  };
+  function ubahNama() {
+    const i = h('input', { value: x.nama, maxlength: '24', 'aria-label': 'Nama karyawan', autocomplete: 'off', placeholder: 'Nama bawaan' }); let beres = false; const akhiri = (v) => { if (beres) return; beres = true; selesai(v); };
+    i.onkeydown = (e) => { if (e.key === 'Escape') { e.stopPropagation(); akhiri(x.nama); } }; i.onblur = () => akhiri(i.value);
+    wadah.replaceChildren(h('form', { onsubmit: (e) => { e.preventDefault(); akhiri(i.value); } }, i, h('button', { class: 'ik', type: 'submit', 'aria-label': 'Simpan nama', onpointerdown: (e) => e.preventDefault() }, ikon('cek')))); i.focus(); i.select();
+  }
+  lihat(); return wadah;
+}
 function tampilPanel() { panel.hidden = false; document.body.classList.add('ada-panel'); }
 function tutupPanel() { terbuka = null; foto = []; panel.hidden = true; document.body.classList.remove('ada-panel'); document.querySelectorAll('.pilih').forEach((e) => e.classList.remove('pilih')); if (tim) berubah(denah[lokasi].tim[0].id); }
 function bukaOrang(id) {
@@ -79,7 +97,7 @@ function bukaOrang(id) {
   const suruh = (t) => { t = t.trim(); if (!t && !foto.length) return; if (!siapServer) return layarMasuk(); const f = foto; foto = []; gambarLamp(); teks.value = ''; tinggi(); tim.tugas(id, t, { foto: f }); badan.scrollTop = badan.scrollHeight; };
   teks.oninput = tinggi; teks.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); suruh(teks.value); } };
   tulis = { kirim, contoh: (t) => { teks.value = t; tinggi(); teks.focus(); } };
-  panel.replaceChildren(kepala(x.nama, x.jabatan, x.warna, h('button', { class: 'ik', type: 'button', 'aria-label': 'Hapus percakapan', onclick: (e) => { const b = e.currentTarget; if (b.dataset.y) { tim.bersihkan(id); delete b.dataset.y; b.replaceChildren(ikon('sampah')); return; } b.dataset.y = '1'; b.textContent = 'Hapus?'; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.replaceChildren(ikon('sampah')); } }, 2600); } }, ikon('sampah'))), badan,
+  panel.replaceChildren(kepala(judulNama(x), x.jabatan, x.warna, h('button', { class: 'ik', type: 'button', 'aria-label': 'Hapus percakapan', onclick: (e) => { const b = e.currentTarget; if (b.dataset.y) { tim.bersihkan(id); delete b.dataset.y; b.replaceChildren(ikon('sampah')); return; } b.dataset.y = '1'; b.textContent = 'Hapus?'; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.replaceChildren(ikon('sampah')); } }, 2600); } }, ikon('sampah'))), badan,
     h('form', { class: 'tulis', onsubmit: (e) => { e.preventDefault(); if (tim.a[id].jalan && !teks.value.trim() && !foto.length) tim.henti(id); else suruh(teks.value); } }, lamp, h('div', {}, h('button', { class: 'ik', type: 'button', 'aria-label': 'Lampirkan foto', onclick: () => berkas.click() }, ikon('foto')), teks, kirim), berkas));
   teks.addEventListener('input', tombolKirim); tampilPanel(); gambarPercakapan(true); requestAnimationFrame(() => dunia?.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0)); berubah(id);
   function tombolKirim() { const hentikan = !!tim.a[id].jalan && !teks.value.trim(); if (kirim.dataset.h !== String(hentikan)) { kirim.dataset.h = String(hentikan); kirim.replaceChildren(ikon(hentikan ? 'henti' : 'kirim')); kirim.setAttribute('aria-label', hentikan ? 'Hentikan' : 'Kirim'); } } tulis.segar = tombolKirim; tombolKirim();
@@ -127,7 +145,7 @@ function layarMasuk(pesan = '') {
 }
 async function cekServer() {
   let s; try { s = await api('aiStatus'); } catch (e) { if (e.kode !== 'pasang') throw e; s = { kunci: false }; }
-  if (s.nama) { for (const d of semua) if (s.nama[d.id]) d.nama = tim.a[d.id].nama = s.nama[d.id]; gambarBarisan(lokasi); aturShift(true); }
+  if (s.nama) { namaDasar = { ...namaDasar, ...s.nama }; serverNama = !!s.ubahNama; await kirimNama().catch(() => {}); pakaiNama(); }
   siapServer = true; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
   document.querySelector('.kabar')?.remove(); if (pesanServer) $('#panggung').append(h('div', { class: 'kabar', role: 'alert' }, pesanServer));
 }
@@ -143,6 +161,6 @@ try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });
   for (const [k, d] of Object.entries(denah)) dunia.tambah(k, () => d); $('#muat').remove();
 } catch (e) { console.error(e); $('#muat').textContent = 'HP atau browser ini tidak bisa menampilkan 3D. Karyawannya tetap bisa dipakai dari daftar di bawah.'; }
-pindah(lokasi, true);
+namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama();
 if (sesi.ada()) cekServer().catch((e) => layarMasuk(e.kode === 'sesi' ? '' : e.message)); else layarMasuk();
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) tutupPanel(); });
