@@ -71,14 +71,14 @@ export function online(root, d, tamu) {
   pakai(root, d); root.className = `ol t-${t.id} k-${t.kat}`;
   document.title = `${d.judul} · ${namaAcara(d)}`;
   const sect = (cls, ...k) => h('section', { class: `ol-s ${cls}` }, ...k), up = (el, gaya = '') => { el.classList.add('up', ...gaya.split(' ').filter(Boolean)); return el; };
-  const hs = (kecil) => ornament(d, kecil, true).map(frag), [ct, cb] = hs(), [ht, hb] = hs(), [, pb] = hs(), e0 = d.acara[0], latar = () => t.pmd ? frag(pemandangan(paletteOf(d))) : null; if (t.pmd) root.classList.add('berpmd');
+  const hs = (kecil) => ornament(d, kecil, true).map(frag), [ct, cb] = hs(), [ht, hb] = hs(), [, pb] = hs(), e0 = d.acara[0], latar = () => t.pmd ? frag(pemandangan(paletteOf(d))) : null; if (t.pmd) root.classList.add('berpmd', ...(paletteOf(d).dark ? ['gelap'] : []));
   const jdl = (s) => [up(kataan(h('h2', {}, s)), 'kata'), up(garisHias())], hiasan = (bawah) => { const [a, b] = hs(true); return [up(h('div', { class: 'hs at', 'aria-hidden': 'true' }, a)), bawah && up(h('div', { class: 'hs bw', 'aria-hidden': 'true' }, b))]; };
   const gaya = gayaPembuka(d), surat = () => h('div', {}, fotos[0] ? img(fotos[0], '') : mono(d), nama(d), e0 && h('small', {}, tglPanjang(e0.tgl)));
 
   const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => cobaServer(e.target, () => (e.target.closest('figure') || e.target).remove()), ...lain });
   // Foto Drive yang gagal dibuka langsung, dicoba sekali lagi lewat server
   const cobaServer = async (el, gagal) => { const id = /[?&]id=([\w-]+)/.exec(el.src)?.[1]; if (!d.slug || !id || el.dataset.ulang) return gagal(); el.dataset.ulang = '1'; try { const u = await lewat(id), i = fotos.indexOf(el.src); if (i >= 0) fotos[i] = u; el.src = u; } catch { gagal(); } };
-  const depan = () => t.pmd ? (fotos[0] ? h('figure', { class: 'ol-bk' }, h('div', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)), frag(bingkai(paletteOf(d)))) : lambang()) : fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`));
+  const depan = () => t.pmd ? (fotos[0] ? (() => { const b = bingkai(paletteOf(d)); return h('figure', { class: 'ol-bk' }, h('div', { class: 'ol-dpn', style: `clip-path:url(#${b.potong})` }, img(fotos[0], `Foto ${namaAcara(d)}`)), frag(b.svg)); })() : lambang()) : fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`));
   const lambang = () => h('div', { class: 'ol-md', 'aria-hidden': 'true' }, frag(medali(paletteOf(d))), h('b', { class: 'k-nama' }, h('span', {}, [d.a, JENIS[d.jenis].dua && d.b].filter((o) => o?.panggil).map((o) => o.panggil.trim()[0].toUpperCase()).join(' & '))));
   if (fotos[0]) root.classList.add('berfoto');
   const lewat = (id) => api('undFile', d.slug, id), idDrive = (u) => /^drive:([\w-]+)$/.exec(u || '')?.[1];
@@ -137,8 +137,9 @@ export function online(root, d, tamu) {
   isi.inert = true; document.documentElement.classList.add('kunci');
   root.replaceChildren(...[latar(), isi, sampul, btnMusik, gulir].filter(Boolean));
   // Laptop: sisi kiri menampilkan nama dan foto besar, undangannya digulir di sisi kanan
-  const [k1, k2] = hs(), [k3, k4] = hs(); document.querySelector('.ol-kiri')?.remove();
-  document.body.append(pakai(h('aside', { class: `ol-kiri t-${t.id} k-${t.kat}${t.pmd ? ' berpmd' : ''}`, 'aria-hidden': 'true' }, latar(), h('div', { class: 'kr-h' }, k1, k2), h('div', { class: 'kr-h kn' }, k3, k4), h('div', { class: 'kr-i' }, h('small', { class: 'ol-k' }, d.judul), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)), depan() || mono(d, true))), d));
+document.querySelector('.ol-kiri')?.remove(); const layarLebar = matchMedia('(min-width:1000px) and (hover:hover)'), sisiKiri = () => { if (!layarLebar.matches || document.querySelector('.ol-kiri')) return;
+    const [k1, k2] = hs(), [k3, k4] = hs(); document.body.append(pakai(h('aside', { class: `ol-kiri t-${t.id} k-${t.kat}${t.pmd ? ' berpmd' : ''}${paletteOf(d).dark ? ' gelap' : ''}`, 'aria-hidden': 'true' }, latar(), h('div', { class: 'kr-h' }, k1, k2), h('div', { class: 'kr-h kn' }, k3, k4), h('div', { class: 'kr-i' }, h('small', { class: 'ol-k' }, d.judul), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)), depan() || mono(d, true))), d));
+  }; sisiKiri(); layarLebar.addEventListener('change', sisiKiri);
   const pas = () => [sampul, isi.querySelector('.ol-hero')].forEach(el => el.isConnected && muatLayar(el)); pas(); document.fonts.ready.then(pas); addEventListener('resize', pas); root.querySelectorAll('.ol-dpn img').forEach(i => i.addEventListener('load', pas));
   document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });
 }

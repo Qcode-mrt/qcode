@@ -3,6 +3,7 @@
 
 import { r1, rad, rng, range, leaf, sprig, rose, bloom, star, spark, cloud, balloon, lantern, T, B, flip, susut } from './bentuk.js';
 import { draw2, THEMES2 } from './tema2.js';
+import { draw3, THEMES3 } from './tema3.js';
 
 let uid = 0;
 
@@ -111,7 +112,7 @@ const draw = {
   },
 };
 
-Object.assign(draw, draw2);
+Object.assign(draw, draw2, draw3);
 
 /* ───── Font per gaya ───── */
 const F = {
@@ -175,11 +176,13 @@ export const THEMES = [
     { n: 'Permen', bg: '#fffafc', bg2: '#ffeef5', ink: '#4a2545', acc: '#ffc145', c1: '#5cc8b8', c2: '#b79bf0', r1: '#ff6f91', r2: '#ff9e6d' },
     { n: 'Mint', bg: '#f7fffb', bg2: '#e2f7ee', ink: '#1d4a3f', acc: '#f9c74f', c1: '#43aa8b', c2: '#90be6d', r1: '#f3722c', r2: '#f28482' },
     { n: 'Malam pesta', bg: '#2b1240', bg2: '#4d1f63', ink: '#fff5e6', acc: '#ffd166', c1: '#06d6a0', c2: '#b892ff', r1: '#ff5d8f', r2: '#ff924c', dark: 1 }] },
-  ...THEMES2.map(t => ({ ...t, font: F[t.font] })),
+  ...[...THEMES2, ...THEMES3].map(t => ({ ...t, font: F[t.font] })),
 ];
 
-export const KAT = { semua: 'Semua gaya', adat: 'Adat Nusantara', bunga: 'Bunga', mewah: 'Mewah', islami: 'Islami', modern: 'Modern', anak: 'Anak-anak' };
-export const themeOf = (id) => THEMES.find(t => t.id === id) || THEMES[0];
+export const KAT = { semua: 'Semua gaya', alam: 'Pemandangan bergerak', adat: 'Adat Nusantara', bunga: 'Bunga', mewah: 'Mewah', islami: 'Islami', modern: 'Modern', anak: 'Anak-anak' };
+export const themeOf = (id) => THEMES.find(t => t.id === id) || THEMES.find(t => t.id === 'daun');
+// Yang terbaru tampil paling depan di galeri dan katalog
+THEMES.sort((a, b) => (b.kat === 'alam') - (a.kat === 'alam'));
 export const paletteOf = (d) => { const t = themeOf(d.tema); return t.warna[d.warna] || t.warna[0]; };
 // Kembalikan [svgAtas, svgBawah]; hanya memakai data tema milik kita (aman untuk innerHTML)
 export const ornament = (d, kecil, layar) => { uid++; return draw[themeOf(d.tema).id](paletteOf(d), kecil, layar); };

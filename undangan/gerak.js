@@ -6,7 +6,7 @@ import { themeOf, paletteOf } from './ornamen.js';
 export const PEMBUKA = { otomatis: 'Otomatis (sesuai desain)', amplop: 'Amplop & segel lilin', gerbang: 'Gerbang terbuka', tirai: 'Tirai panggung', mekar: 'Mekar & konfeti' };
 /** Gaya pembuka: pilihan pemilik, atau yang paling cocok dengan jenis acara dan desainnya. */
 export const gayaPembuka = (d) => PEMBUKA[d.bukaan] && d.bukaan !== 'otomatis' ? d.bukaan
-  : d.jenis === 'ultah' || themeOf(d.tema).kat === 'anak' ? 'mekar' : { mewah: 'tirai', adat: 'gerbang', islami: 'gerbang' }[themeOf(d.tema).kat] || 'amplop';
+  : themeOf(d.tema).buka && d.jenis !== 'ultah' ? themeOf(d.tema).buka : d.jenis === 'ultah' || themeOf(d.tema).kat === 'anak' ? 'mekar' : { mewah: 'tirai', adat: 'gerbang', islami: 'gerbang' }[themeOf(d.tema).kat] || 'amplop';
 
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 const HALUS = 'cubic-bezier(.22,.8,.2,1)', BERAT = 'cubic-bezier(.7,0,.2,1)';
@@ -122,7 +122,7 @@ const gambarTeman = {
   pesawat: () => svgUtuh('0 0 60 50', '<path class="bl" d="M57 4 3 24l17 7Z"/><path class="bl" d="m57 4-31 30 17 9Z"/><path class="dl" d="m57 4-37 27 1 15 5-12Z"/>', 'tm-pesawat'),
 };
 function teman(root, d) {
-  const kat = themeOf(d.tema).kat, jenis = kat === 'anak' || d.jenis === 'ultah' ? 'pesawat' : kat === 'bunga' || kat === 'modern' ? 'kupu' : 'merpati';
+  const kat = themeOf(d.tema).kat, jenis = themeOf(d.tema).teman || (kat === 'anak' || d.jenis === 'ultah' ? 'pesawat' : kat === 'bunga' || kat === 'modern' ? 'kupu' : 'merpati');
   const e = h('div', { class: `ol-tmn ${jenis}`, 'aria-hidden': 'true' }, h('div', {}, gambarTeman[jenis]())); const wadah = h('div', { class: 'ol-hj', 'aria-hidden': 'true' }); root.append(wadah, e); const w = warnaTabur(d);
   let x = -.1, y = .3, tx = x, ty = y, jalan = false, sebelum = 0, jejak = 0; const L = () => Math.min(root.offsetWidth, 480), T = () => innerHeight / (root.getBoundingClientRect().width / root.offsetWidth || 1);
   const maju = () => {
@@ -143,11 +143,12 @@ export function pasangGerak(root, isi, d) {
   const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => { e.target.style.setProperty('--td', `${Math.min(i, 7) * 120}ms`); e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .12, rootMargin: '0px 0px -7% 0px' });
   const hero = $('.ol-hero'), akhir = $('.ol-end'), hAtas = hero.querySelector('.or-t'), hBawah = hero.querySelector('.or-b'), hIsi = hero.querySelector('.ol-ci'), eB = akhir.querySelector('.or-b'), tl = $('.ol-tl'), kutip = $('.ol-kutip'), kata = $$('.tnt>span'), cc = $('.cc'), gal = $('.ol-gal'), jalur = $('.ol-jlr'), kartu = $$('.ol-krt'), alt = $$('.ol-s.alt'), hs = $$('.hs'), foto = $$('.ol-ft:not(.ol-jlr) img'), bar = h('i', { class: 'ol-bar', 'aria-hidden': 'true' }); root.append(bar);
   if (tl) tl.append(h('li', { class: 'hti-w', role: 'presentation', 'aria-hidden': 'true' }, svgUtuh('0 0 24 24', '<path d="M12 21C5 16 2 12 2 8c0-6 7-7 10-2 3-5 10-4 10 2 0 4-3 8-10 13Z"/>', 'hti')));
-  const latar = [...document.querySelectorAll('.ol>.pmd .pmd-l,.ol-kiri .pmd-l')], senja = [...document.querySelectorAll('.ol>.pmd .pmd-sj,.ol-kiri .pmd-sj')];
+  let latar = [], senja = []; const cariLatar = () => { latar = [...document.querySelectorAll('.ol>.pmd .pmd-l,.ol-kiri .pmd-l')]; senja = [...document.querySelectorAll('.ol>.pmd .pmd-sj,.ol-kiri .pmd-sj')]; };
   const terbang = teman(root, d), figs = jalur ? [...jalur.children] : [], hit = $('.ol-hit');
 
   // Bagian yang "dipegang" layar sementara isinya bergerak. Kalau isinya lebih tinggi dari layar, biarkan mengalir biasa.
   let lebih = 0; const ukur = () => {
+    cariLatar();
     const H = innerHeight / skala();
     for (const s of [kutip, gal]) { if (!s) continue; const l = s.querySelector('.lekat'); if (!l) continue; s.classList.add('dipegang'); s.classList.remove('rapat'); const ruang = l.clientHeight, sesak = () => { l.style.height = 'auto'; const perlu = l.offsetHeight; l.style.height = ''; return perlu > ruang + 2; };
       if (sesak()) { s.classList.add('rapat'); if (sesak()) s.classList.remove('dipegang', 'rapat'); } }
