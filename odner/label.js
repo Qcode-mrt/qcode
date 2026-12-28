@@ -31,12 +31,17 @@ export const DESAIN = [
   { id: 'hutan', nama: 'Pemanah Hutan', a: '#285530', b: '#e0a92e', l: (H) => k(0, 0, W, H, '#e9f3c9') + p(ulang(7, (i) => `M${i * 118 - 70} ${H}L${i * 118 + 20} ${f1(H * (.42 + i % 3 * .05))}L${i * 118 + 110} ${H}Z`), '#b7d889') + p(ulang(6, (i) => `M${i * 140 - 80} ${H}L${i * 140 + 20} ${f1(H * (.56 + i % 2 * .06))}L${i * 140 + 120} ${H}Z`), '#7fb35a') + (() => { const r = acak(17); return ulang(34, (i) => `<path transform="translate(${f1(r() * W)} ${f1(r() * H * (i < 20 ? .16 : .8))}) rotate(${f1(r() * 360)}) scale(${f1(.6 + r() * .9)})" d="M0 0C18 -26 52 -26 72 0C52 26 18 26 0 0Z" fill="${['#5fa866', '#e0a92e', '#3d7a45'][i % 3]}"/>`); })() },
   { id: 'polos', nama: 'Polos Resmi', a: '#26222e', b: '#b3a98f', polos: 1, l: (H) => k(0, 0, W, H, '#ffffff') },
   { id: 'garis', nama: 'Garis Tegas', a: '#8f1d2c', b: '#e0a92e', polos: 1, l: (H) => k(0, 0, W, H, '#8f1d2c') + k(0, 0, 40, H, '#e0a92e') + k(660, 0, 40, H, '#e0a92e') },
+  { id: 'truk', nama: 'Truk Jalan', a: '#7a3b10', b: '#f2a01e', polos: 1, alam: 1, l: (H) => k(0, 0, W, H, '#ffe7b8') + c(180, H - 330, 90, '#ffc857') + awan(380, H - 470, .9, '#fff') + awan(-40, H - 560, .8, '#fff') + p(`M-20 ${f1(H - 150)}Q120 ${f1(H - 330)} 300 ${f1(H - 190)}T720 ${f1(H - 230)}V${H}H-20Z`, '#e9b25c') + p(`M-20 ${f1(H - 110)}Q220 ${f1(H - 230)} 420 ${f1(H - 130)}T720 ${f1(H - 150)}V${H}H-20Z`, '#c98635') + k(0, H - 82, W, 90, '#4a4048') + ulang(8, (i) => k(20 + i * 96, H - 44, 54, 8, '#ffe7b8')) + `<g transform="translate(330 ${f1(H - 268)})" stroke="#1b1420" stroke-width="6" stroke-linejoin="round">${k(0, 0, 220, 168, '#fffdf8', 'rx="8"')}${k(0, 104, 220, 26, '#f2a01e')}${p('M220 48H284Q300 48 308 64L338 118V168H220Z', '#e2571e')}${p('M242 68H280Q288 68 292 76L312 116H242Z', '#bfe8fb')}${k(-10, 160, 356, 20, '#4a4048', 'rx="6"')}${[52, 270].map((x) => c(x, 184, 32, '#2a242c') + c(x, 184, 13, '#d9d3dc')).join('')}</g>` },
+  { id: 'gudang', nama: 'Rak Gudang', a: '#1f5a46', b: '#f2a01e', polos: 1, alam: 1, l: (H) => { const r = acak(29), w = ['#d99a55', '#c98242', '#e8b577', '#f2a01e', '#6fae8d']; let s = k(0, 0, W, H, '#dcebe0'); for (let y = H - 20; y > -200; y -= 200) { let x = 40; while (x < 660) { const a = 70 + r() * 70, t = 70 + r() * 80; if (r() > .14) s += k(x, y - 16 - t, a, t, w[Math.floor(r() * 5)], 'stroke="#1b1420" stroke-width="4"') + k(x + a * .42, y - 16 - t, a * .16, t * .4, '#fff3d6'); x += a + 14; } s += k(0, y - 18, W, 20, '#e2571e', 'stroke="#1b1420" stroke-width="4"'); } return s + [14, 340, 666].map((x) => k(x, -10, 20, H + 20, '#1f5a46', 'stroke="#1b1420" stroke-width="4"')).join(''); } },
+  { id: 'kapal', nama: 'Kapal Kargo', a: '#0f5e6b', b: '#e8505b', polos: 1, alam: 1, l: (H) => k(0, 0, W, H, '#ffd9c2') + c(520, H - 300, 100, '#ff9a76') + awan(20, H - 480, 1, '#fff5ec') + `<g transform="translate(190 ${f1(H - 290)})" stroke="#1b1420" stroke-width="6" stroke-linejoin="round">${['#e8505b', '#f2a01e', '#2f8f83', '#fffdf8', '#e8505b', '#2f8f83', '#f2a01e', '#fffdf8'].map((w, i) => k(20 + i % 4 * 78, 20 + Math.floor(i / 4) * 50, 78, 50, w)).join('')}${k(346, -20, 80, 140, '#fffdf8')}${k(360, 0, 52, 22, '#bfe8fb')}${p('M-10 120H470L430 220H40Z', '#0f5e6b')}${p('M4 156H456', 'none', 'stroke="#fffdf8" stroke-width="8"')}</g>` + ombak(H - 110, H, '#ffffff', '#3aa0b0') },
 ];
 export const desain = (id) => DESAIN.find((d) => d.id === id) || DESAIN[0];
+export const BUAT = {}; // jenis label lain (kirim, barang) mendaftarkan penggambarnya di sini
+export { f1, aman, lebar, baris, tinta, latar, nomorBaru };
 export const HURUF = { komik: ['Komik', 'Bangers', 400, 1], tegas: ['Tegas', 'Barlow', 700, 1.08], bulat: ['Bulat', 'Nunito', 800, .86], klasik: ['Klasik', 'Zilla', 700, .92] };
 const tinta = (hex) => { const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)); return r * .299 + g * .587 + b * .114 > 150 ? '#1b1420' : '#ffffff'; };
 let kv; const lebar = (t, uk, f, w) => { kv ||= document.createElement('canvas').getContext('2d'); kv.font = `${w} 100px ${f}`; return kv.measureText(t).width * uk / 100; };
-const baris = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean); let no = 0;
+const baris = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boolean); let no = 0; const nomorBaru = () => `lo${++no}`;
 // Baris yang terlalu panjang dibelah dua di spasi paling tengah, supaya hurufnya tetap besar
 const belah = (l, uk, f, w) => l.length > 1 ? l : l.flatMap((t) => { if (lebar(t, uk, f, w) < 720) return [t]; const s = [...t.matchAll(/ /g)].map((q) => q.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0]; return s ? [t.slice(0, s), t.slice(s + 1)] : [t]; });
 
@@ -45,14 +50,15 @@ export const logoLabel = (L, U) => L.logo === 'tanpa' ? '' : (U.logos?.[L.logo] 
 /* Latar bisa diganti terpisah dari desain: L.latar = 'd:<desain>' untuk pemandangan, 'f:<id>' untuk gambar sendiri */
 export const fotoLatar = (L, U) => String(L.latar || '').startsWith('f:') ? U.fotos?.[L.latar.slice(2)] : null;
 export const adaTokoh = (L, U) => !desain(L.desain).polos && (L.tokoh ?? !fotoLatar(L, U));
-function latar(L, U, H, D) {
-  const f = fotoLatar(L, U); if (!f) return desain(String(L.latar || '').startsWith('d:') ? L.latar.slice(2) : D.id).l(H);
+function latar(L, U, H, D, dasar) {
+  const f = fotoLatar(L, U); if (!f) { const P = desain(String(L.latar || '').startsWith('d:') ? L.latar.slice(2) : D.id); return P.l(P.alam && dasar ? dasar : H); } // truk dan kapal berdiri di atas pita bawah
   const s = Math.max(W / f.w, H / f.h) * (L.gz || 1), lw = f.w * s, lh = f.h * s; return `<image href="${f.src}" x="${f1((W - lw) * (L.gx ?? .5))}" y="${f1((H - lh) * (L.gy ?? .5))}" width="${f1(lw)}" height="${f1(lh)}" preserveAspectRatio="none"/>`;
 }
 export const pemandangan = (id) => { const H = 1000; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${desain(id).l(H)}</svg>`; };
 /** SVG satu label. U: pengaturan bersama (lebar, tinggi mm, logo, bagian, lokasi, huruf, foto). L: isi label. */
 export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}) {
-  const D = desain(L.desain), H = Math.round(W * U.tinggi / U.lebar), id = `lo${++no}`, [, hf, hw, hs] = HURUF[U.huruf] || HURUF.komik, pakai = adaTokoh(L, U), gambarSendiri = !!fotoLatar(L, U), pendek = pakai || gambarSendiri, pita = Math.min(170, H * .115), st = pendek ? Math.min(600, H * .37) : 0;
+  if (BUAT[U.jenis]) return BUAT[U.jenis](L, U, { samar, x, y, mmLuar });
+  const D = desain(L.desain), H = Math.round(W * U.tinggi / U.lebar), id = `lo${++no}`, [, hf, hw, hs] = HURUF[U.huruf] || HURUF.komik, pakai = adaTokoh(L, U), gambarSendiri = !!fotoLatar(L, U), pendek = pakai || gambarSendiri || !!D.alam, pita = Math.min(170, H * .115), st = pendek ? Math.min(600, H * .37) : 0;
   const bawah = H - 26 - pita, atasT = bawah - st, logo = logoLabel(L, U), adaLogo = !!logo, nomor = String(L.no || '').trim(), logoH = adaLogo ? Math.min(230, H * .15) : 0, atas = adaLogo ? 40 + logoH + 22 : nomor ? 150 : 44, bawahPanel = pendek ? atasT + st * .15 : bawah - 24, pt = bawahPanel - atas, ruang = pakai ? Math.min(pt, atasT + 26 - atas) : pt; // tulisan berhenti sebelum tanduk atau topi tokoh
   const isian = [[baris(L.judul), 150 * hs, hf, hw, D.a, 0], [baris(L.isi), 74, 'Barlow', 700, '#26222e', 16], [baris(L.periode), 56, 'Nunito', 800, D.a === '#26222e' ? '#6b5d3a' : D.a, 30]].map(([b, uk, f, w, ...r]) => [belah(b, uk, f, w), uk, f, w, ...r]).filter(([b]) => b.length), blok = [];
   // Ukuran tiap baris mengikuti lebar panel, lalu semuanya diperkecil bersama kalau terlalu tinggi
@@ -60,7 +66,7 @@ export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}
   const tg = blok.reduce((n, q) => n + q.z * 1.04 + q.jr, 0), sk = Math.min(1, (ruang - 40) / Math.max(1, tg)); let ty = atas + (ruang + (pakai ? 12 : 0) - tg * sk) / 2; const g = samar ? ' opacity=".42"' : '';
   const teks = blok.map((q) => { ty += (q.jr + q.z * 1.04) * sk; return `<text x="350" y="${f1(ty - q.z * .2 * sk)}" font-family="${q.f}" font-weight="${q.w}" font-size="${f1(q.z * sk)}" text-anchor="middle" fill="${q.wr}">${aman(q.t)}</text>`; }).join('');
   const kaki = [U.bagian, U.lokasi].map((t) => String(t || '').trim()).filter(Boolean), kt = kaki.join('  '), kz = kt ? Math.min(pita * .74, pita * .74 * 560 / lebar(kt, pita * .74, 'Barlow', 700)) : 0;
-  return `<svg xmlns="http://www.w3.org/2000/svg" ${mmLuar ? `x="${x}" y="${y}" width="${U.lebar}" height="${U.tinggi}"` : `width="${W}" height="${H}"`} viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${latar(L, U, H, D)}`
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${mmLuar ? `x="${x}" y="${y}" width="${U.lebar}" height="${U.tinggi}"` : `width="${W}" height="${H}"`} viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${latar(L, U, H, D, bawah + 30)}`
     + (adaLogo ? `<rect x="50" y="40" width="600" height="${f1(logoH)}" rx="20" fill="#fff" stroke="${D.a}" stroke-width="5"/><image href="${logo}" x="70" y="52" width="560" height="${f1(logoH - 24)}" preserveAspectRatio="xMidYMid meet"/>` : '')
     + `<rect x="50" y="${f1(atas)}" width="600" height="${f1(pt)}" rx="20" fill="#fffdf8" fill-opacity="${L.panel ?? (gambarSendiri ? .88 : .97)}" stroke="${D.a}" stroke-width="9"/><rect x="66" y="${f1(atas + 16)}" width="568" height="${f1(pt - 32)}" rx="10" fill="none" stroke="${D.b}" stroke-width="4"/><g${g}>${teks}</g>`
     + (pakai && TOKOH[D.id] ? tokoh(D.id, 350 - st / 2, atasT + 3, st) : '')
@@ -69,7 +75,7 @@ export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}
     + `<rect width="${W}" height="${H}" fill="none" stroke="#1b1420" stroke-width="3"/></g></svg>`;
 }
 /** Susun label di A4, tegak atau rebah, mana yang muat lebih banyak. */
-export function tata(U) { const muat = (w, h) => ({ k: Math.max(1, Math.floor((w - 6 + 2) / (U.lebar + 2))), b: Math.max(1, Math.floor((h - 6 + 2) / (U.tinggi + 2))), w, h }), a = muat(210, 297), b = muat(297, 210); return b.k * b.b > a.k * a.b ? b : a; }
+export function tata(U) { if (U.satu) return { k: 1, b: 1, w: U.lebar, h: U.tinggi }; const muat = (w, h) => ({ k: Math.max(1, Math.floor((w - 6 + 2) / (U.lebar + 2))), b: Math.max(1, Math.floor((h - 6 + 2) / (U.tinggi + 2))), w, h }), a = muat(210, 297), b = muat(297, 210); return b.k * b.b > a.k * a.b ? b : a; }
 export function lembar(semua, U, huruf = '') {
   const t = tata(U), n = t.k * t.b, x0 = (t.w - t.k * U.lebar - (t.k - 1) * 2) / 2, y0 = (t.h - t.b * U.tinggi - (t.b - 1) * 2) / 2, hal = []; for (let i = 0; i < semua.length; i += n) hal.push(semua.slice(i, i + n));
   return { mm: [t.w, t.h], per: n, hal: hal.map((l) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${t.w} ${t.h}" width="${t.w * 4}" height="${t.h * 4}">${huruf}<rect width="${t.w}" height="${t.h}" fill="#fff"/>${l.map((x, i) => label(x, U, { mmLuar: true, x: f1(x0 + i % t.k * (U.lebar + 2)), y: f1(y0 + Math.floor(i / t.k) * (U.tinggi + 2)) })).join('')}</svg>`) };

@@ -3312,7 +3312,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         ['pasfoto', 'Cetak Pas Foto', 'pasfoto', null, () => { bukaAlat(FOTO_URL); }],
         ['studio', 'Studio Cetak', 'studio', null, () => { bukaAlat(STUDIO_URL); }],
         ['belajar', 'Lembar Belajar Anak', 'belajar', null, () => { bukaAlat(BELAJAR_URL); }],
-        ['odner', 'Label Odner', 'odner', null, () => { bukaAlat(ODNER_URL); }]]
+        ['odner', 'Buat Label', 'odner', null, () => { bukaAlat(ODNER_URL); }]]
         .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
           dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
@@ -3951,7 +3951,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   // Cover bawaan dari screenshot aplikasi (dipakai hanya bila cover di Sheets masih kosong)
   const KANTOR_URL = 'https://qcode-mrt.vercel.app/kantor/';   // Kantor AI (tim agent 3D)
   const AI_URL = 'https://qcode-mrt.vercel.app/ai/';   // Qcode AI (agent)
-  const ODNER_URL = 'https://qcode-mrt.vercel.app/odner/';   // label punggung odner bertema anime
+  const ODNER_URL = 'https://qcode-mrt.vercel.app/odner/';   // label odner, kirim barang, dan rak
   // Di web QCode alat dibuka di tab yang sama, jadi tombol kembali (juga tombol HP) pulang ke portal. Di Apps Script tetap tab baru.
   const bukaAlat = (u) => { closeDrawer(); if (new URL(u).origin === location.origin) location.href = u; else window.open(u, '_blank', 'noopener'); };
   const BELAJAR_URL = 'https://qcode-mrt.vercel.app/belajar/';   // lembar menulis, mewarnai, berhitung untuk anak
