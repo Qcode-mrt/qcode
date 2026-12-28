@@ -1962,7 +1962,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 @media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand svg{animation:none}}
 /* ===== Sidebar: ubin ikon berwarna + animasi pencet ===== */
 .d-ni[data-an]{--k:#7c3aed;min-height:50px;padding:7px 10px;gap:12px;font-size:15px;border-radius:15px!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}.d-ni[data-an=undangan]{--k:#c026a3}.d-ni[data-an=ai]{--k:#e8590c}.d-ni[data-an=kantor]{--k:#0f766e}.d-ni[data-an=nota]{--k:#15803d}.d-ni[data-an=pasfoto]{--k:#c2410c}.d-ni[data-an=studio]{--k:#a16207}
+.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}.d-ni[data-an=undangan]{--k:#c026a3}.d-ni[data-an=ai]{--k:#e8590c}.d-ni[data-an=kantor]{--k:#0f766e}.d-ni[data-an=nota]{--k:#15803d}.d-ni[data-an=pasfoto]{--k:#c2410c}.d-ni[data-an=studio]{--k:#a16207}.d-ni[data-an=belajar]{--k:#1c7040}
 .d-ni[data-an=poster]{--k:#f97316}.d-ni[data-an=admin]{--k:#64748b}.d-ni[data-an=bio]{--k:#0d9488}.d-ni[data-an=lock]{--k:#e11d48}
 .d-ni[data-an]>svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);transition:background .25s,color .25s,box-shadow .25s;animation:none!important}
 .d-foot .d-ni[data-an]{min-height:44px;padding:5px 10px}.d-foot .d-ni[data-an]>svg{width:32px;height:32px;padding:7px;border-radius:10px}
@@ -2695,6 +2695,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     chev:'<path d="m9 6 6 6-6 6"/>',
     kantor:'<path d="M4 20V8l8-4 8 4v12"/><path d="M4 20h16M9 20v-4h6v4M8 11h2M14 11h2"/>',
     ai:'<path d="M12 3.5 14 9.500l6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',
+    belajar:'<path d="M4 20l1.500-5L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L9 18.500z"/><path d="M14 6.500l3.500 3.500M13 20h7"/>',
     studio:'<rect x="4" y="8" width="12" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M7.500 13h5M7.500 17h3"/>',
     pasfoto:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.500 21c0-4 2-6 4.500-6s4.500 2 4.500 6"/>',
     nota:'<path d="M6 3h12v18l-2.500-1.600L13.500 21 12 19.500 10.500 21l-2-1.600L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
@@ -2717,6 +2718,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     fav:[{ transform:'none' }, { transform:'scale(1.35) rotate(145deg)' }, { transform:'scale(.92) rotate(300deg)' }, { transform:'rotate(360deg)' }],
     all:[{ transform:'none' }, { transform:'scale(.6) rotate(-90deg)' }, { transform:'scale(1.22) rotate(-190deg)' }, { transform:'rotate(-180deg)' }],
     excel:[{ transform:'perspective(200px)' }, { transform:'perspective(200px) rotateY(180deg) scale(1.15)' }, { transform:'perspective(200px) rotateY(360deg)' }],
+    belajar:[{ transform:'none' }, { transform:'rotate(-14deg) translateY(2px)' }, { transform:'rotate(10deg) translateX(3px)' }, { transform:'none' }],
     studio:[{ transform:'none' }, { transform:'translateX(-4px) rotate(-7deg)' }, { transform:'translateX(3px)' }, { transform:'none' }],
     pasfoto:[{ transform:'none' }, { transform:'scale(.86)' }, { transform:'scale(1.12)' }, { transform:'none' }],
     nota:[{ transform:'none' }, { transform:'translateY(-4px) rotate(-6deg)' }, { transform:'translateY(1px)' }, { transform:'none' }],
@@ -3306,7 +3308,8 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         ['undangan', 'Undangan', 'amplop', null, () => { closeDrawer(); window.open(UNDANGAN_URL, '_blank', 'noopener'); }],
         ['nota', 'Nota & Kop Surat', 'nota', null, () => { closeDrawer(); window.open(DOKUMEN_URL, '_blank', 'noopener'); }],
         ['pasfoto', 'Cetak Pas Foto', 'pasfoto', null, () => { closeDrawer(); window.open(FOTO_URL, '_blank', 'noopener'); }],
-        ['studio', 'Studio Cetak', 'studio', null, () => { closeDrawer(); window.open(STUDIO_URL, '_blank', 'noopener'); }]]
+        ['studio', 'Studio Cetak', 'studio', null, () => { closeDrawer(); window.open(STUDIO_URL, '_blank', 'noopener'); }],
+        ['belajar', 'Lembar Belajar Anak', 'belajar', null, () => { closeDrawer(); window.open(BELAJAR_URL, '_blank', 'noopener'); }]]
         .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
           dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
@@ -3945,6 +3948,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   // Cover bawaan dari screenshot aplikasi (dipakai hanya bila cover di Sheets masih kosong)
   const KANTOR_URL = 'https://qcode-mrt.vercel.app/kantor/';   // Kantor AI (tim agent 3D)
   const AI_URL = 'https://qcode-mrt.vercel.app/ai/';   // Qcode AI (agent)
+  const BELAJAR_URL = 'https://qcode-mrt.vercel.app/belajar/';   // lembar menulis, mewarnai, berhitung untuk anak
   const STUDIO_URL = 'https://qcode-mrt.vercel.app/cetak/';   // CV, kartu nama, stiker, daftar harga, sertifikat
   const FOTO_URL = 'https://qcode-mrt.vercel.app/foto/';   // pas foto: ganti latar & susun cetakan
   const DOKUMEN_URL = 'https://qcode-mrt.vercel.app/dokumen/';   // kop surat, nota, invoice, kuitansi
