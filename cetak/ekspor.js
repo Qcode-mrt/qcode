@@ -1,0 +1,18 @@
+// Gambar, PDF, dan cetak untuk halaman berukuran bebas (mm).
+import { h } from '../dokumen/lembar.js';
+const E = new TextEncoder(), bita = (u) => Uint8Array.from(atob(u.split(',')[1]), (c) => c.charCodeAt(0)); let huruf;
+const HURUF = ['Albert', 'Zilla', 'LoraQ', 'Barlow', 'Nunito', 'DMSerif'];
+async function potret(hal, skala) {
+  const kertas = h('div', { style: `background:#fff;width:${hal.style.width};height:${hal.style.height}` }, hal), tempat = h('div', { style: 'position:fixed;left:0;top:0;z-index:-9;pointer-events:none' }, kertas, h('div', { id: 'contohHuruf' }, HURUF.map((x) => h('span', { style: `font-family:${x}` }, 'a')))); document.body.append(tempat);
+  try { await document.fonts.ready; await Promise.all([...hal.querySelectorAll('img')].map((i) => i.decode().catch(() => {}))); huruf ??= await htmlToImage.getFontEmbedCSS(tempat.querySelector('#contohHuruf')).catch(() => undefined); const o = { pixelRatio: skala, quality: .93, width: hal.offsetWidth, height: hal.offsetHeight, fontEmbedCSS: huruf }; if (hal.querySelector('img')) await htmlToImage.toJpeg(kertas, o); return bita(await htmlToImage.toJpeg(kertas, o)); } finally { tempat.remove(); }
+}
+const skala = (hal, mm) => Math.min(4, mm[0] / 25.4 * 300 / parseFloat(hal.style.width), 3508 / Math.max(parseFloat(hal.style.width), parseFloat(hal.style.height)));
+const ukuranJpeg = (b) => { for (let i = 2; i < b.length - 9;) { const m = b[i + 1]; if (m >= 0xc0 && m <= 0xc3) return { h: b[i + 5] << 8 | b[i + 6], w: b[i + 7] << 8 | b[i + 8] }; i += 2 + (b[i + 2] << 8 | b[i + 3]); } throw Error('jpeg'); };
+export async function gambar(hal, mm) { const r = []; for (const x of hal) r.push(new Blob([await potret(x, Math.max(1.6, skala(x, mm)))], { type: 'image/jpeg' })); return r; }
+export async function pdf(hal, mm, lapor) {
+  const [mw, mh] = mm.map((x) => (x / 25.4 * 72).toFixed(2)), bagian = [], letak = []; let n = 0; const t = (x) => { const b = typeof x === 'string' ? E.encode(x) : x; bagian.push(b); n += b.length; }, o = (i, x) => { letak[i] = n; t(`${i} 0 obj\n${x}`); };
+  t('%PDF-1.4\n'); o(1, '<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>\nendobj\n'); o(2, `<</Type/Pages/Count ${hal.length}/Kids[${hal.map((_, i) => `${3 + i * 3} 0 R`).join(' ')}]>>\nendobj\n`);
+  for (const [i, x] of hal.entries()) { lapor?.(i + 1, hal.length); const a = 3 + i * 3, j = await potret(x, skala(x, mm)), u = ukuranJpeg(j), s = `q ${mw} 0 0 ${mh} 0 0 cm /G Do Q`; o(a, `<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${mw} ${mh}]/Resources<</XObject<</G ${a + 1} 0 R>>>>/Contents ${a + 2} 0 R>>\nendobj\n`); o(a + 1, `<</Type/XObject/Subtype/Image/Width ${u.w}/Height ${u.h}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${j.length}>>\nstream\n`); t(j); t('\nendstream\nendobj\n'); o(a + 2, `<</Length ${s.length}>>\nstream\n${s}\nendstream\nendobj\n`); }
+  const x = n; t(`xref\n0 ${letak.length}\n0000000000 65535 f \n${letak.slice(1).map((v) => `${String(v).padStart(10, '0')} 00000 n \n`).join('')}trailer\n<</Size ${letak.length}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`); return new Blob(bagian, { type: 'application/pdf' });
+}
+export function cetak(hal, [mw, mh]) { document.getElementById('cetak')?.remove(); document.getElementById('kertas')?.remove(); document.head.append(h('style', { id: 'kertas' }, `@page{margin:0;size:${mw}mm ${mh}mm}#cetak>div{width:${mw}mm;height:${mh}mm;overflow:hidden}`)); document.body.append(h('div', { id: 'cetak' }, hal.map((x) => { x.style.zoom = mw / 25.4 * 96 / parseFloat(x.style.width); return h('div', {}, x); }))); addEventListener('afterprint', () => document.getElementById('cetak')?.remove(), { once: true }); requestAnimationFrame(() => requestAnimationFrame(() => print())); }
