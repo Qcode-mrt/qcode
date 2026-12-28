@@ -9,7 +9,7 @@ const P = new URLSearchParams(location.hash.slice(1)), Q = new URLSearchParams(l
 function penuhiLayar() {
   const E = document.documentElement, w = innerWidth, sentuh = matchMedia('(pointer:coarse)').matches || navigator.maxTouchPoints > 0;
   const asli = screen.width < 600 ? screen.width : innerHeight / w > 1.65 ? 400 : 0, z = sentuh && asli && w > 600 ? w / asli : 1;
-  E.style.zoom = z === 1 ? '' : z; E.style.setProperty('--vh', `calc(1dvh / ${z})`); E.style.setProperty('--vw', `calc(1vw / ${z})`);
+  E.style.zoom = z === 1 ? '' : z; E.style.setProperty('--vh', `calc(1dvh / ${z})`); E.style.setProperty('--vl', `calc(1svh / ${z})`); E.style.setProperty('--vw', `calc(1vw / ${z})`);
 }
 addEventListener('hashchange', () => location.reload());
 

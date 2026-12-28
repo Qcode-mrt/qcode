@@ -4,7 +4,7 @@ import { api } from './api.js';
 import { ornament, themeVars, themeOf, paletteOf } from './ornamen.js';
 
 import { h } from './dom.js';
-import { amplop, bukaSampul, garisHias, gayaPembuka, gulirSendiri, hujan, kataan, pasangGerak } from './gerak.js';
+import { amplop, bukaSampul, capSegel, cincin, garisHias, gayaPembuka, gulirSendiri, hujan, kado, kataan, pasangGerak, terbangkan, tinta } from './gerak.js';
 export { h };
 const frag = (html) => { const t = document.createElement('template'); t.innerHTML = html; return t.content; };   // hanya untuk SVG milik kita
 const pakai = (el, d) => { for (const [k, v] of Object.entries(themeVars(d))) el.style.setProperty(k, v); return el; };
@@ -87,7 +87,7 @@ export function online(root, d, tamu) {
   // Dibuka lewat tombol, atau dengan mengetuk amplopnya
   const buka = () => {
     if (sampul.classList.contains('buka')) return; sampul.classList.add('buka'); scrollTo(0, 0); if (d.musik) { btnMusik.hidden = false; setMusik(true); }
-    const mulai = () => { document.documentElement.classList.remove('kunci'); isi.inert = false; root.classList.add('dibuka'); gulir.hidden = false; pasangGerak(root, isi); if (!tenang) hujan(root, d); };
+    const mulai = () => { document.documentElement.classList.remove('kunci'); isi.inert = false; root.classList.add('dibuka'); gulir.hidden = false; pasangGerak(root, isi, d); if (!tenang) hujan(root, d); };
     if (tenang) { sampul.remove(); mulai(); } else bukaSampul(sampul, isi, root, d, mulai);
   };
   const amp = gaya === 'amplop' && amplop(d, surat()); if (amp) amp.addEventListener('click', buka);
@@ -114,23 +114,23 @@ export function online(root, d, tamu) {
   const no = noWa(d.wa), form = no && h('form', { class: 'ol-frm', onsubmit: (e) => {
     e.preventDefault(); const f = new FormData(e.target), hadir = f.get('hadir');
     const teks = [`Konfirmasi undangan *${namaAcara(d)}*`, `Nama: ${f.get('nama')}`, `Kehadiran: ${hadir}`, hadir === 'Hadir' && `Jumlah: ${f.get('jml')} orang`, f.get('ucap') && `Ucapan: ${f.get('ucap')}`].filter(Boolean).join('\n');
-    window.open(`https://wa.me/${no}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
+    terbangkan(e.submitter || e.target); window.open(`https://wa.me/${no}?text=${encodeURIComponent(teks)}`, '_blank', 'noopener');
   } }, h('label', {}, 'Nama', h('input', { name: 'nama', required: true, maxlength: '60', value: tamu || '', autocomplete: 'name' })),
     h('div', { class: 'ol-2' }, h('label', {}, 'Kehadiran', h('select', { name: 'hadir' }, ['Hadir', 'Belum pasti', 'Tidak bisa hadir'].map(x => h('option', {}, x)))), h('label', {}, 'Jumlah', h('select', { name: 'jml' }, [1, 2, 3, 4, 5].map(x => h('option', {}, String(x)))))),
     h('label', {}, 'Ucapan & doa', h('textarea', { name: 'ucap', rows: '3', maxlength: '400' })), h('button', { class: 'ol-btn', type: 'submit' }, 'Kirim lewat WhatsApp'));
 
   const isi = h('main', { class: 'ol-isi' },
     sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), fotos[0] && up(depan(), 'bsr'), up(nama(d, 'k-nama besar'), 'tulis'), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
-    d.kutip && sect('ol-kutip alt berhias dua', hiasan(true), up(garisHias()), up(h('p', {}, d.kutip)), d.sumber && up(h('small', {}, d.sumber))),
-    sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a, JENIS[d.jenis].dua ? 'ki' : 'bsr'), JENIS[d.jenis].dua && d.b.panggil && [up(h('i', { class: 'ol-dan' }, '&')), profil(d.b, 'ka')])),
+    d.kutip && sect('ol-kutip alt berhias dua', h('div', { class: 'lekat' }, hiasan(true), up(garisHias()), tinta(h('p', { class: d.kutip.length > 220 ? 'pjg' : '' }, d.kutip)), d.sumber && up(h('small', {}, d.sumber)))),
+    sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a, JENIS[d.jenis].dua ? 'ki' : 'bsr'), JENIS[d.jenis].dua && d.b.panggil && [d.jenis === 'nikah' ? cincin() : up(h('i', { class: 'ol-dan' }, '&')), profil(d.b, 'ka')])),
     belum && sect('ol-cd alt', jdl('Menuju hari bahagia'), up(h('div', { class: 'ol-kt' }, kotak.map(([l, b]) => h('div', {}, b, h('small', {}, l)))))),
-    d.acara.length > 0 && sect('ol-acr berhias', hiasan(), jdl('Waktu & tempat'), d.acara.map(e => { const g = tglBagian(e.tgl); return up(h('div', { class: 'ol-krt' }, h('h3', {}, e.nama), g && h('div', { class: 'ol-kal' }, h('span', {}, g.hari), h('b', {}, g.tgl), h('span', {}, `${g.bln} ${g.thn}`)), h('div', { class: 'ol-jam' }, jam(e, d.zona)), h('strong', {}, e.tempat), h('small', {}, e.alamat), h('div', { class: 'ol-aksi' }, link(peta(e), 'Buka peta', 'ol-btn'), link(kal(e), 'Simpan ke kalender'))), 'lipat'); })),
+    d.acara.length > 0 && sect('ol-acr berhias', hiasan(), jdl('Waktu & tempat'), h('div', { class: 'ol-tpk' }, d.acara.map(e => { const g = tglBagian(e.tgl); return up(h('div', { class: 'ol-krt' }, h('h3', {}, e.nama), g && h('div', { class: 'ol-kal' }, h('span', {}, g.hari), h('b', {}, g.tgl), h('span', {}, `${g.bln} ${g.thn}`)), h('div', { class: 'ol-jam' }, jam(e, d.zona)), h('strong', {}, e.tempat), h('small', {}, e.alamat), h('div', { class: 'ol-aksi' }, link(peta(e), 'Buka peta', 'ol-btn'), link(kal(e), 'Simpan ke kalender'))), 'lipat'); }))),
     live && sect('ol-live alt', jdl('Siaran langsung'), up(h('p', {}, 'Bagi yang belum bisa hadir, acara kami dapat disaksikan secara langsung.')), d.liveKet && up(h('strong', {}, d.liveKet)), up(link(live, layanan ? `Tonton di ${layanan}` : 'Tonton siaran', 'ol-btn'))),
     kisah.length > 0 && sect('ol-ksh', jdl(JENIS[d.jenis].dua ? 'Kisah kami' : 'Cerita singkat'), h('ol', { class: 'ol-tl' }, kisah.map(k => up(h('li', {}, k.waktu && h('small', {}, k.waktu), k.judul && h('h3', {}, k.judul), k.isi && h('p', {}, k.isi)), 'ka')))),
-    fotos.length > 0 && sect('ol-gal alt', jdl('Galeri'), h('div', { class: 'ol-ft' }, fotos.map((f, i) => up(h('figure', {}, h('button', { type: 'button', 'aria-label': `Perbesar foto ${i + 1}`, onclick: () => besar(fotos, i) }, img(f, `Foto ${i + 1}`))))))),
+    fotos.length > 0 && sect('ol-gal alt', h('div', { class: 'lekat' }, jdl('Galeri'), h('div', { class: `ol-ft${fotos.length > 2 ? ' ol-jlr' : ''}` }, fotos.map((f, i) => up(h('figure', {}, h('button', { type: 'button', 'aria-label': `Perbesar foto ${i + 1}`, onclick: () => besar(fotos, i) }, img(f, `Foto ${i + 1}`)))))), fotos.length > 2 && h('span', { class: 'ol-hit', 'aria-hidden': 'true' }))),
     d.slug && d.buku ? bukuTamu(d, tamu, sect, jdl, up) : form && sect('ol-rsvp', jdl('Konfirmasi kehadiran'), up(form)),
-    (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
-    sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d), 'tulis'), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
+    (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', up(kado()), jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
+    sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d), 'tulis'), capSegel(d), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
   isi.inert = true; document.documentElement.classList.add('kunci');
   root.replaceChildren(isi, sampul, btnMusik, gulir);
   const pas = () => [sampul, isi.querySelector('.ol-hero')].forEach(el => el.isConnected && muatLayar(el)); pas(); document.fonts.ready.then(pas); addEventListener('resize', pas); root.querySelectorAll('.ol-dpn img').forEach(i => i.addEventListener('load', pas));
@@ -154,7 +154,7 @@ function bukuTamu(d, tamu, sect, jdl, up) {
     e.preventDefault(); const f = new FormData(form), isi = { nama: f.get('nama'), hadir: f.get('hadir'), jumlah: Number(f.get('jml')), ucapan: f.get('ucap'), situs: f.get('situs'), perangkat };
     kirim.disabled = true; kirim.textContent = 'Mengirim…'; ket.textContent = '';
     try {
-      tampil(await api('undKirimUcapan', d.slug, isi)); form.elements.ucap.value = ''; ket.replaceChildren('Terima kasih, ucapan Anda sudah masuk.');
+      tampil(await api('undKirimUcapan', d.slug, isi)); form.elements.ucap.value = ''; terbangkan(kirim); ket.replaceChildren('Terima kasih, ucapan Anda sudah masuk.');
       const no = noWa(d.wa); if (no) ket.append(' ', h('a', { href: `https://wa.me/${no}?text=${encodeURIComponent(`Konfirmasi undangan *${namaAcara(d)}*\nNama: ${isi.nama}\nKehadiran: ${isi.hadir}${isi.ucapan ? `\nUcapan: ${isi.ucapan}` : ''}`)}`, target: '_blank', rel: 'noopener noreferrer' }, 'Kabari juga lewat WhatsApp'));
     } catch (x) { ket.textContent = x.message; } finally { kirim.disabled = false; kirim.textContent = 'Kirim ucapan'; }
   } }, h('label', {}, 'Nama', h('input', { name: 'nama', required: true, maxlength: '60', value: tamu || '', autocomplete: 'name' })),

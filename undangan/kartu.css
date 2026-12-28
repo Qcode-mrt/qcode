@@ -19,7 +19,7 @@
 .or{position:absolute;left:0;width:100%;height:auto;display:block;pointer-events:none;overflow:visible}.or-t{top:0}.or-b{bottom:0}.or-m{top:50%;transform:translateY(-50%)}
 
 /* ───── Kartu ───── */
-:root{--vh:1dvh;--vw:1vw}
+:root{--vh:1dvh;--vl:1svh;--vw:1vw}
 .kc,.ol{--act:color-mix(in srgb,var(--acc) 58%,var(--ink))}
 .kc{--s:1;--u:calc(1cqw*var(--s));position:relative;width:100%;aspect-ratio:1000/1414;container-type:inline-size;overflow:hidden;background:linear-gradient(170deg,var(--bg),var(--bg2));color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .kc-in{position:absolute;inset:0;display:grid;align-items:center;padding:calc(var(--pt)*1cqw) calc(var(--px)*1cqw) calc(var(--pb)*1cqw);font:500 calc(3.35*var(--bs)*var(--u))/1.34 var(--fb),serif;text-align:center}
