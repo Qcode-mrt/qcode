@@ -1,5 +1,6 @@
 // Gambar garis asli QCode, kotak 200x200. Satu gambar dipakai untuk tiga gaya: garis, warna, siluet.
 import { tambahan } from './tokoh.js';
+import { buahSayur } from './buah.js';
 const T = '#1a1a1a';
 const p = (d, f = 'none', x = '') => `<path d="${d}" fill="${f === 'none' ? f : `@${f}`}" ${x}/>`;
 const e = (x, y, a, b, f, r) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="@${f}"${r ? ` transform="rotate(${r} ${x} ${y})"` : ''}/>`;
@@ -103,6 +104,7 @@ export const GAMBAR = {
   pensil: ['Pensil', 'benda', () => `<g transform="rotate(45 100 100)">${k(80, 6, 40, 22, 8, '#ff8fab')}${k(80, 24, 40, 14, 0, '#c9c9d4')}${k(80, 38, 40, 108, 0, '#ffc93c')}${p('M80 146H120L100 192Z', '#f3dcb8')}${p('M94 178H106L100 192Z', '#4a4a52')}${p('M93 38V146M107 38V146')}</g>`],
   ketupat: ['Ketupat', 'makanan', () => p('M100 150C92 168 100 178 88 194M104 150C112 168 104 180 116 194') + p('M100 14L172 86L100 158L28 86Z', '#a8e05f') + p('M82 32L154 104M64 50L136 122M46 68L118 140M118 32L46 104M136 50L64 122M154 68L82 140') + p('M100 14C94 4 84 6 86 0')],
 };
+Object.assign(GAMBAR, buahSayur({ p, e, c, k, mata, senyum, putar, q }));
 Object.assign(GAMBAR, tambahan({ p, e, c, k, mata, senyum, putar, bintang, q, GAMBAR, T }));
 export const NAMA = Object.fromEntries(Object.entries(GAMBAR).map(([i, g]) => [i, g[0]]));
 const simpanan = {};

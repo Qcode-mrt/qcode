@@ -47,6 +47,12 @@ const belah = (l, uk, f, w) => l.length > 1 ? l : l.flatMap((t) => { if (lebar(t
 
 /* Logo utama berlaku untuk semua label, kecuali label yang memilih logo lain atau 'tanpa' */
 export const logoLabel = (L, U) => L.logo === 'tanpa' ? '' : (U.logos?.[L.logo] || U.logos?.[U.logoUtama])?.src || '';
+/* Label odner punya dua tempat: logo wajib (perusahaan) selalu ada, logo kedua boleh diganti atau kosong */
+const logoOdner = (L, U) => { const w = U.logos?.[U.logoWajib]?.src || '', id = L.logo === 'tanpa' ? '' : U.logos?.[L.logo] ? L.logo : U.logoUtama; return [w, id !== U.logoWajib && U.logos?.[id]?.src].filter(Boolean); };
+function kotakLogo(l, H, D, wajib) {
+  const dua = l.length > 1, w = dua ? 268 : 560, g = (src, x) => `<image href="${src}" x="${x}" y="52" width="${w}" height="${f1(H - 24)}" preserveAspectRatio="xMidYMid meet"/>`;
+  return `<rect x="50" y="40" width="600" height="${f1(H)}" rx="20" fill="#fff" stroke="${D.a}" stroke-width="5"/>` + (wajib ? g(l[0], 70) : `<rect x="70" y="58" width="${w}" height="${f1(H - 36)}" rx="12" fill="none" stroke="#8a8494" stroke-width="4" stroke-dasharray="16 11"/><text x="${70 + w / 2}" y="${f1(40 + H / 2 + 17)}" font-family="Barlow" font-weight="700" font-size="50" text-anchor="middle" fill="#6b6575">LOGO WAJIB</text>`) + (dua ? `<path d="M350 62V${f1(18 + H)}" stroke="${D.b}" stroke-width="4"/>${g(l[1], 362)}` : '');
+}
 /* Latar bisa diganti terpisah dari desain: L.latar = 'd:<desain>' untuk pemandangan, 'f:<id>' untuk gambar sendiri */
 export const fotoLatar = (L, U) => String(L.latar || '').startsWith('f:') ? U.fotos?.[L.latar.slice(2)] : null;
 export const adaTokoh = (L, U) => !desain(L.desain).polos && (L.tokoh ?? !fotoLatar(L, U));
@@ -59,7 +65,7 @@ export const pemandangan = (id) => { const H = 1000; return `<svg xmlns="http://
 export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}) {
   if (BUAT[U.jenis]) return BUAT[U.jenis](L, U, { samar, x, y, mmLuar });
   const D = desain(L.desain), H = Math.round(W * U.tinggi / U.lebar), id = `lo${++no}`, [, hf, hw, hs] = HURUF[U.huruf] || HURUF.komik, pakai = adaTokoh(L, U), gambarSendiri = !!fotoLatar(L, U), pendek = pakai || gambarSendiri || !!D.alam, pita = Math.min(170, H * .115), st = pendek ? Math.min(600, H * .37) : 0;
-  const bawah = H - 26 - pita, atasT = bawah - st, logo = logoLabel(L, U), adaLogo = !!logo, nomor = String(L.no || '').trim(), logoH = adaLogo ? Math.min(230, H * .15) : 0, atas = adaLogo ? 40 + logoH + 22 : nomor ? 150 : 44, bawahPanel = pendek ? atasT + st * .15 : bawah - 24, pt = bawahPanel - atas, ruang = pakai ? Math.min(pt, atasT + 26 - atas) : pt; // tulisan berhenti sebelum tanduk atau topi tokoh
+  const bawah = H - 26 - pita, atasT = bawah - st, wajib = !!U.logos?.[U.logoWajib], logo = wajib ? logoOdner(L, U) : ['', ...logoOdner(L, U)], adaLogo = !U.tanpaLogo, nomor = String(L.no || '').trim(), logoH = adaLogo ? Math.min(230, H * .15) : 0, atas = adaLogo ? 40 + logoH + 22 : nomor ? 150 : 44, bawahPanel = pendek ? atasT + st * .15 : bawah - 24, pt = bawahPanel - atas, ruang = pakai ? Math.min(pt, atasT + 26 - atas) : pt; // tulisan berhenti sebelum tanduk atau topi tokoh
   const isian = [[baris(L.judul), 150 * hs, hf, hw, D.a, 0], [baris(L.isi), 74, 'Barlow', 700, '#26222e', 16], [baris(L.periode), 56, 'Nunito', 800, D.a === '#26222e' ? '#6b5d3a' : D.a, 30]].map(([b, uk, f, w, ...r]) => [belah(b, uk, f, w), uk, f, w, ...r]).filter(([b]) => b.length), blok = [];
   // Ukuran tiap baris mengikuti lebar panel, lalu semuanya diperkecil bersama kalau terlalu tinggi
   for (const [b, uk, f, w, wr, jr] of isian) { const z = Math.min(uk, ...b.map((t) => uk * 512 / Math.max(1, lebar(t, uk, f, w)))); b.forEach((t, i) => blok.push({ t, z, f, w, wr, jr: i ? 4 : blok.length ? jr : 0 })); }
@@ -67,7 +73,7 @@ export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}
   const teks = blok.map((q) => { ty += (q.jr + q.z * 1.04) * sk; return `<text x="350" y="${f1(ty - q.z * .2 * sk)}" font-family="${q.f}" font-weight="${q.w}" font-size="${f1(q.z * sk)}" text-anchor="middle" fill="${q.wr}">${aman(q.t)}</text>`; }).join('');
   const kaki = [U.bagian, U.lokasi].map((t) => String(t || '').trim()).filter(Boolean), kt = kaki.join('  '), kz = kt ? Math.min(pita * .74, pita * .74 * 560 / lebar(kt, pita * .74, 'Barlow', 700)) : 0;
   return `<svg xmlns="http://www.w3.org/2000/svg" ${mmLuar ? `x="${x}" y="${y}" width="${U.lebar}" height="${U.tinggi}"` : `width="${W}" height="${H}"`} viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${latar(L, U, H, D, bawah + 30)}`
-    + (adaLogo ? `<rect x="50" y="40" width="600" height="${f1(logoH)}" rx="20" fill="#fff" stroke="${D.a}" stroke-width="5"/><image href="${logo}" x="70" y="52" width="560" height="${f1(logoH - 24)}" preserveAspectRatio="xMidYMid meet"/>` : '')
+    + (adaLogo ? kotakLogo(logo, logoH, D, wajib) : '')
     + `<rect x="50" y="${f1(atas)}" width="600" height="${f1(pt)}" rx="20" fill="#fffdf8" fill-opacity="${L.panel ?? (gambarSendiri ? .88 : .97)}" stroke="${D.a}" stroke-width="9"/><rect x="66" y="${f1(atas + 16)}" width="568" height="${f1(pt - 32)}" rx="10" fill="none" stroke="${D.b}" stroke-width="4"/><g${g}>${teks}</g>`
     + (pakai && TOKOH[D.id] ? tokoh(D.id, 350 - st / 2, atasT + 3, st) : '')
     + `<rect x="0" y="${f1(bawah)}" width="${W}" height="${f1(pita + 26)}" fill="${D.a}"/><rect x="0" y="${f1(bawah)}" width="${W}" height="10" fill="${D.b}"/>${kt ? `<text x="350" y="${f1(bawah + 14 + pita * .5 + kz * .36)}" font-family="Barlow" font-weight="700" font-size="${f1(kz)}" text-anchor="middle" fill="${tinta(D.a)}" xml:space="preserve"${g && !U.asli ? g : ''}>${kaki.map((t, i) => `${i ? `<tspan fill="${tinta(D.a) === '#ffffff' ? D.b : '#fff'}">  /  </tspan>` : ''}<tspan>${aman(t)}</tspan>`).join('')}</text>` : ''}`

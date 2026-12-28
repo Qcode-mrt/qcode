@@ -3314,7 +3314,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
         ['pasfoto', 'Cetak Pas Foto', 'pasfoto', null, () => { bukaAlat(FOTO_URL); }],
         ['studio', 'Studio Cetak', 'studio', null, () => { bukaAlat(STUDIO_URL); }],
         ['belajar', 'Lembar Belajar Anak', 'belajar', null, () => { bukaAlat(BELAJAR_URL); }],
-        ['kreasi', 'Stiker Dinding & Buku', 'kreasi', null, () => { bukaAlat(KREASI_URL); }],
+        ['kreasi', 'Stiker, Poster & Buku', 'kreasi', null, () => { bukaAlat(KREASI_URL); }],
         ['odner', 'Buat Label', 'odner', null, () => { bukaAlat(ODNER_URL); }]]
         .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
           dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),

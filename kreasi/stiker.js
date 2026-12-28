@@ -1,6 +1,7 @@
 // Stiker dinding: tema anak, pengukur tinggi badan, huruf, dekorasi rumah, dan tulisan.
 import { ABJAD, SATUAN, HIJAIYAH } from '../belajar/lembar.js';
 import { NAMA } from '../belajar/gambar.js';
+import { POSTER, KELPOSTER } from './poster.js';
 import { T, L, A, q, ulang, nomor, dadu, P, garis, B, K, G, tx, pas, blok, stikerGambar, gambar, bintang, hati, daun, bunga, monstera, svg } from './alat.js';
 
 const PEL = ['#ef4b4b', '#ff9f1c', '#ffd43b', '#5fb548', '#4dabf7', '#c77dff', '#ff8fab'], ABU = '#b9b9c4';
@@ -75,6 +76,7 @@ const TULIS = {
 };
 
 export const KELOMPOK = { tema: 'Kamar anak', ukur: 'Pengukur tinggi', huruf: 'Huruf & angka', rumah: 'Hiasan rumah', tulis: 'Tulisan' };
+for (const k in KELPOSTER) KELOMPOK[`p-${k}`] = KELPOSTER[k];
 export const STIKER = {};
 for (const k in TEMA) STIKER[`tema-${k}`] = { nama: TEMA[k][0], kel: 'tema', ket: '1 besar, 6 sedang, 20 kecil', atur: ['ukuran', 'utama'], utama: TEMA[k][1], buat: (o) => temaLembar(k, o) };
 for (const k in UKUR) STIKER[`ukur-${k}`] = { nama: UKUR[k][0], kel: 'ukur', ket: '60–160 cm, skala asli', atur: ['nama'], tinggi: 1, buat: () => UKUR[k][1]() };
@@ -83,7 +85,8 @@ for (const k in HURUF) STIKER[`huruf-${k}`] = { nama: HURUF[k][0], kel: 'huruf',
 for (const k in RUMAH) STIKER[`rumah-${k}`] = { nama: RUMAH[k][0], kel: 'rumah', ket: '3 warna, bisa sampai 9 lembar', atur: ['ukuran', 'warna'], warna: RUMAH[k][1], buat: (o) => [{ besar: 1, art: RUMAH[k][2](RUMAH[k][1][o.warna] || RUMAH[k][1][0]) }] };
 for (const k in TULIS) STIKER[`tulis-${k}`] = { nama: TULIS[k][0], kel: 'tulis', ket: 'Tulisannya bebas', atur: ['tulisan', 'ukuran', 'warna'], warna: TULIS[k][1], buat: (o) => [{ besar: 1, art: TULIS[k][2](TULIS[k][1][o.warna] || TULIS[k][1][0], o.tulisan.trim() || KALIMAT[0]) }] };
 
-export const UKURAN = { 1: 'A4, 1 lembar', 2: '37 × 52 cm, 4 lembar disambung', 3: '55 × 78 cm, 9 lembar disambung', u2: '42 × 59 cm utuh, untuk percetakan', u3: '60 × 85 cm utuh, untuk percetakan' };
+Object.assign(STIKER, POSTER);
+export const UKURAN = { 1: 'A4, 1 lembar', 2: '37 × 52 cm, 4 lembar disambung', 3: '55 × 78 cm, 9 lembar disambung', ua: 'A3 utuh, 30 × 42 cm', u2: '42 × 59 cm utuh, untuk percetakan', u3: '60 × 85 cm utuh, untuk percetakan' };
 const sudut = garis('M10 4V9M4 10H9M200 4V9M206 10H201M10 293V288M4 287H9M200 293V288M206 287H201', '#777', .4);
 const kecil = (s, y = 293.5) => tx(105, y, s, 3.4, { b: 500, c: '#555' });
 /* Gambar besar dipotong jadi n x n lembar A4, tumpang tindih 1 cm */
@@ -93,7 +96,7 @@ export function susunStiker(id, o) {
   const S = STIKER[id];
   if (S.tinggi) { const art = S.buat(o), nama = o.nama.trim(); return { mm: [210, 297], hal: Array.from({ length: 4 }, (_, i) => svg(210, 297, [210, 297], `<svg x="10" y="23" width="190" height="250" viewBox="0 ${i * 250} 190 250">${art}${nama ? K(54, 975, 122, 20, '#ffffff', 8) + tx(115, 989, nama, pas(nama, 13, 112), { c: '#3b2467' }) : ''}</svg>${garis('M4 23H9M201 23H206M4 273H9M201 273H206', '#777', .4)}${kecil(`Bagian ${i + 1} dari 4, dihitung dari atas · ${160 - i * 25} sampai ${135 - i * 25} cm`, 14)}${kecil(i === 3 ? 'Tempel tepi bawah gambar ini 60 cm dari lantai. Cetak ukuran asli (100%), jangan "sesuaikan halaman".' : 'Gunting pas di tepi gambar, lalu sambung dengan bagian berikutnya.', 283)}`)) }; }
   const l = S.buat(o), u = S.atur.includes('ukuran') ? o.ukuran : '1';
-  if (u[0] === 'u') { const n = +u[1], mm = n === 2 ? [420, 594] : [600, 849]; return { mm, hal: l.filter((x) => x.besar).map((x) => svg(L, A, mm, x.art)) }; }
+  if (u[0] === 'u') { const mm = { ua: [297, 420], u2: [420, 594], u3: [600, 849] }[u]; return { mm, hal: l.filter((x) => x.besar).map((x) => svg(L, A, mm, x.art)) }; }
   return { mm: [210, 297], hal: l.flatMap((x) => x.besar && +u > 1 ? potong(x.art, +u) : [svg(L, A, [210, 297], x.art)]) };
 }
 /** Gambar kecil untuk galeri. */
