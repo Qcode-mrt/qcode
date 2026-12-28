@@ -8,7 +8,7 @@ const lerpSudut = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) 
 export class Bangunan {
   constructor([x0, z0, x1, z1]) {
     Object.assign(this, { x0, z0, nx: Math.ceil((x1 - x0) / SEL), nz: Math.ceil((z1 - z0) / SEL) });
-    this.halang = new Uint8Array(this.nx * this.nz); this.tumpuk = { padat: [], kaca: [], nyala: [] }; this.grup = new T.Group(); this.tinggi = () => 0;
+    this.halang = new Uint8Array(this.nx * this.nz); this.tumpuk = { padat: [], kaca: [], nyala: [], siang: [] }; this.lampu2 = []; this.cahaya = []; this.grup = new T.Group(); this.tinggi = () => 0;
   }
   /** Gambar satu blok di tempat lain: isi() memakai koordinat blok, lalu digeser (dan diputar kelipatan 90°). */
   blok(x, z, putar, isi) { this.luar = new T.Matrix4().makeRotationY(putar).setPosition(x, 0, z); this.siku = Math.abs(Math.sin(putar)) > .7; isi(); this.luar = null; this.siku = false; return this; }
@@ -17,7 +17,7 @@ export class Bangunan {
     g = g.index ? g.toNonIndexed() : g; g.deleteAttribute('uv');
     g.applyMatrix4(new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(rx, ry, rz)), new T.Vector3(1, 1, 1))); if (this.luar) g.applyMatrix4(this.luar);
     const c = new T.Color(warna), n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3);
-    g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); this.tumpuk[jenis].push(g); return this;
+    g.setAttribute('color', new T.Float32BufferAttribute(a, 3)); this.tumpuk[jenis === 'padat' && this.alih || jenis].push(g); return this;
   }
   kotak(x, y, z, w, h, d, warna, o = {}) {
     const r = o.r ?? 0; this.bentuk(r ? new T.RoundedBoxGeometry(w, h, d, 2, Math.min(r, w / 2.01, h / 2.01, d / 2.01)) : new T.BoxGeometry(w, h, d), x, y + h / 2, z, warna, o);
@@ -48,8 +48,24 @@ export class Bangunan {
     const M = nyala ? T.MeshBasicMaterial : T.MeshLambertMaterial, m = new T.Mesh(new T.PlaneGeometry(lebar, lebar / rasio), new M({ map: t, transparent: true, opacity: alfa, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
     m.position.set(x, y, z); if (rebah) m.rotation.set(-Math.PI / 2, 0, ry); else m.rotation.y = ry; m.receiveShadow = true; if (this.luar) m.applyMatrix4(this.luar); this.grup.add(m); return this;
   }
+  /** Semua yang digambar di dalam isi() hanya tampak pada jam kerja siang. */
+  hanyaSiang(isi) { this.alih = 'siang'; isi(); this.alih = null; return this; }
+  /** Genangan cahaya di lantai yang menyala saat malam. y = tinggi lantainya. */
+  lampu(x, y, z, r = 3, warna = '#ffd08a') { const v = new T.Vector3(x, y + .07, z); if (this.luar) v.applyMatrix4(this.luar); this.lampu2.push([v, r, warna]); return this; }
+  /** Cahaya sungguhan untuk ruang besar; pakai seperlunya karena berat di HP. */
+  sorot(x, y, z, jauh = 14, kuat = 60, warna = '#ffdca6') { this.cahaya.push([x, y, z, jauh, kuat, warna]); return this; }
+  pasangMalam() {
+    this.malam = new T.Group(); this.malam.visible = false; this.grup.add(this.malam); if (this.lampu2.length) {
+      const c = document.createElement('canvas'); c.width = c.height = 64; const k = c.getContext('2d'), g = k.createRadialGradient(32, 32, 0, 32, 32, 32); [[0, 1], [.35, .55], [.7, .16], [1, 0]].forEach(([p, a]) => g.addColorStop(p, `rgba(255,255,255,${a})`)); k.fillStyle = g; k.fillRect(0, 0, 64, 64);
+      const bidang = this.lampu2.map(([v, r, w]) => { const q = new T.PlaneGeometry(r * 2, r * 2); q.applyMatrix4(new T.Matrix4().makeRotationX(-Math.PI / 2).setPosition(v)); const u = new T.Color(w), a = new Float32Array(12); for (let i = 0; i < 4; i++) u.toArray(a, i * 3); q.setAttribute('color', new T.Float32BufferAttribute(a, 3)); return q; });
+      this.genang = new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), vertexColors: true, transparent: true, depthWrite: false, blending: 2 /* AdditiveBlending */ }); this.malam.add(new T.Mesh(T.mergeGeometries(bidang), this.genang));
+    }
+    this.sorotan = this.cahaya.map(([x, y, z, jauh, kuat, w]) => { const l = new T.PointLight(w, kuat, jauh, 1.6); l.position.set(x, y, z); this.malam.add(l); return l; });
+  }
+  suasana(n) { if (!this.malam) return; this.malam.visible = n !== 'siang'; if (this.genang) this.genang.opacity = n === 'malam' ? .62 : .22; for (const l of this.sorotan) l.visible = n === 'malam'; if (this.benda) this.benda.visible = n === 'siang'; }
   selesai() {
-    const buat = (daftar, mat, bayang) => { if (!daftar.length) return; const m = new T.Mesh(T.mergeGeometries(daftar), mat); daftar.forEach((g) => g.dispose()); m.castShadow = bayang; m.receiveShadow = bayang; this.grup.add(m); };
+    const buat = (daftar, mat, bayang) => { if (!daftar.length) return; const m = new T.Mesh(T.mergeGeometries(daftar), mat); daftar.forEach((g) => g.dispose()); m.castShadow = bayang; m.receiveShadow = bayang; this.grup.add(m); return m; };
+    this.benda = buat(this.tumpuk.siang, new T.MeshLambertMaterial({ vertexColors: true }), true); this.pasangMalam();
     buat(this.tumpuk.padat, new T.MeshLambertMaterial({ vertexColors: true }), true);
     buat(this.tumpuk.kaca, new T.MeshLambertMaterial({ vertexColors: true, transparent: true, opacity: .32, depthWrite: false }), false);
     buat(this.tumpuk.nyala, new T.MeshBasicMaterial({ vertexColors: true }), false); this.tumpuk = null; return this;
@@ -155,8 +171,10 @@ export class Karyawan {
 }
 
 /* ═══════ DUNIA ═══════ */
-const WAKTU = { siang: ['#dbe8cf', '#ffffff', '#b9a68c', 1.55, '#fff3dc', 2.5], sore: ['#f3c9a0', '#ffe4cc', '#a07a72', 1.45, '#ffb676', 2.3], malam: ['#231a3a', '#a9a2d8', '#4a3a55', 1.7, '#b9b4ff', .9] };
-export const suasana = () => { const j = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24; return j >= 18 || j < 5 ? 'malam' : j >= 16 || j < 6 ? 'sore' : 'siang'; };
+const WAKTU = { siang: ['#dbe8cf', '#ffffff', '#b9a68c', 1.55, '#fff3dc', 2.5], sore: ['#f3c9a0', '#ffe4cc', '#a07a72', 1.45, '#ffb676', 2.3], malam: ['#171233', '#8f8ccb', '#3a2f4d', 1.25, '#a9adff', .55] };
+/** Jam di gudang (WIB). paksa = jam yang sedang dicoba lewat tombol waktu. */
+export const waktuGudang = { paksa: null, jam() { return this.paksa ?? Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24; } };
+export const suasana = () => { const j = waktuGudang.jam(); return j >= 18 || j < 5 ? 'malam' : j >= 16 || j < 6 ? 'sore' : 'siang'; };
 
 export class Dunia {
   constructor(kanvas, { klik, gambar }) {
@@ -174,13 +192,13 @@ export class Dunia {
     const putar = (t) => { requestAnimationFrame(putar); if (document.hidden || t - lalu < jeda || !this.kini) return; const dt = Math.min(.08, (t - lalu) / 1000); lalu = t; this.bingkai(dt, t / 1000); }; requestAnimationFrame(putar);
     setInterval(() => this.waktu(), 6e4);
   }
-  waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; }
+  waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; this.kini?.b.suasana(n); this.r.shadowMap.needsUpdate = true; }
   ukur() { const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
   tambah(id, buat) { this.lokasi[id] = buat; }
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
     let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); o.pintu = L.pintu || [0, 0]; L.grup.add(o.akar); return o; }); }
-    this.kini = L; this.s.add(L.grup); const [x, z] = L.tengah; this.matahari.position.set(x + 16 * (L.sisi || 1), 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
+    this.kini = L; this.s.add(L.grup); L.b.suasana(this.nw); const [x, z] = L.tengah; this.matahari.position.set(x + 16 * (L.sisi || 1), 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
