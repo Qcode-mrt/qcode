@@ -1,10 +1,11 @@
 // Katalog untuk calon pemesan: lihat contoh hidup & pesan lewat WhatsApp.
+import { WA } from '../../wa.js';
 import { JENIS, contoh, kemas } from '../data.js';
 import { THEMES, KAT } from '../ornamen.js';
 import { h, kartu, muat } from '../view.js';
 import { PAKET, TAMBAHAN, rp } from './harga.js';
 
-const WA = '6285217058280', $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);
 const wa = (t) => `https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
 const S = { jenis: 'nikah', kat: 'semua', warna: {} };
 document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener noreferrer'; });
