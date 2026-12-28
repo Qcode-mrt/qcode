@@ -31,7 +31,6 @@ export const DESAIN = [
   { id: 'hutan', nama: 'Pemanah Hutan', a: '#285530', b: '#e0a92e', l: (H) => k(0, 0, W, H, '#e9f3c9') + p(ulang(7, (i) => `M${i * 118 - 70} ${H}L${i * 118 + 20} ${f1(H * (.42 + i % 3 * .05))}L${i * 118 + 110} ${H}Z`), '#b7d889') + p(ulang(6, (i) => `M${i * 140 - 80} ${H}L${i * 140 + 20} ${f1(H * (.56 + i % 2 * .06))}L${i * 140 + 120} ${H}Z`), '#7fb35a') + (() => { const r = acak(17); return ulang(34, (i) => `<path transform="translate(${f1(r() * W)} ${f1(r() * H * (i < 20 ? .16 : .8))}) rotate(${f1(r() * 360)}) scale(${f1(.6 + r() * .9)})" d="M0 0C18 -26 52 -26 72 0C52 26 18 26 0 0Z" fill="${['#5fa866', '#e0a92e', '#3d7a45'][i % 3]}"/>`); })() },
   { id: 'polos', nama: 'Polos Resmi', a: '#26222e', b: '#b3a98f', polos: 1, l: (H) => k(0, 0, W, H, '#ffffff') },
   { id: 'garis', nama: 'Garis Tegas', a: '#8f1d2c', b: '#e0a92e', polos: 1, l: (H) => k(0, 0, W, H, '#8f1d2c') + k(0, 0, 40, H, '#e0a92e') + k(660, 0, 40, H, '#e0a92e') },
-  { id: 'sendiri', nama: 'Gambar Sendiri', a: '#26222e', b: '#e63323', polos: 1, foto: 1, l: (H) => k(0, 0, W, H, '#ddd9e2') },
 ];
 export const desain = (id) => DESAIN.find((d) => d.id === id) || DESAIN[0];
 export const HURUF = { komik: ['Komik', 'Bangers', 400, 1], tegas: ['Tegas', 'Barlow', 700, 1.08], bulat: ['Bulat', 'Nunito', 800, .86], klasik: ['Klasik', 'Zilla', 700, .92] };
@@ -41,20 +40,27 @@ const baris = (t) => String(t || '').split('\n').map((x) => x.trim()).filter(Boo
 // Baris yang terlalu panjang dibelah dua di spasi paling tengah, supaya hurufnya tetap besar
 const belah = (l, uk, f, w) => l.length > 1 ? l : l.flatMap((t) => { if (lebar(t, uk, f, w) < 720) return [t]; const s = [...t.matchAll(/ /g)].map((q) => q.index).sort((a, b) => Math.abs(a - t.length / 2) - Math.abs(b - t.length / 2))[0]; return s ? [t.slice(0, s), t.slice(s + 1)] : [t]; });
 
+/* Latar bisa diganti terpisah dari desain: L.latar = 'd:<desain>' untuk pemandangan, 'f:<id>' untuk gambar sendiri */
+export const fotoLatar = (L, U) => String(L.latar || '').startsWith('f:') ? U.fotos?.[L.latar.slice(2)] : null;
+export const adaTokoh = (L, U) => !desain(L.desain).polos && (L.tokoh ?? !fotoLatar(L, U));
+function latar(L, U, H, D) {
+  const f = fotoLatar(L, U); if (!f) return desain(String(L.latar || '').startsWith('d:') ? L.latar.slice(2) : D.id).l(H);
+  const s = Math.max(W / f.w, H / f.h) * (L.gz || 1), lw = f.w * s, lh = f.h * s; return `<image href="${f.src}" x="${f1((W - lw) * (L.gx ?? .5))}" y="${f1((H - lh) * (L.gy ?? .5))}" width="${f1(lw)}" height="${f1(lh)}" preserveAspectRatio="none"/>`;
+}
+export const pemandangan = (id) => { const H = 1000; return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}">${desain(id).l(H)}</svg>`; };
 /** SVG satu label. U: pengaturan bersama (lebar, tinggi mm, logo, bagian, lokasi, huruf, foto). L: isi label. */
 export function label(L, U, { samar = false, x = 0, y = 0, mmLuar = false } = {}) {
-  const D = desain(L.desain), H = Math.round(W * U.tinggi / U.lebar), id = `lo${++no}`, [, hf, hw, hs] = HURUF[U.huruf] || HURUF.komik, pakai = !D.polos, pita = Math.min(170, H * .115), st = pakai ? Math.min(600, H * .37) : 0;
-  const bawah = H - 26 - pita, atasT = bawah - st, adaLogo = !!U.logo, nomor = String(L.no || '').trim(), logoH = adaLogo ? Math.min(230, H * .15) : 0, atas = adaLogo ? 40 + logoH + 22 : nomor ? 150 : 44, bawahPanel = pakai ? atasT + st * .15 : bawah - 24, pt = bawahPanel - atas, ruang = pakai ? Math.min(pt, atasT + 26 - atas) : pt; // tulisan berhenti sebelum tanduk atau topi tokoh
+  const D = desain(L.desain), H = Math.round(W * U.tinggi / U.lebar), id = `lo${++no}`, [, hf, hw, hs] = HURUF[U.huruf] || HURUF.komik, pakai = adaTokoh(L, U), gambarSendiri = !!fotoLatar(L, U), pendek = pakai || gambarSendiri, pita = Math.min(170, H * .115), st = pendek ? Math.min(600, H * .37) : 0;
+  const bawah = H - 26 - pita, atasT = bawah - st, adaLogo = !!U.logo, nomor = String(L.no || '').trim(), logoH = adaLogo ? Math.min(230, H * .15) : 0, atas = adaLogo ? 40 + logoH + 22 : nomor ? 150 : 44, bawahPanel = pendek ? atasT + st * .15 : bawah - 24, pt = bawahPanel - atas, ruang = pakai ? Math.min(pt, atasT + 26 - atas) : pt; // tulisan berhenti sebelum tanduk atau topi tokoh
   const isian = [[baris(L.judul), 150 * hs, hf, hw, D.a, 0], [baris(L.isi), 74, 'Barlow', 700, '#26222e', 16], [baris(L.periode), 56, 'Nunito', 800, D.a === '#26222e' ? '#6b5d3a' : D.a, 30]].map(([b, uk, f, w, ...r]) => [belah(b, uk, f, w), uk, f, w, ...r]).filter(([b]) => b.length), blok = [];
   // Ukuran tiap baris mengikuti lebar panel, lalu semuanya diperkecil bersama kalau terlalu tinggi
   for (const [b, uk, f, w, wr, jr] of isian) { const z = Math.min(uk, ...b.map((t) => uk * 512 / Math.max(1, lebar(t, uk, f, w)))); b.forEach((t, i) => blok.push({ t, z, f, w, wr, jr: i ? 4 : blok.length ? jr : 0 })); }
   const tg = blok.reduce((n, q) => n + q.z * 1.04 + q.jr, 0), sk = Math.min(1, (ruang - 40) / Math.max(1, tg)); let ty = atas + (ruang + (pakai ? 12 : 0) - tg * sk) / 2; const g = samar ? ' opacity=".42"' : '';
   const teks = blok.map((q) => { ty += (q.jr + q.z * 1.04) * sk; return `<text x="350" y="${f1(ty - q.z * .2 * sk)}" font-family="${q.f}" font-weight="${q.w}" font-size="${f1(q.z * sk)}" text-anchor="middle" fill="${q.wr}">${aman(q.t)}</text>`; }).join('');
   const kaki = [U.bagian, U.lokasi].map((t) => String(t || '').trim()).filter(Boolean), kt = kaki.join('  '), kz = kt ? Math.min(pita * .74, pita * .74 * 560 / lebar(kt, pita * .74, 'Barlow', 700)) : 0;
-  const foto = D.foto && U.foto ? `<image href="${U.foto}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid slice"/>` : D.l(H);
-  return `<svg xmlns="http://www.w3.org/2000/svg" ${mmLuar ? `x="${x}" y="${y}" width="${U.lebar}" height="${U.tinggi}"` : `width="${W}" height="${H}"`} viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${foto}`
+  return `<svg xmlns="http://www.w3.org/2000/svg" ${mmLuar ? `x="${x}" y="${y}" width="${U.lebar}" height="${U.tinggi}"` : `width="${W}" height="${H}"`} viewBox="0 0 ${W} ${H}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">${latar(L, U, H, D)}`
     + (adaLogo ? `<rect x="50" y="40" width="600" height="${f1(logoH)}" rx="20" fill="#fff" stroke="${D.a}" stroke-width="5"/><image href="${U.logo}" x="70" y="52" width="560" height="${f1(logoH - 24)}" preserveAspectRatio="xMidYMid meet"/>` : '')
-    + `<rect x="50" y="${f1(atas)}" width="600" height="${f1(pt)}" rx="20" fill="#fffdf8" fill-opacity="${D.foto ? .9 : .97}" stroke="${D.a}" stroke-width="9"/><rect x="66" y="${f1(atas + 16)}" width="568" height="${f1(pt - 32)}" rx="10" fill="none" stroke="${D.b}" stroke-width="4"/><g${g}>${teks}</g>`
+    + `<rect x="50" y="${f1(atas)}" width="600" height="${f1(pt)}" rx="20" fill="#fffdf8" fill-opacity="${L.panel ?? (gambarSendiri ? .88 : .97)}" stroke="${D.a}" stroke-width="9"/><rect x="66" y="${f1(atas + 16)}" width="568" height="${f1(pt - 32)}" rx="10" fill="none" stroke="${D.b}" stroke-width="4"/><g${g}>${teks}</g>`
     + (pakai && TOKOH[D.id] ? tokoh(D.id, 350 - st / 2, atasT + 3, st) : '')
     + `<rect x="0" y="${f1(bawah)}" width="${W}" height="${f1(pita + 26)}" fill="${D.a}"/><rect x="0" y="${f1(bawah)}" width="${W}" height="10" fill="${D.b}"/>${kt ? `<text x="350" y="${f1(bawah + 14 + pita * .5 + kz * .36)}" font-family="Barlow" font-weight="700" font-size="${f1(kz)}" text-anchor="middle" fill="${tinta(D.a)}" xml:space="preserve"${g && !U.asli ? g : ''}>${kaki.map((t, i) => `${i ? `<tspan fill="${tinta(D.a) === '#ffffff' ? D.b : '#fff'}">  /  </tspan>` : ''}<tspan>${aman(t)}</tspan>`).join('')}</text>` : ''}`
     + (nomor ? `<circle cx="${adaLogo ? 610 : 350}" cy="${adaLogo ? f1(40 + logoH) : 80}" r="56" fill="${D.b}" stroke="#fffdf8" stroke-width="8"/><text x="${adaLogo ? 610 : 350}" y="${f1((adaLogo ? 40 + logoH : 80) + 23)}" font-family="Barlow" font-weight="700" font-size="${nomor.length > 2 ? 48 : 66}" text-anchor="middle" fill="${tinta(D.b)}">${aman(nomor)}</text>` : '')
