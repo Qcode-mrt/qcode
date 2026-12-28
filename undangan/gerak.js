@@ -143,6 +143,7 @@ export function pasangGerak(root, isi, d) {
   const io = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top).forEach((e, i) => { e.target.style.setProperty('--td', `${Math.min(i, 7) * 120}ms`); e.target.classList.add('in'); io.unobserve(e.target); }), { threshold: .12, rootMargin: '0px 0px -7% 0px' });
   const hero = $('.ol-hero'), akhir = $('.ol-end'), hAtas = hero.querySelector('.or-t'), hBawah = hero.querySelector('.or-b'), hIsi = hero.querySelector('.ol-ci'), eB = akhir.querySelector('.or-b'), tl = $('.ol-tl'), kutip = $('.ol-kutip'), kata = $$('.tnt>span'), cc = $('.cc'), gal = $('.ol-gal'), jalur = $('.ol-jlr'), kartu = $$('.ol-krt'), alt = $$('.ol-s.alt'), hs = $$('.hs'), foto = $$('.ol-ft:not(.ol-jlr) img'), bar = h('i', { class: 'ol-bar', 'aria-hidden': 'true' }); root.append(bar);
   if (tl) tl.append(h('li', { class: 'hti-w', role: 'presentation', 'aria-hidden': 'true' }, svgUtuh('0 0 24 24', '<path d="M12 21C5 16 2 12 2 8c0-6 7-7 10-2 3-5 10-4 10 2 0 4-3 8-10 13Z"/>', 'hti')));
+  const latar = [...document.querySelectorAll('.ol>.pmd .pmd-l,.ol-kiri .pmd-l')], senja = [...document.querySelectorAll('.ol>.pmd .pmd-sj,.ol-kiri .pmd-sj')];
   const terbang = teman(root, d), figs = jalur ? [...jalur.children] : [], hit = $('.ol-hit');
 
   // Bagian yang "dipegang" layar sementara isinya bergerak. Kalau isinya lebih tinggi dari layar, biarkan mengalir biasa.
@@ -173,6 +174,7 @@ export function pasangGerak(root, isi, d) {
     foto.forEach((e) => geser(e.parentNode, (t) => { e.style.translate = `0 ${(-t * 7).toFixed(2)}%`; }));
     hs.forEach((e) => geser(e, (t) => { e.style.translate = `0 ${(t * (e.classList.contains('bw') ? -26 : 26)).toFixed(1)}px`; }));
     if (tl) { const r = kotak(tl); if (dekat(r)) tl.style.setProperty('--maju', jepit((H * .66 - r.top) / r.height).toFixed(3)); }
+    latar.forEach((l) => { const m = penuh > 0 ? jepit(y / penuh) : 0; l.style.transform = `translateY(${(-m * l.dataset.d * 7 + Math.sin(m * 7) * l.dataset.d * 1.2).toFixed(2)}%) scale(${(1.02 + m * l.dataset.d * .3).toFixed(4)})`; }); senja.forEach((e) => { e.style.opacity = penuh > 0 ? (jepit(y / penuh * 1.25 - .25) * .85).toFixed(3) : 0; });
     const ra = kotak(akhir); if (eB && ra.top < H) eB.style.transform = `translateY(${jepit((ra.bottom - H) / ra.height) * 42}%)`;
     // Teman terbang: singgah di kiri, menyeberang, singgah di kanan; di akhir hinggap di atas nama
     const nm = akhir.querySelector('.k-nama'), rn = nm && kotak(nm), o = kotak(root);

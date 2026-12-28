@@ -2,6 +2,7 @@
 import { JENIS, tglPanjang, tglBagian, jam, waktu, https, fotoUrl, laguUrl, igNama, noWa, namaAcara } from './data.js';
 import { api } from './api.js';
 import { ornament, themeVars, themeOf, paletteOf } from './ornamen.js';
+import { bingkai, medali, pemandangan } from './pemandangan.js';
 
 import { h } from './dom.js';
 import { amplop, bukaSampul, capSegel, cincin, garisHias, gayaPembuka, gulirSendiri, hujan, kado, kataan, pasangGerak, terbangkan, tinta } from './gerak.js';
@@ -22,7 +23,7 @@ export const qr = (text) => {
 const nama = (d, cls = 'k-nama') => JENIS[d.jenis].dua && d.b.panggil
   ? h('div', { class: `${cls} dua` }, h('span', {}, d.a.panggil), h('i', {}, '&'), h('span', {}, d.b.panggil)) : h('div', { class: cls }, h('span', {}, d.a.panggil || d.a.nama));
 // Lambang inisial untuk tema mewah
-const mono = (d) => { if (!themeOf(d.tema).mono) return null; const i = (o) => (o.panggil || o.nama || '').trim()[0]?.toUpperCase(); return h('div', { class: 'k-mono', 'aria-hidden': 'true' }, [i(d.a), JENIS[d.jenis].dua && i(d.b)].filter(Boolean).map(x => h('span', {}, x))); };
+const mono = (d, selalu) => { if (!selalu && !themeOf(d.tema).mono) return null; const i = (o) => (o.panggil || o.nama || '').trim()[0]?.toUpperCase(); return h('div', { class: 'k-mono', 'aria-hidden': 'true' }, [i(d.a), JENIS[d.jenis].dua && i(d.b)].filter(Boolean).map(x => h('span', {}, x))); };
 const orang = (o) => o.nama || o.ortu ? h('div', { class: 'k-org' }, o.nama && h('b', {}, o.nama), o.ortu && h('small', {}, o.ortu)) : null;
 const garis = () => h('div', { class: 'k-grs', 'aria-hidden': 'true' }, h('i'));
 const yth = (d, tamu) => h('div', { class: 'k-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Untuk:' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || '\u00a0'), !tamu && h('u'));
@@ -70,14 +71,16 @@ export function online(root, d, tamu) {
   pakai(root, d); root.className = `ol t-${t.id} k-${t.kat}`;
   document.title = `${d.judul} · ${namaAcara(d)}`;
   const sect = (cls, ...k) => h('section', { class: `ol-s ${cls}` }, ...k), up = (el, gaya = '') => { el.classList.add('up', ...gaya.split(' ').filter(Boolean)); return el; };
-  const [ct, cb] = hias(d), [ht, hb] = hias(d), [, pb] = hias(d), e0 = d.acara[0];
-  const jdl = (s) => [up(kataan(h('h2', {}, s)), 'kata'), up(garisHias())], hiasan = (bawah) => { const [a, b] = hias(d, true); return [up(h('div', { class: 'hs at', 'aria-hidden': 'true' }, a)), bawah && up(h('div', { class: 'hs bw', 'aria-hidden': 'true' }, b))]; };
+  const hs = (kecil) => ornament(d, kecil, true).map(frag), [ct, cb] = hs(), [ht, hb] = hs(), [, pb] = hs(), e0 = d.acara[0], latar = () => t.pmd ? frag(pemandangan(paletteOf(d))) : null; if (t.pmd) root.classList.add('berpmd');
+  const jdl = (s) => [up(kataan(h('h2', {}, s)), 'kata'), up(garisHias())], hiasan = (bawah) => { const [a, b] = hs(true); return [up(h('div', { class: 'hs at', 'aria-hidden': 'true' }, a)), bawah && up(h('div', { class: 'hs bw', 'aria-hidden': 'true' }, b))]; };
   const gaya = gayaPembuka(d), surat = () => h('div', {}, fotos[0] ? img(fotos[0], '') : mono(d), nama(d), e0 && h('small', {}, tglPanjang(e0.tgl)));
 
   const fotos = d.foto.map(fotoUrl).filter(Boolean), img = (src, alt, lain = {}) => h('img', { src, alt, referrerpolicy: 'no-referrer', onerror: (e) => cobaServer(e.target, () => (e.target.closest('figure') || e.target).remove()), ...lain });
   // Foto Drive yang gagal dibuka langsung, dicoba sekali lagi lewat server
   const cobaServer = async (el, gagal) => { const id = /[?&]id=([\w-]+)/.exec(el.src)?.[1]; if (!d.slug || !id || el.dataset.ulang) return gagal(); el.dataset.ulang = '1'; try { const u = await lewat(id), i = fotos.indexOf(el.src); if (i >= 0) fotos[i] = u; el.src = u; } catch { gagal(); } };
-  const depan = () => fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)); if (fotos[0]) root.classList.add('berfoto');
+  const depan = () => t.pmd ? (fotos[0] ? h('figure', { class: 'ol-bk' }, h('div', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`)), frag(bingkai(paletteOf(d)))) : lambang()) : fotos[0] && h('figure', { class: 'ol-dpn' }, img(fotos[0], `Foto ${namaAcara(d)}`));
+  const lambang = () => h('div', { class: 'ol-md', 'aria-hidden': 'true' }, frag(medali(paletteOf(d))), h('b', { class: 'k-nama' }, h('span', {}, [d.a, JENIS[d.jenis].dua && d.b].filter((o) => o?.panggil).map((o) => o.panggil.trim()[0].toUpperCase()).join(' & '))));
+  if (fotos[0]) root.classList.add('berfoto');
   const lewat = (id) => api('undFile', d.slug, id), idDrive = (u) => /^drive:([\w-]+)$/.exec(u || '')?.[1];
   // Lagu di Drive diambil lewat server sejak sampul tampil, jadi biasanya sudah siap saat dibuka
   const lagu = musik(idDrive(d.lagu) ? lewat(idDrive(d.lagu)) : laguUrl(d.lagu));
@@ -91,7 +94,7 @@ export function online(root, d, tamu) {
     if (tenang) { sampul.remove(); mulai(); } else bukaSampul(sampul, isi, root, d, mulai);
   };
   const amp = gaya === 'amplop' && amplop(d, surat()); if (amp) amp.addEventListener('click', buka);
-  const sampul = h('div', { class: `ol-cover p-${gaya}` }, ct, cb, h('div', { class: 'ol-ci' }, !amp && !fotos[0] && mono(d),
+  const sampul = h('div', { class: `ol-cover p-${gaya}` }, latar(), ct, cb, h('div', { class: 'ol-ci' }, !amp && !fotos[0] && mono(d),
     h('small', { class: 'ol-k' }, d.judul), !amp && depan(), nama(d, 'k-nama besar'), amp, !amp && e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)),
     h('div', { class: 'ol-yth' }, h('small', {}, d.jenis === 'ultah' ? 'Spesial untuk' : 'Kepada Yth. Bapak/Ibu/Saudara/i'), h('b', {}, tamu || 'Tamu Undangan')),
     h('button', { class: 'ol-btn', type: 'button', onclick: buka }, 'Buka Undangan')));
@@ -120,7 +123,7 @@ export function online(root, d, tamu) {
     h('label', {}, 'Ucapan & doa', h('textarea', { name: 'ucap', rows: '3', maxlength: '400' })), h('button', { class: 'ol-btn', type: 'submit' }, 'Kirim lewat WhatsApp'));
 
   const isi = h('main', { class: 'ol-isi' },
-    sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), fotos[0] && up(depan(), 'bsr'), up(nama(d, 'k-nama besar'), 'tulis'), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
+    sect('ol-hero', ht, hb, h('div', { class: 'ol-ci' }, d.nuansa === 'islami' && up(h('div', { class: 'k-ar', lang: 'ar', dir: 'rtl' }, BISMILLAH)), up(h('small', { class: 'ol-k' }, d.judul)), (fotos[0] || t.pmd) && up(depan(), 'bsr'), up(nama(d, 'k-nama besar'), 'tulis'), e0 && up(h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl))), h('span', { class: 'ol-gulir', 'aria-hidden': 'true' }, 'Geser ke atas'))),
     d.kutip && sect('ol-kutip alt berhias dua', h('div', { class: 'lekat' }, hiasan(true), up(garisHias()), tinta(h('p', { class: d.kutip.length > 220 ? 'pjg' : '' }, d.kutip)), d.sumber && up(h('small', {}, d.sumber)))),
     sect('ol-org', salam(d, 0) && up(h('h2', { class: 'ol-slm' }, salam(d, 0))), d.pembuka && up(h('p', {}, d.pembuka)), h('div', { class: 'ol-pfs' }, profil(d.a, JENIS[d.jenis].dua ? 'ki' : 'bsr'), JENIS[d.jenis].dua && d.b.panggil && [d.jenis === 'nikah' ? cincin() : up(h('i', { class: 'ol-dan' }, '&')), profil(d.b, 'ka')])),
     belum && sect('ol-cd alt', jdl('Menuju hari bahagia'), up(h('div', { class: 'ol-kt' }, kotak.map(([l, b]) => h('div', {}, b, h('small', {}, l)))))),
@@ -132,7 +135,10 @@ export function online(root, d, tamu) {
     (d.rek.some(r => r.no) || d.alamatKado) && sect('ol-kado alt', up(kado()), jdl('Tanda kasih'), up(h('p', {}, 'Doa restu Anda sudah sangat berarti. Bila ingin mengirim tanda kasih, dapat melalui:')), d.rek.filter(r => r.no).map(r => up(h('div', { class: 'ol-rek' }, h('small', {}, r.bank), h('b', {}, r.no), h('span', {}, r.an && `a.n. ${r.an}`), h('button', { class: 'ol-btn grs', type: 'button', onclick: salin(r.no.replace(/[\s-]/g, '')) }, 'Salin nomor')))), d.alamatKado && up(h('div', { class: 'ol-rek' }, h('small', {}, 'Alamat kirim kado'), h('span', {}, d.alamatKado)))),
     sect('ol-end', pb, h('div', { class: 'ol-ci' }, d.penutup && up(h('p', {}, d.penutup)), salam(d, 1) && up(h('p', { class: 'ol-slm' }, salam(d, 1))), up(nama(d), 'tulis'), capSegel(d), d.keluarga && up(h('strong', {}, d.keluarga)), d.turut && up(h('small', {}, `Turut mengundang: ${d.turut}`)))));
   isi.inert = true; document.documentElement.classList.add('kunci');
-  root.replaceChildren(isi, sampul, btnMusik, gulir);
+  root.replaceChildren(...[latar(), isi, sampul, btnMusik, gulir].filter(Boolean));
+  // Laptop: sisi kiri menampilkan nama dan foto besar, undangannya digulir di sisi kanan
+  const [k1, k2] = hs(), [k3, k4] = hs(); document.querySelector('.ol-kiri')?.remove();
+  document.body.append(pakai(h('aside', { class: `ol-kiri t-${t.id} k-${t.kat}${t.pmd ? ' berpmd' : ''}`, 'aria-hidden': 'true' }, latar(), h('div', { class: 'kr-h' }, k1, k2), h('div', { class: 'kr-h kn' }, k3, k4), h('div', { class: 'kr-i' }, h('small', { class: 'ol-k' }, d.judul), nama(d, 'k-nama besar'), e0 && h('div', { class: 'ol-tg' }, tglPanjang(e0.tgl)), depan() || mono(d, true))), d));
   const pas = () => [sampul, isi.querySelector('.ol-hero')].forEach(el => el.isConnected && muatLayar(el)); pas(); document.fonts.ready.then(pas); addEventListener('resize', pas); root.querySelectorAll('.ol-dpn img').forEach(i => i.addEventListener('load', pas));
   document.addEventListener('visibilitychange', () => { if (document.hidden && lagu.jalan) { lagu.henti(); lagu.jeda = true; } else if (!document.hidden && lagu.jeda) { lagu.jeda = false; lagu.mulai(); } });
 }

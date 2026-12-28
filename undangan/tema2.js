@@ -1,5 +1,6 @@
 // Tema tambahan: adat Nusantara, bunga, mewah, islami, dan anak-anak.
 // Setiap fungsi mengembalikan [atas, bawah, tengah?]; "tengah" hanya dipakai di sampul kartu cetak.
+import { buket, lanskapCetak, taman } from './pemandangan.js';
 import { r1, rng, range, rad, leaf, sprig, rose, bloom, star, spark, cloud, balloon, T, B, flip, svg, susut } from './bentuk.js';
 
 let uid = 0;
@@ -56,6 +57,11 @@ const pitaKecil = (k, q, b) => k ? `<g transform="scale(${q})">${b}</g><g transf
 
 /* ───── Rangkaian tema ───── */
 export const draw2 = {
+  // bagian ketiga (online = true): tanpa pemandangan, karena di layar pemandangannya jadi latar yang bergerak
+  kabut: (p, k, online) => {
+    const s = k ? .62 : 1, b = taruh(132 * s, 100 * s, .92 * s, buket(p)) + taruh(1000 - 60 * s, 30 * s, .62 * s, buket(p), 120), t = k ? `<g transform="translate(0 330) scale(1 .72) translate(0 -330)">${taman(p, 330)}</g>` : taman(p, 330);
+    return [T(420, b), online ? B(330, t) : B(560, `<g opacity="${k ? .6 : 1}">${lanskapCetak(p, 1000, 560)}</g><g transform="translate(0 230)">${t}</g>`)];
+  },
   gunungan: (p, k) => {
     const pt = id(), g = p.acc;
     const pita = `<defs><pattern id="${pt}" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="46" height="46" fill="${p.c1}"/><path d="M0 23C10 6 26 6 24 20C22 32 34 40 46 23M0 0H46" fill="none" stroke="${g}" stroke-width="4"/><circle cx="12" cy="36" r="3.500" fill="${g}"/></pattern></defs>`;
@@ -233,6 +239,10 @@ export const THEMES2 = [
   { id: 'betawi', kat: 'adat', nama: 'Gigi Balang Betawi', cocok: ['nikah', 'sunat', 'ultah', 'syukuran'], font: 'klasik', pad: [26, 12, 40], pad2: [22, 9, 30], drift: 'kelopak', warna: [
     W('Hijau kuning', '#fffdf2', '#f8f3d3', '#1e3a22', '#f2bd2c', { c1: '#1f7a4a', c2: '#c8313a', r1: '#e8443f', r2: '#ff8f4a' }), W('Merah', '#fffaf3', '#fde7d2', '#43140f', '#f4b52f', { c1: '#b3242c', c2: '#23734b', r1: '#f0703c', r2: '#ef5a78' }), W('Fuchsia', '#fff9fc', '#fbe2ee', '#451033', '#f3b63a', { c1: '#a81f6c', c2: '#1f7d6d', r1: '#ee4f7f', r2: '#ff9a4d' })] },
   // ── Bunga ──
+  { id: 'kabut', kat: 'bunga', nama: 'Taman Berkabut', cocok: ['nikah', 'syukuran', 'aqiqah'], font: 'script', pmd: 1, pad: [28, 13, 42], pad2: [17, 9, 27], drift: 'kelopak', warna: [
+    W('Biru embun', '#f8fbff', '#e8f0f9', '#2c3f57', '#b28b45', { c1: '#7ba193', c2: '#a8c5b7', r1: '#b7cdf0', r2: '#8fb0e2', r3: '#5a80c0', r4: '#fff4dc', k: ['#dbe7f5', '#cbdcf0', '#b9cfea', '#a5c1e3', '#8dafd8'], senja: '#ffd9b0' }),
+    W('Merah muda senja', '#fffaf8', '#fbeae7', '#512c36', '#b5824a', { c1: '#87a08a', c2: '#b4c6b0', r1: '#f6c6c9', r2: '#e79fa8', r3: '#b96275', r4: '#fff2e2', k: ['#fae4e2', '#f6d5d6', '#f0c3c8', '#e8b0b9', '#dc9aa8'], senja: '#ffcf9a' }),
+    W('Hijau pagi', '#fafdf8', '#e9f2e5', '#2b4033', '#ab8840', { c1: '#6b9375', c2: '#9dbd9f', r1: '#fffdf6', r2: '#f6ead2', r3: '#cfb27a', r4: '#ffe7d3', k: ['#e0ecdc', '#d0e2cd', '#bcd4bb', '#a6c5a8', '#8db394'], senja: '#ffe2a6' })] },
   { id: 'sakura', kat: 'bunga', nama: 'Sakura', cocok: ['nikah', 'aqiqah', 'ultah'], font: 'paris', pad: [30, 13, 30], pad2: [19, 9, 18], drift: 'kelopak', warna: [
     W('Merah muda', '#fffbfb', '#ffeef1', '#4b2531', '#c96a84', { c1: '#7a5646', r1: '#ffd3dd', r2: '#ffbccb', r3: '#d95d82' }), W('Persik', '#fffcf8', '#ffeedd', '#4c2c1d', '#cf7b4a', { c1: '#7d5b45', r1: '#ffd9bf', r2: '#ffc39f', r3: '#e2733f' }), W('Malam', '#2c1a33', '#452447', '#ffeef2', '#f0b3c2', { c1: '#8d6a63', r1: '#ffc9d7', r2: '#f7a4ba', r3: '#c94a75', dark: 1 })] },
   { id: 'matahari', kat: 'bunga', nama: 'Bunga Matahari', cocok: ['nikah', 'ultah', 'syukuran', 'aqiqah'], font: 'paris', pad: [30, 13, 30], pad2: [18, 9, 18], drift: 'kelopak', warna: [

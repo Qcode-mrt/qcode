@@ -182,7 +182,7 @@ export const KAT = { semua: 'Semua gaya', adat: 'Adat Nusantara', bunga: 'Bunga'
 export const themeOf = (id) => THEMES.find(t => t.id === id) || THEMES[0];
 export const paletteOf = (d) => { const t = themeOf(d.tema); return t.warna[d.warna] || t.warna[0]; };
 // Kembalikan [svgAtas, svgBawah]; hanya memakai data tema milik kita (aman untuk innerHTML)
-export const ornament = (d, kecil) => { uid++; return draw[themeOf(d.tema).id](paletteOf(d), kecil); };
+export const ornament = (d, kecil, layar) => { uid++; return draw[themeOf(d.tema).id](paletteOf(d), kecil, layar); };
 
 export const themeVars = (d) => {
   const t = themeOf(d.tema), p = paletteOf(d);
