@@ -53,13 +53,32 @@ export const ISI = {
   cerita: ['Gambar dan cerita', 'gambar', (w, h) => K(8, 10, w - 16, h * .56, 'none', 4, 'stroke="#555" stroke-width=".5"') + ulang(Math.floor((h * .44 - 30) / 9) + 1, (i) => datar(8, w - 8, h * .56 + 22 + i * 9, BIRU, .28))],
   komik: ['Kotak komik', 'gambar', (w, h) => { const t = (h - 28) / 3, k = (x, y, a, b) => K(x, y, a, b, 'none', 1.5, 'stroke="#333" stroke-width=".6"'), p = w - 16; return k(8, 10, p, t) + k(8, 14 + t, p * .48, t) + k(8 + p * .48 + 4, 14 + t, p * .52 - 4, t) + k(8, 18 + t * 2, p * .6, t) + k(8 + p * .6 + 4, 18 + t * 2, p * .4 - 4, t); }],
 };
-export const KERTAS = { a5: ['Buku A5, dari kertas A4 dilipat', [297, 210]], a4: ['Buku A4, dari kertas A3 dilipat', [420, 297]] };
+// buku = ukuran jadi satu halaman, cetak = kertas di printer (mm). naik = berapa buku sekaligus dalam satu kertas
+export const KERTAS = {
+  kwarto: { nama: 'Kwarto 16 × 21 cm, buku tulis sekolah', buku: [160, 210], cetak: [330, 215], kertas: 'F4 (folio)', ket: 'Ukuran buku tulis SD yang paling umum di toko.' },
+  a5: { nama: 'A5 14,8 × 21 cm, pas dari kertas A4', buku: [148.5, 210], cetak: [297, 210], kertas: 'A4', ket: 'Paling gampang di printer rumah, tidak perlu dipotong.' },
+  b5: { nama: 'Boxy B5 17,5 × 25 cm, SMP sampai kuliah', buku: [175, 250], cetak: [420, 297], kertas: 'A3', ket: 'Di toko disebut buku boxy atau campus.' },
+  a6: { nama: 'Saku A6 10,5 × 14,8 cm, catatan kecil', buku: [105, 148.5], cetak: [210, 297], kertas: 'A4', naik: 2, ket: 'Satu kertas A4 langsung jadi 2 buku. Potong di tengah dulu, baru dilipat.' },
+  a4: { nama: 'A4 21 × 29,7 cm, buku gambar', buku: [210, 297], cetak: [420, 297], kertas: 'A3', ket: 'Ukuran buku gambar yang paling umum.' },
+  a3: { nama: 'A3 29,7 × 42 cm, buku gambar besar', buku: [297, 420], cetak: [594, 420], kertas: 'A2', ket: 'Kertasnya besar, jadi dicetak di percetakan.' },
+};
+/** Paket ukuran dan tebal yang biasa dijual di toko. */
+export const TOKO = {
+  tulis: [['Buku sekolah 38 lembar', 'kwarto', 76], ['Buku sekolah 58 lembar', 'kwarto', 116], ['Boxy 36 lembar', 'b5', 72], ['Boxy 50 lembar', 'b5', 100], ['Hemat printer rumah', 'a5', 32], ['Buku saku', 'a6', 40]],
+  gambar: [['Buku gambar A4, 10 lembar', 'a4', 20], ['Buku gambar A4, 8 lembar', 'a4', 16], ['Buku gambar A3, 10 lembar', 'a3', 20], ['Hemat printer rumah', 'a5', 20]],
+};
 export const BUKU = { gambar: { nama: 'Buku Gambar', isi: 'polos' }, tulis: { nama: 'Buku Tulis', isi: 'garis' } };
 /** Satu halaman isi saja, untuk galeri. */
 export const contohIsi = (o) => svg(148.5, 210, [148.5, 210], halamanIsi(o, ISI[o.isi][2], 148.5, 210, 1, 0));
-export const lembarSampul = (o, mm = [297, 210]) => svg(W, H, mm, sampul(o));
+export const lembarSampul = (o) => svg(W, H, [297, 210], sampul(o));
+/* Bidang 1123 x 794 dipaskan ke ukuran buku: selisih bentuknya dibagi antara sedikit memotong tepi dan sedikit melebar */
+const paskan = (art, w, h) => { const c = Math.max(0, (H - W * h / w) / 2.7); return `<svg width="${w}" height="${h}" viewBox="0 ${q(c)} ${W} ${q(H - c * 2)}" preserveAspectRatio="none">${art}</svg>`; };
 /** Buku lengkap. Dua halaman per sisi kertas; tidak ada nomor halaman, jadi urutan lipatnya tidak bisa salah. */
 export function susunBuku(o) {
-  const mm = KERTAS[o.kertas][1], w = mm[0] / 2, h = mm[1], isi = ISI[o.isi][2], dua = Array.from({ length: o.letak === 'tanpa' ? 1 : Math.min(4, o.halaman / 2) }, (_, v) => svg(mm[0], h, mm, halamanIsi(o, isi, w, h, 0, v) + G(`translate(${w} 0)`, halamanIsi(o, isi, w, h, 1, v))));
-  return { mm, hal: [lembarSampul(o, mm), svg(W, H, mm, dalam(o)), ...Array.from({ length: o.halaman / 2 }, (_, i) => dua[i % dua.length]), ...(o.bonus ? [svg(mm[0], h, mm, lembarStiker(o, mm))] : [])] };
+  const U = KERTAS[o.kertas] || KERTAS.a5, [w, h] = U.buku, [cw, ch] = U.cetak, naik = U.naik || 1, x0 = (cw - w * 2) / 2, tinggi = ch / naik, y0 = (tinggi - h) / 2, potong = x0 > 1 || y0 > 1, lebih = potong ? Math.min(2.5, x0, y0) : 0, isi = ISI[o.isi][2];
+  // Garis potong di luar gambar; sampul dilebihkan 2,5 mm supaya tidak ada tepi putih setelah dipotong
+  const tanda = !potong ? '' : [[x0, y0], [x0 + w * 2, y0], [x0, y0 + h], [x0 + w * 2, y0 + h]].map(([x, y], i) => { const kx = i % 2 ? 1 : -1, ky = i > 1 ? 1 : -1, px = Math.min(6, x0 - .3), py = Math.min(6, y0 - .3); return `<path d="M${q(x + kx * px)} ${q(y)}H${q(x + kx * Math.min(px, lebih + .2))}M${q(x)} ${q(y + ky * py)}V${q(y + ky * Math.min(py, lebih + .2))}" stroke="#444" stroke-width=".25" fill="none"/>`; }).join('');
+  const lembar = (s) => svg(cw, ch, [cw, ch], Array.from({ length: naik }, (_, i) => G(`translate(0 ${q(i * tinggi)})`, s + tanda)).join('') + (naik > 1 ? garis(`M0 ${q(tinggi)}H4M${cw - 4} ${q(tinggi)}H${cw}`, '#444', .25) : ''));
+  const penuh = (art) => lembar(G(`translate(${q(x0 - lebih)} ${q(y0 - lebih)})`, paskan(art, w * 2 + lebih * 2, h + lebih * 2))), dua = Array.from({ length: o.letak === 'tanpa' ? 1 : Math.min(4, o.halaman / 2) }, (_, v) => lembar(G(`translate(${q(x0)} ${q(y0)})`, halamanIsi(o, isi, w, h, 0, v) + G(`translate(${w} 0)`, halamanIsi(o, isi, w, h, 1, v)))));
+  return { mm: [cw, ch], hal: [penuh(sampul(o)), penuh(dalam(o)), ...Array.from({ length: o.halaman / 2 }, (_, i) => dua[i % dua.length]), ...(o.bonus ? [lembar(G(`translate(${q(x0)} ${q(y0)})`, lembarStiker(o, [w * 2, h])))] : [])] };
 }
