@@ -1,5 +1,6 @@
 // Buku gambar dan buku tulis: sampul bentangan (belakang | depan), halaman dalam sampul, dan isi buku.
 import { T, aman, q, ulang, nomor, dadu, P, garis, B, K, G, tx, pas, blok, gambar, bintang, hati, daun, bunga, monstera, svg, tepi } from './alat.js';
+import { halamanIsi, lembarStiker, hiasDalam } from './hiasan.js';
 const W = 1123, H = 794, F = W / 2, D = F + F / 2; // F = garis lipat, D = tengah sampul depan
 const PEL = ['#ef4b4b', '#ff9f1c', '#ffd43b', '#5fb548', '#4dabf7', '#c77dff', '#ff8fab'];
 const tempelan = (id, x, y, s, t = 4.6) => tepi(id, x, y, s, 14, '#ffffff') + gambar(id, x, y, s, 'warna', t);
@@ -31,14 +32,14 @@ export const SAMPUL = {
 const perkalian = () => K(56, 96, F - 112, 560, '#ffffff', 20) + tx(F / 2, 140, 'Tabel Perkalian', 28) + ulang(121, (i) => { const x = i % 11, y = Math.floor(i / 11), u = 37.5, x0 = F / 2 - u * 5.5, y0 = 164, kep = !x || !y, n = x && y ? x * y : x || y || '×'; return K(x0 + x * u, y0 + y * 42, u, 42, kep ? '#ffe9a8' : x === y ? '#dff3e4' : '#ffffff', 0, 'stroke="#8a8a94" stroke-width="1"') + tx(x0 + x * u + u / 2, y0 + y * 42 + 28, n, 17, { b: kep ? 600 : 500 }); });
 const sampul = (o) => { const [, w, f] = SAMPUL[o.sampul], s = f(w[o.warna] || w[0], o); return s + (o.toko && !s.includes(`>${aman(o.toko)}</text>`) ? kakiBelakang(o, T) : '') + (o.jenis === 'tulis' && o.kali ? perkalian() : ''); };
 /* Halaman dalam sampul: jadwal pelajaran dan biodata */
-const dalam = (o) => { const hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu']; return tx(F / 2, 84, 'Jadwal Pelajaran', 36) + ulang(6, (i) => { const x = 46 + i % 2 * 238, y = 116 + Math.floor(i / 2) * 208; return K(x, y, 226, 192, '#fff', 14, `stroke="${T}" stroke-width="2"`) + K(x, y, 226, 36, PEL[i], 14, `stroke="${T}" stroke-width="2"`) + tx(x + 113, y + 25, hari[i], 20) + ulang(5, (j) => tx(x + 16, y + 62 + j * 28, `${j + 1}.`, 14, { a: 'start', b: 500, c: '#555' }) + garis(`M${x + 36} ${y + 64 + j * 28}H${x + 210}`, '#999', 1)); })
-  + tx(D, 84, 'Buku Ini Milik', 36) + K(F + 60, 116, F - 120, 610, '#fff', 24, `stroke="${T}" stroke-width="2.500"`) + K(D - 75, 146, 150, 180, '#fff', 12, `stroke="${T}" stroke-width="2" stroke-dasharray="9 7"`) + tx(D, 242, 'Tempel foto', 17, { b: 500, c: '#555' }) + [['Nama', o.nama], ['Kelas', o.kelas], ['Sekolah', o.sekolah], ['Tanggal lahir', ''], ['Hobi', ''], ['Cita-cita', ''], ['Warna kesukaan', '']].map(([k, v], i) => tx(F + 90, 376 + i * 48, k, 17, { a: 'start', b: 500, c: '#555' }) + garis(`M${F + 224} ${380 + i * 48}H${W - 90}`, '#888', 1.4) + (v ? tx(F + 228, 375 + i * 48, v, pas(v, 19, 250), { a: 'start' }) : '')).join(''); };
+const dalam = (o) => { const hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'], [latar, tempel] = hiasDalam(o, W, H); return latar + tx(F / 2, 84, 'Jadwal Pelajaran', 36) + ulang(6, (i) => { const x = 46 + i % 2 * 238, y = 116 + Math.floor(i / 2) * 208; return K(x, y, 226, 192, '#fff', 14, `stroke="${T}" stroke-width="2"`) + K(x, y, 226, 36, PEL[i], 14, `stroke="${T}" stroke-width="2"`) + tx(x + 113, y + 25, hari[i], 20) + ulang(5, (j) => tx(x + 16, y + 62 + j * 28, `${j + 1}.`, 14, { a: 'start', b: 500, c: '#555' }) + garis(`M${x + 36} ${y + 64 + j * 28}H${x + 210}`, '#999', 1)); })
+  + tx(D, 84, 'Buku Ini Milik', 36) + K(F + 60, 116, F - 120, 610, '#fff', 24, `stroke="${T}" stroke-width="2.500"`) + K(D - 75, 146, 150, 180, '#fff', 12, `stroke="${T}" stroke-width="2" stroke-dasharray="9 7"`) + tx(D, 242, 'Tempel foto', 17, { b: 500, c: '#555' }) + [['Nama', o.nama], ['Kelas', o.kelas], ['Sekolah', o.sekolah], ['Tanggal lahir', ''], ['Hobi', ''], ['Cita-cita', ''], ['Warna kesukaan', '']].map(([k, v], i) => tx(F + 90, 376 + i * 48, k, 17, { a: 'start', b: 500, c: '#555' }) + garis(`M${F + 224} ${380 + i * 48}H${W - 90}`, '#888', 1.4) + (v ? tx(F + 228, 375 + i * 48, v, pas(v, 19, 250), { a: 'start' }) : '')).join('') + tempel; };
 
 /* ---- isi buku, digambar dalam mm supaya ukuran garis dan kotaknya tepat ---- */
 const datar = (x1, x2, y, w, t) => `<path d="M${x1} ${q(y)}H${x2}" stroke="${w}" stroke-width="${t}" fill="none"/>`, BIRU = '#8fb0cf';
 const kisi = (w, h, u, atas = 12) => { const n = Math.floor((w - 16) / u), m = Math.floor((h - atas - 10) / u), x = (w - n * u) / 2; return ulang(m + 1, (i) => datar(x, x + n * u, atas + i * u, BIRU, .22)) + ulang(n + 1, (i) => `<path d="M${q(x + i * u)} ${atas}V${atas + m * u}" stroke="${BIRU}" stroke-width=".22"/>`); };
 export const ISI = {
-  garis: ['Garis biasa (8 mm)', 'tulis', (w, h) => tx(w - 46, 13, 'Tanggal:', 3.4, { a: 'start', b: 500, c: '#777' }) + datar(w - 31, w - 10, 13.6, '#999', .2) + ulang(Math.floor((h - 34) / 8) + 1, (i) => datar(8, w - 8, 24 + i * 8, i ? BIRU : '#d9534f', i ? .25 : .4)) + `<path d="M24 24V${24 + Math.floor((h - 34) / 8) * 8}" stroke="#e59a97" stroke-width=".3"/>`],
+  garis: ['Garis biasa (8 mm)', 'tulis', (w, h, kepala) => { const a = kepala ? 13 : 16, n = Math.floor((h - a - 9) / 8); return ulang(n + 1, (i) => datar(8, w - 8, a + i * 8, i ? BIRU : '#d9534f', i ? .25 : .4)) + `<path d="M22 ${a}V${a + n * 8}" stroke="#e59a97" stroke-width=".3"/>`; }],
   halus: ['Halus kasar (tegak bersambung)', 'tulis', (w, h) => ulang(Math.floor((h - 26) / 16), (i) => { const y = 16 + i * 16; return datar(8, w - 8, y, BIRU, .2) + datar(8, w - 8, y + 4, '#d98b88', .35) + datar(8, w - 8, y + 8, '#d98b88', .35) + datar(8, w - 8, y + 12, BIRU, .2); })],
   besar: ['Garis besar untuk TK (15 mm)', 'tulis', (w, h) => ulang(Math.floor((h - 24) / 22), (i) => { const y = 14 + i * 22; return datar(8, w - 8, y, '#777', .35) + `<path d="M8 ${y + 7.5}H${w - 8}" stroke="#aaa" stroke-width=".3" stroke-dasharray="2.500 2"/>` + datar(8, w - 8, y + 15, '#777', .35); })],
   kotak: ['Kotak matematika (1 cm)', 'tulis', (w, h) => kisi(w, h, 10)],
@@ -54,9 +55,11 @@ export const ISI = {
 };
 export const KERTAS = { a5: ['Buku A5, dari kertas A4 dilipat', [297, 210]], a4: ['Buku A4, dari kertas A3 dilipat', [420, 297]] };
 export const BUKU = { gambar: { nama: 'Buku Gambar', isi: 'polos' }, tulis: { nama: 'Buku Tulis', isi: 'garis' } };
+/** Satu halaman isi saja, untuk galeri. */
+export const contohIsi = (o) => svg(148.5, 210, [148.5, 210], halamanIsi(o, ISI[o.isi][2], 148.5, 210, 1, 0));
 export const lembarSampul = (o, mm = [297, 210]) => svg(W, H, mm, sampul(o));
-/** Buku lengkap. Dua halaman per sisi kertas; semua isi sama jadi urutan lipatnya tidak bisa salah. */
+/** Buku lengkap. Dua halaman per sisi kertas; tidak ada nomor halaman, jadi urutan lipatnya tidak bisa salah. */
 export function susunBuku(o) {
-  const mm = KERTAS[o.kertas][1], w = mm[0] / 2, h = mm[1], isi = ISI[o.isi][2](w, h), dua = svg(mm[0], h, mm, G('translate(0 0)', isi) + G(`translate(${w} 0)`, isi));
-  return { mm, hal: [lembarSampul(o, mm), svg(W, H, mm, dalam(o)), ...Array(o.halaman / 2).fill(dua)] };
+  const mm = KERTAS[o.kertas][1], w = mm[0] / 2, h = mm[1], isi = ISI[o.isi][2], dua = Array.from({ length: o.letak === 'tanpa' ? 1 : Math.min(4, o.halaman / 2) }, (_, v) => svg(mm[0], h, mm, halamanIsi(o, isi, w, h, 0, v) + G(`translate(${w} 0)`, halamanIsi(o, isi, w, h, 1, v))));
+  return { mm, hal: [lembarSampul(o, mm), svg(W, H, mm, dalam(o)), ...Array.from({ length: o.halaman / 2 }, (_, i) => dua[i % dua.length]), ...(o.bonus ? [svg(mm[0], h, mm, lembarStiker(o, mm))] : [])] };
 }
