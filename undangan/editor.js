@@ -2,6 +2,7 @@
 import { JENIS, KALIMAT, PENUTUP, GAYA_WA, pesanWa, pesanSendiri, tglPanjang, igNama, laguUrl, contoh, kemas, rapikan, noWa, namaAcara, https, slugOk } from './data.js';
 import { THEMES, themeOf, KAT } from './ornamen.js';
 import { h, kartu, muat } from './view.js';
+import { PEMBUKA } from './gerak.js';
 import { api, token } from './api.js';
 import { ambil as ambilFotoHp, ambilLain, taruh, taruhLain, hapusSemua, kecilkan, kotakkan, bacaLagu, saring, saringLagu } from './foto.js';
 
@@ -139,6 +140,7 @@ function isi() {
       dua(isian('Judul', `kisah.${i}.judul`, { max: 80, contohnya: ['Pertama bertemu', 'Mulai dekat', 'Lamaran'][i] || 'Menuju hari bahagia' }), isian('Waktu', `kisah.${i}.waktu`, { max: 40, contohnya: 'Maret 2024' })), isian('Cerita', `kisah.${i}.isi`, { baris: 3, max: 700 }))),
     d.kisah.length < 6 && tombol('+ Tambah bagian cerita', () => ubahList('kisah', [...d.kisah, { judul: '', waktu: '', isi: '' }])));
   const live = grup('Siaran langsung', 'Untuk tamu yang tidak bisa hadir. Tidak muncul kalau kosong.', isian('Link siaran', 'live', { tipe: 'url', max: 600, contohnya: 'https://instagram.com/…', bantu: 'Instagram, YouTube, TikTok, Zoom, atau lainnya.' }), isian('Jadwal siaran', 'liveKet', { max: 160, contohnya: 'Rabu, 24 Februari, 08.00 WIB' }));
+  const pembuka = grup('Animasi pembuka', 'Yang dilihat tamu waktu memencet "Buka Undangan".', h('div', { class: 'cps' }, Object.entries(PEMBUKA).map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String((d.bukaan || 'otomatis') === k), onclick: () => { pasang('bukaan', k); isiUlang(); } }, l))), h('div', { class: 'aks' }, h('a', { class: 'bt', target: '_blank', rel: 'noopener', href: '#', onclick: (e) => { e.currentTarget.href = linkCoba(''); } }, 'Lihat animasinya')));
   const lagu = grup('Musik', null, h('label', { class: 'ck' }, h('input', { type: 'checkbox', checked: d.musik, onchange: (e) => { pasang('musik', e.target.checked); isiUlang(); } }), 'Putar musik saat undangan dibuka'),
     d.musik && h('div', { class: 'blk lagu' }, h('b', {}, d.laguHp ? 'Lagu pilihan sendiri' : laguUrl(d.lagu) ? 'Lagu dari link' : 'Sekarang memakai musik lembut bawaan'), d.laguHp && h('audio', { controls: true, src: d.laguHp }),
       h('div', { class: 'aks' }, h('label', { class: 'bt' }, d.laguHp ? 'Ganti lagu' : 'Pilih lagu dari HP', h('input', { type: 'file', accept: '.mp3,.m4a,audio/mpeg,audio/mp4', class: 'sr', id: 'pilihLagu', onchange: (e) => e.target.files[0] && gantiLagu(e.target.files[0]) })), d.laguHp && tombol('Hapus', () => gantiLagu(null), 'kecil')),
@@ -148,7 +150,7 @@ function isi() {
       const lama = KALIMAT[d.jenis][d.nuansa], bru = KALIMAT[d.jenis][k]; ['pembuka', 'kutip', 'sumber'].forEach(x => { if (d[x] === lama[x]) d[x] = bru[x]; });   // kalimat yang sudah diubah sendiri tidak ditimpa
       d.nuansa = k; simpan(); isiUlang(); } }, l))), isian('Judul undangan', 'judul', { max: 80 })),
     J.dua ? [orang('a', 'Mempelai wanita'), orang('b', 'Mempelai pria')] : orang('a', anak ? 'Data anak' : 'Data acara'),
-    acara, grup('Kalimat undangan', null, isian('Pembuka', 'pembuka', { baris: 4, max: 500 }), isian('Kutipan / doa', 'kutip', { baris: 3, max: 500 }), isian('Sumber kutipan', 'sumber', { max: 80 }), isian('Penutup', 'penutup', { baris: 3, max: 500 }), isian('Kami yang mengundang', 'keluarga', { max: 160 }), isian('Turut mengundang (boleh kosong)', 'turut', { baris: 2, max: 600 })), prewed, foto, kisah, live, lagu,
+    acara, grup('Kalimat undangan', null, isian('Pembuka', 'pembuka', { baris: 4, max: 500 }), isian('Kutipan / doa', 'kutip', { baris: 3, max: 500 }), isian('Sumber kutipan', 'sumber', { max: 80 }), isian('Penutup', 'penutup', { baris: 3, max: 500 }), isian('Kami yang mengundang', 'keluarga', { max: 160 }), isian('Turut mengundang (boleh kosong)', 'turut', { baris: 2, max: 600 })), prewed, foto, kisah, live, pembuka, lagu,
     grup('Khusus undangan online', null, isian('Nomor WhatsApp untuk konfirmasi hadir', 'wa', { tipe: 'tel', max: 20, contohnya: '0812…', bantu: 'Jawaban tamu masuk ke nomor ini. Kosongkan bila tidak perlu.' }),
       d.rek.map((r, i) => h('div', { class: 'blk' }, h('div', { class: 'bk' }, h('b', {}, `Rekening / e-wallet ${i + 1}`), tombol('Hapus', () => ubahList('rek', d.rek.filter((_, j) => j !== i)), 'kecil')), dua(isian('Bank / e-wallet', `rek.${i}.bank`, { max: 40 }), isian('Nomor', `rek.${i}.no`, { max: 40 })), isian('Atas nama', `rek.${i}.an`, { max: 60 }))),
       d.rek.length < 3 && tombol('+ Tambah rekening tanda kasih', () => ubahList('rek', [...d.rek, { bank: '', no: '', an: '' }])), isian('Alamat kirim kado (boleh kosong)', 'alamatKado', { baris: 2 }),

@@ -53,7 +53,7 @@ const nanti = (hari) => { const t = new Date(Date.now() + hari * 864e5); return 
 export const contoh = (jenis, tema = 'daun', warna = 0) => {
   const k = KALIMAT[jenis].islami, base = {
     v: 1, jenis, tema, warna, nuansa: 'islami', judul: JENIS[jenis].judul, pembuka: k.pembuka, kutip: k.kutip, sumber: k.sumber, penutup: PENUTUP,
-    a: { panggil: '', nama: '', ortu: '' }, b: { panggil: '', nama: '', ortu: '' }, acara: [], maps: '', wa: '', rek: [], foto: [], turut: '', keluarga: '', zona: 'WIB', musik: true, lagu: '', alamatKado: '', kisah: [], live: '', liveKet: '', buku: true,
+    a: { panggil: '', nama: '', ortu: '' }, b: { panggil: '', nama: '', ortu: '' }, acara: [], maps: '', wa: '', rek: [], foto: [], turut: '', keluarga: '', zona: 'WIB', musik: true, bukaan: 'otomatis', lagu: '', alamatKado: '', kisah: [], live: '', liveKet: '', buku: true,
   };
   const tempat = { tempat: 'Gedung Serbaguna Melati', alamat: 'Jl. Contoh Raya No. 12, Tangerang' }, rumah = { tempat: 'Rumah kediaman kami', alamat: 'Jl. Contoh Raya No. 12, RT 01/RW 02, Tangerang' };
   const isi = {
@@ -101,7 +101,7 @@ export function rapikan(x) {
     judul: str(x.judul, 80), pembuka: str(x.pembuka, 500), kutip: str(x.kutip, 500), sumber: str(x.sumber, 80), penutup: str(x.penutup, 500), a: org(x.a), b: org(x.b),
     acara: arr(x.acara, 3).map(e => ({ nama: str(e?.nama, 60), tgl: str(e?.tgl, 10), mulai: str(e?.mulai, 5), selesai: str(e?.selesai, 5), tempat: str(e?.tempat, 120), alamat: str(e?.alamat, 300) })),
     maps: str(x.maps, 600), wa: str(x.wa, 20), rek: arr(x.rek, 3).map(r => ({ bank: str(r?.bank, 40), no: str(r?.no, 40), an: str(r?.an, 60) })), foto: arr(x.foto, 10).map(f => str(f, 600)),
-    turut: str(x.turut, 600), keluarga: str(x.keluarga, 160), zona: Z[x.zona] ? x.zona : 'WIB', musik: x.musik !== false, lagu: str(x.lagu, 600), alamatKado: str(x.alamatKado, 300),
+    turut: str(x.turut, 600), keluarga: str(x.keluarga, 160), zona: Z[x.zona] ? x.zona : 'WIB', musik: x.musik !== false, bukaan: /^(amplop|gerbang|tirai|mekar)$/.test(x.bukaan) ? x.bukaan : 'otomatis', lagu: str(x.lagu, 600), alamatKado: str(x.alamatKado, 300),
     kisah: arr(x.kisah, 6).map(k => ({ judul: str(k?.judul, 80), waktu: str(k?.waktu, 40), isi: str(k?.isi, 700) })), live: str(x.live, 600), liveKet: str(x.liveKet, 160), buku: x.buku !== false };
 }
 export const namaAcara = (d) => JENIS[d.jenis].dua && d.b.panggil ? `${d.a.panggil} & ${d.b.panggil}` : d.a.panggil || d.a.nama;
