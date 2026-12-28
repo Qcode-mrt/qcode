@@ -44,12 +44,12 @@ async function bukaAmplop(c, d, taburkan) {
 
 /* ═══════ GERBANG ═══════ : sampulnya sendiri yang terbelah jadi dua daun pintu */
 async function bukaGerbang(c, d, taburkan) {
-  const daun = ['kiri', 'kanan'].map((s) => { const x = h('div', { class: `gb gb-${s}` }, h('div', { class: 'gb-in' }, [...c.childNodes].map((n) => n.cloneNode(true)), h('i', { class: 'gb-byg' }))); x.inert = true; return x; });
-  const sinar = h('i', { class: 'gb-sinar' }), kunci = h('div', { class: 'gb-kunci' }, segel(d)); c.classList.add('belah'); c.replaceChildren(sinar, ...daun, kunci); const k = c.getBoundingClientRect();
+  const daun = ['kiri', 'kanan'].map((s) => { const x = h('div', { class: `grb grb-${s}` }, h('div', { class: 'grb-in' }, [...c.childNodes].map((n) => n.cloneNode(true)), h('i', { class: 'grb-byg' }))); x.inert = true; return x; });
+  const sinar = h('i', { class: 'grb-sinar' }), kunci = h('div', { class: 'grb-kunci' }, segel(d)); c.classList.add('belah'); c.replaceChildren(sinar, ...daun, kunci); const k = c.getBoundingClientRect();
   gerak(kunci, [{ transform: 'scale(0) rotate(-140deg)', opacity: 0 }, { transform: 'scale(1.12) rotate(6deg)', opacity: 1, offset: .75 }, { transform: 'none', opacity: 1 }], 620); await tidur(700);
   gerak(kunci, { transform: ['none', 'scale(1.5) rotate(90deg)'], opacity: [1, 0] }, 480); gerak(sinar, { opacity: [0, 1], transform: ['scaleX(.02)', 'scaleX(1)'] }, 900); await tidur(200);
   taburkan(k.left + k.width / 2, k.top + k.height * .5, 24);
-  daun.forEach((x, i) => { gerak(x, { transform: ['perspective(1500px) rotateY(0)', `perspective(1500px) rotateY(${i ? -104 : 104}deg)`] }, 1500, { easing: 'cubic-bezier(.65,0,.25,1)' }); gerak(x.querySelector('.gb-byg'), { opacity: [0, 1] }, 1300); });
+  daun.forEach((x, i) => { gerak(x, { transform: ['perspective(1500px) rotateY(0)', `perspective(1500px) rotateY(${i ? -104 : 104}deg)`] }, 1500, { easing: 'cubic-bezier(.65,0,.25,1)' }); gerak(x.querySelector('.grb-byg'), { opacity: [0, 1] }, 1300); });
   await tidur(420); gerak(sinar, { opacity: [1, 0] }, 900, { delay: 250 }); return 1150;
 }
 
