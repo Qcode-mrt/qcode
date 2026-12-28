@@ -1,5 +1,40 @@
 {
-  "regions": ["sin1"],
-  "rewrites": [{ "source": "/u/:slug", "destination": "/api/u?slug=:slug" }],
-  "functions": { "api/u.mjs": { "includeFiles": "undangan/index.html" } }
+  "regions": [
+    "sin1"
+  ],
+  "rewrites": [
+    {
+      "source": "/u/:slug",
+      "destination": "/api/u?slug=:slug"
+    }
+  ],
+  "functions": {
+    "api/u.mjs": {
+      "includeFiles": "undangan/index.html"
+    }
+  },
+  "headers": [
+    {
+      "source": "/foto/(.*)",
+      "headers": [
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Cross-Origin-Embedder-Policy",
+          "value": "require-corp"
+        }
+      ]
+    },
+    {
+      "source": "/foto/mesin/(.*).onnx",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
+  ]
 }

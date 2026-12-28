@@ -1,0 +1,8 @@
+// Menjalankan model di latar belakang supaya layar tidak macet. Foto tidak pernah keluar dari perangkat.
+import * as ort from './mesin/ort.wasm.min.mjs';
+ort.env.wasm.wasmPaths = new URL('./mesin/', import.meta.url).href; ort.env.wasm.numThreads = self.crossOriginIsolated ? Math.min(4, navigator.hardwareConcurrency || 1) : 1; ort.env.logLevel = 'error';
+const muatBerkas = async (nama, lapor) => { const r = await fetch(new URL(`./mesin/${nama}`, import.meta.url)); if (!r.ok) throw Error(`${nama} ${r.status}`); const semua = [], b = r.body.getReader(); let n = 0; for (;;) { const { done, value } = await b.read(); if (done) break; semua.push(value); n += value.length; lapor?.(n); } const u = new Uint8Array(n); let i = 0; for (const x of semua) { u.set(x, i); i += x.length; } return u; };
+let siap; const mulai = () => siap ??= (async () => { const o = { executionProviders: ['wasm'], graphOptimizationLevel: 'all' }, TOTAL = 13.2e6, wajah = await ort.InferenceSession.create(await muatBerkas('yunet-1.onnx'), o), model = await muatBerkas('modnet-1.onnx', (n) => postMessage({ maju: Math.min(1, n / TOTAL) })); return { wajah, potong: await ort.InferenceSession.create(model, o) }; })().catch((e) => { siap = null; throw e; });
+onmessage = async ({ data: { id, kerja, x, w, h } }) => {
+  try { const S = await mulai(); if (kerja === 'mulai') return postMessage({ id }); const s = S[kerja], r = await s.run({ [s.inputNames[0]]: new ort.Tensor('float32', x, [1, 3, h, w]) }), hasil = {}; for (const k of s.outputNames) hasil[k] = r[k].data; postMessage({ id, hasil }); } catch (e) { postMessage({ id, galat: String(e?.message || e) }); }
+};

@@ -1,0 +1,3 @@
+modnet-1.onnx: MODNet (Ke dkk., AAAI 2022), bobot ONNX dari github.com/yakhyo/modnet, lisensi Apache-2.0. Bobot diubah ke 16-bit.
+yunet-1.onnx: YuNet face detection dari github.com/opencv/opencv_zoo, Copyright (c) 2020 Shiqi Yu, lisensi MIT.
+ort*: ONNX Runtime Web, Copyright (c) Microsoft Corporation, lisensi MIT.
