@@ -133,12 +133,14 @@ export class Karyawan {
     this.badan.remove(...dulu); dulu.forEach((o) => o.traverse((x) => x.geometry?.dispose())); this.sendi = [this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn]; this.badan.add(...this.sendi);
   }
   get kursi() { return this.data.kursi; }
+  /** Berdiri diam menghadap kamera selama lemari bajunya dibuka. */
+  bergaya(kamera) { this.gaya = !!kamera; if (this.mode === 'pulang') return; if (!kamera) { if (this.mode === 'berdiri') this.tahan = 0; return; } this.mode = 'berdiri'; this.jalan = null; this.sampai = null; this.pulang = false; this.hadap = Math.atan2(kamera.x - this.akar.position.x, kamera.z - this.akar.position.z); this.tahan = 1e9; }
   duduk() { const k = this.kursi; this.mode = 'duduk'; this.jalan = null; this.akar.position.set(k.x, this.b.tinggi(k.x, k.z), k.z); this.akar.rotation.y = k.arah; }
   pergi(x, z, sampai, cepat = 1.5) {
     const p = this.akar.position, j = this.b.jalur(p.x, p.z, x, z); if (!j) { sampai?.(); return; }
     this.mode = 'jalan'; this.jalan = j; this.ke = 0; this.sampai = sampai; this.laju = cepat;
   }
-  kembali(cepat = 1.5) { if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
+  kembali(cepat = 1.5) { if (this.gaya) return; if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
   /** Pulang lewat pintu, atau datang lagi. langsung = tanpa berjalan. */
   setHadir(v, langsung) {
     if (v === (this.hadir ?? true)) return; this.hadir = v; const [px, pz] = this.pintu;
