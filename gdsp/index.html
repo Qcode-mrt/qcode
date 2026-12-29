@@ -1540,12 +1540,18 @@ $('#dBuild').onclick = async () => {
       plant, week, bssp: withTable ? S.doc.bssp : null, noDoc,
       sections: secs.map(s => ({ jenis: s.jenis, items: s.items.map(i => ({ kg: parseKg(i.kg), full: i.full?.bytes, close: i.close?.bytes })) })),
     });
-    const detail = {}; secs.forEach(s => detail[s.jenis] = Math.round(s.items.reduce((a, i) => a + parseKg(i.kg), 0) * 100) / 100);
-    const totalKg = Math.round(Object.values(detail).reduce((a, b) => a + b, 0) * 100) / 100;
+    let detail = {}; secs.forEach(s => detail[s.jenis] = Math.round(s.items.reduce((a, i) => a + parseKg(i.kg), 0) * 100) / 100);
+    let totalKg = Math.round(Object.values(detail).reduce((a, b) => a + b, 0) * 100) / 100;
+    const bySampah = (a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH');
+    let rekap = secs.slice().sort(bySampah).map(x => ({ jenis: x.jenis, kg: detail[x.jenis] }));
+    // Belum ada timbangan diinput → Total Kg & rekap memakai angka dari Excel (supaya Riwayat tidak 0)
+    if (!(totalKg > 0) && withTable && S.doc.bssp.rekap?.length) {
+      rekap = S.doc.bssp.rekap.filter(r => r.kg > 0).sort(bySampah);
+      detail = Object.fromEntries(rekap.map(r => [r.jenis, r.kg]));
+      totalKg = Math.round(rekap.reduce((a, r) => a + r.kg, 0) * 100) / 100;
+    }
     S.dPdf = { ...res, name: `${withTable ? 'BSSP' : 'DOKUMENTASI_BSSP'}_WEEK_${week}${noDoc ? '_DATA' : ''}.pdf`, week, totalKg, detail, type: 'DOKUMENTASI',
-      xl: withTable ? { plant, week, bssp: S.doc.bssp, rekap: totalKg > 0
-        ? secs.slice().sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')).map(x => ({ jenis: x.jenis, kg: detail[x.jenis] }))
-        : (S.doc.bssp.rekap || []).filter(r => r.kg > 0).sort((a, b) => (a.jenis === 'SAMPAH') - (b.jenis === 'SAMPAH')) } : null };
+      xl: withTable ? { plant, week, bssp: S.doc.bssp, rekap } : null };
     $('#dXlsx').style.display = withTable ? '' : 'none';
     showResult('d', S.dPdf);
   } catch (err) { toast('Gagal membuat PDF: ' + err.message, 'err'); console.error(err); }
