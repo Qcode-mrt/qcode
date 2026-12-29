@@ -1810,6 +1810,7 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .ms-inf{display:grid;gap:14px;align-content:center;min-width:0}.ms-inf h2{margin:0;font:800 clamp(26px,3.4vw,40px)/1.05 var(--d-head);color:#fff;text-wrap:balance}.ms-inf p{margin:0;color:#ffe9dc;font-size:14.5px;line-height:1.5}
 .ms-tabs,.ms-act{display:flex;flex-wrap:wrap;gap:8px}.ms-tabs button,.ms-act a{min-height:42px;padding:8px 14px;border-radius:12px;border:1px solid #ffffff40;background:#ffffff14;color:#fff;font:700 13.5px/1.25 var(--d-font);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .ms-tabs button[aria-pressed=true]{background:#fff;color:#2a0f1e;border-color:#fff}.ms-act a.yt{background:#e62117;border-color:#e62117}
+.ms-tabs.lagu{max-height:240px;overflow-y:auto}.ms-sp summary{cursor:pointer;color:#ffe9dc;font:600 13.5px var(--d-font);min-height:32px;margin-bottom:6px}.ms-inf{align-content:start!important}
 .ms-fr{border:0;width:100%;height:352px;border-radius:14px;background:#0006;display:block}.ms-fr.vid{height:auto;aspect-ratio:16/9}
 .ms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .ms-card{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:11px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
@@ -1823,7 +1824,7 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .ms-own button{min-height:44px;border:0;background:none;color:inherit;font:600 14.5px var(--d-font);text-align:left;padding:4px 10px;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ms-own button+button{text-align:center;color:var(--mut)}.ms-box audio{width:100%}
 .ms-mini{position:fixed;left:50%;translate:-50%;bottom:16px;z-index:59;display:flex;align-items:center;gap:4px;padding:5px 5px 5px 16px;border-radius:99px;background:#2a0f1e;color:#fff;box-shadow:0 16px 34px -12px #000b;max-width:calc(100vw - 24px)}.ms-mini[hidden]{display:none}
 .ms-mini button{min-height:42px;border:0;background:none;color:inherit;font:700 14px var(--d-font);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ms-mini button+button{width:42px;flex:none;border-radius:50%;background:#ffffff1f}
-@media(max-width:820px){.ms-play{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.ms-tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none}.ms-tabs button{flex:none}.ms-grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.ms-play{grid-template-columns:minmax(0,1fr);padding:16px;gap:16px}.ms-tabs.lagu{max-height:190px}.ms-play>.ms-fr{order:-1}.ms-grid{grid-template-columns:minmax(0,1fr)}}
 /* Murottal */
 .mr-top-btn{position:relative;overflow:visible;color:#fff!important;border-color:transparent!important;background:linear-gradient(135deg,#2dd4bf,#0d9488 55%,#115e59)!important;box-shadow:0 8px 18px -8px #0d9488,inset 0 1px 0 #ffffff55}
 .mr-top-btn:hover{filter:brightness(1.08)}
@@ -3271,6 +3272,34 @@ D'Bagindas|6IVfG2b4I86tYdigTdpWUa|C.I.N.T.A, Empat Mata, Apa Yang Terjadi`.split
       isi:[...(id ? [['Lagu terpopuler', `artist/${id}`]] : []), ...extra.split(';').filter(Boolean).map(x => { const k = x.lastIndexOf(':'); return [x.slice(0, k), x.slice(k + 1)]; })] };
   });
   const CAMPUR = { nama:'Campuran Hits 2000-an', warna:'#e8590c', lagu:'Peterpan, Nidji, Naff, Sheila On 7, Dewa, Letto, Ungu, Ada Band, Samsons', isi:[['Hits pop 2000-an', 'playlist/7wARwuyCiPRMURGmh6xTLq'], ['Campuran 500 lagu', 'playlist/6pniTBgt7bU1PR8Y8Fbq0V']] };
+  // Video resmi YouTube: lagunya penuh tanpa akun, dan lanjut sendiri ke lagu berikutnya
+  const VIDEO = Object.fromEntries(`Armada|Asal Kau Bahagia=py6GDNgye6k;Harusnya Aku=9JSIBwQqD70;Apa Kabar Sayang=_-MIFofXRNU;Hargai Aku=9B7UcTBJYCA
+Sheila On 7|Seberapa Pantas=OdDwIwoiZwU;Pemuja Rahasia=HvSW5Kap81o;Hari Bersamanya=32M1DDVwqeY
+Peterpan|Mungkin Nanti=SWcMwUySDvI;Semua Tentang Kita=hhn-nGSuenM;Menghapus Jejakmu=Qk8C5dDz3LU
+Ungu|Demi Waktu=cGBfLy0jbiI;Tercipta Untukku=BURrhXkc97M;Andai Ku Tahu=2HVIwbz39os
+ST12|Saat Terakhir=s45w3pIqmn8;Cari Pacar Lagi=3RbqHAq2mco;Aku Masih Sayang=xKiB1lmRYnY;Album P.U.S.P.A.=Ssb3hNe0beA
+Dewa 19|Kangen=RYGgSRtYxd0;Risalah Hati=J6i53rCB0y8
+Padi|Kasih Tak Sampai=v9SvqaLIGmU;Semua Tak Sama=MjnfbHsIz0c;Begitu Indah=bE8sO0TG9CE;Menanti Sebuah Jawaban=nXoHBb-NsvY
+Nidji|Hapus Aku=s1J6kVH188I;Sumpah & Cinta Matiku=XNOxzCRpkFg;Laskar Pelangi=fO1iJqBdXrc
+Wali|Baik Baik Sayang=r6Z7Cpxl32k;Yank=Oaifu0F_-Ro;Doaku Untukmu Sayang=vCIpDmRvBcM;Cari Jodoh=dERdrEKmOHE
+Kangen Band|Bintang 14 Hari=fQ2QxKscyT4;Pujaan Hati=kI6ULx0gk8o;Tentang Aku, Kau dan Dia=3ucQG2HQxMc;Yolanda=9a1aFrNJ3T8
+D'Masiv|Cinta Ini Membunuhku=iz7hDDlW8yQ;Jangan Menyerah=mTp-OxfkCao;Merindukanmu=e86Whn8TaMg;Rindu Setengah Mati=a_5CIGA4d6Y
+Letto|Ruang Rindu=9JS47BC0WXc;Sebelum Cahaya=rZgxjhxkOjA;Sandaran Hati=NmHWpdtRVn0;Permintaan Hati=Kxo0LLisVA4
+Samsons|Kenangan Terindah=-yG8j2MGOyY;Naluri Lelaki=FOV0xyJXtz4;Bukan Diriku=8fzrik5EyUc
+Ada Band|Manusia Bodoh=JRmBXQWzVEg;Haruskah Ku Mati=233pOxCYu9w;Surga Cinta=1m1t8OZ9myM
+Naff|Akhirnya Ku Menemukanmu=2d2TW4fKFG4;Kau Masih Kekasihku=L29MaxP9PfM;Terendap Laraku=2Qo29yaNvS4
+Kerispatih|Lagu Rindu=4FwqE_Ybl8I;Tapi Bukan Aku=-4A6SXIXjGs;Bila Rasaku Ini Rasamu=kSbQo03yOiI;Demi Cinta=wlK0erzBlGg
+Radja|Cinderella=nwGXqHvcOV4;Patah Hati=onQxESSBjew
+Repvblik|Sandiwara Cinta=0myIhVlt8i4;Hanya Ingin Kau Tahu=Tu3L789cTRo;Selimut Tetangga=YVzv5pNh3F8
+Geisha|Lumpuhkan Ingatanku=PQtYfVkvMr4
+Vierra|Seandainya=MofaZRiwiOw
+Kotak|Pelan-Pelan Saja=CiSvS5S0Fxo
+The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBFB0`.split('\n').map(b => { const [n, l] = b.split('|'); return [n, l.split(';').map(x => { const k = x.lastIndexOf('='); return [x.slice(0, k), x.slice(k + 1)]; })]; }));
+  BAND.forEach(b => { b.vid = VIDEO[b.nama] || []; });
+  BAND.sort((a, b) => !!b.vid.length - !!a.vid.length);   // yang bisa diputar penuh didahulukan
+  CAMPUR.vid = BAND.filter(b => b.vid.length).map(b => [`${b.nama}: ${b.vid[0][0]}`, b.vid[0][1]]);
+  const antreYt = (vid, i) => { const s = [...vid.slice(i + 1), ...vid.slice(0, i)].map(v => v[1]); return `${vid[i][1]}?autoplay=1&playsinline=1${s.length ? `&playlist=${s.join(',')}` : ''}`; };
+  const putarBand = (b, i = 0) => b.vid?.length ? bukaMusik(b, [b.vid[i][0], antreYt(b.vid, i)], 'yt') : bukaMusik(b, b.isi[0]);
   const MS = { band:null, src:'', q:'', fr:null, punya:[], ke:-1 };
   const cariYt = (t) => `https://www.youtube.com/results?search_query=${encodeURIComponent(t)}`;
   // Ubah link yang ditempel jadi alamat pemutar resmi; hanya Spotify dan YouTube yang diterima
@@ -3299,17 +3328,18 @@ D'Bagindas|6IVfG2b4I86tYdigTdpWUa|C.I.N.T.A, Empat Mata, Apa Yang Terjadi`.split
   function stopMusik() { MS.fr?.remove(); MS.fr = null; MS.src = ''; aud.pause(); msPlay(); msMini(); }
   function msPlay() {
     const el = $('#msPlay'); if (!el) return; const b = MS.band || CAMPUR; el.style.setProperty('--mc', b.warna);
-    const info = h('div', {class:'ms-inf'}, h('h2', {id:'msTitle'}, b.nama), h('p', {}, b.lagu),
-      h('div', {class:'ms-tabs', role:'group', 'aria-label':'Pilih album'}, ...b.isi.map(x => h('button', {type:'button', 'aria-pressed':String(MS.src === x[1]), onclick:() => bukaMusik(b, x)}, x[0]))),
+    const info = h('div', {class:'ms-inf'}, h('h2', {id:'msTitle'}, b.nama), h('p', {}, b.vid?.length ? 'Lagu penuh, tanpa akun. Lanjut sendiri ke lagu berikutnya.' : b.lagu),
+      b.vid?.length ? h('div', {class:'ms-tabs lagu', role:'group', 'aria-label':'Pilih lagu'}, ...b.vid.map((v, i) => h('button', {type:'button', 'aria-pressed':String(MS.src.startsWith(v[1])), onclick:() => putarBand(b, i)}, v[0]))) : null,
+      b.isi.length ? h('details', {class:'ms-sp', ...(b.vid?.length ? {} : {open:''})}, h('summary', {}, 'Album di Spotify (cuplikan kalau belum masuk akun)'), h('div', {class:'ms-tabs'}, ...b.isi.map(x => h('button', {type:'button', 'aria-pressed':String(MS.src === x[1]), onclick:() => bukaMusik(b, x)}, x[0])))) : null,
       h('div', {class:'ms-act'}, h('a', {class:'yt', href:cariYt(`${b.nama} full album`), target:'_blank', rel:'noopener'}, 'Full album di YouTube'), h('a', {href:`https://music.youtube.com/search?q=${encodeURIComponent(b.nama)}`, target:'_blank', rel:'noopener'}, 'YouTube Music')));
     // iframe yang sedang bunyi jangan dipindah di DOM, nanti lagunya berhenti
     if (MS.fr && MS.fr.parentNode === el) el.replaceChild(info, el.firstChild);
-    else el.replaceChildren(info, MS.fr || h('div', {class:'ms-inf'}, h('p', {}, 'Pilih album di samping, atau pilih band di bawah. Lagunya diputar langsung di sini.')));
+    else el.replaceChildren(info, MS.fr || h('div', {class:'ms-inf'}, h('p', {}, 'Pilih lagunya, atau pilih band di bawah. Musiknya diputar langsung di sini.')));
   }
   function msList() {
-    const el = $('#msList'); if (!el) return; const q = MS.q.trim().toLowerCase(), L = [CAMPUR, ...BAND].filter(b => !q || `${b.nama} ${b.lagu}`.toLowerCase().includes(q));
-    el.replaceChildren(...(L.length ? L.map(b => { const k = h('button', {type:'button', class:'ms-card', 'aria-pressed':String(MS.band === b), onclick:() => { bukaMusik(b, b.isi[0]); $('#msPlay').scrollIntoView({ block:'start', behavior:'smooth' }); }},
-      h('span', {class:'ms-cd', 'aria-hidden':'true'}), h('span', {}, h('b', {}, b.nama), h('small', {}, b.lagu))); k.style.setProperty('--mc', b.warna); return k; })
+    const el = $('#msList'); if (!el) return; const q = MS.q.trim().toLowerCase(), L = [CAMPUR, ...BAND].filter(b => !q || `${b.nama} ${b.lagu} ${b === CAMPUR ? '' : b.vid.map(v => v[0]).join(' ')}`.toLowerCase().includes(q));
+    el.replaceChildren(...(L.length ? L.map(b => { const k = h('button', {type:'button', class:'ms-card', 'aria-pressed':String(MS.band === b), onclick:() => { putarBand(b); $('#msPlay').scrollIntoView({ block:'start', behavior:'smooth' }); }},
+      h('span', {class:'ms-cd', 'aria-hidden':'true'}), h('span', {}, h('b', {}, b.nama), h('small', {}, b !== CAMPUR && b.vid.length ? b.vid.map(v => v[0]).join(', ') : b.lagu))); k.style.setProperty('--mc', b.warna); return k; })
       : [h('p', {class:'d-emp', style:'grid-column:1/-1'}, 'Belum ada di daftar. ', h('a', {href:cariYt(MS.q), target:'_blank', rel:'noopener'}, `Cari "${MS.q}" di YouTube`))]));
   }
   /* Lagu milik sendiri: disimpan di perangkat (IndexedDB), tidak diunggah */
@@ -3333,7 +3363,7 @@ D'Bagindas|6IVfG2b4I86tYdigTdpWUa|C.I.N.T.A, Empat Mata, Apa Yang Terjadi`.split
     page.replaceChildren(h('section', {class:'ms-play', id:'msPlay'}), h('div', {class:'x-bar'}, h('h2', {class:'ms-h'}, 'Band hits 2000-an'), cari), h('div', {class:'ms-grid', id:'msList'}),
       h('section', {class:'ms-box'}, h('h2', {class:'ms-h'}, 'Putar dari link'), h('div', {class:'ms-row'}, link, h('button', {type:'button', class:'ms-btn ut', onclick:putar}, 'Putar'))),
       h('section', {class:'ms-box'}, h('h2', {class:'ms-h'}, 'Lagu di HP sendiri'), h('p', {}, 'Pilih file MP3 yang sudah kamu punya. Bisa diputar tanpa internet dan tetap bunyi saat layar mati.'), h('div', {class:'ms-row'}, h('button', {type:'button', class:'ms-btn ut', onclick:() => berkas.click()}, 'Tambah lagu'), berkas), aud, h('ul', {class:'ms-own', id:'msPunya'})),
-      h('p', {class:'ib-foot'}, 'Di Spotify, lagu penuh terputar kalau sudah masuk akun Spotify di browser ini. Kalau belum, yang terdengar cuplikan 30 detik. Pakai tombol YouTube untuk lagu penuh tanpa akun.'));
+      h('p', {class:'ib-foot'}, 'Video diputar dari kanal YouTube, jadi iklannya bisa muncul. Album Spotify hanya memutar cuplikan kalau belum masuk akun Spotify di browser ini.'));
     msPlay(); msList(); muatPunya();
   }
   const msBar = h('div', {class:'ms-mini', hidden:'', role:'region', 'aria-label':'Musik yang sedang dibuka'}, h('button', {type:'button', onclick:() => showPage('musik')}), h('button', {type:'button', 'aria-label':'Hentikan musik', onclick:() => stopMusik()}, '✕')); $('#dsh').append(msBar);
