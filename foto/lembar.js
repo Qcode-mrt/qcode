@@ -12,7 +12,7 @@ export function susun(jumlah, kertas) {
   return hal.map((p) => p.isi);
 }
 export const muat = (id, kertas) => { const [W, H] = KERTAS[kertas].mm, [w, h] = UKURAN[id].mm, n = (P, u) => Math.floor((P - 2 * TEPI + SELA + .01) / (u + SELA)); return n(W, w) * n(H, h); };
-export function gambarLembar(isi, kertas, foto, dpi = 300) { const [W, H] = KERTAS[kertas].mm, c = kanvas(px(W, dpi), px(H, dpi)), g = c.getContext('2d'), k = dpi / 25.4; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = '#b9b9b9'; g.lineWidth = Math.max(1, .15 * k); for (const q of isi) { const [w, h] = UKURAN[q.id].mm; g.drawImage(foto(q.id), q.x * k, q.y * k, w * k, h * k); g.strokeRect(q.x * k, q.y * k, w * k, h * k); } return c; }
+export function gambarLembar(isi, kertas, foto, dpi = 300, garis = true) { const [W, H] = KERTAS[kertas].mm, c = kanvas(px(W, dpi), px(H, dpi)), g = c.getContext('2d'), k = dpi / 25.4; g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.strokeStyle = '#b9b9b9'; g.lineWidth = Math.max(1, .15 * k); for (const q of isi) { const [w, h] = UKURAN[q.id].mm; g.drawImage(foto(q.id), q.x * k, q.y * k, w * k, h * k); if (garis) g.strokeRect(q.x * k, q.y * k, w * k, h * k); } return c; }
 
 const blob = (c, q) => new Promise((r, j) => c.toBlob((b) => b ? r(b) : j(Error('gagal')), 'image/jpeg', q));
 async function dpi300(b, d = 300) { const u = new Uint8Array(await b.arrayBuffer()); if (u[2] === 0xff && u[3] === 0xe0) { u[13] = 1; u[14] = d >> 8; u[15] = d & 255; u[16] = d >> 8; u[17] = d & 255; } return new Blob([u], { type: 'image/jpeg' }); }   // supaya ukuran cetaknya benar
