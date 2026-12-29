@@ -1800,6 +1800,9 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .s-kpi{transition:transform .2s,box-shadow .2s}.s-kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0004}
 @media (prefers-reduced-motion:reduce){.d-bcode span,.d-caret,.hx-play *,.d-ni.on>svg{animation:none!important}}
 /* Musik */
+.ms-top-btn.mr-top-btn{background:linear-gradient(135deg,#ff8fb8,#e11d74 55%,#9d174d)!important;box-shadow:0 8px 18px -8px #e11d74,inset 0 1px 0 #ffffff55}
+.ms-top-btn.mr-top-btn.on{box-shadow:0 0 0 3px color-mix(in srgb,#ec4899 35%,transparent),0 8px 18px -8px #e11d74}
+.ms-top-btn.mr-top-btn::before,.ms-top-btn.mr-top-btn::after{border-color:#f472b6}.ms-top-btn .mr-eqb i{background:#e11d74}
 .ms-page{display:none}
 .dsh.pg-musik .ms-page{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
 .dsh.pg-musik #dHome,.dsh.pg-musik .d-hello,.dsh.pg-musik #dAll,.dsh.pg-musik .main,.dsh.pg-musik .x-page,.dsh.pg-musik .ib-page,.dsh.pg-musik .mr-page{display:none!important}
@@ -1969,7 +1972,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 @media (prefers-reduced-motion:reduce){:is([data-t=std],[data-t=stdd]) .d-brand svg{animation:none}}
 /* ===== Sidebar: ubin ikon berwarna + animasi pencet ===== */
 .d-ni[data-an]{--k:#7c3aed;min-height:50px;padding:7px 10px;gap:12px;font-size:15px;border-radius:15px!important;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=musik]{--k:#db2777}.d-ni[data-an=idcard]{--k:#0891b2}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}.d-ni[data-an=undangan]{--k:#c026a3}.d-ni[data-an=ai]{--k:#e8590c}.d-ni[data-an=kantor]{--k:#0f766e}.d-ni[data-an=nota]{--k:#15803d}.d-ni[data-an=pasfoto]{--k:#c2410c}.d-ni[data-an=studio]{--k:#a16207}.d-ni[data-an=belajar]{--k:#1c7040}.d-ni[data-an=odner]{--k:#d92a1c}.d-ni[data-an=kreasi]{--k:#7c4dd6}.d-ni[data-an=video]{--k:#e0352b}.d-ni[data-an=status]{--k:#0e7490}.d-ni[data-an=percetakan]{--k:#c2006a}
+.d-ni[data-an=fav]{--k:#f59e0b}.d-ni[data-an=idcard]{--k:#0891b2}.d-ni[data-an=all]{--k:#ec4899}.d-ni[data-an=excel]{--k:#16a34a}.d-ni[data-an=undangan]{--k:#c026a3}.d-ni[data-an=ai]{--k:#e8590c}.d-ni[data-an=kantor]{--k:#0f766e}.d-ni[data-an=nota]{--k:#15803d}.d-ni[data-an=pasfoto]{--k:#c2410c}.d-ni[data-an=studio]{--k:#a16207}.d-ni[data-an=belajar]{--k:#1c7040}.d-ni[data-an=odner]{--k:#d92a1c}.d-ni[data-an=kreasi]{--k:#7c4dd6}.d-ni[data-an=video]{--k:#e0352b}.d-ni[data-an=status]{--k:#0e7490}.d-ni[data-an=percetakan]{--k:#c2006a}
 .d-ni[data-an=poster]{--k:#f97316}.d-ni[data-an=admin]{--k:#64748b}.d-ni[data-an=bio]{--k:#0d9488}.d-ni[data-an=lock]{--k:#e11d48}
 .d-ni[data-an]>svg{box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:12px;color:var(--k);background:color-mix(in srgb,var(--k) 14%,transparent);transition:background .25s,color .25s,box-shadow .25s;animation:none!important}
 .d-foot .d-ni[data-an]{min-height:44px;padding:5px 10px}.d-foot .d-ni[data-an]>svg{width:32px;height:32px;padding:7px;border-radius:10px}
@@ -2207,6 +2210,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <button class="d-mb" id="dMb" type="button" aria-label="Buka menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari aplikasi, kode, atau zona…<kbd>Ctrl K</kbd></button>
       <button class="d-ico mr-top-btn" id="dMr" type="button" aria-label="Murottal" title="Murottal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span class="mr-eqb" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="d-ico mr-top-btn ms-top-btn" id="dMs" type="button" aria-label="Musik" title="Musik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span class="mr-eqb" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="d-ico" id="dPal" type="button" aria-label="Ganti gaya tampilan" title="Ganti gaya tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
       <span class="d-ico grad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19 9.5l-5.2 1.9L12 17l-1.8-5.6L5 9.5l5.2-1.9z"/></svg></span>
       <span class="d-ico white d-clockic" title="Jam WIB" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -2671,7 +2675,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
-    musik:'<path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/>',
     kantor:'<path d="M4 20V8l8-4 8 4v12"/><path d="M4 20h16M9 20v-4h6v4M8 11h2M14 11h2"/>',
     ai:'<path d="M12 3.5 14 9.500l6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',
     status:'<path d="M20.500 3.500 10 14"/><path d="m20.500 3.500-6.500 17-4-6.500L3.500 10z"/>',
@@ -2713,7 +2716,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     idcard:[{ transform:'none' }, { transform:'rotate(-9deg)' }, { transform:'rotate(8deg)' }, { transform:'none' }],
     pasfoto:[{ transform:'none' }, { transform:'scale(.86)' }, { transform:'scale(1.12)' }, { transform:'none' }],
     nota:[{ transform:'none' }, { transform:'translateY(-4px) rotate(-6deg)' }, { transform:'translateY(1px)' }, { transform:'none' }],
-    musik:[{ transform:'none' }, { transform:'rotate(-14deg) scale(1.1)' }, { transform:'rotate(12deg)' }, { transform:'none' }],
     kantor:[{ transform:'none' }, { transform:'translateY(-4px) scale(1.12)' }, { transform:'scale(.92)' }, { transform:'none' }],
     ai:[{ transform:'none' }, { transform:'rotate(90deg) scale(1.3)' }, { transform:'rotate(180deg) scale(.9)' }, { transform:'rotate(360deg)' }],
     undangan:[{ transform:'none' }, { transform:'translateY(-7px) rotate(-9deg) scale(1.14)' }, { transform:'translateY(-3px) rotate(8deg) scale(1.14)' }, { transform:'rotate(-4deg)' }, { transform:'none' }],
@@ -3335,7 +3337,10 @@ D'Bagindas|6IVfG2b4I86tYdigTdpWUa|C.I.N.T.A, Empat Mata, Apa Yang Terjadi`.split
     msPlay(); msList(); muatPunya();
   }
   const msBar = h('div', {class:'ms-mini', hidden:'', role:'region', 'aria-label':'Musik yang sedang dibuka'}, h('button', {type:'button', onclick:() => showPage('musik')}), h('button', {type:'button', 'aria-label':'Hentikan musik', onclick:() => stopMusik()}, '✕')); $('#dsh').append(msBar);
-  function msMini() { const n = MS.src ? MS.band.nama : !aud.paused && MS.punya[MS.ke] ? MS.punya[MS.ke].nama : ''; msBar.hidden = !n || PG_CUR === 'musik'; msBar.firstChild.textContent = `♪ ${n}`; }
+  function msMini() { const n = MS.src ? MS.band.nama : !aud.paused && MS.punya[MS.ke] ? MS.punya[MS.ke].nama : ''; msBar.hidden = !n || PG_CUR === 'musik'; msBar.firstChild.textContent = `♪ ${n}`;
+    const t = $('#dMs'), di = PG_CUR === 'musik'; t.classList.toggle('on', di); t.classList.toggle('live', !!n); t.setAttribute('aria-pressed', String(di)); }
+  // Tombol not musik di samping headphone: pencet sekali buka, pencet lagi kembali
+  $('#dMs').addEventListener('click', () => PG_CUR === 'musik' ? showPage(PG_PREV === 'musik' ? 'home' : PG_PREV) : showPage('musik'));
   // Menu di kartu profil
   const meMenu = h('div', {class:'d-me-menu', id:'dMeMenu', role:'menu', hidden:''},
     h('button', {type:'button', role:'menuitem', onclick:() => { IB.tab = 'wudhu'; closeMe(); showPage('ibadah'); }}, h('span', {class:'ic'}, '💧'), h('span', {}, h('b', {}, 'Tata cara wudhu'), h('small', {}, 'Langkah bergambar + doa'))),
@@ -3399,7 +3404,6 @@ D'Bagindas|6IVfG2b4I86tYdigTdpWUa|C.I.N.T.A, Empat Mata, Apa Yang Terjadi`.split
         ['fav', 'Favorit', 'star', state.fav.size, () => toAll('fav')],
         ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')],
         ['excel', 'Template Excel', 'xls', EXCEL.length, () => showPage('excel')],
-        ['musik', 'Musik 2000-an', 'musik', null, () => showPage('musik')],
         ['kantor', 'Kantor AI', 'kantor', null, () => { bukaAlat(KANTOR_URL); }],
         ['ai', 'Qcode AI', 'ai', null, () => { bukaAlat(AI_URL); }],
         ['undangan', 'Undangan', 'amplop', null, () => { bukaAlat(UNDANGAN_URL); }],
