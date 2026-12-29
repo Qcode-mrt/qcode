@@ -12,6 +12,7 @@ const buka = () => db ||= new Promise((ya, tidak) => { const r = indexedDB.open(
 const pakai = async (mode, kerja) => { const t = (await buka()).transaction('g', mode).objectStore('g'); return new Promise((ya, tidak) => { const r = kerja(t); r.onsuccess = () => ya(r.result); r.onerror = () => tidak(r.error); }); };
 const taruh = async (id, blob) => { try { await pakai('readwrite', (t) => t.put(blob, id)); const k = await pakai('readonly', (t) => t.getAllKeys()); for (const x of k.sort().slice(0, Math.max(0, k.length - MAKS))) await pakai('readwrite', (t) => t.delete(x)); } catch { /* mode privat: gambar hanya tampil sampai halaman ditutup */ } };
 const sementara = new Map(), alamat = new Map();
+export const ambilGambar = (id) => ambil(id);
 const ambil = async (id) => sementara.get(id) || await pakai('readonly', (t) => t.get(id)).catch(() => null);
 
 /* ----- Sumber gambar ----- */

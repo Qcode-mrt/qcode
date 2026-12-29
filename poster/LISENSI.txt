@@ -1,0 +1,3 @@
+u2netp.onnx: U²-Net kecil (Qin dkk., 2020), github.com/xuebinqin/U-2-Net, bobot ONNX dari github.com/danielgatis/rembg, lisensi Apache-2.0.
+Huruf di folder huruf: SIL Open Font License 1.1, lewat paket Fontsource.
+Gambar 3D di folder benda: buatan QCode.

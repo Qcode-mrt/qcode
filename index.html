@@ -1206,21 +1206,6 @@ html.zm .cover{min-height:calc(100dvh / var(--z,1))}
 /* ================= STUDIO POSTER ================= */
 .poster-btn .mi{width:15px;height:15px;display:inline-grid;place-items:center}
 dialog.wide{width:min(1060px,calc(100% - 32px))}
-.ps-body{grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:start;gap:18px;max-height:76vh}
-.ps-ctrl{display:grid;gap:12px;align-content:start}
-.ps-prev{position:relative;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:14px;min-height:320px}
-.ps-prev img{display:block;max-width:100%;max-height:62vh;border-radius:8px;box-shadow:var(--shadow)}
-.ps-prev img:not([src]){display:none}
-.ps-busy{position:absolute;right:12px;bottom:12px;font-family:var(--f-mono);font-size:11.5px;background:var(--ink);color:var(--bg);padding:4px 9px;border-radius:6px}
-.flbl{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.sg{position:relative;display:inline-flex;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;color:var(--ink)!important}
-.sg input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.sg span{display:inline-flex;align-items:center;gap:7px;padding:8px 13px;min-height:38px;border:1px solid var(--line);border-radius:999px;font-size:13px;font-weight:500;background:var(--surface)}
-.sg span i{width:13px;height:13px;border-radius:50%;background:var(--sw);border:1px solid rgb(0 0 0 / .2)}
-.sg input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface));font-weight:600}
-.sg input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
-@media (max-width:760px){.ps-body{grid-template-columns:minmax(0,1fr)}.ps-prev{order:-1;min-height:200px;padding:10px}.ps-prev img{max-height:46vh}}
 @media (max-width:640px){
   .parade{height:168px}
   .crew{transform:scale(.82);transform-origin:left bottom;gap:10px}
@@ -2415,36 +2400,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   </div>
 </div>
 
-<!-- Studio Poster: poster iklan per aplikasi untuk FB / IG -->
-<dialog id="dlgPoster" class="wide" aria-labelledby="psTitle">
-  <div class="dlg-head" id="psTitle">Studio Poster</div>
-  <div class="dlg-body ps-body">
-    <div class="ps-ctrl">
-      <div class="field"><label for="pApp">Aplikasi</label><select id="pApp"></select></div>
-      <div class="field"><label for="pTitle">Judul poster</label><input id="pTitle" maxlength="70"></div>
-      <div class="field"><label for="pLine">Kalimat promosi</label><textarea id="pLine" maxlength="170"></textarea></div>
-      <div class="field"><span class="flbl" id="lblTheme">Warna</span>
-        <div class="seg" role="radiogroup" aria-labelledby="lblTheme">
-          <label class="sg"><input type="radio" name="pTheme" value="malam" checked><span><i style="--sw:#1A0D3A"></i>Malam</span></label>
-          <label class="sg"><input type="radio" name="pTheme" value="terang"><span><i style="--sw:#FFF7F1"></i>Terang</span></label>
-          <label class="sg"><input type="radio" name="pTheme" value="navy"><span><i style="--sw:#0B1B3A"></i>Navy</span></label>
-        </div></div>
-      <div class="field"><span class="flbl" id="lblFmt">Ukuran</span>
-        <div class="seg" role="radiogroup" aria-labelledby="lblFmt">
-          <label class="sg"><input type="radio" name="pFmt" value="feed" checked><span>Feed 4:5</span></label>
-          <label class="sg"><input type="radio" name="pFmt" value="square"><span>Kotak 1:1</span></label>
-          <label class="sg"><input type="radio" name="pFmt" value="story"><span>Story 9:16</span></label>
-        </div></div>
-      <p class="hint">Tampilan memakai cover aplikasi. Untuk iklan, pakai screenshot berisi data contoh, bukan data asli perusahaan. Di HP, bisa juga tekan lama gambar lalu pilih Simpan.</p>
-    </div>
-    <div class="ps-prev"><img id="pImg" alt="Pratinjau poster"><span class="ps-busy" id="pBusy">Menyiapkan poster…</span></div>
-  </div>
-  <div class="dlg-foot">
-    <button class="btn" type="button" data-close>Tutup</button>
-    <button class="btn" type="button" id="pShare" hidden>Bagikan</button>
-    <button class="btn primary" type="button" id="pDownload">Unduh PNG</button>
-  </div>
-</dialog>
 
 <script>
 (() => {
@@ -4431,279 +4386,14 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     setS('sit'); ct = setTimeout(nextMove, 1500);
   })();
 
-  /* ===== 9c. STUDIO POSTER (render canvas → PNG untuk FB / IG) ===== */
-  const POSTER = {
-    contact: { wa:'0852-1705-8280', ig:'@mrtono_07' },
-    perks: ['Tanpa install', 'Bisa di HP & laptop', 'Data tersimpan online'],
-    fmts: { feed:[1080,1350], square:[1080,1080], story:[1080,1920] },
-    themes: {
-      malam:  { bg:'#1A0D3A', surf:'#24134D', ink:'#FFF6FB', muted:'#CBBDEA', a1:'#FF6FAE', a2:'#FFB86B', on:'#1A0D3A', line:'rgba(255,255,255,.16)', ring:.9 },
-      terang: { bg:'#FFF7F1', surf:'#FFFFFF', ink:'#1A0D3A', muted:'#55497A', a1:'#D6337F', a2:'#B85A12', on:'#FFFFFF', line:'rgba(26,13,58,.14)', ring:.5 },
-      navy:   { bg:'#0B1B3A', surf:'#13284F', ink:'#F2F6FC', muted:'#A9B8D4', a1:'#FF8A3D', a2:'#2DD4BF', on:'#1A0D03', line:'rgba(255,255,255,.16)', ring:.6 },
-    },
-    area: { outbound:'#E2631F', gdsp:'#2E7CE6', teknik:'#C98A00', pos:'#11957A', umum:'#8B55D9', usaha:'#D6336C' },
-  };
-  const coverCache = new Map();
-  const ps = { id:null, url:null, blob:null, seq:0 };
-
-  const loadImg = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
-  const fontsReady = () => Promise.all([
-    '800 100px "Barlow Condensed"', '700 56px Fredoka', '400 30px "IBM Plex Sans"', '600 30px "IBM Plex Sans"', '500 24px "IBM Plex Mono"',
-  ].map(f => document.fonts.load(f).catch(() => null)));
-
-  // Cover dari server sebagai data URL (aman untuk canvas). Gagal → ilustrasi otomatis.
-  const coverImage = async (a) => {
-    if (!a.cover) return null;
-    if (!coverCache.has(a.id)) coverCache.set(a.id, sapi('getCoverData', a.id).catch(() => ''));
-    const data = await coverCache.get(a.id);
-    return data ? loadImg(data).catch(() => null) : null;
-  };
-
-  const rr = (ctx, x, y, w, hh, r) => { ctx.beginPath(); ctx.roundRect(x, y, w, hh, r); };
-  const setLS = (ctx, px) => { if ('letterSpacing' in ctx) ctx.letterSpacing = `${px}px`; };
-  // Bungkus teks per kata; baris terakhir diberi elipsis bila kepanjangan
-  const wrapText = (ctx, text, maxW, maxLines) => {
-    const words = String(text).trim().split(/\s+/).filter(Boolean), lines = [];
-    let cur = '';
-    for (const w of words) {
-      const t = cur ? `${cur} ${w}` : w;
-      if (ctx.measureText(t).width <= maxW || !cur) cur = t; else { lines.push(cur); cur = w; }
-    }
-    if (cur) lines.push(cur);
-    if (lines.length > maxLines) {
-      lines.length = maxLines;
-      let last = lines[maxLines - 1];
-      while (last && ctx.measureText(`${last}…`).width > maxW) last = last.slice(0, -1);
-      lines[maxLines - 1] = `${last.trimEnd()}…`;
-    }
-    return lines;
-  };
-
-  // Maskot Q digambar dengan Path2D (tanpa gambar eksternal → canvas tidak "tainted")
-  const drawMascot = (ctx, x, y, size) => {
-    const s = size / 128;
-    ctx.save(); ctx.translate(x, y); ctx.scale(s, s); ctx.translate(0, 18);
-    const g = ctx.createLinearGradient(0, 0, 128, 128);
-    g.addColorStop(0, '#FFB86B'); g.addColorStop(.5, '#FF6FAE'); g.addColorStop(1, '#A78BFA');
-    const hg = ctx.createLinearGradient(0, 30, 0, -6); hg.addColorStop(0, '#FF4D6D'); hg.addColorStop(1, '#FFB86B');
-    ctx.fillStyle = hg;
-    ctx.fill(new Path2D('M37 30 C30 20 28 8 32 -6 C38 6 45 15 53 21 Z'));
-    ctx.fill(new Path2D('M83 30 C90 20 92 8 88 -6 C82 6 75 15 67 21 Z'));
-    const fg = ctx.createRadialGradient(52, 50, 2, 60, 62, 34); fg.addColorStop(0, '#FFF6EE'); fg.addColorStop(.7, '#FFD3BE'); fg.addColorStop(1, '#F2A98C');
-    ctx.fillStyle = '#4A1D5E'; ctx.beginPath(); ctx.arc(60, 62, 48, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = fg; ctx.beginPath(); ctx.arc(60, 62, 33, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = g; ctx.lineWidth = 15; ctx.beginPath(); ctx.arc(60, 62, 40, 0, Math.PI * 2); ctx.stroke();
-    const ell = (cx, cy, rx, ry, c, a = 1) => { ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1; };
-    // Wajah Mochi Peach: mata gelap berkilau, pipi merona, mulut tersenyum
-    ell(47, 61, 6.4, 8.4, '#2B1640'); ell(73, 61, 6.4, 8.4, '#2B1640');
-    ell(49.4, 57.4, 2.7, 2.7, '#fff'); ell(75.4, 57.4, 2.7, 2.7, '#fff'); ell(45, 64.6, 1.3, 1.3, '#fff'); ell(71, 64.6, 1.3, 1.3, '#fff');
-    ell(38, 72, 6, 3.6, '#FF7FA8', .7); ell(82, 72, 6, 3.6, '#FF7FA8', .7);
-    ctx.fillStyle = '#C2335E'; ctx.fill(new Path2D('M53.5 71 Q60 80 66.5 71 Z'));
-    ctx.fillStyle = '#FF9DBA'; ctx.fill(new Path2D('M56.5 75.2 Q60 78.6 63.5 75.2 Q60 76.6 56.5 75.2 Z'));
-    ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.stroke(new Path2D('M84 86 C94 96 98 104 108 106'));
-    ctx.fillStyle = '#FF6FAE'; ctx.fill(new Path2D('M105 97 L121 105 L106 115 Q110 106 105 97 Z'));
-    ctx.fillStyle = '#FFD36E'; ctx.fill(new Path2D('M100 -6 l2 5 5 2 -5 2 -2 5 -2 -5 -5 -2 5 -2 z'));
-    ctx.restore();
-  };
-
-  const drawCheck = (ctx, x, y, size, color) => {
-    ctx.save(); ctx.strokeStyle = color; ctx.lineWidth = size * .16; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.beginPath(); ctx.moveTo(x, y + size * .5); ctx.lineTo(x + size * .38, y + size * .86); ctx.lineTo(x + size, y + size * .1); ctx.stroke(); ctx.restore();
-  };
-
-  // Ilustrasi dashboard bila aplikasi belum punya screenshot
-  const drawGenScreen = (ctx, x, y, w, hh, a, title) => {
-    const c = POSTER.area[a.area] || '#8B55D9';
-    ctx.fillStyle = '#F4F5F8'; ctx.fillRect(x, y, w, hh);
-    const sw = w * .2;
-    ctx.fillStyle = c; ctx.fillRect(x, y, sw, hh);
-    ctx.fillStyle = 'rgba(255,255,255,.35)';
-    for (let i = 0; i < 5; i++) { rr(ctx, x + 22, y + 34 + i * 40, sw - 44 - (i % 2) * 30, 14, 7); ctx.fill(); }
-    const px = x + sw + 30, pw = w - sw - 60;
-    ctx.fillStyle = '#11151C'; ctx.font = '600 28px "IBM Plex Sans"';
-    ctx.fillText(wrapText(ctx, title, pw, 1)[0] || '', px, y + 50);
-    const tw = (pw - 32) / 3;
-    for (let i = 0; i < 3; i++) {
-      ctx.fillStyle = '#FFFFFF'; rr(ctx, px + i * (tw + 16), y + 74, tw, 86, 14); ctx.fill();
-      ctx.fillStyle = c; ctx.globalAlpha = .9; rr(ctx, px + i * (tw + 16) + 18, y + 96, tw * .45, 14, 7); ctx.fill();
-      ctx.globalAlpha = .25; rr(ctx, px + i * (tw + 16) + 18, y + 122, tw * .7, 18, 9); ctx.fill(); ctx.globalAlpha = 1;
-    }
-    const cy = y + 184, ch = Math.max(60, hh - 184 - 26);
-    ctx.fillStyle = '#FFFFFF'; rr(ctx, px, cy, pw, ch, 14); ctx.fill();
-    const bars = [.42, .66, .5, .82, .62, .94, .72], bw = (pw - 40) / bars.length;
-    bars.forEach((v, i) => { ctx.fillStyle = c; ctx.globalAlpha = i === 5 ? 1 : .45; rr(ctx, px + 20 + i * bw + bw * .18, cy + ch - 18 - (ch - 40) * v, bw * .64, (ch - 40) * v, 6); ctx.fill(); });
-    ctx.globalAlpha = 1;
-  };
-
-  const renderPosterCanvas = async (a, opts) => {
-    const [W, H] = POSTER.fmts[opts.fmt] || POSTER.fmts.feed;
-    const T = POSTER.themes[opts.theme] || POSTER.themes.malam;
-    const story = opts.fmt === 'story', square = opts.fmt === 'square';
-    const [img] = await Promise.all([coverImage(a), fontsReady()]);
-    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
-    const ctx = cv.getContext('2d');
-    const P = 72;
-
-    // Latar + cincin gradasi khas logo
-    ctx.fillStyle = T.bg; ctx.fillRect(0, 0, W, H);
-    const rg = ctx.createLinearGradient(W - 520, -200, W + 200, 520);
-    rg.addColorStop(0, '#FFB86B'); rg.addColorStop(.5, '#FF6FAE'); rg.addColorStop(1, '#A78BFA');
-    ctx.globalAlpha = T.ring; ctx.strokeStyle = rg; ctx.lineWidth = 80;
-    ctx.beginPath(); ctx.arc(W + 10, 40, 300, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
-    ctx.fillStyle = T.muted; ctx.globalAlpha = .22;
-    for (let r = 0; r < 6; r++) for (let c2 = 0; c2 < 6; c2++) { ctx.beginPath(); ctx.arc(28 + c2 * 22, H * .56 + r * 22, 3, 0, Math.PI * 2); ctx.fill(); }
-    ctx.globalAlpha = 1;
-
-    // Header: maskot + wordmark + label
-    drawMascot(ctx, P - 6, 52, 78);
-    ctx.textBaseline = 'alphabetic';
-    ctx.font = '700 60px Fredoka'; setLS(ctx, 0);
-    ctx.fillStyle = T.ink; ctx.fillText('Q', P + 80, 122);
-    const qW = ctx.measureText('Q').width, cW = ctx.measureText('Code').width;
-    const wg = ctx.createLinearGradient(P + 80 + qW, 0, P + 80 + qW + cW, 0);
-    wg.addColorStop(0, '#FFB86B'); wg.addColorStop(.5, '#FF6FAE'); wg.addColorStop(1, '#A78BFA');
-    ctx.fillStyle = wg; ctx.fillText('Code', P + 80 + qW, 122);
-
-    let y = story ? 300 : square ? 216 : 236;
-    // Kategori
-    ctx.font = '500 24px "IBM Plex Mono"'; setLS(ctx, 5);
-    ctx.fillStyle = T.a2; ctx.fillText(((AREAS[a.area] || {}).ad || 'Aplikasi Web').toUpperCase(), P, y);
-    setLS(ctx, 0);
-    // Judul: perkecil otomatis sampai muat
-    const maxTitleLines = story ? 3 : 2, tw = W - P * 2;
-    let size = story ? 128 : square ? 96 : 112, lines;
-    do { ctx.font = `800 ${size}px "Barlow Condensed"`; lines = wrapText(ctx, opts.title.toUpperCase(), tw, 9); size -= 4; } while (lines.length > maxTitleLines && size > 56);
-    lines = wrapText(ctx, opts.title.toUpperCase(), tw, maxTitleLines);
-    const lh = (size + 4) * .96;
-    y += 18;
-    lines.forEach((ln, i) => { y += lh; ctx.fillStyle = i === lines.length - 1 && lines.length > 1 ? T.a1 : T.ink; ctx.fillText(ln, P, y); });
-    if (lines.length === 1) { ctx.fillStyle = T.a1; ctx.fillRect(P, y + 18, 120, 8); y += 10; }
-    // Kalimat promosi
-    ctx.font = `400 ${story ? 36 : 31}px "IBM Plex Sans"`; ctx.fillStyle = T.muted;
-    const dl = wrapText(ctx, opts.line, tw, story ? 4 : square ? 1 : 3);
-    y += story ? 34 : 22;
-    dl.forEach(ln => { y += story ? 50 : 43; ctx.fillText(ln, P, y); });
-
-    // Area bawah: chip keunggulan + CTA
-    // Format kotak terlalu pendek untuk chip → chip disembunyikan, mockup tetap lega
-    const ctaH = story ? 210 : square ? 156 : 172, chipH = square ? 0 : 60;
-    const ctaY = H - (square ? 60 : P) - ctaH + (story ? -40 : 0);
-    const chipY = ctaY - (square ? 10 : 30) - chipH;
-    // Mockup jendela browser berisi cover aplikasi
-    const mx = P, mw = W - P * 2, my = y + (story ? 64 : 40);
-    const mh = Math.max(200, chipY - 40 - my);
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.38)'; ctx.shadowBlur = 60; ctx.shadowOffsetY = 26;
-    ctx.fillStyle = '#FFFFFF'; rr(ctx, mx, my, mw, mh, 24); ctx.fill(); ctx.restore();
-    ctx.save(); rr(ctx, mx, my, mw, mh, 24); ctx.clip();
-    ctx.fillStyle = '#EEF0F5'; ctx.fillRect(mx, my, mw, 50);
-    ['#FF6B6B', '#FFC93C', '#3EE6C4'].forEach((c, i) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(mx + 30 + i * 24, my + 25, 7, 0, Math.PI * 2); ctx.fill(); });
-    ctx.fillStyle = '#DCE0E8'; rr(ctx, mx + 120, my + 13, mw - 160, 24, 12); ctx.fill();
-    ctx.fillStyle = '#5E6978'; ctx.font = '500 15px "IBM Plex Mono"'; ctx.fillText(wrapText(ctx, `qcode · ${opts.title}`, mw - 200, 1)[0], mx + 138, my + 30);
-    const sx = mx, sy = my + 50, sw2 = mw, sh = mh - 50;
-    if (img) {
-      // object-fit: cover, rata atas (bagian dashboard paling depan)
-      const sc = Math.max(sw2 / img.naturalWidth, sh / img.naturalHeight);
-      const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-      ctx.drawImage(img, sx + (sw2 - dw) / 2, sy, dw, dh);
-    } else drawGenScreen(ctx, sx, sy, sw2, sh, a, opts.title);
-    ctx.restore();
-    // Lencana mengambang di pojok mockup
-    ctx.font = '600 24px "IBM Plex Sans"';
-    const badge = 'Siap dipakai di HP & laptop', bw = ctx.measureText(badge).width + 86;
-    const bx = mx + mw - bw - 24, by = my + mh - 40;
-    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 12;
-    ctx.fillStyle = '#1A0D3A'; rr(ctx, bx, by, bw, 64, 32); ctx.fill(); ctx.restore();
-    ctx.fillStyle = '#FF6FAE'; ctx.beginPath(); ctx.arc(bx + 34, by + 32, 16, 0, Math.PI * 2); ctx.fill();
-    drawCheck(ctx, bx + 26, by + 24, 16, '#1A0D3A');
-    ctx.fillStyle = '#FFFFFF'; ctx.fillText(badge, bx + 62, by + 41);
-
-    // Chip keunggulan
-    ctx.font = '600 25px "IBM Plex Sans"';
-    let cx = P;
-    (square ? [] : POSTER.perks).forEach(t => {
-      const w = ctx.measureText(t).width + 78;
-      if (cx + w > W - P) return;
-      ctx.fillStyle = T.surf; rr(ctx, cx, chipY, w, chipH, 30); ctx.fill();
-      ctx.strokeStyle = T.line; ctx.lineWidth = 2; ctx.stroke();
-      drawCheck(ctx, cx + 22, chipY + 21, 20, T.a1);
-      ctx.fillStyle = T.ink; ctx.fillText(t, cx + 54, chipY + 39);
-      cx += w + 12;
-    });
-
-    // CTA kontak
-    ctx.fillStyle = T.a1; rr(ctx, P, ctaY, W - P * 2, ctaH, 34); ctx.fill();
-    ctx.fillStyle = T.on;
-    ctx.font = '600 21px "IBM Plex Sans"'; setLS(ctx, 3);
-    ctx.fillText('MAU APLIKASI SEPERTI INI?', P + 40, ctaY + (story ? 66 : square ? 50 : 56)); setLS(ctx, 0);
-    // Lebar kontak diukur dulu, judul CTA diperkecil supaya tidak bertabrakan
-    ctx.font = '600 33px "IBM Plex Sans"'; const cw1 = ctx.measureText(`WA ${POSTER.contact.wa}`).width;
-    ctx.font = '500 24px "IBM Plex Sans"'; const cw2 = ctx.measureText(`IG ${POSTER.contact.ig}`).width;
-    const ctaAvail = W - P * 2 - 80 - Math.max(cw1, cw2) - 36;
-    let cs = story ? 72 : 62;
-    do { ctx.font = `800 ${cs}px "Barlow Condensed"`; cs -= 2; } while (ctx.measureText('CHAT QCODE SEKARANG').width > ctaAvail && cs > 30);
-    ctx.fillText('CHAT QCODE SEKARANG', P + 40, ctaY + (story ? 148 : square ? 114 : 124));
-    ctx.textAlign = 'right';
-    ctx.font = '600 33px "IBM Plex Sans"'; ctx.fillText(`WA ${POSTER.contact.wa}`, W - P - 40, ctaY + (story ? 96 : square ? 70 : 78));
-    ctx.font = '500 24px "IBM Plex Sans"'; ctx.fillText(`IG ${POSTER.contact.ig}`, W - P - 40, ctaY + (story ? 140 : square ? 110 : 118));
-    ctx.textAlign = 'left';
-    if (story) { ctx.fillStyle = T.muted; ctx.font = '500 22px "IBM Plex Mono"'; ctx.textAlign = 'center'; ctx.fillText('Konsultasi gratis · jasa pembuatan aplikasi web', W / 2, H - 56); ctx.textAlign = 'left'; }
-    return cv;
-  };
-
-  const posterOpts = () => ({
-    title: $('#pTitle').value.trim() || 'Aplikasi Web',
-    line: $('#pLine').value.trim() || 'Aplikasi web yang rapi dan mudah dipakai.',
-    theme: (document.querySelector('input[name="pTheme"]:checked') || {}).value || 'malam',
-    fmt: (document.querySelector('input[name="pFmt"]:checked') || {}).value || 'feed',
-  });
-
-  // Render ulang pratinjau; nomor urut mencegah hasil lama menimpa yang baru
-  const refreshPoster = async () => {
-    const a = state.apps.find(x => x.id === ps.id); if (!a) return;
-    const seq = ++ps.seq; $('#pBusy').hidden = false;
-    try {
-      const cv = await renderPosterCanvas(a, posterOpts());
-      const blob = await new Promise(r => cv.toBlob(r, 'image/png'));
-      if (seq !== ps.seq || !blob) return;
-      if (ps.url) URL.revokeObjectURL(ps.url);
-      ps.blob = blob; ps.url = URL.createObjectURL(blob);
-      $('#pImg').src = ps.url;
-    } catch (err) { toast(`Poster gagal dibuat: ${err.message}`); }
-    finally { if (seq === ps.seq) $('#pBusy').hidden = true; }
-  };
-  let psDeb;
-  const queuePoster = () => { clearTimeout(psDeb); psDeb = setTimeout(refreshPoster, 180); };
-
-  const fillPosterFields = (a) => { $('#pTitle').value = a.name; $('#pLine').value = a.desc || ''; };
+  /* ===== 9c. STUDIO POSTER: halaman sendiri; data aplikasi dititipkan lewat #hash supaya tidak terkirim ke server ===== */
+  const POSTER_URL = 'https://qcode-mrt.vercel.app/poster/';
   function openPoster(id) {
-    if (state.loading || !state.apps.length) return toast('Data aplikasi belum dimuat.');
-    $('#pApp').replaceChildren(...state.apps.map(a => h('option', {value:a.id}, `${a.code ? a.code + ' · ' : ''}${a.name}`)));
-    ps.id = state.apps.some(a => a.id === id) ? id : state.apps[0].id;
-    $('#pApp').value = ps.id;
-    fillPosterFields(state.apps.find(a => a.id === ps.id));
-    $('#pShare').hidden = !(navigator.canShare && window.File);
-    $('#dlgPoster').showModal();
-    refreshPoster();
+    const a = id && state.apps.find(x => x.id === id);
+    if (!a) return bukaAlat(POSTER_URL);
+    const sampul = (`${a.cover || ''} ${a.coverAlt || ''}`.match(/\/covers\/([\w-]+\.jpg)/) || [])[1] || '';
+    bukaAlat(`${POSTER_URL}#${new URLSearchParams({ judul:a.name, sub:a.desc || '', label:(AREAS[a.area] || {}).ad || 'Aplikasi web', sampul, ig:'@mrtono_07' })}`);
   }
-  $('#pApp').addEventListener('change', (e) => { ps.id = e.target.value; fillPosterFields(state.apps.find(a => a.id === ps.id)); refreshPoster(); });
-  ['#pTitle', '#pLine'].forEach(s2 => $(s2).addEventListener('input', queuePoster));
-  document.querySelectorAll('input[name="pTheme"],input[name="pFmt"]').forEach(r => r.addEventListener('change', refreshPoster));
-
-  const posterName = () => `poster-qcode-${($('#pTitle').value || 'aplikasi').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40)}-${posterOpts().fmt}.png`;
-  $('#pDownload').addEventListener('click', () => {
-    if (!ps.url) return;
-    const link = h('a', {href:ps.url, download:posterName()}); document.body.append(link); link.click(); link.remove();
-    toast('Poster diunduh');
-  });
-  $('#pShare').addEventListener('click', async () => {
-    if (!ps.blob) return;
-    const file = new File([ps.blob], posterName(), { type:'image/png' });
-    try {
-      if (!navigator.canShare({ files:[file] })) throw new Error('unsupported');
-      await navigator.share({ files:[file], title:$('#pTitle').value });
-    } catch (err) { if (err.name !== 'AbortError') toast('Bagikan tidak didukung di sini, pakai Unduh PNG.'); }
-  });
-  $('#dlgPoster').addEventListener('close', () => { ps.seq++; });
 
 
   /* ===== 9d. LOGIN PORTAL: LAMPU TARIK ===== */
@@ -4721,7 +4411,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
   };
   function endSession(msg) {
     state.session = null; state.user = ''; state.apps = []; state.loading = false; state.counted = false;
-    saveSession(null, null, false); coverCache.clear();
+    saveSession(null, null, false);
     showCover(); load();
     if (msg) toast(msg);
   }
