@@ -2,7 +2,6 @@
 import { api, sesi } from '../ai/api.js';
 import { jari } from '../ai/bio.js';
 import { h, markdown } from '../ai/teks.js';
-import { pilihBahasa } from '../ai/bahasa.js';
 import { Dunia, T, suasana, waktuGudang } from './dunia.js';
 import { kantorQcode, gudangGdsp } from './denah.js';
 import { Tim } from './tim.js';
@@ -109,7 +108,7 @@ const LINK_UNDANGAN = (d) => `../undangan/#isi=${LZString.compressToEncodedURICo
 function gambarPercakapan(paksa) {
   const x = tim.a[terbuka.id], bawah = paksa || badan.scrollHeight - badan.scrollTop - badan.clientHeight < 120; tulis.segar?.();
   if (terbuka.baju) { if (!badan.querySelector('.lemari')) badan.replaceChildren(gambarLemari(h, denah[x.kantor].tim.find((d) => d.id === x.id), () => dunia?.orang(x.id)?.dandani(true))); return; }
-  if (!x.pesan.length) { badan.replaceChildren(h('div', { class: 'awal' }, h('p', {}, x.bisa), h('b', {}, 'Bahasa jawaban'), pilihBahasa(h), h('b', {}, 'Contoh tugas'), x.contoh.map((t) => h('button', { type: 'button', onclick: () => tulis.contoh(t) }, t)))); return; }
+  if (!x.pesan.length) { badan.replaceChildren(h('div', { class: 'awal' }, h('p', {}, x.bisa), h('b', {}, 'Contoh tugas'), x.contoh.map((t) => h('button', { type: 'button', onclick: () => tulis.contoh(t) }, t)))); return; }
   badan.replaceChildren(...x.pesan.map((p, i) => p.dari !== 'agen'
     ? h('div', { class: 'saya' + (p.dari === 'pemilik' ? '' : ' dalam') }, p.dari !== 'pemilik' && h('small', {}, `Dari ${p.dari}`), p.foto?.map((u) => h('img', { src: u, alt: 'Foto dari Anda' })), !p.foto?.length && p.jumlahFoto && h('small', {}, 'Dengan foto'), p.teks && h('p', {}, p.teks))
     : h('article', { class: 'ai' }, p.langkah.length > 0 && h('ul', { class: 'jejak' }, p.langkah.map((l) => h('li', { class: l.gagal ? 'gagal' : l.jalan ? 'jalan' : '' }, l.jalan ? h('i') : ikon(l.gagal ? 'tutup' : 'cek'), l.ke ? h('button', { type: 'button', onclick: () => bukaOrang(l.ke) }, l.label) : h('span', {}, l.label), l.gagal && h('small', {}, l.gagal)))),

@@ -137,7 +137,7 @@ function sapaan() {
 }
 function gambar() {
   if (!obrolan.pesan.length) {
-    isi.replaceChildren(h('div', { class: 'awal' }, h('span', { class: 'q besar', 'data-q': true }), h('h1', {}, `${sapaan()}, Qaireen.`), h('p', { class: 'redup' }, bahasa.kini() === 'semende' ? 'Nak betanye tuape?' : 'Mau saya kerjakan apa?'), pilihBahasa(h, () => gambar()),
+    isi.replaceChildren(h('div', { class: 'awal' }, h('span', { class: 'q besar', 'data-q': true }), h('h1', {}, `${sapaan()}, Qaireen.`), h('p', { class: 'redup' }, bahasa.sapa()),
       h('div', { class: 'contoh' }, CONTOH.map(([j, t]) => h('button', { type: 'button', onclick: () => {
         if (t === 'foto') return $('#berkas').click();
         if (t.endsWith(' ')) { $('#teks').value = t; tinggi(); $('#teks').focus(); } else kirim(t);
@@ -166,7 +166,7 @@ function balonAI(p) {
       aksi.replaceChildren(...(p.teks && p.selesai ? [
         h('button', { type: 'button', onclick: async (e) => { const b = e.currentTarget; try { await navigator.clipboard.writeText(p.teks); b.lastChild.textContent = 'Tersalin'; } catch { b.lastChild.textContent = 'Gagal menyalin'; } setTimeout(() => { b.lastChild.textContent = 'Salin'; }, 1600); } }, ikon('salin'), h('span', {}, 'Salin')),
         'speechSynthesis' in window ? h('button', { type: 'button', onclick: () => dengarkan(p.teks) }, ikon('dengar'), h('span', {}, 'Dengar')) : null,
-        bahasa.kini() === 'semende' ? h('button', { type: 'button', onclick: () => lembarKata() }, ikon('ajari'), h('span', {}, 'Ajari kata')) : null,
+        bahasa.kini() !== 'id' ? h('button', { type: 'button', onclick: () => lembarKata() }, ikon('ajari'), h('span', {}, 'Ajari kata')) : null,
         MODEL[p.model] ? h('small', {}, MODEL[p.model]) : null].filter(Boolean) : []));
       keBawah();
     },
@@ -325,9 +325,10 @@ function lembarAtur() {
   const g = h('p', { class: 'galat', role: 'status' }), tb = h('button', { class: 'utama', type: 'submit' }, 'Simpan');
   const teliti = h('input', { type: 'checkbox', id: 'aTeliti', class: 'saklar', onchange: (e) => { pilihan.teliti = e.target.checked; ls.set(KP, pilihan); } }); teliti.checked = pilihan.teliti;
   const ingat = h('ul', { class: 'daftar' }, status.ingatan.map((c) => h('li', {}, h('span', {}, c.teks), h('button', { type: 'button', class: 'ik', 'aria-label': 'Lupakan', onclick: async (e) => { const li = e.currentTarget.closest('li'); try { status = await api('aiHapusCatatan', c.id); li.remove(); } catch (er) { g.textContent = er.message; } } }, ikon('sampah')))));
-  const bk = h('button', { type: 'button', class: 'polos', hidden: bahasa.kini() !== 'semende', onclick: () => lembarKata() }, 'Ajari kata Semende');
+  const arti = h('input', { type: 'checkbox', id: 'aArti', class: 'saklar', onchange: (e) => bahasa.ubahArti(e.target.checked) }), teksAjari = h('span'), daerah = h('div', {}, h('label', { class: 'baris', for: 'aArti' }, h('span', {}, h('b', {}, 'Sertakan artinya'), h('small', {}, 'Jawaban dua bahasa: bahasa daerah, lalu Indonesianya')), arti), h('button', { type: 'button', class: 'polos', onclick: () => lembarKata() }, teksAjari));
+  const segarBahasa = () => { daerah.hidden = bahasa.kini() === 'id'; teksAjari.textContent = `Ajari kata ${bahasa.nama()}`; arti.checked = bahasa.arti(); }; segarBahasa();
   buka('Pengaturan',
-    h('h3', {}, 'Bahasa jawaban'), pilihBahasa(h, (v) => { bk.hidden = v !== 'semende'; if (!obrolan.pesan.length) gambar(); }), bk,
+    h('h3', {}, h('label', { for: 'aBahasa' }, 'Bahasa jawaban')), pilihBahasa(h, () => { segarBahasa(); if (!obrolan.pesan.length) gambar(); }), daerah,
     h('label', { class: 'baris', for: 'aTeliti' }, h('span', {}, h('b', {}, 'Berpikir lebih lama'), h('small', {}, 'Coba Gemini 4 dulu. Lebih teliti, tapi lebih lambat')), teliti),
     h('form', { class: 'kolom', onsubmit: async (e) => {
       e.preventDefault(); tb.disabled = true; g.className = 'redup'; g.textContent = 'Menyimpan…';
@@ -341,10 +342,10 @@ function lembarAtur() {
 }
 /** Kamus milik pemilik: kata yang diajarkan di sini mengalahkan kata bawaan. */
 function lembarKata() {
-  const i = h('input', { id: 'kI', maxlength: 80, autocomplete: 'off', placeholder: 'Contoh: besok' }), s = h('input', { id: 'kS', maxlength: 80, autocomplete: 'off', autocapitalize: 'none', placeholder: 'Bahasa Semendenya' }), g = h('p', { class: 'redup', role: 'status' }), ul = h('ul', { class: 'daftar' });
+  const i = h('input', { id: 'kI', maxlength: 80, autocomplete: 'off', placeholder: 'Contoh: besok' }), s = h('input', { id: 'kS', maxlength: 80, autocomplete: 'off', autocapitalize: 'none', placeholder: `Bahasa ${bahasa.nama()}-nya` }), g = h('p', { class: 'redup', role: 'status' }), ul = h('ul', { class: 'daftar' });
   const segar = () => { const l = bahasa.kata(); ul.replaceChildren(...l.map((x) => h('li', {}, h('span', {}, h('b', {}, x.s), ` = ${x.i}`), h('button', { type: 'button', class: 'ik', 'aria-label': `Hapus ${x.s}`, onclick: () => { bahasa.lupakan(x.i); segar(); } }, ikon('sampah'))))); };
-  buka('Ajari kata Semende', h('p', { class: 'redup' }, 'Kata dari sini dipakai lebih dulu daripada kata bawaan, juga di Kantor AI.'), h('form', { class: 'kolom', onsubmit: (e) => { e.preventDefault(); if (!i.value.trim() || !s.value.trim()) { g.textContent = 'Isi dua-duanya dulu.'; return; } if (!bahasa.ajari(i.value, s.value)) { g.textContent = 'Tidak tersimpan, memori browser penuh.'; return; } g.textContent = `Tersimpan: ${s.value.trim()} = ${i.value.trim()}`; i.value = s.value = ''; segar(); i.focus(); } },
-    h('label', { for: 'kI' }, 'Bahasa Indonesia'), i, h('label', { for: 'kS' }, 'Bahasa Semende'), s, h('button', { type: 'submit', class: 'utama' }, 'Simpan kata'), g), ul); segar(); i.focus();
+  buka(`Ajari kata ${bahasa.nama()}`, h('p', { class: 'redup' }, 'Kata dari sini dipakai lebih dulu daripada kata bawaan, juga di Kantor AI.'), h('form', { class: 'kolom', onsubmit: (e) => { e.preventDefault(); if (!i.value.trim() || !s.value.trim()) { g.textContent = 'Isi dua-duanya dulu.'; return; } if (!bahasa.ajari(i.value, s.value)) { g.textContent = 'Tidak tersimpan, memori browser penuh.'; return; } g.textContent = `Tersimpan: ${s.value.trim()} = ${i.value.trim()}`; i.value = s.value = ''; segar(); i.focus(); } },
+    h('label', { for: 'kI' }, 'Bahasa Indonesia'), i, h('label', { for: 'kS' }, `Bahasa ${bahasa.nama()}`), s, h('button', { type: 'submit', class: 'utama' }, 'Simpan kata'), g), ul); segar(); i.focus();
 }
 function barisJari(g) {
   const kotak = h('div'), gambarUlang = async () => {

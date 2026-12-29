@@ -117,5 +117,4 @@ dialog[open]{animation:naik .22s ease-out}@keyframes naik{from{transform:transla
 .p-latar [data-v=senja] i{background:linear-gradient(200deg,var(--a),#ffb072)}.p-latar [data-v=foto] i{background:var(--foto,linear-gradient(#9fd0c8 55%,#5a8f6a 55%)) center/cover}
 .p-huruf [data-v=bulat]{font-family:Fredoka4}.p-huruf [data-v=buku]{font-family:Georgia,"Noto Serif",serif}.p-huruf [data-v=biasa]{font-family:system-ui,sans-serif}.p-ukuran [data-v=kecil]{font-size:12.5px}.p-ukuran [data-v=besar]{font-size:18px}
 @media (max-width:350px){.nama .q{display:none}}
-.bhs{display:inline-flex;gap:4px;padding:4px;margin:16px 0 0;border-radius:16px;background:var(--a2)}.bhs button{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;font-weight:600}.bhs [aria-pressed=true]{background:var(--a);color:var(--teksA)}#lembar .bhs{margin:0 0 12px}
 .aksi{flex-wrap:wrap}.aksi button span,.aksi small{white-space:nowrap}.daftar li>span>b{display:inline}
