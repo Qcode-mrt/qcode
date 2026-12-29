@@ -1,5 +1,6 @@
 // Mesin kantor 3D: pembuat bangunan, karakter, pencari jalan, dan kamera. Semua bentuk dibuat dari kode.
 import * as T from './lib/tiga.js';
+import { gambarBaju, lemari, lenganPendek, warnaCelana, warnaLengan } from './baju.js';
 
 const SEL = 0.5, acak = (a, b) => a + Math.random() * (b - a), tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerpSudut = (a, b, k) => a + Math.atan2(Math.sin(b - a), Math.cos(b - a)) * k;
@@ -104,8 +105,14 @@ const MAT_BAYANG = new T.MeshBasicMaterial({ color: '#1a0f1f', transparent: true
 export class Karyawan {
   constructor(data, b) {
     Object.assign(this, { data, b, mode: 'duduk', fase: acak(0, 6), jalan: null, saat: 0, kerja: false, nantiSantai: acak(8, 40) });
-    const r = data.rupa, k = r.kulit || '#c98f65'; this.akar = new T.Group(); this.badan = new T.Group(); this.akar.add(this.badan);
-    this.torso = bagian((p) => { p.kotak(0, .5, 0, .46, .52, .3, r.baju, { r: .12 }); if (r.rompi) p.kotak(0, .52, .012, .48, .4, .3, r.rompi, { r: .1 }).kotak(0, .66, .165, .42, .05, .01, '#f4f0c8'); if (r.dasi) p.kotak(0, .62, .152, .07, .26, .02, r.dasi); if (r.kartu) p.kotak(.1, .7, .155, .1, .13, .02, '#fff'); });
+    this.akar = new T.Group(); this.badan = new T.Group(); this.akar.add(this.badan); this.dandani();
+    const by = new T.Mesh(new T.CircleGeometry(.36, 18), MAT_BAYANG); by.rotation.x = -Math.PI / 2; by.position.y = .025; this.akar.add(by);
+    this.badan.scale.setScalar(1.12); this.duduk();
+  }
+  /** Bentuk ulang tubuh sesuai baju yang dipilih. gaya = berputar sebentar saat ganti. */
+  dandani(gaya) {
+    const r = lemari.rupa(this.data), k = r.kulit || '#c98f65', dulu = this.badan.children.slice(); if (gaya && !tenang) this.ganti = .7;
+    this.torso = bagian((p) => gambarBaju(p, r));
     this.kepala = bagian((p) => {
       p.kotak(0, 0, 0, .44, .42, .4, k, { r: .16 }).kotak(-.095, .17, .2, .05, .075, .02, '#2a1a20', { r: .01 }).kotak(.095, .17, .2, .05, .075, .02, '#2a1a20', { r: .01 }).kotak(0, .085, .2, .09, .022, .02, '#8d4a3c');
       const w = r.rambut || '#241a1e';
@@ -113,17 +120,17 @@ export class Karyawan {
       else if (r.gaya === 'panjang') p.kotak(0, .24, -.03, .49, .23, .44, w, { r: .1 }).kotak(0, -.1, -.17, .47, .46, .14, w, { r: .07 });
       else if (r.gaya === 'helm') p.kotak(0, .27, 0, .5, .22, .48, w, { r: .11 }).kotak(0, .27, .22, .44, .05, .18, w, { r: .02 });
       else if (r.gaya === 'topi') p.kotak(0, .28, -.01, .48, .17, .45, w, { r: .08 }).kotak(0, .29, .27, .36, .05, .2, w, { r: .02 });
+      else if (r.gaya === 'peci') p.kotak(0, .3, -.01, .43, .19, .4, w, { r: .03 }).kotak(0, .1, -.17, .46, .28, .1, r.rambutAsli || '#241a1e', { r: .05 });
       else p.kotak(0, .27, -.02, .48, .19, .44, w, { r: .09 }).kotak(0, .1, -.17, .46, .28, .1, w, { r: .05 });
       if (r.kacamata) p.kotak(-.1, .16, .212, .14, .11, .012, '#2b1a33', { r: .02 }).kotak(.1, .16, .212, .14, .11, .012, '#2b1a33', { r: .02 }).kotak(-.1, .175, .216, .1, .075, .014, '#dfeaf0').kotak(.1, .175, .216, .1, .075, .014, '#dfeaf0').kotak(-.1, .185, .222, .045, .055, .014, '#2a1a20').kotak(.1, .185, .222, .045, .055, .014, '#2a1a20');
       if (r.jenggot) p.kotak(0, .0, .06, .4, .1, .3, r.jenggot, { r: .05 });
     });
     this.kepala.position.y = 1.02;
-    const lengan = () => bagian((p) => p.kotak(0, -.34, 0, .13, .38, .14, r.baju, { r: .05 }).kotak(0, -.43, 0, .12, .12, .13, k, { r: .05 })), kaki = () => bagian((p) => p.kotak(0, -.4, 0, .17, .42, .19, r.celana || '#3b3045', { r: .05 }).kotak(0, -.5, .04, .18, .12, .28, r.sepatu || '#231a26', { r: .04 }));
+    const lengan = () => bagian((p) => lenganPendek(r) ? p.kotak(0, -.17, 0, .145, .21, .155, warnaLengan(r), { r: .05 }).kotak(0, -.43, 0, .115, .34, .125, k, { r: .05 }) : p.kotak(0, -.34, 0, .13, .38, .14, warnaLengan(r), { r: .05 }).kotak(0, -.43, 0, .12, .12, .13, k, { r: .05 })), kaki = () => bagian((p) => p.kotak(0, -.4, 0, .17, .42, .19, warnaCelana(r), { r: .05 }).kotak(0, -.5, .04, .18, .12, .28, r.sepatu || '#231a26', { r: .04 }));
     [this.lk, this.ln] = [lengan(), lengan()]; [this.kk, this.kn] = [kaki(), kaki()];
     this.lk.position.set(-.29, .97, 0); this.ln.position.set(.29, .97, 0); this.kk.position.set(-.115, .5, 0); this.kn.position.set(.115, .5, 0);
-    this.badan.add(this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn);
-    const by = new T.Mesh(new T.CircleGeometry(.36, 18), MAT_BAYANG); by.rotation.x = -Math.PI / 2; by.position.y = .025; this.akar.add(by);
-    this.badan.scale.setScalar(1.12); this.duduk();
+    if (this.sendi) [this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn].forEach((o, i) => o.rotation.copy(this.sendi[i].rotation));   // lanjutkan pose terakhir
+    this.badan.remove(...dulu); dulu.forEach((o) => o.traverse((x) => x.geometry?.dispose())); this.sendi = [this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn]; this.badan.add(...this.sendi);
   }
   get kursi() { return this.data.kursi; }
   duduk() { const k = this.kursi; this.mode = 'duduk'; this.jalan = null; this.akar.position.set(k.x, this.b.tinggi(k.x, k.z), k.z); this.akar.rotation.y = k.arah; }
@@ -166,6 +173,7 @@ export class Karyawan {
     const n = Math.min(1, dt * 14), g = (o, s, v) => { o.rotation[s] += (v - o.rotation[s]) * n; };
     g(this.lk, 'x', ll); g(this.ln, 'x', lr); g(this.kk, 'x', kl); g(this.kn, 'x', kr); g(this.kepala, 'y', ky); g(this.kepala, 'x', kx); g(this.torso, 'x', condong);
     B.position.y += (y + Math.sin(t * 2) * .006 - B.position.y) * n;
+    if (this.ganti > 0) { this.ganti = Math.max(0, this.ganti - dt); const u = 1 - this.ganti / .7, l = Math.sin(u * Math.PI); B.rotation.y = (1 - (1 - u) ** 3) * Math.PI * 2; B.position.y += l * .06; B.scale.set(1.12 * (1 - .12 * l), 1.12 * (1 + .14 * l), 1.12 * (1 - .12 * l)); if (!this.ganti) { B.rotation.y = 0; B.scale.setScalar(1.12); } }
   }
   titikLabel(v) { return v.copy(this.akar.position).setY(this.akar.position.y + (this.mode === 'duduk' ? 1.62 : 1.8)); }
 }
@@ -203,7 +211,7 @@ export class Dunia {
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
   utuh(langsung) { const L = this.kini, a = this.c.aspect || 1, tegak = a < 1, tengah = (tegak && L.hp?.tengah) || L.tengah, lebar = L.lebar * (tegak ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(tengah[0], 0, tengah[1]), Math.min(88, d * ((tegak && L.hp?.jauh) || 1)), langsung); }
-  dekati(id, sisaBawah = 0, sisaKanan = 0) { const o = this.orang(id); if (!o) return; const p = o.kerja || o.mode === 'duduk' ? new T.Vector3(o.kursi.x, this.kini.b.tinggi(o.kursi.x, o.kursi.z), o.kursi.z) : o.akar.position.clone(); this.ke(p.setY(p.y + .8), 19, false, sisaBawah, sisaKanan); }
+  dekati(id, sisaBawah = 0, sisaKanan = 0, jarak = 19) { const o = this.orang(id); if (!o) return; const p = o.kerja || o.mode === 'duduk' ? new T.Vector3(o.kursi.x, this.kini.b.tinggi(o.kursi.x, o.kursi.z), o.kursi.z) : o.akar.position.clone(); this.ke(p.setY(p.y + .8), jarak, false, sisaBawah, sisaKanan); }
   ke(titik, jarak, langsung, sisaBawah = 0, sisaKanan = 0) {
     const arah = langsung || !this.c.position.lengthSq() ? new T.Vector3(.72 * (this.kini.sisi || 1), .86, 1).normalize() : this.c.position.clone().sub(this.o.target).normalize(), t = 2 * jarak * Math.tan(this.c.fov * Math.PI / 360);
     // Geser sasaran supaya karakter tampak di bagian layar yang tidak tertutup panel
