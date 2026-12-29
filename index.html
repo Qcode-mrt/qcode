@@ -1799,6 +1799,12 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .d-hello h1,.d-hello .hi{animation:hxUp .6s ease-out both}
 .s-kpi{transition:transform .2s,box-shadow .2s}.s-kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0004}
 @media (prefers-reduced-motion:reduce){.d-bcode span,.d-caret,.hx-play *,.d-ni.on>svg{animation:none!important}}
+/* Alat dibuka di dalam portal selama musik atau murottal bunyi */
+.al-lap{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto minmax(0,1fr);background:#1a1016}
+.al-bar{display:flex;align-items:center;gap:6px;padding:calc(4px + env(safe-area-inset-top,0px)) 6px 4px;color:#fff;background:linear-gradient(90deg,#2a0f1e,#4a1232)}
+.al-bar button{min-height:44px;border:0;background:none;color:inherit;font:700 14px var(--d-font);cursor:pointer;padding:4px 12px;border-radius:11px}.al-bar button:hover{background:#ffffff1f}
+.al-bar .al-nm{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 14px var(--d-font)}.al-bar .al-b{width:44px;padding:0;display:grid;place-items:center;flex:none}.al-bar .al-b svg{width:20px;height:20px}
+.al-lap iframe{border:0;width:100%;height:100%;background:#fff;display:block}
 /* Musik */
 .ms-top-btn.mr-top-btn{background:linear-gradient(135deg,#ff8fb8,#e11d74 55%,#9d174d)!important;box-shadow:0 8px 18px -8px #e11d74,inset 0 1px 0 #ffffff55}
 .ms-top-btn.mr-top-btn.on{box-shadow:0 0 0 3px color-mix(in srgb,#ec4899 35%,transparent),0 8px 18px -8px #e11d74}
@@ -4091,7 +4097,26 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
   const KREASI_URL = 'https://qcode-mrt.vercel.app/kreasi/';   // stiker dinding, buku gambar, buku tulis
   const ODNER_URL = 'https://qcode-mrt.vercel.app/odner/';   // label odner, kirim barang, dan rak
   // Di web QCode alat dibuka di tab yang sama, jadi tombol kembali (juga tombol HP) pulang ke portal. Di Apps Script tetap tab baru.
-  const bukaAlat = (u) => { closeDrawer(); if (new URL(u).origin === location.origin) location.href = u; else window.open(u, '_blank', 'noopener'); };
+  /* Buka alat. Selama musik/murottal bunyi, alatnya dimuat di dalam portal supaya suaranya tidak terputus. */
+  let lapis = null;
+  const adaBunyi = () => !!MS.src || !au.paused || !aud.paused;
+  function tutupAlat(dariRiwayat) { if (!lapis) return; lapis.remove(); lapis = null; document.documentElement.style.overflow = ''; if (!dariRiwayat && history.state?.alat) history.back(); msMini(); mrSync(); }
+  function alatBar() {
+    if (!lapis) return; const nm = MS.src ? `♪ ${MS.band.nama}` : aud.src && MS.punya[MS.ke] ? `♪ ${MS.punya[MS.ke].nama}` : MR.no && au.src ? `Murottal ${SURAH[MR.no - 1].n}` : '';
+    lapis.querySelector('.al-nm').textContent = nm; const file = MS.src ? null : aud.src && MS.punya[MS.ke] ? aud : au, b = lapis.querySelector('.al-pp'), x = lapis.querySelector('.al-x');
+    b.hidden = !file || !nm; x.hidden = !MS.src; if (file) { b.replaceChildren(ico(file.paused ? 'play' : 'pause')); b.setAttribute('aria-label', file.paused ? 'Putar' : 'Jeda'); b.onclick = () => file.paused ? file.play().catch(() => {}) : file.pause(); }
+  }
+  [au, aud].forEach(a => ['play', 'pause', 'emptied'].forEach(ev => a.addEventListener(ev, () => alatBar())));
+  addEventListener('popstate', () => { if (lapis && !history.state?.alat) tutupAlat(true); });
+  function alatDalam(u) {
+    const f = h('iframe', { src:u, title:'Alat QCode', allow:'camera; microphone; clipboard-read; clipboard-write; web-share; fullscreen; autoplay' });
+    // Tombol "Portal" di dalam alat cukup menutup lapisan ini, bukan memuat portal kedua
+    f.addEventListener('load', () => { try { const w = f.contentWindow, akar = (p) => p === '/' || p === '/index.html'; if (akar(w.location.pathname)) return tutupAlat();
+      w.document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && akar(a.pathname) && a.target !== '_blank') { e.preventDefault(); e.stopPropagation(); tutupAlat(); } }, true); } catch { /* halaman luar */ } });
+    lapis = h('div', { class:'al-lap', role:'dialog', 'aria-label':'Alat QCode' }, h('div', { class:'al-bar' }, h('button', { type:'button', onclick:() => tutupAlat() }, '← Portal'), h('span', { class:'al-nm' }), h('button', { type:'button', class:'al-b al-pp' }), h('button', { type:'button', class:'al-b al-x', 'aria-label':'Hentikan musik', onclick:() => { stopMusik(); alatBar(); } }, ico('x'))), f);
+    document.body.append(lapis); document.documentElement.style.overflow = 'hidden'; history.pushState({ alat:1 }, ''); alatBar();
+  }
+  const bukaAlat = (u) => { closeDrawer(); if (new URL(u).origin !== location.origin) return void window.open(u, '_blank', 'noopener'); adaBunyi() ? alatDalam(u) : location.href = u; };
   const BELAJAR_URL = 'https://qcode-mrt.vercel.app/belajar/';   // lembar menulis, mewarnai, berhitung untuk anak
   const STUDIO_URL = 'https://qcode-mrt.vercel.app/cetak/';   // CV, kartu nama, stiker, daftar harga, sertifikat
   const IDCARD_URL = 'https://qcode-mrt.vercel.app/idcard/';   // ID card karyawan, pelajar, panitia, tamu
