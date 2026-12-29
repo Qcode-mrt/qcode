@@ -29,7 +29,7 @@ const kepala = (n, balik) => h('header', { class: 'atas' }, balik ? h('button', 
 let bersih = () => {};
 function rak() {
   document.title = 'Bikin Video · QCode';
-  app.replaceChildren(kepala('Bikin Video'), h('main', {}, h('p', { class: 'pem' }, 'Pilih satu, ganti teks dan fotonya, lalu kirim ke WA. Videonya dibuat di HP ini, fotomu tidak diunggah ke mana pun.'), h('ul', { class: 'rak' }, Object.values(JENIS).map((J) => {
+  app.replaceChildren(kepala('Bikin Video'), h('main', {}, h('p', { class: 'pem' }, 'Pilih satu, ganti teks dan fotonya, lalu kirim ke WA. Videonya dibuat di HP ini, fotomu tidak diunggah ke mana pun.'), h('p', { class: 'pem' }, h('a', { class: 'tb', href: '../status/' }, ik('wa'), 'Kirim video dari galeri ke status')), h('ul', { class: 'rak' }, Object.values(JENIS).map((J) => {
     const l = h('span', { class: 'lr' }); if (J.gambarPoster) l.append(h('img', { src: J.gambarPoster, alt: '' })); else { const c = h('canvas', { width: 360, height: 640 }); l.append(c); data(J).then((o) => J.siap(o)).then((g) => lukis(c, g, J.poster)).catch((e) => console.error(e)); }
     return h('li', {}, h('button', { type: 'button', onclick: () => { location.hash = J.id; } }, l, h('strong', {}, J.nama), h('small', {}, J.ket)));
   }))));
