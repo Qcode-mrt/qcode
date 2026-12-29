@@ -1,5 +1,5 @@
 // Qcode AI: tampilan obrolan + putaran agent. Alat dijalankan di Agent.gs (Apps Script).
-import { api, sesi } from './api.js';
+import { api, sesi, langkah } from './api.js';
 import { jari } from './bio.js';
 import { h, markdown, polos } from './teks.js';
 import { bahasa, denganBahasa, pilihBahasa } from './bahasa.js';
@@ -209,7 +209,7 @@ async function putar(pa, b) {
     for (let i = 0; ; i++) {
       if (i >= MAKS_PUTARAN) { b.galat('Tugasnya panjang sekali. Lanjutkan?', () => putar(pa, b)); break; }
       b.sibuk(i ? 'Menyusun hasil…' : 'Berpikir…');
-      const r = await api('aiLangkah', untukServer(), { teliti: pilihan.teliti });
+      const r = await langkah(untukServer(), { teliti: pilihan.teliti }, () => { if (!ini.stop) b.sibuk('Gemini lagi lambat, coba jalur lain…'); });
       if (ini.stop) break;
       ob.riwayat.push(r.konten);
       pa.langkah.push(...r.langkah); pa.model = r.model;

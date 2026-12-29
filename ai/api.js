@@ -28,5 +28,26 @@ export const sesi = {
   masuk: async (pin) => simpan((await kirim('adminLogin', [pin])).token),
   keluar: () => { const t = baca(); simpan(''); if (t) kirim('adminLogout', [t]).catch(() => {}); },
 };
+let kenalGiliran = false;   // server terbaru bisa mencegah satu giliran diproses dua kali
 /** Semua panggilan AI membawa token sesi; sesi kedaluwarsa langsung dibuang. */
-export const api = (fn, ...args) => kirim(fn, [baca(), ...args]).catch((e) => { if (e.kode === 'sesi') simpan(''); throw e; });
+export const api = (fn, ...args) => kirim(fn, [baca(), ...args]).then((r) => { if (fn === 'aiStatus' && r?.tim) kenalGiliran = !!r.cadangan; return r; }).catch((e) => { if (e.kode === 'sesi') simpan(''); throw e; });
+
+/* ===== Satu langkah AI dengan jalur cadangan ===== */
+const JEDA = 9e3, JEDA_TELITI = 25e3;
+// Server lama belum mengenal nomor giliran, jadi perintah yang menulis data tidak dikirim dua kali
+const MENULIS = /ingat|catat|tugas|simpan|selesai|hapus|tandai|todo/i;
+const teksTerakhir = (r) => { const k = r.findLast((x) => x.role === 'user' && x.parts.some((p) => p.text)); return k ? k.parts.filter((p) => p.text && !p.text.startsWith('[Petunjuk bahasa')).map((p) => p.text).join(' ') : ''; };
+/** Bila model pertama tidak menjawab dalam beberapa detik, giliran yang sama dikirim ke model lain. Yang duluan menang. */
+export function langkah(riwayat, opsi = {}, saatCadangan) {
+  return new Promise((terima, tolak) => {
+    const giliran = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`; let sisa = 0, beres = false, galat = null, jam;
+    const tutup = (f, v) => { if (beres) return; beres = true; clearTimeout(jam); f(v); };
+    const jalan = (x) => { sisa++; api('aiLangkah', riwayat, { ...opsi, giliran, ...x }).then((r) => tutup(terima, r), (e) => {
+      if (e.message !== 'SUDAH_DIPROSES') galat ||= e;
+      if (e.kode === 'sesi' || e.kode === 'pasang') return tutup(tolak, e);
+      if (!--sisa) tutup(tolak, galat || e);
+    }); };
+    jalan();
+    if (kenalGiliran || !MENULIS.test(teksTerakhir(riwayat))) jam = setTimeout(() => { if (beres) return; saatCadangan?.(); jalan(kenalGiliran ? { cadangan: true } : { teliti: !opsi.teliti }); }, opsi.teliti ? JEDA_TELITI : JEDA);
+  });
+}

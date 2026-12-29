@@ -1,5 +1,5 @@
 // Cara kerja tim: tiap karyawan punya percakapan sendiri; manajer bisa membagi tugas ke rekannya.
-import { api } from '../ai/api.js';
+import { api, langkah } from '../ai/api.js';
 import { denganBahasa } from '../ai/bahasa.js';
 
 const K = 'qcode-kantor', MAKS_PUTARAN = 8, MAKS_ENTRI = 40, MAKS_PESAN = 30;
@@ -46,7 +46,7 @@ export class Tim {
       for (let i = 0; ; i++) {
         if (i >= MAKS_PUTARAN) throw new Error('Tugasnya panjang sekali. Pencet Coba lagi untuk melanjutkan.');
         this.set(x, 'antre');
-        const r = await bergantian(async () => { if (ini.stop) return null; this.set(x, 'kerja'); return this.panggil('aiLangkah', kirimkan(x.riwayat), { peran: x.id, pemilik: asli }); });
+        const r = await bergantian(async () => { if (ini.stop) return null; this.set(x, 'kerja'); return this.ulangSesi(() => langkah(kirimkan(x.riwayat), { peran: x.id, pemilik: asli })); });
         if (ini.stop) throw new Error('Dihentikan.');
         x.riwayat.push(r.konten); jawab.langkah.push(...r.langkah); if (r.teks) jawab.teks = r.teks;
         if (r.selesai) { Object.assign(jawab, { selesai: true, model: r.model, beres: Date.now() }); this.simpan(); this.set(x, 'selesai'); return jawab.teks || 'Selesai.'; }
@@ -61,7 +61,8 @@ export class Tim {
       jawab.galat = e.message; jawab.ulang = () => { x.rantai = x.rantai.then(() => this.putar(x, jawab, asli, null)); }; this.simpan(); this.set(x, 'gagal'); return { gagal: e.message };
     } finally { x.jalan = null; this.ubah(x.id); }
   }
-  async panggil(fn, ...args) { for (;;) { try { return await api(fn, ...args); } catch (e) { if (e.kode !== 'sesi') throw e; await this.mintaPin(); } } }
+  panggil(fn, ...args) { return this.ulangSesi(() => api(fn, ...args)); }
+  async ulangSesi(kerja) { for (;;) { try { return await kerja(); } catch (e) { if (e.kode !== 'sesi') throw e; await this.mintaPin(); } } }
   /** Manajer memberi tugas: rekannya bekerja, hasilnya kembali sebagai jawaban alat. */
   async bagikan(x, c, jawab, asli, ini) {
     const ke = this.a[c.args.ke], bungkus = (response) => ({ functionResponse: { ...(c.id ? { id: c.id } : {}), name: c.name, response } });
