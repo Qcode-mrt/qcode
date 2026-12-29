@@ -463,6 +463,9 @@ table.tbl{width:100%;border-collapse:collapse}
             <div class="field" style="grid-column:1/-1"><label>Daftar jenis barang (pisahkan dengan koma)</label><input class="input" id="setJenis"></div>
             <div class="field" style="grid-column:1/-1" id="keyField"><label>Kunci akses server (hanya untuk versi Vercel / GitHub)</label>
               <div class="row" style="flex-wrap:nowrap"><input class="input" id="setKey" type="password" autocomplete="off" placeholder="tempel kunci dari buatKunciApi()"><button class="btn ghost" id="setKeyBtn">Simpan kunci</button></div></div>
+            <div class="field" style="grid-column:1/-1" id="urlField"><label>URL server Apps Script (berakhiran /exec)</label>
+              <div class="row" style="flex-wrap:nowrap"><input class="input" id="setUrl" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"><button class="btn ghost" id="setUrlBtn">Simpan URL</button></div>
+              <div class="muted" style="font-size:12.5px;margin-top:6px">Akun Google server: <b id="ownerEmail">–</b></div></div>
             <div class="field"><label>Terangkan foto otomatis</label>
               <select class="input" id="setBright"><option value="1">Ya</option><option value="0">Tidak</option></select>
             </div>
@@ -559,7 +562,9 @@ const overlay = {
 /* ───────── Jembatan Apps Script (mode demo jika dibuka di luar Apps Script) ───────── */
 const HAS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
 /* Dibuka dari Vercel / GitHub Pages → panggil Apps Script lewat URL /exec */
-const API_URL = 'https://script.google.com/macros/s/AKfycbxp2vLVl7AH_DtOLvOFLJGfGsKdRkhrwK4yZ7LQxVQQA2RhIrsVx4DBM4b7qSEFHPYkUA/exec';
+const API_URL_DEFAULT = 'https://script.google.com/macros/s/AKfycbxp2vLVl7AH_DtOLvOFLJGfGsKdRkhrwK4yZ7LQxVQQA2RhIrsVx4DBM4b7qSEFHPYkUA/exec';
+const URL_STORE = 'qdoc_api_url'; // URL server bisa diganti dari Pengaturan (mis. pindah akun Google)
+const API_URL = (() => { try { return localStorage.getItem(URL_STORE) || API_URL_DEFAULT; } catch { return API_URL_DEFAULT; } })();
 const USE_API = !HAS_GAS && /^https:\/\//.test(location.href) && !!API_URL;
 const KEY_STORE = 'qdoc_api_key';
 const getKey = () => { try { return localStorage.getItem(KEY_STORE) || ''; } catch { return ''; } };
@@ -664,6 +669,7 @@ async function loadData() {
   try {
     const d = await api('getDashboard');
     S.rows = d.rows || []; S.status = d.status || {}; S.rootUrl = d.rootUrl; S.sheetUrl = d.sheetUrl;
+    if ($('#ownerEmail')) $('#ownerEmail').textContent = d.owner || '(perbarui Code.gs agar email tampil)';
     S.settings = Object.assign({}, DEFAULT_SETTINGS, d.settings || {});
   } catch (e) { toast('Gagal memuat data: ' + e.message, 'err'); }
   applySettings(); renderDashboard(); renderHistory();
@@ -1710,7 +1716,16 @@ const ONLINE = HAS_GAS || USE_API;
 $('#modeLabel').textContent = ONLINE ? 'Terhubung Drive' : 'Demo (lokal)';
 $('#sideFoot').classList.toggle('demo', !ONLINE);
 $('#sideFoot').title = ONLINE ? 'Terhubung ke Google Drive' : 'Mode demo (lokal)';
-if (!USE_API) $('#keyField').style.display = 'none';
+if (!USE_API) { $('#keyField').style.display = 'none'; $('#urlField').style.display = 'none'; }
+$('#setUrl').value = API_URL;
+$('#setUrlBtn').onclick = () => {
+  const u = $('#setUrl').value.trim();
+  if (u && !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(u)) { toast('URL harus berbentuk https://script.google.com/macros/s/…/exec', 'err'); return; }
+  try { u && u !== API_URL_DEFAULT ? localStorage.setItem(URL_STORE, u) : localStorage.removeItem(URL_STORE); } catch { /* storage terblokir */ }
+  setKey(''); // server baru → kunci baru
+  toast('URL disimpan. Halaman dimuat ulang, lalu masukkan kunci akses server baru.', 'ok');
+  setTimeout(() => location.reload(), 900);
+};
 $('#setKey').value = getKey();
 $('#setKeyBtn').onclick = () => { setKey($('#setKey').value.trim()); toast('Kunci akses disimpan di browser ini', 'ok'); loadData(); };
 $('#todayLabel').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
