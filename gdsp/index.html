@@ -169,6 +169,13 @@ table.tbl{width:100%;border-collapse:collapse}
 /* ═══════════════ Dokumentasi Timbangan ═══════════════ */
 .xl-sum{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 14px;background:var(--green-50);border-radius:10px;color:#13603d}
 .tray{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 8px;margin-top:12px}
+/* Kartu foto menempel di atas saat halaman di-scroll ke daftar timbangan */
+#trayCard{position:sticky;top:var(--tb,64px);z-index:6;transition:box-shadow .2s}
+#trayCard.stuck{box-shadow:0 10px 24px -12px rgba(20,24,30,.35);padding-top:10px;padding-bottom:8px}
+#trayCard.stuck .tray-desc{display:none}
+#trayCard.stuck .tray{margin-top:6px}
+#trayCard.stuck .tray .tp img{height:96px}
+#trayCard.stuck .tray .tp{width:74px}
 .tray .tp{position:relative;flex:none;width:96px;cursor:pointer;border-radius:9px;border:2px solid transparent;background:#f0f2f4;padding:3px}
 .tray .tp img{width:100%;height:128px;object-fit:cover;border-radius:6px;display:block}
 .tray .tp.sel{border-color:var(--blue);box-shadow:0 0 0 3px var(--blue-50)}
@@ -349,12 +356,12 @@ table.tbl{width:100%;border-collapse:collapse}
         </div>
 
         <!-- 2. Foto massal -->
-        <div class="card" style="margin-top:16px">
+        <div class="card" id="trayCard" style="margin-top:16px">
           <div class="card-title"><span class="step-no">2</span><h3>Foto timbangan</h3><span class="spacer"></span>
             <button class="btn ghost sm" id="trayBtn">+ Upload banyak foto</button>
             <input type="file" id="trayInput" accept="image/*" multiple hidden>
           </div>
-          <div class="muted" style="font-size:12.5px">Upload semua foto sekaligus, lalu <b>klik foto di bawah</b> → <b>klik kotak tujuan</b> di timbangan. Foto yang sudah dipakai ditandai ✓.</div>
+          <div class="muted tray-desc" style="font-size:12.5px">Upload semua foto sekaligus, lalu <b>klik foto di bawah</b> → <b>klik kotak tujuan</b> di timbangan. Foto yang sudah dipakai ditandai ✓.</div>
           <div class="tray" id="tray"></div>
           <div class="hint pick-banner" id="pickBanner">Foto dipilih. Klik kotak <b>Foto barang</b> atau <b>Close-up</b> tujuan. <a href="#" id="pickCancel">Batal</a></div>
         </div>
@@ -1322,7 +1329,9 @@ $('#trayInput').onchange = async e => {
 };
 function renderTray() {
   draftSave();
-  $('#tray').innerHTML = S.tray.length ? S.tray.map(t => `
+  // Foto yang belum dipakai di depan, yang sudah dipakai pindah ke belakang (urutan asli tetap)
+  const order = [...S.tray].sort((a, b) => (a.used > 0) - (b.used > 0));
+  $('#tray').innerHTML = S.tray.length ? order.map(t => `
     <div class="tp ${t.id === S.traySel ? 'sel' : ''} ${t.used ? 'used' : ''}" data-tid="${t.id}" title="${esc(t.name)}">
       <img src="${t.thumb}" alt="">${t.used ? '<span class="ok">✓ dipakai</span>' : ''}
       <button class="zm" data-tz="${t.id}" title="Lihat besar">${IC.zoom}</button><button class="rm" data-tr="${t.id}" title="Buang dari daftar">${IC.x}</button>
@@ -1336,6 +1345,14 @@ $('#tray').onclick = e => {
   if (r) { S.tray = S.tray.filter(x => x.id !== r.dataset.tr); if (S.traySel === r.dataset.tr) S.traySel = null; renderTray(); return; }
   if (t) { S.traySel = S.traySel === t.dataset.tid ? null : t.dataset.tid; renderTray(); }
 };
+// Tinggi topbar → posisi tempel kartu foto; tandai .stuck saat sedang menempel
+function syncTraySticky() {
+  const tb = $('.topbar')?.offsetHeight || 64, card = $('#trayCard'); if (!card) return;
+  document.documentElement.style.setProperty('--tb', tb + 'px');
+  card.classList.toggle('stuck', card.offsetParent !== null && card.getBoundingClientRect().top <= tb + 1 && window.scrollY > 0);
+}
+window.addEventListener('scroll', syncTraySticky, { passive: true });
+window.addEventListener('resize', syncTraySticky);
 $('#pickCancel').onclick = e => { e.preventDefault(); S.traySel = null; renderTray(); };
 $('#viewClose').onclick = () => $('#viewModal').classList.remove('show');
 $('#viewModal').onclick = e => { if (e.target.id === 'viewModal') $('#viewModal').classList.remove('show'); };
