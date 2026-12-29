@@ -2,6 +2,7 @@
 import { api, sesi, langkah } from './api.js';
 import { jari } from './bio.js';
 import { h, markdown, polos } from './teks.js';
+import { bacaPrompt, buatGambar, kartuGambar, mintaGambar, perintahPrompt } from './gambar.js';
 import { bahasa, denganBahasa, pilihBahasa } from './bahasa.js';
 
 const $ = (s) => document.querySelector(s);
@@ -10,6 +11,7 @@ const MAKS_PUTARAN = 8, MAKS_OBROLAN = 30, MAKS_ENTRI = 60, KO = 'qcode-ai-obrol
 /* ===== Ikon ===== */
 const IK = {
   riwayat: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7.5V12l3 2"/>', baru: '<path d="M12 5v14M5 12h14"/>',
+  unduh: '<path d="M12 4v11m-4.500-4.500L12 15l4.500-4.500M5 20h14"/>', kirimkan: '<path d="M12 15V4M7.500 8.500 12 4l4.500 4.500M5 13v6h14v-6"/>', ulang: '<path d="M19 12a7 7 0 1 1-2-4.900L19 9M19 4v5h-5"/>',
   atur: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',
   foto: '<path d="m20 11-8.2 8.2a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
   mik: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
@@ -125,11 +127,11 @@ async function mulai() {
 
 const CONTOH = [
   ['Pagi ini', 'Cuaca hari ini, jadwal sholat, jadwal kalender, sama tugas saya yang belum selesai'],
+  ['Bikin gambar', 'Buatkan gambar '],
   ['Pengingat', 'Ingatkan saya besok jam 8 pagi: '],
   ['Baca foto', 'foto'],
   ['Pesan WA', 'Buatkan pesan WhatsApp yang sopan untuk '],
   ['Berita', 'Cari 5 berita terbaru tentang AI, jelaskan singkat'],
-  ['Hitung', 'Kalau gaji 5,2 juta dan mau nabung 15% tiap bulan, setahun jadi berapa?'],
 ];
 function sapaan() {
   const j = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24;
@@ -141,7 +143,7 @@ function gambar() {
       h('div', { class: 'contoh' }, CONTOH.map(([j, t]) => h('button', { type: 'button', onclick: () => {
         if (t === 'foto') return $('#berkas').click();
         if (t.endsWith(' ')) { $('#teks').value = t; tinggi(); $('#teks').focus(); } else kirim(t);
-      } }, h('b', {}, j), h('span', {}, t === 'foto' ? 'Foto nota, tulisan, atau barang, lalu tanya isinya' : t.trim()))))));
+      } }, h('b', {}, j), h('span', {}, t === 'foto' ? 'Foto nota, tulisan, atau barang, lalu tanya isinya' : j === 'Bikin gambar' ? 'Ceritakan gambarnya, misalnya kucing astronot di bulan' : t.trim()))))));
     pasangQ(isi); return;
   }
   isi.replaceChildren(h('div', { class: 'alur' }, obrolan.pesan.map((p) => p.dari === 'saya' ? balonSaya(p) : balonAI(p).el)));
@@ -152,14 +154,15 @@ const balonSaya = (p) => h('div', { class: 'saya' }, p.foto?.length ? h('div', {
 const MODEL = { 'gemini-4-hydrogen': 'Gemini 4', 'gemini-3.8-flash': 'Gemini 3.8', 'gemini-3.5-flash-lite': 'Gemini 3.5 cepat' };
 /** Satu jawaban AI: jejak langkah, teks, tombol tautan. */
 function balonAI(p) {
-  const jejak = h('ul', { class: 'jejak' }), teks = h('div'), kartu = h('div', { class: 'kartu' }), aksi = h('div', { class: 'aksi' });
-  const el = h('article', { class: 'ai' }, jejak, teks, kartu, aksi);
+  const jejak = h('ul', { class: 'jejak' }), teks = h('div'), kartu = h('div', { class: 'kartu' }), aksi = h('div', { class: 'aksi' }), galeri = h('div', { class: 'galeri' }), terpasang = new Set();
+  const el = h('article', { class: 'ai' }, jejak, galeri, teks, kartu, aksi);
   const api_ = {
     el, tunggu: null,
     sibuk(s) { this.tunggu?.remove(); clearTimeout(this.jam); const t = h('span', {}, s); this.tunggu = s ? h('li', { class: 'jalan' }, h('i'), t) : null; if (this.tunggu) { jejak.append(this.tunggu); this.jam = setTimeout(() => { t.textContent = 'Masih dikerjakan, servernya agak lambat…'; }, 12e3); } keBawah(); },
     segar() {
       this.sibuk('');
       jejak.replaceChildren(...p.langkah.map((l) => h('li', { class: l.gagal ? 'gagal' : '' }, ikon(l.gagal ? 'silang' : 'cek'), h('span', {}, l.label, l.gagal ? h('small', {}, l.gagal) : null))));
+      for (const g of p.gambar || []) if (!terpasang.has(g.id)) { terpasang.add(g.id); galeri.append(kartuGambar(g, ikon, () => ulangGambar(g, p, api_))); }
       teks.replaceChildren(...(p.teks ? [markdown(p.teks)] : []));
       const k = p.langkah.flatMap((l) => l.kartu || []).filter((x) => /^https:\/\//.test(x.url)).slice(0, 10);
       kartu.replaceChildren(...k.map((x) => h('a', { href: x.url, target: '_blank', rel: 'noopener noreferrer', class: x.wa ? 'wa' : '' }, h('span', {}, h('b', {}, x.judul), x.ket ? h('small', {}, x.ket) : null), ikon('buka'))));
@@ -199,7 +202,29 @@ async function kirim(teks) {
   const b = balonAI(pa);
   isi.querySelector('.alur').append(balonSaya(ps), b.el);
   keBawah(true); simpan();
-  await putar(pa, b);
+  await (!foto.length && !status?.gambar && mintaGambar(teks, gambarTerakhir()) ? pintasGambar(teks, pa, b) : putar(pa, b));
+}
+
+/** Buat gambar lalu tampilkan di jawaban pa. */
+async function gambarkan(minta, pa, b, ini) {
+  const g = await buatGambar(minta, status?.gambar, (s) => { if (!ini?.stop) b.sibuk(s); });
+  (pa.gambar ||= []).push(g); b.segar(); keBawah(); return g;
+}
+async function ulangGambar(g, p, b) {
+  if (jalan) return; const ini = jalan = { stop: false, batal: new Set() }; setSibuk(true);
+  try { await gambarkan(g, p, b, ini); simpan(); } catch (e) { b.galat(e.message, () => ulangGambar(g, p, b)); }
+  finally { b.sibuk(''); if (jalan === ini) { jalan = null; setSibuk(false); } }
+}
+const gambarTerakhir = () => obrolan.pesan.slice(0, -1).findLast((x) => x.dari === 'ai')?.gambar?.at(-1)?.prompt;
+/** Server lama belum punya alat gambar: minta prompt-nya dulu, lalu gambar langsung dari halaman. */
+async function pintasGambar(teks, pa, b) {
+  const ini = jalan = { stop: false, batal: new Set() }; setSibuk(true); b.sibuk('Menyiapkan gambar…');
+  try {
+    const lama = gambarTerakhir(), r = await langkah([{ role: 'user', parts: [{ text: perintahPrompt(teks, lama) }] }], {}), q = bacaPrompt(r.teks); if (ini.stop) return;
+    if (q.tolak) pa.teks = q.tolak; else { await gambarkan(q, pa, b, ini); pa.teks = 'Ini gambarnya. Kalau mau diubah, bilang saja, misalnya "ganti latarnya jadi malam".'; }
+    pa.model = r.model; pa.selesai = true; obrolan.riwayat.push({ role: 'model', parts: [{ text: q.tolak || `[Gambar sudah dibuat: ${q.prompt}]` }] }); b.segar();
+  } catch (e) { if (!ini.stop) e.kode === 'sesi' ? lembarPin(() => pintasGambar(teks, pa, b), () => {}) : b.galat(e.message, () => pintasGambar(teks, pa, b)); }
+  finally { b.sibuk(''); if (jalan === ini) { jalan = null; setSibuk(false); } simpan(); }
 }
 
 async function putar(pa, b) {
@@ -218,6 +243,11 @@ async function putar(pa, b) {
       b.segar();
       const hasil = [...r.hasil];
       for (const z of r.izin) hasil.push(await tindak(z, pa, b, ini));
+      for (const c of r.delegasi || []) {
+        let isi; try { if (ini.stop) break; await gambarkan(c.args, pa, b, ini); pa.langkah.push({ label: 'Buat gambar' }); isi = { berhasil: true, info: 'Gambar sudah tampil di layar pengguna. Cukup beri satu kalimat pendek.' }; }
+        catch (e) { pa.langkah.push({ label: 'Buat gambar', gagal: e.message }); isi = { gagal: e.message }; }
+        b.segar(); hasil.push({ functionResponse: { ...(c.id ? { id: c.id } : {}), name: c.name, response: isi } });
+      }
       // Urutan jawaban mengikuti urutan panggilan
       const urut = r.konten.parts.filter((p) => p.functionCall).map((p) => p.functionCall.id);
       ob.riwayat.push({ role: 'user', parts: hasil.sort((x, y) => urut.indexOf(x.functionResponse.id) - urut.indexOf(y.functionResponse.id)) });
