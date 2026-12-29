@@ -62,3 +62,4 @@ h2{margin:0;font:600 21px/1.2 var(--judul)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01s!important;animation-iteration-count:1!important}}
 #barisan [data-pulang]{opacity:.55}#barisan [data-pulang][data-s=siap]::after{background:#9d8fa5}
 .rg{position:absolute;left:0;top:0;padding:2px 7px;border-radius:5px;background:#33263ad9;color:#ffe6b8;font:600 10.5px/1.35 Inter,system-ui,sans-serif;white-space:nowrap}.rg[hidden]{display:none}
+.awal .bhs{display:flex;gap:4px;padding:4px;margin:0 0 16px;border-radius:14px;background:var(--muda)}.awal .bhs button{flex:1;margin:0;min-height:44px;padding:0 12px;border:0;border-radius:11px;background:none;text-align:center;font-weight:600}.awal .bhs [aria-pressed=true]{background:var(--aksi);color:var(--diaksi)}

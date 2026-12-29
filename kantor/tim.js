@@ -1,5 +1,6 @@
 // Cara kerja tim: tiap karyawan punya percakapan sendiri; manajer bisa membagi tugas ke rekannya.
 import { api } from '../ai/api.js';
+import { denganBahasa } from '../ai/bahasa.js';
 
 const K = 'qcode-kantor', MAKS_PUTARAN = 8, MAKS_ENTRI = 40, MAKS_PESAN = 30;
 const baca = () => { try { return JSON.parse(localStorage.getItem(K)) || {}; } catch { return {}; } };
@@ -9,7 +10,7 @@ const rapikan = (r) => { r = [...r]; while (r.length && r.at(-1).role === 'model
 const tanpaFoto = (k) => ({ role: k.role, parts: k.parts.map((p) => p.inlineData ? { text: '[foto sebelumnya sudah tidak ada]' } : p) });
 function kirimkan(riwayat) {
   let r = rapikan(riwayat); if (r.length > MAKS_ENTRI) { const i = r.findIndex((k, n) => n >= r.length - MAKS_ENTRI && giliranSaya(k)); if (i > 0) r = r.slice(i); }
-  const akhir = r.findLastIndex(giliranSaya); return r.map((k, i) => i < akhir ? tanpaFoto(k) : k);
+  const akhir = r.findLastIndex(giliranSaya); return denganBahasa(r.map((k, i) => i < akhir ? tanpaFoto(k) : k));
 }
 
 // Semua permintaan ke Gemini bergantian: kuota gratis dipakai bersama
