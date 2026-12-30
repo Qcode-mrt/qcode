@@ -1,0 +1,4 @@
+adzan.mp3 dan subuh.mp3
+Rekaman: Ahmed Khalaf, dari https://github.com/nandxorandor/Athan (Developer_Athan-1.mp3, Developer_Athan-3_Fajr.mp3)
+Lisensi: Creative Commons Attribution 4.0, https://creativecommons.org/licenses/by/4.0/
+Perubahan: volume diratakan, diubah ke mono dan bitrate lebih kecil.

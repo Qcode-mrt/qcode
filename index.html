@@ -1901,6 +1901,37 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .lk-f{display:grid;gap:8px}.lk-f>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 44px;gap:6px}.lk-f input{min-width:0}.lk-f button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
 .d-sub .d-ni.lk{font-size:12.5px;padding-left:26px;min-height:34px;opacity:.85}
 @media(max-width:600px){.lk-f>div{grid-template-columns:minmax(0,1fr) 44px}.lk-f>div>:nth-child(2){grid-row:2;grid-column:1/-1}.lk-f>div+div{padding-top:8px;border-top:1px dashed var(--line)}}
+/* Toko kaset: halaman pilih lagu */
+.mk-sek{display:grid;gap:12px;min-width:0}.mk-jd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.mk-jd h2{margin:0 auto 0 0;font:800 clamp(20px,2.4vw,27px)/1.15 var(--d-head);color:var(--ink)}
+.mk-ps{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:800 18px var(--d-font);cursor:pointer}
+.mk-sua{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.mk-su{position:relative;aspect-ratio:3/4;border:0;border-radius:20px;overflow:hidden;padding:0;cursor:pointer;color:#fff;text-align:left;font-family:var(--d-font);background:#222;transition:transform .3s cubic-bezier(.3,1.4,.5,1),box-shadow .3s;isolation:isolate}
+.ms-play.kosong{display:none}.mk-su>svg{position:absolute;inset:-11% 0 auto;width:100%;height:100%;z-index:-1;transition:transform .6s}.mk-su:hover{transform:translateY(-6px);box-shadow:0 22px 34px -18px #000a}.mk-su:hover>svg{transform:scale(1.07)}
+.mk-su span{position:absolute;inset:auto 0 0;padding:44px 14px 13px;background:linear-gradient(#0000,#000c)}.mk-su b{display:block;font:800 18px/1.15 var(--d-head)}.mk-su small{font-size:12.5px;font-weight:600;opacity:.92}
+.mk-su[aria-pressed=true]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px #f97316}
+.mk-rak{position:relative;display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px calc(50% - 125px) 34px;perspective:1100px;scrollbar-width:none;border-radius:24px;background:radial-gradient(70% 90% at 50% 0%,#7c2d1255,#0000),linear-gradient(#2b1410,#160a0c);box-shadow:inset 0 -14px 0 #5a3018,inset 0 -17px 0 #8a5128}.mk-rak::-webkit-scrollbar{display:none}
+.mk-ks{flex:0 0 250px;scroll-snap-align:center;border:0;background:none;padding:0 5px;cursor:pointer;color:#fff;font-family:var(--d-font);text-align:center;transform:translateX(calc(var(--k,0)*-34px)) rotateY(calc(var(--k,0)*-38deg)) scale(calc(1.04 - var(--a,0)*.2));transition:filter .3s;filter:brightness(calc(1.05 - var(--a,0)*.42))}
+.mk-ks svg{display:block;width:100%;filter:drop-shadow(0 16px 14px #000a)}.mk-ks b{display:block;margin-top:11px;font:800 17px/1.2 var(--d-head)}.mk-ks small{display:block;font-size:12.5px;color:#ffd9bd}
+.mk-ks .rl{transform-box:fill-box;transform-origin:center}.mk-ks[aria-pressed=true] b::before{content:"♪ ";color:#ffd166}
+.mk-lg{display:grid;gap:2px;margin:0;padding:8px;list-style:none;border:1px solid var(--line);border-radius:20px;background:var(--card);counter-reset:l;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px}
+.mk-lg li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-radius:14px}.mk-lg li:hover{background:color-mix(in srgb,var(--mc) 9%,transparent)}.mk-lg li.on{background:color-mix(in srgb,var(--mc) 17%,transparent)}
+.mk-lg button{border:0;background:none;color:var(--ink);font-family:var(--d-font);cursor:pointer;min-height:44px}.mk-pt{display:grid;grid-template-columns:50px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:6px 8px}
+.mk-pt b,.mk-pt small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mk-pt b{font-size:15px}.mk-pt small{color:var(--mut);font-size:13px}
+.mk-cv{position:relative;width:50px;height:50px;border-radius:12px;overflow:hidden;display:grid;place-items:center;background:var(--mc)}.mk-cv svg{width:100%;height:100%;grid-area:1/1}
+.mk-eq{display:none;grid-area:1/1;z-index:1;width:100%;height:100%;padding:13px 12px;gap:3px;align-items:flex-end;background:#0009}.on .mk-eq{display:flex}.mk-eq i{flex:1;height:100%;border-radius:2px;background:#fff;transform:scaleY(.35);transform-origin:bottom}
+.mk-ht{font-size:20px!important;color:var(--mut)!important}.mk-ht[aria-pressed=true]{color:#e11d48!important}
+.mk-ch{display:flex;gap:7px;flex-wrap:wrap}.mk-ch button{min-height:42px;padding:6px 15px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 13.5px var(--d-font);cursor:pointer}.mk-ch button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.mk-kocok{min-height:46px;padding:8px 20px;border:0;border-radius:99px;background:linear-gradient(100deg,#e11d48,#f97316);color:#fff;font:800 15px var(--d-font);cursor:pointer;box-shadow:0 12px 24px -12px #e11d48}
+@media(prefers-reduced-motion:no-preference){.ms-play.jalan~.mk-sek .mk-ks[aria-pressed=true] .rl{animation:msPutar 2.6s linear infinite}.ms-play.jalan~.mk-sek .on .mk-eq i{animation:msGel .45s ease-in-out infinite alternate;--h:1}.mk-eq i:nth-child(2){animation-duration:.33s!important}.mk-eq i:nth-child(3){animation-duration:.58s!important}.mk-an{animation:mkAyun 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}}
+@keyframes mkAyun{from{transform:translateY(-3px) rotate(-3deg)}to{transform:translateY(4px) rotate(3deg)}}
+@media(max-width:1000px){.mk-sua{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-su{aspect-ratio:1}}
+@media(max-width:700px){.mk-lg{grid-template-columns:minmax(0,1fr)}.mk-sua{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin:0 -4px;padding:4px}.mk-su{flex:0 0 150px;aspect-ratio:3/4;scroll-snap-align:start}.mk-rak{padding-inline:calc(50% - 105px)}.mk-ks{flex-basis:210px}}
+/* Adzan */
+.az{position:fixed;inset:auto 0 0;z-index:90;display:grid;justify-items:center;padding:14px;pointer-events:none}.az[hidden]{display:none}
+.az>div{pointer-events:auto;position:relative;overflow:hidden;width:min(520px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;color:#fff;font-family:var(--d-font);background:radial-gradient(120% 160% at 0 0,#0f8a6c,#0b4a46 55%,#0a2a3a);box-shadow:0 24px 60px -14px #000c}
+.az svg{width:52px;height:52px}.az b{display:block;font:800 20px/1.2 var(--d-head)}.az span{font-size:13.5px;line-height:1.4;color:#d5f5ea}.az button{min-height:46px;padding:0 18px;border:0;border-radius:99px;background:#fff;color:#0b4a46;font:800 14.5px var(--d-font);cursor:pointer}
+.az-br{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 8px 9px 13px;border-radius:13px;background:color-mix(in srgb,#0f8a6c 13%,var(--card));color:var(--ink);font-size:13.5px;line-height:1.35}.az-br b{display:block;font-size:14px}
+.lg-kor{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 /* Notifikasi */
 .nt-top{position:relative}.nt-n{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font:800 11.5px/20px var(--d-font);text-align:center;box-shadow:0 0 0 2px var(--card)}.nt-n[hidden]{display:none}
 .nt-dlg{width:min(480px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 40px));border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);font-family:var(--d-font);box-shadow:0 30px 80px #0008;overflow:hidden}.nt-dlg::backdrop{background:#0009}.nt-dlg *{box-sizing:border-box}
@@ -2809,7 +2840,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     kantor:'<path d="M4 20V8l8-4 8 4v12"/><path d="M4 20h16M9 20v-4h6v4M8 11h2M14 11h2"/>',
     ai:'<path d="M12 3.5 14 9.500l6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',
     status:'<path d="M20.500 3.500 10 14"/><path d="m20.500 3.500-6.500 17-4-6.500L3.500 10z"/>',
-    video:'<rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="m15 10.500 6-3.500v10l-6-3.500"/><path d="m7.500 9.800 3.600 2.200-3.600 2.200z"/>',
+    video:'<rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="m15 10.500 6-3.500v10l-6-3.500"/><path d="m7.500 9.800 3.6 2.200-3.6 2.200z"/>',
     percetakan:'<path d="M7 8V3.500h10V8"/><path d="M5 16.500H3.500V8h17v8.500H19"/><path d="M7 13h10v7.500H7z"/><path d="M9.500 16h5M9.500 18.300h3"/>',
     kreasi:'<path d="M5 4h14v9l-6 7H5z"/><path d="M19 13h-6v7"/><path d="M12 6.500l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200L8.800 8.800 11 8.500z"/>',
     odner:'<rect x="5" y="3" width="6.500" height="18" rx="1.500"/><rect x="13" y="3" width="6.500" height="18" rx="1.500"/><circle cx="8.250" cy="16.500" r="1.200"/><circle cx="16.250" cy="16.500" r="1.200"/><path d="M7.500 7h1.500M15.500 7H17"/>',
@@ -3453,13 +3484,13 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
   aud.addEventListener('ended', () => { if (MS.punya.length) putarPunya((MS.ke + 1) % MS.punya.length); });
   au.addEventListener('play', () => { aud.pause(); if (MS.src) stopMusik(); });
   function bukaMusik(band, [judul, src], jenis = 'sp') {
-    MS.band = band; MS.src = src; MS.judul = judul; MS.jalan = true; aud.pause(); if (!au.paused) au.pause();
+    MS.band = band; MS.src = src; MS.judul = judul; MS.jalan = true; MS.id = jenis === 'yt' ? src.slice(0, 11) : ''; aud.pause(); if (!au.paused) au.pause();
     MS.fr?.remove();
     MS.fr = h('iframe', { class:`ms-fr${jenis === 'yt' ? ' vid' : ''}`, title:`Pemutar ${band.nama}`, allow:'autoplay; encrypted-media; clipboard-write; fullscreen; picture-in-picture', referrerpolicy:'strict-origin-when-cross-origin',
       src:jenis === 'yt' ? `https://www.youtube-nocookie.com/embed/${src}&rel=0&enablejsapi=1${/^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : ''}`.replace('?&', '?') : `https://open.spotify.com/embed/${src}?theme=0` });
     // Minta YouTube memberi kabar main/jeda dan judul lagu, supaya animasinya ikut berhenti saat dijeda
     if (jenis === 'yt') MS.fr.addEventListener('load', () => { const f = MS.fr; [0, 600, 2000].forEach(t => setTimeout(() => { if (f === MS.fr) f?.contentWindow?.postMessage('{"event":"listening","id":1,"channel":"widget"}', '*'); }, t)); });
-    msPlay(); msList(); msMini();
+    msPlay(); msTanda(); msMini();
   }
   addEventListener('message', (e) => {
     if (!MS.fr || e.source !== MS.fr.contentWindow || !/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return;
@@ -3467,10 +3498,11 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
     const i = d?.info; if (!i || typeof i !== 'object') return;
     const dulu = MS.jalan; if (typeof i.playerState === 'number') MS.jalan = i.playerState === 1 || i.playerState === 3;
     if (typeof i.videoData?.title === 'string' && i.videoData.title) MS.judul = i.videoData.title.slice(0, 120);
+    if (/^[\w-]{11}$/.test(i.videoData?.video_id || '') && i.videoData.video_id !== MS.id) { MS.id = i.videoData.video_id; msTanda(); }
     if (dulu !== MS.jalan) msMini(); else msNada();
   });
   const msAktif = () => MS.src ? MS.jalan : !aud.paused;
-  function msNada() { const j = msAktif(); msBeranda(j); $('#msPlay')?.classList.toggle('jalan', j); document.querySelectorAll('.ms-pd').forEach(x => x.classList.toggle('jalan', j));
+  function msNada() { const j = msAktif(); msBeranda(j); $('#msPlay')?.classList.toggle('jalan', j); $('#msPlay')?.classList.toggle('kosong', !MS.src && !MS.punya[MS.ke]); document.querySelectorAll('.ms-pd').forEach(x => x.classList.toggle('jalan', j));
     const t = $('#msNow'); if (t) { const l = MS.src ? MS.judul : MS.punya[MS.ke] && aud.src ? MS.punya[MS.ke].nama : ''; t.textContent = l || 'Belum ada lagu yang diputar'; t.nextSibling.textContent = !l ? 'Pilih lagunya dulu' : j ? 'Sedang diputar' : 'Dijeda'; } }
   // Piringan, gelombang, dan not yang melayang
   const msPiring = () => h('div', {class:'ms-pir'}, h('div', {class:'ms-ph', 'aria-hidden':'true'}, h('i')), h('span', {class:'ms-tangan', 'aria-hidden':'true'}), ...['♪', '♫', '♩', '♬'].map((n, i) => h('span', {class:'ms-not', 'aria-hidden':'true', style:`--t:${i * .9}s;--x:${[-46, 44, -14, 70][i]}px;--r:${[-24, 20, 12, -16][i]}deg`}, n)),
@@ -3486,19 +3518,61 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
   function msPlay() {
     const el = $('#msPlay'); if (!el) return; const b = MS.band || CAMPUR; el.style.setProperty('--mc', b.warna);
     const info = h('div', {class:'ms-inf'}, msPiring(), h('h2', {id:'msTitle'}, b.nama), h('p', {}, b.vid?.length ? 'Lagu penuh, tanpa akun. Lanjut sendiri ke lagu berikutnya.' : b.lagu),
-      b.vid?.length ? h('div', {class:'ms-tabs lagu', role:'group', 'aria-label':'Pilih lagu'}, ...b.vid.map((v, i) => h('button', {type:'button', 'aria-pressed':String(MS.src.startsWith(v[1])), onclick:() => putarBand(b, i)}, v[0]))) : null,
+      b.vid?.length ? h('div', {class:'ms-tabs lagu', role:'group', 'aria-label':'Pilih lagu'}, ...b.vid.map((v, i) => h('button', {type:'button', 'data-id':v[1], 'aria-pressed':String(MS.id === v[1] && !!MS.src), onclick:() => putarBand(b, i)}, v[0]))) : null,
       b.isi.length ? h('details', {class:'ms-sp', ...(b.vid?.length ? {} : {open:''})}, h('summary', {}, 'Album di Spotify (cuplikan kalau belum masuk akun)'), h('div', {class:'ms-tabs'}, ...b.isi.map(x => h('button', {type:'button', 'aria-pressed':String(MS.src === x[1]), onclick:() => bukaMusik(b, x)}, x[0])))) : null,
-      h('div', {class:'ms-act'}, h('a', {class:'yt', href:cariYt(`${b.nama} full album`), target:'_blank', rel:'noopener'}, 'Full album di YouTube'), h('a', {href:`https://music.youtube.com/search?q=${encodeURIComponent(b.nama)}`, target:'_blank', rel:'noopener'}, 'YouTube Music')));
+      !(b === CAMPUR || BAND.includes(b)) ? null : h('div', {class:'ms-act'}, h('a', {class:'yt', href:cariYt(`${b.nama} full album`), target:'_blank', rel:'noopener'}, 'Full album di YouTube'), h('a', {href:`https://music.youtube.com/search?q=${encodeURIComponent(b.nama)}`, target:'_blank', rel:'noopener'}, 'YouTube Music')));
     // iframe yang sedang bunyi jangan dipindah di DOM, nanti lagunya berhenti
     if (MS.fr && MS.fr.parentNode === el) el.replaceChild(info, el.firstChild);
-    else el.replaceChildren(info, MS.fr || h('div', {class:'ms-inf'}, h('p', {}, 'Pilih lagunya, atau pilih band di bawah. Musiknya diputar langsung di sini.')));
+    else el.replaceChildren(info, MS.fr || h('div', {class:'ms-inf'}, h('p', {}, 'Pilih suasana, kaset, atau lagunya di bawah. Musiknya diputar langsung di sini.')));
     msNada();
   }
+  /* ----- Toko kaset: suasana, rak kaset, daftar lagu ----- */
+  const LAGU = BAND.flatMap(b => b.vid.map(([judul, id]) => ({ b, judul, id })));
+  const MK = { fav:new Set(ls.get('qcode.musikFav', [])), baru:ls.get('qcode.musikBaru', []), tab:'semua', semua:false };
+  const svgEl = (s) => { const t = document.createElement('template'); t.innerHTML = s; return t.content.firstChild; };
+  const antre = (nama, warna, L, i = 0) => { if (!L.length) return; const vid = L.map(l => [`${l.b.nama}: ${l.judul}`, l.id]); bukaMusik({ nama, warna, lagu:'', isi:[], vid }, [vid[i][0], antreYt(vid, i)], 'yt'); };
+  const kocok = (L) => { L = [...L]; for (let i = L.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L; };
+  const keAtas = () => $('#msPlay').scrollIntoView({ block:'start', behavior:MOTION ? 'smooth' : 'auto' });
+  // Gambar suasana digambar sendiri: [nama, keterangan, warna, svg, judul lagu]
+  const SUASANA = [
+    ['Galau malam', 'Hujan dan kenangan', '#4c51bf', '<rect width="150" height="200" fill="#141a45"/><circle cx="104" cy="46" r="21" fill="#f8e7b0"/><circle cx="95" cy="41" r="19" fill="#141a45"/><g stroke="#8fa5ff" stroke-width="2" stroke-linecap="round" opacity=".6"><path d="M20 20l-5 16M52 8l-5 16M80 74l-5 16M130 84l-5 16M34 70l-5 16M110 112l-5 16M62 112l-5 16"/></g><path d="M0 200v-62h150v62z" fill="#0c1030"/><g class="mk-an"><path d="M60 148c0-18 30-18 30 0v24H60z" fill="#6d7cff"/><circle cx="75" cy="122" r="12" fill="#ffd9b8"/><path d="M62 121c0-19 26-19 26 0-7-8-19-8-26 0z" fill="#1f1530"/></g>', ['Kasih Tak Sampai', 'Haruskah Ku Mati', 'Saat Terakhir', 'Cinta Ini Membunuhku', 'Lagu Rindu', 'Tapi Bukan Aku', 'Asal Kau Bahagia', 'Hapus Aku', 'Terlatih Patah Hati', 'Lumpuhkan Ingatanku', 'Menghapus Jejakmu', 'Ruang Rindu']],
+    ['Semangat kerja', 'Biar tidak ngantuk', '#ea580c', '<rect width="150" height="200" fill="#ff9f1c"/><g fill="#ffd166"><path d="M75 92L-20-20h50zM75 92L60-30h40zM75 92L170-10v60zM75 92l100 20v50zM75 92L-30 70v50zM75 92L-10 210h50z"/></g><g class="mk-an"><path d="M86 34L48 104h25l-10 50 44-72H80z" fill="#fff"/><path d="M86 34L48 104h25l-10 50 44-72H80z" fill="none" stroke="#c2410c" stroke-width="5" stroke-linejoin="round"/></g>', ['Laskar Pelangi', 'Jangan Menyerah', 'Pelan-Pelan Saja', 'Cari Jodoh', 'Cinderella', 'Cari Pacar Lagi', 'Yank', 'Seberapa Pantas', 'Begitu Indah', 'Harusnya Aku']],
+    ['Zaman sekolah', 'Teman nongkrong dulu', '#0d9488', '<rect width="150" height="200" fill="#14b8a6"/><g fill="#0f766e" opacity=".5"><circle cx="20" cy="24" r="8"/><circle cx="60" cy="14" r="8"/><circle cx="100" cy="28" r="8"/><circle cx="138" cy="14" r="8"/><circle cx="12" cy="66" r="8"/><circle cx="138" cy="60" r="8"/></g><g class="mk-an"><path d="M44 66V50h62v16" fill="none" stroke="#fff4d6" stroke-width="7"/><rect x="18" y="64" width="114" height="68" rx="10" fill="#f43f5e"/><circle cx="44" cy="102" r="20" fill="#2b1020"/><circle cx="106" cy="102" r="20" fill="#2b1020"/><circle cx="44" cy="102" r="9" fill="#ffd166"/><circle cx="106" cy="102" r="9" fill="#ffd166"/><rect x="60" y="74" width="30" height="15" rx="3" fill="#fff4d6"/><path d="M69 100h12M69 108h12" stroke="#fff4d6" stroke-width="4"/></g>', ['Bintang 14 Hari', 'Pujaan Hati', 'Yolanda', 'Mungkin Nanti', 'Semua Tentang Kita', 'Pemuja Rahasia', 'Kangen', 'Seandainya', 'Manusia Bodoh', 'Patah Hati', 'Kenangan Terindah', 'Selimut Tetangga']],
+    ['Lagu cinta', 'Buat yang tersayang', '#db2777', '<rect width="150" height="200" fill="#ff7aa8"/><circle cx="24" cy="150" r="60" fill="#ff9dbf"/><circle cx="136" cy="30" r="46" fill="#ff5c93"/><g class="mk-an"><path d="M75 142C20 104 26 52 56 52c12 0 19 10 19 18 0-8 7-18 19-18 30 0 36 52-19 90z" fill="#e11d48"/><path d="M50 64c-9 3-11 14-9 22" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none" opacity=".8"/></g><path d="M30 60c-9-7-8-16-3-16 2 0 3 2 3 3 0-1 1-3 3-3 5 0 6 9-3 16zM122 118c-9-7-8-16-3-16 2 0 3 2 3 3 0-1 1-3 3-3 5 0 6 9-3 16z" fill="#fff"/>', ['Akhirnya Ku Menemukanmu', 'Demi Waktu', 'Tercipta Untukku', 'Baik Baik Sayang', 'Doaku Untukmu Sayang', 'Sumpah & Cinta Matiku', 'Demi Cinta', 'Sandaran Hati', 'Risalah Hati', 'Permintaan Hati', 'Hari Bersamanya']],
+    ['Santai sore', 'Sambil ngopi', '#b45309', '<rect width="150" height="200" fill="#ffb36b"/><rect y="70" width="150" height="50" fill="#ff8a5c"/><circle cx="75" cy="92" r="32" fill="#ffe29a"/><rect y="112" width="150" height="88" fill="#7a3b2e"/><g class="mk-an"><path d="M48 112h50v24a22 22 0 0 1-22 22h-6a22 22 0 0 1-22-22z" fill="#fff7e8"/><path d="M98 118h8a9 9 0 0 1 0 20h-9" fill="none" stroke="#fff7e8" stroke-width="6"/><ellipse cx="73" cy="113" rx="25" ry="5" fill="#5b2a17"/><path d="M62 100c-6-9 6-12 0-22M80 100c-6-9 6-12 0-22" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".85"/></g>', ['Sebelum Cahaya', 'Andai Ku Tahu', 'Semua Tak Sama', 'Menanti Sebuah Jawaban', 'Naluri Lelaki', 'Bila Rasaku Ini Rasamu', 'Surga Cinta', 'Merindukanmu', 'Hargai Aku', 'Terlatih Patah Hati (akustik)', 'Kau Masih Kekasihku']],
+    ['Kocok semua', `${LAGU.length} lagu acak`, '#7c3aed', '<rect width="150" height="200" fill="#7c3aed"/><path d="M0 0h75v100H0zM75 100h75v100H75z" fill="#6d28d9"/><g class="mk-an"><rect x="38" y="44" width="58" height="58" rx="13" fill="#fff" transform="rotate(-14 67 73)"/><g fill="#7c3aed"><circle cx="54" cy="64" r="6"/><circle cx="67" cy="73" r="6"/><circle cx="80" cy="82" r="6"/></g><rect x="72" y="92" width="48" height="48" rx="11" fill="#ffd166" transform="rotate(12 96 116)"/><g fill="#7c2d12"><circle cx="86" cy="106" r="5"/><circle cx="106" cy="126" r="5"/><circle cx="106" cy="110" r="5"/><circle cx="87" cy="123" r="5"/></g></g>', null],
+  ].map(([nama, ket, warna, svg, J]) => ({ nama, ket, warna, svg:`<svg viewBox="0 0 150 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${svg}</svg>`, L:J ? J.map(j => LAGU.find(l => l.judul === j)).filter(Boolean) : null }));
+  // Sampul dan kaset: motif berbeda tiap band, dari nomor urutnya
+  const MOTIF = [(w) => `<path d="M0 0h100v100H0z" fill="${w}"/><path d="M0 70L70 0h30L0 100z" fill="#fff" opacity=".35"/><path d="M40 100L100 40v30L70 100z" fill="#0004"/>`, (w) => `<path d="M0 0h100v100H0z" fill="${w}"/><g fill="none" stroke="#fff" stroke-width="7" opacity=".5"><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="52"/><circle cx="100" cy="100" r="74"/></g>`, (w) => `<path d="M0 0h100v100H0z" fill="#fff4d6"/><path d="M0 18h100v14H0zM0 44h100v14H0zM0 70h100v14H0z" fill="${w}"/>`, (w) => `<path d="M0 0h100v100H0z" fill="${w}"/><path d="M50 8l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 38l29-3z" fill="#ffd166"/>`, (w) => `<path d="M0 0h100v100H0z" fill="#1f1430"/><path d="M0 60q25-34 50 0t50 0v40H0z" fill="${w}"/><path d="M0 78q25-30 50 0t50 0v22H0z" fill="#fff" opacity=".4"/>`, (w) => `<path d="M0 0h100v100H0z" fill="${w}"/><path d="M0 0h50v50H0zM50 50h50v50H50z" fill="#fff" opacity=".3"/><circle cx="50" cy="50" r="20" fill="#1f1430"/>`];
+  const noB = (b) => Math.max(0, BAND.indexOf(b));
+  const sampul = (b, i = 0) => `<svg viewBox="0 0 100 100" aria-hidden="true">${MOTIF[(noB(b) + i * 2) % MOTIF.length](b.warna)}</svg>`;
+  const escS = (s) => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`);
+  const kaset = (b) => { const n = noB(b), id = `ks${n}`, gigi = [0, 60, 120, 180, 240, 300].map(a => `<path d="M-1.8-9h3.6v5h-3.6z" transform="rotate(${a})"/>`).join(''), rol = (x) => `<g transform="translate(${x} 78)"><g class="rl"><circle r="14" fill="#fff"/><g fill="#2a1c22">${gigi}</g><circle r="3.4" fill="#2a1c22"/></g></g>`;
+    return `<svg viewBox="0 0 240 152" aria-hidden="true"><defs><clipPath id="${id}"><rect x="16" y="12" width="208" height="92" rx="8"/></clipPath></defs><rect x="1" y="1" width="238" height="150" rx="14" fill="${['#2b2a33', '#f1e6d2', '#26324a', '#3b2230'][n % 4]}"/><g clip-path="url(#${id})"><g transform="translate(16 12) scale(2.08 .92)">${MOTIF[n % MOTIF.length](b.warna)}</g><rect x="24" y="19" width="192" height="26" rx="4" fill="#fffaf0"/><text x="120" y="37.500" text-anchor="middle" font-family="sans-serif" font-weight="800" font-size="15" fill="#241620">${escS(b.nama)}</text></g><rect x="56" y="58" width="128" height="40" rx="20" fill="#1a1218"/><rect x="100" y="66" width="40" height="24" rx="4" fill="#5d3b2c"/>${rol(80)}${rol(160)}<path d="M52 151l9-32h118l9 32z" fill="#0005"/><g fill="#0008"><circle cx="82" cy="138" r="5"/><circle cx="158" cy="138" r="5"/><circle cx="11" cy="11" r="3"/><circle cx="229" cy="11" r="3"/><circle cx="11" cy="141" r="3"/><circle cx="229" cy="141" r="3"/></g></svg>`.replace('37.500', '37.5'); };
+  /** Tandai lagu, kaset, dan suasana yang sedang diputar tanpa menggambar ulang. */
+  function msTanda() {
+    const id = MS.src ? MS.id : ''; document.querySelectorAll('.mk-lg li').forEach(x => x.classList.toggle('on', !!id && x.dataset.id === id));
+    document.querySelectorAll('.ms-tabs.lagu button').forEach(x => x.setAttribute('aria-pressed', String(!!id && x.dataset.id === id)));
+    const l = LAGU.find(x => x.id === id); document.querySelectorAll('.mk-ks').forEach(x => x.setAttribute('aria-pressed', String(!!l && x.dataset.b === l.b.nama)));
+    document.querySelectorAll('.mk-su').forEach(x => x.setAttribute('aria-pressed', String(!!MS.src && x.dataset.n === MS.band?.nama)));
+    if (l && MK.baru[0] !== id) { MK.baru = [id, ...MK.baru.filter(x => x !== id)].slice(0, 20); ls.set('qcode.musikBaru', MK.baru); }
+  }
   function msList() {
-    const el = $('#msList'); if (!el) return; const q = MS.q.trim().toLowerCase(), L = [CAMPUR, ...BAND].filter(b => !q || `${b.nama} ${b.lagu} ${b === CAMPUR ? '' : b.vid.map(v => v[0]).join(' ')}`.toLowerCase().includes(q));
-    el.replaceChildren(...(L.length ? L.map(b => { const k = h('button', {type:'button', class:'ms-card', 'aria-pressed':String(MS.band === b), onclick:() => { putarBand(b); $('#msPlay').scrollIntoView({ block:'start', behavior:'smooth' }); }},
-      h('span', {class:'ms-cd', 'aria-hidden':'true'}), h('span', {}, h('b', {}, b.nama), h('small', {}, b !== CAMPUR && b.vid.length ? b.vid.map(v => v[0]).join(', ') : b.lagu))); k.style.setProperty('--mc', b.warna); return k; })
-      : [h('p', {class:'d-emp', style:'grid-column:1/-1'}, 'Belum ada di daftar. ', h('a', {href:cariYt(MS.q), target:'_blank', rel:'noopener'}, `Cari "${MS.q}" di YouTube`))]));
+    const el = $('#msList'); if (!el) return; const q = MS.q.trim().toLowerCase();
+    let L = MK.tab === 'fav' ? LAGU.filter(l => MK.fav.has(l.id)) : MK.tab === 'baru' ? MK.baru.map(id => LAGU.find(l => l.id === id)).filter(Boolean) : LAGU; if (q) L = LAGU.filter(l => `${l.b.nama} ${l.judul}`.toLowerCase().includes(q));
+    const penuh = MK.semua || q || MK.tab !== 'semua', T = penuh ? L : L.slice(0, 12);
+    el.replaceChildren(...T.map((l, i) => { const li = h('li', {'data-id':l.id}, h('button', {type:'button', class:'mk-pt', onclick:() => antre(q ? 'Hasil cari' : MK.tab === 'fav' ? 'Favorit saya' : MK.tab === 'baru' ? 'Terakhir diputar' : 'Semua lagu', l.b.warna, L, i)}, h('span', {class:'mk-cv', 'aria-hidden':'true'}, svgEl(sampul(l.b, l.b.vid.findIndex(v => v[1] === l.id))), h('span', {class:'mk-eq'}, h('i'), h('i'), h('i'))), h('span', {}, h('b', {}, l.judul), h('small', {}, l.b.nama))),
+      h('button', {type:'button', class:'mk-ht', 'aria-pressed':String(MK.fav.has(l.id)), 'aria-label':`Favorit ${l.judul}`, onclick:(e) => { MK.fav.has(l.id) ? MK.fav.delete(l.id) : MK.fav.add(l.id); ls.set('qcode.musikFav', [...MK.fav]); if (MK.tab === 'fav') msList(); else { e.currentTarget.setAttribute('aria-pressed', String(MK.fav.has(l.id))); e.currentTarget.textContent = MK.fav.has(l.id) ? '♥' : '♡'; } }}, MK.fav.has(l.id) ? '♥' : '♡')); li.style.setProperty('--mc', l.b.warna); return li; }));
+    if (!L.length) el.append(h('li', {style:'grid-column:1/-1;display:block;padding:14px'}, q ? h('span', {}, 'Belum ada di daftar. ', h('a', {href:cariYt(MS.q), target:'_blank', rel:'noopener', style:'color:inherit'}, `Cari "${MS.q}" di YouTube`)) : MK.tab === 'fav' ? 'Belum ada favorit. Pencet ♡ di lagu yang kamu suka.' : 'Belum ada lagu yang diputar.'));
+    $('#mkSemua').hidden = !!penuh; document.querySelectorAll('.mk-ch button').forEach(b => b.setAttribute('aria-pressed', String(!q && b.dataset.t === MK.tab))); msTanda();
+  }
+  /** Rak kaset miring seperti sampul yang dibolak-balik; yang di tengah menghadap depan. */
+  function rakKaset() {
+    const rak = h('div', {class:'mk-rak', role:'group', 'aria-label':'Rak kaset band'}, ...BAND.map(b => { const k = h('button', {type:'button', class:'mk-ks', 'data-b':b.nama, 'aria-pressed':'false', onclick:() => { putarBand(b); keAtas(); }}, svgEl(kaset(b)), h('b', {}, b.nama), h('small', {}, b.vid.length ? `${b.vid.length} lagu penuh` : 'Album di Spotify')); return k; }));
+    let af = 0; const miring = () => { af = 0; const t = rak.scrollLeft + rak.clientWidth / 2; for (const k of rak.children) { const x = Math.max(-1, Math.min(1, (k.offsetLeft + k.offsetWidth / 2 - t) / 330)); k.style.setProperty('--k', x.toFixed(3)); k.style.setProperty('--a', Math.abs(x).toFixed(3)); k.style.zIndex = String(10 - Math.round(Math.abs(x) * 9)); } };
+    rak.addEventListener('scroll', () => { af ||= requestAnimationFrame(miring); }, { passive:true }); new ResizeObserver(miring).observe(rak);
+    const geser = (d) => rak.scrollBy({ left:d * rak.children[0].offsetWidth, behavior:MOTION ? 'smooth' : 'auto' }); requestAnimationFrame(() => { rak.scrollLeft = rak.children[0].offsetWidth * 2; miring(); });
+    return h('section', {class:'mk-sek'}, h('div', {class:'mk-jd'}, h('h2', {}, 'Rak kaset'), h('button', {type:'button', class:'mk-ps', 'aria-label':'Geser ke kiri', onclick:() => geser(-1)}, '‹'), h('button', {type:'button', class:'mk-ps', 'aria-label':'Geser ke kanan', onclick:() => geser(1)}, '›')), rak);
   }
   /* Lagu milik sendiri: disimpan di perangkat (IndexedDB), tidak diunggah */
   let msDb; const gudang = (mode, f) => (msDb ||= new Promise((ya, tidak) => { const r = indexedDB.open('qcode-musik', 1); r.onupgradeneeded = () => r.result.createObjectStore('lagu', { keyPath:'id', autoIncrement:true }); r.onsuccess = () => ya(r.result); r.onerror = () => tidak(r.error); }))
@@ -3512,13 +3586,16 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
     let n = 0; for (const f of files) { const l = { nama:f.name.replace(/\.\w+$/, ''), file:f }; try { l.id = await gudang('readwrite', s => s.add(l)); } catch { toast('Penyimpanan penuh. Lagu hanya bisa diputar sampai halaman ditutup.'); } MS.punya.push(l); n++; } msPunya(); if (n) toast(`${n} lagu ditambahkan`);
   }
   function renderMusik() {
-    const page = $('#dMusik'); if (page.firstChild) { msPlay(); msList(); return; }
+    const page = $('#dMusik'); if (page.firstChild) { msPlay(); msTanda(); return; }
     const cari = h('input', {type:'search', class:'x-search', placeholder:'Cari band atau judul lagu', 'aria-label':'Cari band atau judul lagu'}); cari.addEventListener('input', () => { MS.q = cari.value; msList(); });
     const link = h('input', {type:'url', placeholder:'Tempel link YouTube atau Spotify', 'aria-label':'Link YouTube atau Spotify'});
     const putar = () => { const r = linkPutar(link.value); if (!r) return toast('Link itu belum bisa. Pakai link lagu, album, atau playlist dari YouTube atau Spotify.'); bukaMusik({ nama:'Pilihan saya', warna:'#c2255c', lagu:'Diputar dari link yang kamu tempel.', isi:[] }, ['Pilihan saya', r.src], r.jenis); $('#msPlay').scrollIntoView({ block:'start', behavior:'smooth' }); };
     link.addEventListener('keydown', (e) => { if (e.key === 'Enter') putar(); });
     const berkas = h('input', {type:'file', accept:'audio/*,.mp3,.m4a', multiple:'', hidden:''}); berkas.addEventListener('change', () => { tambahPunya([...berkas.files]); berkas.value = ''; });
-    page.replaceChildren(h('section', {class:'ms-play', id:'msPlay'}), h('div', {class:'x-bar'}, h('h2', {class:'ms-h'}, 'Band hits 2000-an'), cari), h('div', {class:'ms-grid', id:'msList'}),
+    page.replaceChildren(h('section', {class:'ms-play', id:'msPlay'}),
+      h('section', {class:'mk-sek'}, h('div', {class:'mk-jd'}, h('h2', {}, 'Lagi pengen suasana apa?'), h('button', {type:'button', class:'mk-kocok', onclick:() => { antre('Kocok semua', '#7c3aed', kocok(LAGU)); keAtas(); }}, 'Kocok lagu')), h('div', {class:'mk-sua'}, ...SUASANA.map(x => h('button', {type:'button', class:'mk-su', 'data-n':x.nama, 'aria-pressed':'false', onclick:() => { antre(x.nama, x.warna, kocok(x.L || LAGU)); keAtas(); }}, svgEl(x.svg), h('span', {}, h('b', {}, x.nama), h('small', {}, x.L ? `${x.ket} · ${x.L.length} lagu` : x.ket)))))),
+      rakKaset(),
+      h('section', {class:'mk-sek'}, h('div', {class:'mk-jd'}, h('h2', {}, 'Daftar lagu'), cari), h('div', {class:'mk-ch', role:'group', 'aria-label':'Saring lagu'}, ...[['semua', 'Semua'], ['fav', '♥ Favorit'], ['baru', 'Terakhir diputar']].map(([t, l]) => h('button', {type:'button', 'data-t':t, onclick:() => { MK.tab = t; MS.q = cari.value = ''; msList(); }}, l))), h('ul', {class:'mk-lg', id:'msList'}), h('button', {type:'button', class:'ms-btn', id:'mkSemua', onclick:() => { MK.semua = true; msList(); }}, `Lihat semua ${LAGU.length} lagu`)),
       h('section', {class:'ms-box'}, h('h2', {class:'ms-h'}, 'Putar dari link'), h('div', {class:'ms-row'}, link, h('button', {type:'button', class:'ms-btn ut', onclick:putar}, 'Putar'))),
       h('section', {class:'ms-box'}, h('h2', {class:'ms-h'}, 'Lagu di HP sendiri'), h('p', {}, 'Pilih file MP3 yang sudah kamu punya. Bisa diputar tanpa internet dan tetap bunyi saat layar mati.'), h('div', {class:'ms-row'}, h('button', {type:'button', class:'ms-btn ut', onclick:() => berkas.click()}, 'Tambah lagu'), berkas), aud, h('ul', {class:'ms-own', id:'msPunya'})),
       h('p', {class:'ib-foot'}, 'Video diputar dari kanal YouTube, jadi iklannya bisa muncul. Album Spotify hanya memutar cuplikan kalau belum masuk akun Spotify di browser ini.'));
@@ -3795,6 +3872,45 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     return { kartu, sambung, mulai() { if (jam) return; jam = setInterval(muat, 3 * 6e4); muat(); document.addEventListener('visibilitychange', muat); } };
   })();
 
+  /* ===== Adzan otomatis. Rekaman: Ahmed Khalaf (github.com/nandxorandor/Athan), CC BY 4.0, volume diratakan ===== */
+  const AZ = (() => {
+    const N = { subuh:'Subuh', dzuhur:'Dzuhur', ashar:'Ashar', maghrib:'Maghrib', isya:'Isya' }, ASAL = 'https://qcode-mrt.vercel.app/adzan/';
+    const st = { waktu:['subuh', 'maghrib', 'isya'], volume:90, ...ls.get('qcode.adzan', {}) }; if (!Array.isArray(st.waktu)) st.waktu = [];
+    const simpan = () => { ls.set('qcode.adzan', st); const b = $('#azBr'); if (b) b.replaceWith(baris()); };
+    const a = new Audio(); a.preload = 'none'; let url = '', sebut = '';
+    // Adzan milik sendiri disimpan di browser ini saja
+    let db; const gudang = (mode, f) => (db ||= new Promise((ya, tidak) => { const r = indexedDB.open('qcode-adzan', 1); r.onupgradeneeded = () => r.result.createObjectStore('f'); r.onsuccess = () => ya(r.result); r.onerror = () => tidak(r.error); })).then(d => new Promise((ya, tidak) => { const r = f(d.transaction('f', mode).objectStore('f')); r.onsuccess = () => ya(r.result); r.onerror = () => tidak(r.error); }));
+    const kotak = h('div', {class:'az', hidden:'', role:'alert'}); document.body.append(kotak);
+    const tampil = (judul, ket, tombol, aksi) => { const t = document.createElement('template'); t.innerHTML = '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 58V36h36v22z" fill="#fff"/><path d="M20 36c-7-13 9-16 12-25 3 9 19 12 12 25z" fill="#ffd166"/><path d="M28 58V47a4 4 0 0 1 8 0v11z" fill="#0b4a46"/><path d="M6 58V22l3-7 3 7v36zM52 58V22l3-7 3 7v36z" fill="#d5f5ea"/></svg>'; kotak.replaceChildren(h('div', {}, t.content.firstChild, h('div', {}, h('b', {}, judul), h('span', {}, ket)), h('button', {type:'button', onclick:aksi}, tombol))); kotak.hidden = false; };
+    const tutup = () => { a.pause(); kotak.hidden = true; };
+    a.addEventListener('ended', () => { if (sebut) tampil(`Waktu ${sebut} sudah masuk`, 'Selamat menunaikan sholat.', 'Tutup', tutup); });
+    a.addEventListener('error', () => { if (!kotak.hidden) tampil(sebut ? `Waktu ${sebut} sudah masuk` : 'Adzan belum bisa diputar', 'Suaranya tidak bisa dimuat. Cek internetnya.', 'Tutup', tutup); });
+    async function putar(k, tes) {
+      sebut = tes ? '' : N[k]; const kunci = k === 'subuh' ? 'subuh' : 'lain'; let f = null; try { f = await gudang('readonly', s => s.get(kunci)); } catch { /* mode privat */ }
+      if (url) URL.revokeObjectURL(url); url = f ? URL.createObjectURL(f) : ''; a.src = url || `${ASAL}${k === 'subuh' ? 'subuh' : 'adzan'}.mp3`; a.volume = Math.max(.05, Math.min(1, st.volume / 100));
+      // musik dan murottal mengalah dulu
+      if (MS.src) { if (msYt()) { if (MS.jalan) msAksi('jeda'); } else stopMusik(); } aud.pause(); au.pause();
+      const judul = tes ? `Coba adzan ${k === 'subuh' ? 'Subuh' : ''}`.trim() : `Waktu ${N[k]}`;
+      tampil(judul, tes ? 'Beginilah bunyinya nanti.' : 'Adzan sedang berkumandang.', 'Hentikan', tutup);
+      a.play().catch((e) => { if (e.name === 'NotAllowedError') tampil(judul, 'Browser menahan suaranya. Pencet untuk membunyikan.', 'Putar adzan', () => { tampil(judul, 'Adzan sedang berkumandang.', 'Hentikan', tutup); a.play().catch(() => {}); }); });
+    }
+    const daftar = () => ['subuh', 'dzuhur', 'ashar', 'maghrib', 'isya'].filter(k => st.waktu.includes(k)).map(k => N[k]).join(', ');
+    const baris = () => h('div', {class:'az-br', id:'azBr'}, h('span', {}, h('b', {}, st.waktu.length ? 'Adzan otomatis nyala' : 'Adzan otomatis mati'), daftar() || 'Belum ada waktu yang dipilih'), h('button', {type:'button', class:'lg-b', onclick:atur}, 'Atur'));
+    const dlg = h('dialog', {class:'lg-dlg', 'aria-label':'Pengaturan adzan'}); document.body.append(dlg);
+    async function atur() {
+      const ada = {}; for (const k of ['subuh', 'lain']) { try { ada[k] = await gudang('readonly', s => s.get(k)); } catch { /* mode privat */ } }
+      const vol = h('input', {type:'range', min:'10', max:'100', step:'5', 'aria-label':'Volume adzan'}); vol.value = st.volume; vol.addEventListener('input', () => { st.volume = +vol.value; a.volume = st.volume / 100; ls.set('qcode.adzan', st); });
+      const suara = (k, l) => { const f = h('input', {type:'file', accept:'audio/*,.mp3,.m4a', hidden:''}); f.addEventListener('change', async () => { const x = f.files[0]; if (!x) return; try { await gudang('readwrite', s => s.put(x, k)); toast('Suara adzan disimpan.'); atur(); } catch { toast('Penyimpanan penuh.'); } });
+        return h('div', {class:'lm-t', style:'color:inherit'}, h('span', {style:'flex:1;font-weight:700;font-size:14px'}, l, h('small', {style:'display:block;font-weight:500;color:var(--mut)'}, ada[k] ? ada[k].name : 'Bawaan: Ahmed Khalaf')), h('button', {type:'button', class:'lg-b', style:'color:var(--ink);background:none;border-color:var(--line)', onclick:() => { dlg.close(); putar(k === 'subuh' ? 'subuh' : 'maghrib', true); }}, 'Coba'), h('button', {type:'button', class:'lg-b', style:'color:var(--ink);background:none;border-color:var(--line)', onclick:async () => { if (ada[k]) { await gudang('readwrite', s => s.delete(k)); atur(); } else f.click(); }}, ada[k] ? 'Pakai bawaan' : 'Ganti'), f); };
+      dlg.replaceChildren(h('h2', {}, 'Adzan otomatis'), h('p', {}, 'Pilih waktu yang adzannya berbunyi.'), h('div', {style:'display:grid;grid-template-columns:1fr 1fr'}, ...Object.entries(N).map(([k, n]) => { const c = h('input', {type:'checkbox'}); c.checked = st.waktu.includes(k); c.addEventListener('change', () => { st.waktu = c.checked ? [...st.waktu, k] : st.waktu.filter(x => x !== k); simpan(); }); return h('label', {class:'nt-c'}, c, n); })),
+        h('label', {class:'nt-f'}, 'Volume', vol), suara('lain', 'Adzan biasa'), suara('subuh', 'Adzan Subuh'),
+        h('p', {}, 'Adzan berbunyi selama QCode terbuka di browser, walaupun sedang di tab lain. Kalau webnya ditutup atau layar HP mati, tidak bunyi.'),
+        h('p', {}, 'Rekaman bawaan: ', h('a', {href:'https://github.com/nandxorandor/Athan', target:'_blank', rel:'noopener', style:'color:inherit'}, 'Ahmed Khalaf'), ', ', h('a', {href:'https://creativecommons.org/licenses/by/4.0/', target:'_blank', rel:'noopener', style:'color:inherit'}, 'CC BY 4.0'), ', volume diratakan.'),
+        h('button', {type:'button', class:'lg-b ut', onclick:() => dlg.close()}, 'Selesai')); if (!dlg.open) dlg.showModal();
+    }
+    return { baris, putar, bunyi:(k) => st.waktu.includes(k) };
+  })();
+
   /* ===== Langit beranda: jam, jadwal sholat, cuaca, peta =====
      Lokasi hanya disimpan di browser ini, dan dikirim ke layanan cuaca (Open-Meteo) & peta (OpenStreetMap). */
   const LG = (() => {
@@ -3842,29 +3958,42 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     async function ambilCuaca(paksa) {
       const k = `${lok.lat},${lok.lon}`, s = ls.get('qcode.cuaca', null);
       cu = s?.k === k && Date.now() - s.t < 3 * 36e5 ? s.d : null; cuGagal = false; gambarCuaca();
-      if (!paksa && cu && Date.now() - s.t < 20 * 6e4) return;
+      if (!paksa && cu && Date.now() - s.t < 9 * 6e4) return;
       try {
-        const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lok.lat}&longitude=${lok.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto`, { signal:AbortSignal.timeout(12e3) });
+        const nyata = fetch(`https://qcode-mrt.vercel.app/api/cuaca?lat=${lok.lat}&lon=${lok.lon}`, { signal:AbortSignal.timeout(12e3) }).then(x => x.json()).then(x => x.amatan).catch(() => null);
+        const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lok.lat}&longitude=${lok.lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,precipitation&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto`, { signal:AbortSignal.timeout(12e3) });
         if (!r.ok) throw 0; const d = await r.json(); if (!d.current || !d.hourly) throw 0;
         if (k !== `${lok.lat},${lok.lon}`) return;
+        d.amatan = await nyata; if (k !== `${lok.lat},${lok.lon}`) return;
         cu = d; ls.set('qcode.cuaca', { k, t:Date.now(), d });
         if (d.timezone && d.timezone !== lok.tz) { lok = { ...lok, tz:d.timezone }; ls.set('qcode.lokasi', lok); simpanW = null; detik(); }
       } catch { cuGagal = !cu; }
       gambarCuaca();
     }
+    /** Cuaca sekarang: koreksi pengguna > pengamatan stasiun terdekat > perkiraan model. */
+    const koreksi = () => { const x = ls.get('qcode.cuacaKoreksi', null); return x && x.k === `${lok.lat},${lok.lon}` && Date.now() - x.t < 90 * 6e4 ? x : null; };
+    function sekarang() {
+      const m = cu.current, a = cu.amatan && Date.now() - cu.amatan.waktu < 120 * 6e4 ? cu.amatan : null, x = koreksi();
+      // Model sering menyebut gerimis padahal airnya hampir nol
+      let kode = a ? a.kode : m.weather_code >= 51 && m.weather_code <= 61 && (m.precipitation ?? 1) < .3 ? 3 : m.weather_code, nama = a ? a.teks : CUACA(kode)[0]; const basah = CUACA(kode)[1] >= 4;
+      if (x && x.hujan !== basah) { kode = x.hujan ? 61 : 3; nama = x.hujan ? 'Hujan' : 'Berawan'; }
+      return { kode, nama, basah:CUACA(kode)[1] >= 4, suhu:a ? a.suhu : Math.round(m.temperature_2m), lembap:a?.lembap ?? m.relative_humidity_2m, angin:a ? a.angin : Math.round(m.wind_speed_10m), terasa:Math.round(m.apparent_temperature), siang:m.is_day, a, x };
+    }
     const jamDepan = () => { const b = kini(), i = cu.hourly.time.indexOf(`${b.year}-${String(b.month).padStart(2, '0')}-${String(b.day).padStart(2, '0')}T${String(b.hour).padStart(2, '0')}:00`); return i < 0 ? [] : cu.hourly.time.slice(i + 1, i + 13).map((t, n) => ({ j:t.slice(11, 13), s:Math.round(cu.hourly.temperature_2m[i + 1 + n]), k:cu.hourly.weather_code[i + 1 + n], p:cu.hourly.precipitation_probability?.[i + 1 + n] ?? 0, d:cu.hourly.is_day?.[i + 1 + n] ?? 1 })); };
     function saran(c, L) { const h1 = L.slice(0, 8).find(x => x.p >= 60);
-      return c.weather_code >= 95 ? 'Lagi ada petir. Tunda dulu kalau mau jalan naik motor.' : c.weather_code >= 51 ? 'Lagi hujan. Bawa jas hujan dan pelan-pelan di jalan.' : h1 ? `Siapkan jas hujan, peluang hujan ${h1.p}% sekitar jam ${h1.j}.00.` : c.apparent_temperature >= 36 ? 'Terasa panas. Jangan lupa minum air putih.' : 'Kemungkinan tidak hujan beberapa jam ke depan.'; }
+      return c.kode >= 95 ? 'Lagi ada petir. Tunda dulu kalau mau jalan naik motor.' : c.basah ? 'Lagi hujan. Bawa jas hujan dan pelan-pelan di jalan.' : h1 ? `Perkiraan: peluang hujan ${h1.p}% sekitar jam ${h1.j}.00. Siapkan jas hujan.` : c.terasa >= 36 ? 'Terasa panas. Jangan lupa minum air putih.' : 'Kemungkinan tidak hujan beberapa jam ke depan.'; }
     function gambarCuaca() {
       const el = $('#lgCuaca'), nc = $('#lgNC'); if (!el) return;
       const jdl = h('h2', {}, 'Cuaca', h('small', {}, lok.nama));
       if (!cu) { nc.hidden = true; el.replaceChildren(jdl, cuGagal ? h('p', {class:'lg-sar'}, 'Cuaca belum bisa dimuat. Cek internetnya, lalu coba lagi.') : h('p', {class:'d-emp'}, 'Memuat cuaca…'), cuGagal ? h('button', {type:'button', class:'lg-b', onclick:() => ambilCuaca(true)}, 'Coba lagi') : null); return; }
-      const c = cu.current, L = jamDepan(), [nm] = CUACA(c.weather_code), s = Math.round(c.temperature_2m);
-      nc.hidden = false; nc.replaceChildren(ikon(c.weather_code, c.is_day), h('span', {}, h('b', {}, `${s}°C`), nm));
-      el.replaceChildren(jdl, h('div', {class:'lg-cu'}, ikon(c.weather_code, c.is_day), h('div', {}, h('b', {}, `${s}°`), h('span', {}, `${nm}, terasa ${Math.round(c.apparent_temperature)}°`), cu.daily ? h('span', {}, `Hari ini ${Math.round(cu.daily.temperature_2m_min[0])}° sampai ${Math.round(cu.daily.temperature_2m_max[0])}°`) : null)),
+      const c = sekarang(), L = jamDepan(), nm = c.nama, s = c.suhu;
+      nc.hidden = false; nc.replaceChildren(ikon(c.kode, c.siang), h('span', {}, h('b', {}, `${s}°C`), nm));
+      el.replaceChildren(jdl, h('div', {class:'lg-cu'}, ikon(c.kode, c.siang), h('div', {}, h('b', {}, `${s}°`), h('span', {}, `${nm}, terasa ${c.terasa}°`), cu.daily ? h('span', {}, `Hari ini ${Math.round(cu.daily.temperature_2m_min[0])}° sampai ${Math.round(cu.daily.temperature_2m_max[0])}°`) : null)),
+        h('div', {class:'lg-kor'}, h('span', {}, c.x ? 'Sesuai laporanmu.' : c.a ? `Diamati di ${c.a.nama}, ${c.a.km} km, jam ${jamTeks(new Date(c.a.waktu + selisihUtc() * 36e5).getUTCHours() * 60 + new Date(c.a.waktu).getUTCMinutes())}.` : 'Perkiraan model, bisa meleset.'),
+          h('button', {type:'button', class:'lg-b', onclick:() => { ls.set('qcode.cuacaKoreksi', { k:`${lok.lat},${lok.lon}`, hujan:!c.basah, t:Date.now() }); gambarCuaca(); if (!MOTION) lukis(4e4); toast('Oke, cuacanya disesuaikan 90 menit.'); }}, c.basah ? 'Di sini tidak hujan' : 'Di sini hujan')),
         h('p', {class:'lg-sar'}, saran(c, L)),
         h('ul', {class:'lg-jamn', 'aria-label':'Perkiraan tiap 2 jam'}, ...L.filter((_, i) => i % 2 === 0).map(x => h('li', {}, `${x.j}.00`, ikon(x.k, x.d), h('b', {}, `${x.s}°`), h('em', {title:'Peluang hujan'}, `${x.p}%`)))),
-        h('div', {class:'lg-ft'}, h('span', {}, `Lembap ${c.relative_humidity_2m}% · Angin ${Math.round(c.wind_speed_10m)} km/jam`), h('a', {href:'https://open-meteo.com/', target:'_blank', rel:'noopener'}, 'Data: Open-Meteo')));
+        h('div', {class:'lg-ft'}, h('span', {}, `Lembap ${c.lembap}% · Angin ${c.angin} km/jam`), h('a', {href:'https://open-meteo.com/', target:'_blank', rel:'noopener'}, 'Perkiraan: Open-Meteo')));
     }
 
     /* ---- jadwal sholat ---- */
@@ -3875,6 +4004,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
         h('div', {class:'lg-lanjut'}, h('div', {}, h('span', {}, 'Berikutnya'), h('b', {}, `${namaW(n.k, b)} ${jamTeks(n.m)}`)), h('time', {id:'lgHitung', role:'timer', 'aria-label':'Sisa waktu'})),
         h('div', {class:'lg-bar', 'aria-hidden':'true'}, h('i', {id:'lgBar'})),
         h('ul', {class:'lg-wkt'}, ...Object.keys(NM).map(k => h('li', {class:k === n.k ? 'on' : ''}, namaW(k, b), h('b', {}, jamTeks(w[k]))))),
+        AZ.baris(),
         h('div', {class:'lg-ft'}, h('span', {}, `Kiblat ${kiblat()}° dari utara. Hitungan, bisa beda 1 sampai 2 menit.`), h('button', {type:'button', class:'lg-b', onclick:() => { IB.tab = 'sholat'; IB.pr = n.kini; showPage('ibadah'); }}, 'Bacaan sholat')));
     }
 
@@ -3917,7 +4047,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
       [w.ashar, ['#3489d8', '#93c9ee', '#ffeec9', '#93b2b4', '#5b9560', '#39693f', 0]], [w.maghrib - 45, ['#4472c4', '#f3b685', '#ffda8c', '#a0828f', '#6b6a55', '#43432f', .05]], [w.maghrib, ['#38388c', '#dd5a78', '#ffab58', '#7a3f72', '#46284f', '#291831', .5]], [w.isya, ['#121749', '#412f7a', '#8c4a86', '#33286a', '#1f1a49', '#120f2f', .9]], [w.isya + 50, MALAM], [1500, MALAM]];
     const suasana = (m, w) => { const K = kunci(w); let i = K.findIndex(k => k[0] > m); if (i < 1) i = 1; const [a, A] = K[i - 1], [b, B] = K[i], k = (m - a) / Math.max(1, b - a); return A.map((v, n) => n === 6 ? v + (B[n] - v) * k : campur(v, B[n], k)); };
     function gambarLangit(t) {
-      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(cu.current.weather_code)[1] : 1, dasar = H * (W < 700 ? .88 : .79), u = Math.min(W / 1000, 1) * .5 + .5;
+      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(sekarang().kode)[1] : 1, dasar = H * (W < 700 ? .88 : .79), u = Math.min(W / 1000, 1) * .5 + .5;
       let q = g.createLinearGradient(0, 0, 0, dasar); q.addColorStop(0, S[0]); q.addColorStop(.6, S[1]); q.addColorStop(1, S[2]); g.fillStyle = q; g.fillRect(0, 0, W, H);
       if (lampu > .05 && kd < 5) for (let i = 0; i < 90; i++) { g.globalAlpha = lampu * (.35 + .65 * Math.abs(Math.sin(t / 900 + i * 2.1))) * (.4 + acak(i) * .6); g.fillStyle = '#fff'; g.beginPath(); g.arc(acak(i + 7) * W, acak(i + 31) * dasar * .72, .6 + acak(i + 3) * 1.1, 0, 7); g.fill(); }
       g.globalAlpha = 1;
@@ -4010,7 +4140,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
       $('#dToday').textContent = `${new Intl.DateTimeFormat('id-ID', { timeZone:lok.tz, weekday:'long', day:'numeric', month:'long', year:'numeric' }).format(d)} · ${HIJRI(d)}`;
       if (putarJam == null) $('#lgJam').firstChild.textContent = jamTeks(Math.floor(b.mnt));
       $('#lgTz').textContent = KODE_TZ[lok.tz] || ''; $('#lgNama').textContent = lok.nama;
-      const kj = `${n.k}${b.day}${lok.lat}`; if (kj !== terakhirK) { if (terakhirK && umum === terakhirK) toast(`Sudah masuk waktu ${namaW(n.kini, b)}.`); terakhirK = umum = kj; gambarSholat(); }
+      const kj = `${n.k}${b.day}${lok.lat}`; if (kj !== terakhirK) { const telat = b.mnt - w[n.kini]; if (terakhirK && umum === terakhirK && telat >= 0 && telat < 5) { if (AZ.bunyi(n.kini)) AZ.putar(n.kini); else toast(`Sudah masuk waktu ${namaW(n.kini, b)}.`); } terakhirK = umum = kj; gambarSholat(); }
       const jm = Math.floor(sisa / 3600), mn = Math.floor(sisa / 60) % 60;
       $('#lgNS').textContent = `${namaW(n.k, b)} ${jamTeks(n.m)}`; $('#lgSisa').textContent = `${jm ? `${jm} jam ` : ''}${mn} menit lagi`; $('#lmJam').textContent = `Sedang diputar · ${jamTeks(Math.floor(b.mnt))} · ${namaW(n.k, b)} ${jamTeks(n.m)}`;
       const ht = $('#lgHitung'); if (ht) { ht.textContent = [jm, mn, sisa % 60].map(x => String(x).padStart(2, '0')).join(':'); $('#lgBar').style.width = `${Math.min(100, Math.max(2, (b.mnt - n.dari) / (n.m - n.dari) * 100))}%`; }
