@@ -1882,6 +1882,23 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 @keyframes msNot{0%{opacity:0;transform:translate(0,14px) scale(.5)}18%{opacity:1}100%{opacity:0;transform:translate(var(--x),-74px) rotate(var(--r)) scale(1.15)}}
 @keyframes msNapas{50%{box-shadow:0 0 46px -8px var(--mc)}}
 @media(max-width:520px){.ms-pir{gap:16px}.ms-ph{width:104px;height:104px}.ms-tangan{left:92px;height:72px;scale:.88}}
+/* Link tambahan tiap aplikasi */
+.s-app .lk-ls{margin-top:7px}.lk-ls{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}.lk-ls a{display:inline-flex;align-items:center;min-height:36px;padding:5px 11px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--ink);font:700 12.5px var(--d-font);text-decoration:none}.lk-ls a:hover{border-color:var(--c)}
+.lk-f{display:grid;gap:8px}.lk-f>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 44px;gap:6px}.lk-f input{min-width:0}.lk-f button{min-height:44px;border:1px solid var(--line);border-radius:10px;background:none;color:inherit;font:inherit;cursor:pointer}
+.d-sub .d-ni.lk{font-size:12.5px;padding-left:26px;min-height:34px;opacity:.85}
+@media(max-width:600px){.lk-f>div{grid-template-columns:minmax(0,1fr) 44px}.lk-f>div>:nth-child(2){grid-row:2;grid-column:1/-1}.lk-f>div+div{padding-top:8px;border-top:1px dashed var(--line)}}
+/* Notifikasi */
+.nt-top{position:relative}.nt-n{position:absolute;right:-4px;top:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;background:#dc2626;color:#fff;font:800 11.5px/20px var(--d-font);text-align:center;box-shadow:0 0 0 2px var(--card)}.nt-n[hidden]{display:none}
+.nt-dlg{width:min(480px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 40px));border:0;border-radius:22px;padding:0;background:var(--card);color:var(--ink);font-family:var(--d-font);box-shadow:0 30px 80px #0008;overflow:hidden}.nt-dlg::backdrop{background:#0009}.nt-dlg *{box-sizing:border-box}
+.nt-dlg[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}.nt-hd{display:flex;align-items:center;gap:8px;padding:14px 14px 12px 20px;border-bottom:1px solid var(--line)}.nt-hd h2{flex:1;margin:0;font:800 20px var(--d-head)}
+.nt-bd{overflow-y:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}.nt-bd p{margin:0;color:var(--mut);font-size:14px;line-height:1.5}.nt-ft{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line)}.nt-ft .lg-b{flex:1}
+.nt-ls{display:grid;gap:7px;margin:0;padding:0;list-style:none}.nt-ls li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:11px;padding:11px;border:1px solid var(--line);border-radius:14px}
+.nt-ls li.baru{border-color:color-mix(in srgb,var(--w) 55%,var(--line));background:color-mix(in srgb,var(--w) 7%,var(--card))}
+.nt-ls i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;color:#fff;background:var(--w)}.nt-ls i svg{width:20px;height:20px}
+.nt-ls b{display:block;font-size:14.5px;line-height:1.35}.nt-ls span{display:block;font-size:13px;color:var(--mut);line-height:1.45;overflow-wrap:anywhere}.nt-ls time{font-size:12.5px;color:var(--mut)}
+.nt-f{display:grid;gap:6px;font-weight:700;font-size:14px}.nt-f input:not([type=checkbox]),.nt-f select{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:16px var(--d-font);width:100%}.nt-c{display:flex;gap:10px;align-items:center;min-height:44px;font-size:14px;font-weight:600}.nt-c input{width:20px;height:20px;accent-color:var(--acc);flex:none}
+.nt-kode{margin:0;padding:12px;border-radius:12px;background:#12121a;color:#e7e9f3;font:12.5px/1.55 'JetBrains Mono',monospace;overflow:auto;max-height:230px;white-space:pre}
+@media(max-width:600px){.d-topbar .d-srch{font-size:0;gap:0;flex:0 0 40px!important;justify-content:center;width:40px;padding:0;margin-right:auto!important}.d-topbar .d-srch svg{width:20px;height:20px}}
 /* Musik */
 .ms-top-btn.mr-top-btn{background:linear-gradient(135deg,#ff8fb8,#e11d74 55%,#9d174d)!important;box-shadow:0 8px 18px -8px #e11d74,inset 0 1px 0 #ffffff55}
 .ms-top-btn.mr-top-btn.on{box-shadow:0 0 0 3px color-mix(in srgb,#ec4899 35%,transparent),0 8px 18px -8px #e11d74}
@@ -2295,6 +2312,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <button class="d-srch" id="dOpenK" type="button"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Cari aplikasi, kode, atau zona…<kbd>Ctrl K</kbd></button>
       <button class="d-ico mr-top-btn" id="dMr" type="button" aria-label="Murottal" title="Murottal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg><span class="mr-eqb" aria-hidden="true"><i></i><i></i><i></i></span></button>
       <button class="d-ico mr-top-btn ms-top-btn" id="dMs" type="button" aria-label="Musik" title="Musik" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5.500l11-2V16"/><circle cx="6.500" cy="18" r="2.500"/><circle cx="17.500" cy="16" r="2.500"/></svg><span class="mr-eqb" aria-hidden="true"><i></i><i></i><i></i></span></button>
+      <button class="d-ico nt-top" id="dNt" type="button" aria-label="Notifikasi" title="Notifikasi"><span class="nt-n" hidden></span></button>
       <button class="d-ico" id="dPal" type="button" aria-label="Ganti gaya tampilan" title="Ganti gaya tampilan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></button>
       <span class="d-ico grad" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.6L19 9.5l-5.2 1.9L12 17l-1.8-5.6L5 9.5l5.2-1.9z"/></svg></span>
       <span class="d-ico white d-clockic" title="Jam WIB" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
@@ -2398,6 +2416,11 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       <div class="field"><label for="fName">Nama aplikasi</label><input id="fName" required maxlength="80"></div>
       <div class="field"><label for="fUrl">Link (https://…)</label><input id="fUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec" maxlength="500">
         <span class="hint">Kosongkan bila belum di-deploy. Hanya link https yang diterima.</span></div>
+      <div class="field"><label>Link lain di aplikasi ini</label><div class="lk-f" id="fLinks"></div>
+        <button type="button" class="btn sm" id="fLinkAdd">+ Tambah link</button>
+        <span class="hint">Contoh trucking: Form sopir, Dashboard, Portal security. Paling banyak 12 link.</span></div>
+      <div class="field" id="fSambung" hidden><label>Notifikasi</label><button type="button" class="btn sm" id="fLapor">Sambungkan ke notifikasi</button>
+        <span class="hint">Supaya salah login di web ini masuk ke dashboard dan email.</span></div>
       <div class="row2">
         <div class="field"><label for="fArea">Zona</label><select id="fArea"></select></div>
         <div class="field"><label for="fStatus">Status</label>
@@ -2594,7 +2617,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
       res = await fetch(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ fn, args }),
+        body: JSON.stringify(/Login$/.test(fn) ? { fn, args, ua:navigator.userAgent } : { fn, args }),   // jenis perangkat ikut di notifikasi salah login
       });
     } catch {
       throw new Error('Tidak bisa terhubung ke server. Cek internet atau URL API.');
@@ -2764,6 +2787,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     eye:'<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
     map:'<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/>',
     chev:'<path d="m9 6 6 6-6 6"/>',
+    bel:'<path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7 2.5 7h-17S6 15 6 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/>',
     kantor:'<path d="M4 20V8l8-4 8 4v12"/><path d="M4 20h16M9 20v-4h6v4M8 11h2M14 11h2"/>',
     ai:'<path d="M12 3.5 14 9.500l6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',
     status:'<path d="M20.500 3.500 10 14"/><path d="m20.500 3.500-6.500 17-4-6.500L3.500 10z"/>',
@@ -2876,6 +2900,10 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const l = e.target.closest('a[href][target=_blank]'); if (!l || l.dataset.rec) return;
     const a = state.apps.find(x => x.url === l.getAttribute('href')); if (a) { recordOpen(a); setTimeout(renderDash, 300); }
   });
+  // Satu aplikasi bisa punya beberapa halaman (form, dashboard, admin, …)
+  const linkLain = (a) => (a.links || []).filter(l => safeHttps(l.url));
+  const linkApp = (a, l, cls, ...kids) => h('a', {class:cls, href:l.url, target:'_blank', rel:'noopener noreferrer', onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); setTimeout(renderDash, 300); }}, ...kids);
+  const barisChip = (a) => linkLain(a).length ? h('div', {class:'lk-ls', color:areaColor(a.area)}, ...linkLain(a).map(l => linkApp(a, l, '', l.label))) : null;
   const appLink = (a, cls, ...kids) => safeHttps(a.url)
     ? h('a', {class:cls, href:a.url, target:'_blank', rel:'noopener noreferrer', 'data-rec':'1', color:areaColor(a.area), onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); setTimeout(renderDash, 300); }}, ...kids)
     : h('a', {class:`${cls} off`, href:'#', color:areaColor(a.area), title:'Link belum diisi', onclick:(e) => { e.preventDefault(); toast('Link aplikasi belum diisi.'); }}, ...kids);
@@ -2892,7 +2920,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const row = (a) => {
       const fav = state.fav.has(a.id), ok = safeHttps(a.url);
       return h('tr', {},
-        h('td', {}, h('div', {class:'s-app', color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, a.code || '—', h('span', {class:`s-mst ${a.status}`}, STATUS_LABEL[a.status] || ''))))),
+        h('td', {}, h('div', {class:'s-app', color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, a.code || '—', h('span', {class:`s-mst ${a.status}`}, STATUS_LABEL[a.status] || '')), compact ? null : barisChip(a)))),
         compact ? null : h('td', {class:'s-hide'}, h('span', {class:'s-zone', color:areaColor(a.area)}, h('i'), `${AREAS[a.area]?.label || '-'} · ${AREAS[a.area]?.zone || ''}`)),
         h('td', {class:'s-hide'}, h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status)),
         h('td', {class:'s-num s-hide'}, `${Number(a.opens) || 0}×`),
@@ -3565,7 +3593,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
       const d = h('details', {class:'d-grp', 'data-k':k, color:areaColor(k)},
         h('summary', {class:'d-ni'}, h('span', {class:'dot'}), h('span', {}, `${z.label} · ${z.zone}`), h('span', {class:'n'}, list.length), dsvg('chev', 'ch')),
         h('div', {class:'d-sub'},
-          ...list.map(a => { const l = appLink(a, 'd-ni', h('i'), a.name); l.style.setProperty('--st', ST_COL[a.status] || '#999'); l.title = STATUS_LABEL[a.status] || ''; return l; }),
+          ...list.flatMap(a => { const l = appLink(a, 'd-ni', h('i'), a.name); l.style.setProperty('--st', ST_COL[a.status] || '#999'); l.title = STATUS_LABEL[a.status] || ''; return [l, ...linkLain(a).map(x => linkApp(a, x, 'd-ni lk', x.label))]; }),
           h('button', {type:'button', class:'d-ni zone', onclick:() => toAll(k)}, 'Lihat zona →')));
       if (open.has(k)) d.open = true;   // tertutup sampai panahnya dipencet
       grps.push(d);
@@ -3629,6 +3657,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
     $('#dHome').replaceChildren(
       card('Buka cepat', 'alat yang paling sering dipakai', h('div', {class:'lg-alat'}, ...[['Poster', 'poster', '#e11d48', POSTER_URL], ['ID Card', 'idcard', '#c2410c', IDCARD_URL], ['Pas Foto', 'pasfoto', '#0f766e', FOTO_URL], ['Undangan', 'amplop', '#be185d', UNDANGAN_URL], ['Nota', 'nota', '#4d7c0f', DOKUMEN_URL], ['Label', 'odner', '#a16207', ODNER_URL], ['Video', 'video', '#7e22ce', VIDEO_URL], ['Qcode AI', 'ai', '#1d4ed8', AI_URL]]
         .map(([l, ic, w, u]) => h('button', {type:'button', style:`--w:${w}`, onclick:() => bukaAlat(u)}, h('i', {'aria-hidden':'true'}, dsvg(ic)), l)))),
+      NT.kartu(),
       h('div', {class:'s-kpis'},
         kpi('apps', '#7c3aed', apps.length, 'Total aplikasi', `${zonesUsed.length} zona kerja`, null),
         kpi('ok', '#10b981', live, 'Aplikasi aktif', `${pct(live, apps.length)}% dari semua aplikasi`, pct(live, apps.length)),
@@ -3660,8 +3689,85 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
         card('Lagi dikerjakan', `${work.length} aplikasi`,
           work.length ? h('ul', {class:'d-road'}, ...work.slice(0, 5).map(a => h('li', {}, h('span', {class:`s ${a.status}`}, a.status === 'dev' ? 'PROSES' : 'RENCANA'), h('div', {}, a.name, h('small', {}, AREAS[a.area]?.label || '')))))
             : h('p', {class:'d-emp'}, 'Semua aplikasi sudah aktif. Mantap!'))));
-    playDash(); LG.mulai();
+    playDash(); LG.mulai(); NT.mulai();
   }
+
+  /* ===== Notifikasi dari semua web yang tersambung (server: Pantau.gs) ===== */
+  const NT = (() => {
+    let data = { belum:0, isi:[] }, siap = null, jam = 0, terakhirBelum = -1;   // siap: null = belum dicek, false = Pantau.gs belum dipasang
+    const RUPA = { login_gagal:['lock', '#dc2626'], login_ok:['ok', '#15803d'], error:['gear', '#c2410c'], web_mati:['eye', '#b91c1c'], web_hidup:['ok', '#15803d'], info:['star', '#1d4ed8'], tes:['ok', '#0f766e'] };
+    const lalu = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'baru saja' : m < 60 ? `${m} menit lalu` : m < 1440 ? `${Math.floor(m / 60)} jam lalu` : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }).format(t); };
+    const baris = (o) => { const [ic, w] = RUPA[o.jenis] || RUPA.info; return h('li', {class:o.dibaca ? '' : 'baru', style:`--w:${w}`}, h('i', {'aria-hidden':'true'}, dsvg(ic)), h('div', {}, h('b', {}, `${o.judul}${o.kali > 1 ? ` ${o.kali}×` : ''} · ${o.appNama}`), o.detail ? h('span', {}, o.detail) : null, h('time', {}, lalu(o.terakhir)))); };
+    const BELUM = 'Notifikasi belum dipasang di Apps Script QCode. Tempel dulu Pantau.gs dan Api.gs yang baru, lalu Deploy versi baru.';
+    const tombol = $('#dNt'), angka = tombol.querySelector('.nt-n');
+    const dlg = h('dialog', {class:'nt-dlg', 'aria-label':'Notifikasi'}); document.body.append(dlg);
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    const isi = (judul, badan, kaki) => { dlg.replaceChildren(h('div', {class:'nt-hd'}, h('h2', {}, judul), h('button', {type:'button', class:'lg-b', onclick:() => dlg.close()}, 'Tutup')), h('div', {class:'nt-bd'}, ...badan), h('div', {class:'nt-ft'}, ...kaki)); if (!dlg.open) dlg.showModal(); };
+
+    function gambar() {
+      angka.hidden = !data.belum; angka.textContent = data.belum > 99 ? '99+' : data.belum; tombol.setAttribute('aria-label', data.belum ? `Notifikasi, ${data.belum} belum dibaca` : 'Notifikasi');
+      const k = $('#ntKartu'); if (k) k.replaceWith(kartu());
+    }
+    /** Kartu di beranda: 3 kejadian terbaru. */
+    function kartu() {
+      const L = data.isi.slice(0, 3);
+      return h('section', {class:'d-card hx-card', id:'ntKartu'}, h('h2', {}, 'Notifikasi', h('small', {}, data.belum ? `${data.belum} belum dibaca` : 'dari web yang tersambung')),
+        L.length ? h('ul', {class:'nt-ls'}, ...L.map(baris)) : h('p', {class:'d-emp'}, siap === false ? BELUM : 'Belum ada kejadian. Kalau ada yang salah login atau web tidak bisa dibuka, muncul di sini.'),
+        L.length ? h('div', {class:'lg-ft', style:'margin-top:12px'}, h('button', {type:'button', class:'lg-b', onclick:buka}, 'Lihat semua')) : null);
+    }
+    async function muat() {
+      if (!state.session || document.hidden) return;
+      try { data = await sapi('notifAmbil'); siap = true; } catch (e) { if (/tidak diizinkan/i.test(e.message)) siap = false; else return; }
+      if (terakhirBelum >= 0 && data.belum > terakhirBelum && data.isi[0]) toast(`${data.isi[0].judul} di ${data.isi[0].appNama}`);
+      terakhirBelum = data.belum; gambar();
+    }
+    function buka() {
+      isi('Notifikasi', [siap === false ? h('p', {}, BELUM) : data.isi.length ? h('ul', {class:'nt-ls'}, ...data.isi.map(baris)) : h('p', {}, 'Belum ada kejadian.')],
+        siap === false ? [] : [h('button', {type:'button', class:'lg-b', onclick:atur}, 'Pengaturan'), data.belum ? h('button', {type:'button', class:'lg-b ut', onclick:async () => { try { data = await sapi('notifBaca'); terakhirBelum = 0; gambar(); buka(); } catch (e) { toast(e.message); } }}, 'Tandai sudah dibaca') : null].filter(Boolean));
+      if (siap !== false) muat().then(() => { if (dlg.open && dlg.querySelector('h2').textContent === 'Notifikasi' && data.isi.length !== dlg.querySelectorAll('.nt-ls li').length) buka(); });
+    }
+    const perluAdmin = (pesan) => { if (isAdmin()) return false; dlg.close(); openLogin(pesan); return true; };
+    async function atur() {
+      if (perluAdmin('Masukkan PIN admin untuk mengatur notifikasi.')) return;
+      let s; try { s = await api('pantauAtur', state.token, null); } catch (e) { return gagalAdmin(e); }
+      const email = h('input', {type:'email', autocomplete:'email', placeholder:'nama@gmail.com'}), mulai = h('select', {}, h('option', {value:'1'}, 'Sejak salah login pertama'), h('option', {value:'3'}, 'Setelah 3 kali salah')), cek = h('input', {type:'checkbox'}); email.value = s.email; mulai.value = String(s.mulai); cek.checked = s.cekWeb;
+      const simpan = async (e, tes) => { const b = e.currentTarget; b.disabled = true; try { await api('pantauAtur', state.token, { email:email.value.trim(), mulai:mulai.value, cekWeb:cek.checked, tes }); toast(tes ? 'Email percobaan dikirim.' : 'Pengaturan disimpan.'); if (!tes) buka(); } catch (x) { gagalAdmin(x); } finally { b.disabled = false; } };
+      isi('Pengaturan', [h('label', {class:'nt-f'}, 'Kirim ke email', email), h('p', {}, 'Kosongkan kalau cukup lihat di dashboard.'), h('label', {class:'nt-f'}, 'Email salah login dikirim', mulai), h('label', {class:'nt-c'}, cek, 'Cek semua web tiap jam, kabari kalau ada yang tidak bisa dibuka')],
+        [h('button', {type:'button', class:'lg-b', onclick:(e) => simpan(e, true)}, 'Tes email'), h('button', {type:'button', class:'lg-b ut', onclick:(e) => simpan(e, false)}, 'Simpan')]);
+    }
+    const gagalAdmin = (e) => { if (e.message === 'SESSION_EXPIRED') { state.token = null; ss.set(KEY.token, null); dlg.close(); openLogin('Sesi admin habis. Masukkan PIN lagi.'); } else toast(/tidak diizinkan/i.test(e.message) ? 'Pantau.gs belum dipasang di Apps Script QCode.' : e.message); };
+    /** Kode untuk ditempel di Apps Script web lain. */
+    async function sambung(a) {
+      let k; try { k = await api('pantauKunci', state.token, a.id); } catch (e) { return gagalAdmin(e); }
+      const kode = `// Lapor.gs: kirim kejadian dari web ini ke notifikasi QCode
+const QCODE = {
+  url: '${API_URL}',
+  app: '${k.app}',
+  kunci: '${k.kunci}',   // hanya di Apps Script, jangan ditaruh di HTML
+};
+
+/** jenis: 'login_gagal', 'login_ok', 'error', atau 'info' */
+function laporQcode(jenis, isi) {
+  try {
+    UrlFetchApp.fetch(QCODE.url, {
+      method: 'post', contentType: 'text/plain', muteHttpExceptions: true,
+      payload: JSON.stringify({ fn: 'lapor', args: [QCODE.app, QCODE.kunci, jenis, isi || {}] }),
+    });
+  } catch (e) { console.warn('Lapor QCode gagal: ' + e.message); }
+}
+
+/** Jalankan sekali dari editor: memberi izin dan mengirim notifikasi percobaan. */
+function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }`;
+      const baris1 = "laporQcode('login_gagal', { user: username });", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
+      isi(`Sambungkan ${a.name}`, [h('p', {}, a.lapor ? `Sudah tersambung. Laporan terakhir ${lalu(a.lapor)}.` : 'Belum pernah melapor.'),
+        h('p', {}, '1. Di Apps Script web itu, buat berkas baru bernama Lapor, lalu tempel kode ini.'), h('pre', {class:'nt-kode', tabindex:'0'}, kode), h('button', {type:'button', class:'lg-b ut', onclick:() => salin(kode, 'Kode disalin.')}, 'Salin kode'),
+        h('p', {}, '2. Pilih fungsi tesLaporQcode, tekan Run, lalu beri izin. Notifikasi percobaan muncul di dashboard.'),
+        h('p', {}, '3. Di fungsi login, tepat sebelum baris yang menjawab sandi salah, tempel baris ini. Ganti username dengan nama variabelnya. Jangan kirim sandinya.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris1), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris1, 'Baris disalin.')}, 'Salin baris'),
+        h('p', {}, '4. Deploy, Manage deployments, Edit, New version.')], []);
+    }
+    tombol.prepend(dsvg('bel')); tombol.addEventListener('click', buka);
+    return { kartu, sambung, mulai() { if (jam) return; jam = setInterval(muat, 3 * 6e4); muat(); document.addEventListener('visibilitychange', muat); } };
+  })();
 
   /* ===== Langit beranda: jam, jadwal sholat, cuaca, peta =====
      Lokasi hanya disimpan di browser ini, dan dikirim ke layanan cuaca (Open-Meteo) & peta (OpenStreetMap). */
@@ -3881,7 +3987,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
   const CK = { box:$('#cmdK'), inp:$('#cmdIn'), list:$('#cmdList'), sel:0, res:[] };
   const ckDraw = () => {
     const q = CK.inp.value.trim().toLowerCase();
-    CK.res = state.apps.filter(a => [a.name, a.code, AREAS[a.area]?.label, AREAS[a.area]?.zone, ...(a.tags || [])].join(' ').toLowerCase().includes(q)).slice(0, 30);
+    CK.res = state.apps.flatMap(a => [a, ...linkLain(a).map(l => ({ ...a, name:`${a.name}: ${l.label}`, url:l.url, links:[] }))]).filter(a => [a.name, a.code, AREAS[a.area]?.label, AREAS[a.area]?.zone, ...(a.tags || [])].join(' ').toLowerCase().includes(q)).slice(0, 30);
     CK.sel = Math.min(CK.sel, Math.max(0, CK.res.length - 1));
     CK.list.replaceChildren(...(CK.res.length ? CK.res.map((a, i) => h('li', {}, h('a', {href:'#', class: i === CK.sel ? 'sel' : '', color:areaColor(a.area), onclick:(e) => { e.preventDefault(); ckClose(); openApp(a); }},
       h('span', {class:'d-ic'}, appCode(a)), a.name, h('small', {}, AREAS[a.area]?.label || ''))))
@@ -4028,7 +4134,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
             'aria-label':`Favorit ${a.name}`, onclick:() => toggleFav(a.id)}, icon(fav ? 'starOn' : 'star')))),
       h('div', {class:'card-body'},
         h('h3', {}, a.name), h('p', {}, a.desc),
-        h('div', {class:'tags'}, a.tags.map(t => h('span', {class:'tag'}, t)))),
+        h('div', {class:'tags'}, a.tags.map(t => h('span', {class:'tag'}, t))), barisChip(a)),
       h('div', {class:'card-foot'},
         h('div', {class:'meta'},
           h('span', {class:`status ${a.status}`}, h('i'), STATUS_LABEL[a.status] || a.status),
@@ -4246,6 +4352,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
           h('button', {type:'button', class:`d-star${fav ? ' on' : ''}`, 'aria-pressed':String(fav), 'aria-label': fav ? 'Hapus dari favorit' : 'Jadikan favorit', onclick:() => toggleFav(a.id)}, fav ? '★' : '☆')),
         h('h3', {}, a.name),
         a.desc ? h('p', {}, a.desc) : null,
+        barisChip(a),
         h('div', {class:'d-app-foot'},
           h('code', {}, a.code || '—'),
           isAdmin() ? h('button', {type:'button', class:'d-btn ghost', onclick:() => openForm(a)}, 'Edit') : null,
@@ -4514,13 +4621,18 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
   };
   $('#fArea').replaceChildren(...Object.entries(AREAS).map(([k, a]) => h('option', {value:k}, `${a.label} · ${a.zone}`)));
 
+  let linkAwal = '[]';
+  const barisLink = (l = {}) => { const d = h('div', {}, h('input', {maxlength:'40', placeholder:'Nama', 'aria-label':'Nama link'}), h('input', {type:'url', maxlength:'500', placeholder:'https://…', 'aria-label':'Alamat link'}), h('button', {type:'button', 'aria-label':'Hapus link', onclick:() => d.remove()}, '✕')); d.children[0].value = l.label || ''; d.children[1].value = l.url || ''; return d; };
+  const ambilLink = () => [...$('#fLinks').children].map(d => ({ label:d.children[0].value.trim(), url:d.children[1].value.trim() })).filter(l => l.label || l.url);
+  $('#fLinkAdd').addEventListener('click', () => { if ($('#fLinks').children.length >= 12) return toast('Paling banyak 12 link.'); const b = barisLink(); $('#fLinks').append(b); b.firstChild.focus(); });
+  $('#fLapor').addEventListener('click', () => { const a = state.apps.find(x => x.id === editingId); if (a) { $('#dlgApp').close(); NT.sambung(a); } });
   const openForm = (a = null) => {
     editingId = a ? a.id : null;
     $('#dlgAppTitle').textContent = a ? 'Edit aplikasi' : 'Tambah aplikasi';
     $('#fName').value = a?.name ?? ''; $('#fUrl').value = a?.url ?? '';
     $('#fArea').value = a?.area ?? 'gdsp'; $('#fStatus').value = a?.status ?? 'live';
     $('#fCode').value = a?.code ?? ''; $('#fTags').value = a ? a.tags.join(', ') : ''; $('#fDesc').value = a?.desc ?? '';
-    $('#fErr').textContent = '';
+    $('#fErr').textContent = ''; $('#fLinks').replaceChildren(...linkLain(a || {}).map(l => barisLink(l))); linkAwal = JSON.stringify(ambilLink()); $('#fSambung').hidden = !a;
     coverState = { data:null, clear:false };
     $('#fCover').value = '';
     setCoverPreview(coverOk(a?.cover) ? a.cover : '');
@@ -4543,6 +4655,8 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
     // Validasi cepat di klien; validasi final tetap di server
     if (!payload.name) return void ($('#fErr').textContent = 'Nama aplikasi wajib diisi.');
     if (payload.url && !safeHttps(payload.url)) return void ($('#fErr').textContent = 'Link harus diawali https:// dan tanpa spasi.');
+    const links = ambilLink();
+    if (links.some(l => !l.label || !safeHttps(l.url))) return void ($('#fErr').textContent = 'Link lain: isi nama dan alamat yang diawali https://.');
 
     const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Menyimpan…';
     try {
@@ -4553,6 +4667,11 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
         // id aplikasi baru diambil dari data terbaru
         const id = editingId || (data.apps.find(a => !before.has(a.id)) || {}).id;
         if (id) { btn.textContent = 'Mengunggah cover…'; data = await api('uploadCover', state.token, id, coverState.data); }
+      }
+      if (JSON.stringify(links) !== linkAwal) {
+        const id = editingId || (data.apps.find(a => !before.has(a.id)) || {}).id; editingId = id;
+        try { data = await api('simpanLink', state.token, id, links); linkAwal = JSON.stringify(links); }
+        catch (e) { applyData(data); throw /tidak diizinkan/i.test(e.message) ? new Error('Data aplikasi tersimpan, tapi link lainnya belum. Pasang dulu Pantau.gs dan Api.gs yang baru di Apps Script QCode.') : e; }
       }
       applyData(data);
       $('#dlgApp').close(); toast(editingId ? 'Perubahan disimpan' : 'Aplikasi ditambahkan');
