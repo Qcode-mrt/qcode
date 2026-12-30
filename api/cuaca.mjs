@@ -22,7 +22,7 @@ const lembap = (t, d) => Math.round(100 * Math.exp(17.625 * d / (243.04 + d) - 1
 export function pilih(daftar, lat, lon, kini = Date.now()) {
   return (Array.isArray(daftar) ? daftar : []).map((m) => ({ m, km: jarak(lat, lon, +m.lat, +m.lon), t: Number(m.obsTime) * 1000 || Date.parse(m.reportTime) }))
     .filter((x) => x.km <= JARAK_MAKS && kini - x.t < UMUR_MAKS * 6e4 && Number.isFinite(+x.m.temp) && x.m.temp !== null).sort((a, b) => a.km - b.km || b.t - a.t)
-    .map(({ m, km, t }) => { const [kode, teks] = baca(m.rawOb); return { stasiun: m.icaoId, nama: `Bandara ${String(m.name || m.icaoId).split(',')[0].split('/').pop().replace(/\s+(Intl|Arpt|Airport)\b.*/i, '').trim()}`, km: Math.round(km), waktu: t, suhu: Math.round(m.temp), lembap: Number.isFinite(+m.dewp) && m.dewp !== null ? lembap(+m.temp, +m.dewp) : null, angin: Math.round((+m.wspd || 0) * 1.852), kode, teks }; })[0] || null;
+    .map(({ m, km, t }) => { const [kode, teks] = baca(m.rawOb); return { stasiun: m.icaoId, nama: `Bandara ${String(m.name || m.icaoId).split(',')[0].replace(/^[^/]*\/(?=.)/, '').replace('/', '-').replace(/\s+(Intl|Arpt|Airport)\b.*/i, '').trim()}`, km: Math.round(km), waktu: t, suhu: Math.round(m.temp), lembap: Number.isFinite(+m.dewp) && m.dewp !== null ? lembap(+m.temp, +m.dewp) : null, angin: Math.round((+m.wspd || 0) * 1.852), kode, teks }; })[0] || null;
 }
 
 export default async function handler(req, res) {
