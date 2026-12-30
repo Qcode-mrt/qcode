@@ -205,12 +205,12 @@ export class Dunia {
   waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; this.kini?.b.suasana(n); this.pasangLangit(); this.r.shadowMap.needsUpdate = true; }
   /** Lokasi terbuka punya langit bergradasi dan kabut sendiri: [atas, tengah, kaki langit, awal kabut, akhir kabut]. */
   pasangLangit() {
-    const L = this.kini?.langit?.[this.nw], lt = WAKTU[this.nw][0]; this.c.far = this.kini?.jauh || 240; this.c.updateProjectionMatrix(); this.o.maxPolarAngle = this.kini?.polar || 1.2;
+    const L = this.kini?.langit?.[this.nw], lt = WAKTU[this.nw][0]; this.c.far = this.kini?.jauh || 240; this.c.updateProjectionMatrix(); this.o.maxPolarAngle = this.kini?.polar || 1.2; this.o.maxDistance = this.kini?.zum || 90;
     if (!L) { this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); return; }
     const c = document.createElement('canvas'); c.width = 4; c.height = 256; const k = c.getContext('2d'), g = k.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, L[0]); g.addColorStop(.3, L[1]); g.addColorStop(.62, L[2]); k.fillStyle = g; k.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; this.s.background = t; this.s.fog = new T.Fog(L[2], L[3], L[4]);
   }
   /** Terbang ke satu sudut pandang tertentu. */
-  pandang([p, q]) { const b = new T.Vector3(...p), d = new T.Vector3(...q); if (this.c.aspect < 1) b.sub(d).multiplyScalar(1.4).add(d); if (tenang) { this.c.position.copy(b); this.o.target.copy(d); this.o.update(); } else this.terbang = { a: this.c.position.clone(), b, c: this.o.target.clone(), d, t: 0 }; }
+  pandang([p, q], langsung) { const b = new T.Vector3(...p), d = new T.Vector3(...q); if (this.c.aspect < 1) b.sub(d).multiplyScalar(1.4).add(d); if (langsung || tenang) { this.c.position.copy(b); this.o.target.copy(d); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b, c: this.o.target.clone(), d, t: 0, lama: 2.6 }; }
   ukur() { const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
   tambah(id, buat) { this.lokasi[id] = buat; }
   pindah(id) {
@@ -220,7 +220,7 @@ export class Dunia {
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
-  utuh(langsung) { const L = this.kini, a = this.c.aspect || 1, tegak = a < 1, tengah = (tegak && L.hp?.tengah) || L.tengah, lebar = L.lebar * (tegak ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(tengah[0], 0, tengah[1]), Math.min(88, d * ((tegak && L.hp?.jauh) || 1)), langsung); }
+  utuh(langsung, lama) { if (lama && !tenang) this.dari = [this.c.position.clone(), this.o.target.clone()]; const L = this.kini, a = this.c.aspect || 1, tegak = a < 1, tengah = (tegak && L.hp?.tengah) || L.tengah, lebar = L.lebar * (tegak ? .64 : 1), d = Math.max(lebar / (2 * Math.tan(this.c.fov * Math.PI / 360) * a), L.lebar * .72 / (2 * Math.tan(this.c.fov * Math.PI / 360))); this.ke(new T.Vector3(tengah[0], 0, tengah[1]), Math.min(88, d * ((tegak && L.hp?.jauh) || 1)), langsung || !!lama); if (lama && this.dari) { this.terbang = { a: this.dari[0], b: this.c.position.clone(), c: this.dari[1], d: this.o.target.clone(), t: 0, lama }; this.c.position.copy(this.dari[0]); this.o.target.copy(this.dari[1]); this.dari = null; } }
   dekati(id, sisaBawah = 0, sisaKanan = 0, jarak = 19) { const o = this.orang(id); if (!o) return; const p = o.kerja || o.mode === 'duduk' ? new T.Vector3(o.kursi.x, this.kini.b.tinggi(o.kursi.x, o.kursi.z), o.kursi.z) : o.akar.position.clone(); this.ke(p.setY(p.y + .8), jarak, false, sisaBawah, sisaKanan); }
   ke(titik, jarak, langsung, sisaBawah = 0, sisaKanan = 0) {
     const arah = langsung || !this.c.position.lengthSq() ? new T.Vector3(.72 * (this.kini.sisi || 1), this.kini.rendah || .86, 1).normalize() : this.c.position.clone().sub(this.o.target).normalize(), t = 2 * jarak * Math.tan(this.c.fov * Math.PI / 360);
@@ -230,8 +230,8 @@ export class Dunia {
   }
   ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => !['duduk', 'pulang'].includes(x.mode)).length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
   bingkai(dt, t) {
-    if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / .85); const e = 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
-    const L = this.kini, q = this.o.target, j = L.jelajah || 24; q.x = T.MathUtils.clamp(q.x, L.tengah[0] - j, L.tengah[0] + j); q.z = T.MathUtils.clamp(q.z, L.tengah[1] - 24, L.tengah[1] + 24);
+    if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / (f.lama || .85)); const e = f.lama ? f.t * f.t * (3 - 2 * f.t) : 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
+    const L = this.kini, q = this.o.target, j = L.jelajah || 24, [x0, x1, z0, z1] = L.batas || [L.tengah[0] - j, L.tengah[0] + j, L.tengah[1] - 24, L.tengah[1] + 24]; q.x = T.MathUtils.clamp(q.x, x0, x1); q.z = T.MathUtils.clamp(q.z, z0, z1);
     this.o.update(); for (const o of L.orang) o.langkah(dt, t, this); L.gerak?.(t, dt); this.r.render(this.s, this.c); this.gambarUlang(L.orang, (v) => { v.project(this.c); return [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h, v.z < 1]; }, this.c.position.distanceTo(this.o.target));
   }
 }

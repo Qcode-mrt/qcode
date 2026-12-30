@@ -4,7 +4,7 @@ import { jari } from '../ai/bio.js';
 import { h, markdown } from '../ai/teks.js';
 import { Dunia, T, suasana, waktuGudang } from './dunia.js';
 import { kantorQcode, gudangGdsp } from './denah.js';
-import { kebunKopi } from './kebun.js';
+import { kebunKopi, timKebun } from './kebun.js';
 import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
 
@@ -13,7 +13,7 @@ const IK = { film: '<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><pa
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
 $('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh')); $('#bVideo').prepend(ikon('film'));
 const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
-const LOKASI = ['qcode', 'gdsp', 'kebun'], KL = 'qcode-kantor-lokasi';
+const LOKASI = ['qcode', 'gdsp', 'kebun', 'desa'], KL = 'qcode-kantor-lokasi';
 let lokasi = 'qcode', tim, dunia, terbuka = null, siapServer = false, pesanServer = '';
 try { const l = localStorage.getItem(KL); if (LOKASI.includes(l)) lokasi = l; } catch { /* penyimpanan terblokir */ }
 
@@ -22,11 +22,12 @@ let denah = {}, semua = [];
 function pindah(k, awal) {
   if (k === lokasi && !awal) return; lokasi = k; try { localStorage.setItem(KL, k); } catch { /* abaikan */ }
   document.querySelectorAll('.lokasi button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
-  dunia?.pindah(k);
+  // Desa satu dunia dengan Kebun Kopi: kameranya terbang, bukan ganti tempat
+  if (dunia) { const rumah = k === 'desa' ? 'kebun' : k, baru = dunia.kini !== dunia.lokasi[rumah]; if (baru) dunia.pindah(rumah); if (k === 'desa') dunia.pandang(denah.desa.pandang, baru); else if (!baru) dunia.utuh(false, 2.6); }
   if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true);
 }
 function gambarBarisan(k) {
-  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${r[0]} dari dekat`, onclick: () => { tutupPanel(); if (r[4].pandang) return dunia?.pandang(r[4].pandang); dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, r[0]) : h('b', { class: 'rg' }, r[0])), ...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${r[0]} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, r[0]) : h('b', { class: 'rg' }, r[0])), ...(k === 'desa' ? [] : denah[k].tim).map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
   $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, huruf(d.nama)), h('span', {}, d.nama), h('small', {}, d.jabatan))));
   if (terbuka) document.querySelectorAll(`[data-id="${terbuka.id}"]`).forEach((e) => e.classList.add('pilih')); denah[k].tim.forEach((d) => berubah(d.id));
 }
@@ -49,7 +50,7 @@ bWaktu.onclick = () => {
   const coba = suasana(), i = FASE.findIndex((f) => f[0] === coba); waktuGudang.paksa = null; const asli = suasana(), f = FASE[(i + 1) % 3];
   if (f[0] !== asli) waktuGudang.paksa = f[2]; bWaktu.lastChild.textContent = f[0] === asli ? 'Otomatis' : f[1]; dunia?.waktu(); aturShift(false);
 };
-$('#bUtuh').onclick = () => { tutupPanel(); dunia?.utuh(); };
+$('#bUtuh').onclick = () => { tutupPanel(); if (lokasi === 'desa') dunia?.pandang(denah.desa.pandang); else dunia?.utuh(); };
 
 /* ═══════ Status di kantor ═══════ */
 const redaSelesai = {};
@@ -157,13 +158,13 @@ async function cekServer() {
 /* ═══════ Mulai ═══════ */
 const logo = new Image(); logo.src = '../ai/q.svg';
 await Promise.allSettled([document.fonts.load('600 40px Fredoka'), logo.decode()]);
-denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp(), kebun: kebunKopi(logo) };
+denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp(), kebun: { tim: timKebun } };
 for (const [k, d] of Object.entries(denah)) d.tim.forEach((x) => { x.kantor = k; });
-semua = Object.values(denah).flatMap((d) => d.tim);
+semua = Object.values(denah).flatMap((d) => d.tim); denah.desa = { tim: timKebun }; const bangunKebun = () => { Object.assign(denah.kebun, kebunKopi(logo)); Object.assign(denah.desa, denah.kebun.desa); return denah.kebun; };
 tim = new Tim(semua, { ubah: berubah, mintaPin: () => layarMasuk('Sesi habis. Masukkan PIN lagi, pekerjaannya dilanjutkan.'), datangi: (a, b) => { const o = dunia?.orang(a), r = dunia?.orang(b); if (o && r) o.datangi(r); } });
 try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });
-  for (const [k, d] of Object.entries(denah)) dunia.tambah(k, () => d); $('#muat').remove();
+  for (const [k, d] of Object.entries(denah)) if (k !== 'desa') dunia.tambah(k, () => k === 'kebun' ? bangunKebun() : d); $('#muat').remove();
 } catch (e) { console.error(e); $('#muat').textContent = 'HP atau browser ini tidak bisa menampilkan 3D. Karyawannya tetap bisa dipakai dari daftar di bawah.'; }
 namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama();
 if (sesi.ada()) cekServer().catch((e) => layarMasuk(e.kode === 'sesi' ? '' : e.message)); else layarMasuk();
