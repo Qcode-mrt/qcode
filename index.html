@@ -4089,12 +4089,12 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
       [w.ashar, ['#3489d8', '#93c9ee', '#ffeec9', '#93b2b4', '#5b9560', '#39693f', 0]], [w.maghrib - 45, ['#4472c4', '#f3b685', '#ffda8c', '#a0828f', '#6b6a55', '#43432f', .05]], [w.maghrib, ['#38388c', '#dd5a78', '#ffab58', '#7a3f72', '#46284f', '#291831', .5]], [w.isya, ['#121749', '#412f7a', '#8c4a86', '#33286a', '#1f1a49', '#120f2f', .9]], [w.isya + 50, MALAM], [1500, MALAM]];
     const suasana = (m, w) => { const K = kunci(w); let i = K.findIndex(k => k[0] > m); if (i < 1) i = 1; const [a, A] = K[i - 1], [b, B] = K[i], k = (m - a) / Math.max(1, b - a); return A.map((v, n) => n === 6 ? v + (B[n] - v) * k : campur(v, B[n], k)); };
     function gambarLangit(t) {
-      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(sekarang().kode)[1] : 1, dasar = H * (W < 700 ? .88 : .79), u = Math.min(W / 1000, 1) * .5 + .5;
+      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(sekarang().kode)[1] : 1, dasar = H * (W < H * 1.3 ? .88 : .79), u = Math.min(W / 1000, 1) * .5 + .5;
       let q = g.createLinearGradient(0, 0, 0, dasar); q.addColorStop(0, S[0]); q.addColorStop(.6, S[1]); q.addColorStop(1, S[2]); g.fillStyle = q; g.fillRect(0, 0, W, H);
       if (lampu > .05 && kd < 5) for (let i = 0; i < 90; i++) { g.globalAlpha = lampu * (.35 + .65 * Math.abs(Math.sin(t / 900 + i * 2.1))) * (.4 + acak(i) * .6); g.fillStyle = '#fff'; g.beginPath(); g.arc(acak(i + 7) * W, acak(i + 31) * dasar * .72, .6 + acak(i + 3) * 1.1, 0, 7); g.fill(); }
       g.globalAlpha = 1;
       // Matahari menyusuri lengkungan dari terbit ke maghrib, bulan dari maghrib ke terbit
-      const lintas = (k) => [W * (W < 700 ? .16 : .44) + k * W * (W < 700 ? .7 : .5), dasar * 1.02 - Math.sin(Math.PI * k) * dasar * (W < 700 ? .36 : .78)], ks = (m - w.terbit) / (w.maghrib - w.terbit);
+      const lintas = (k) => [W * (W < H * 1.3 ? .16 : .44) + k * W * (W < H * 1.3 ? .7 : .5), dasar * 1.02 - Math.sin(Math.PI * k) * dasar * (W < H * 1.3 ? .36 : .78)], ks = (m - w.terbit) / (w.maghrib - w.terbit);
       if (ks > -.03 && ks < 1.03) { const [x, y] = lintas(ks), rendah = 1 - Math.sin(Math.PI * Math.max(0, Math.min(1, ks))), r = (25 + rendah * 14) * u, c = campur('#fff3b8', '#ff9a4d', rendah); q = g.createRadialGradient(x, y, 0, x, y, r * 6); q.addColorStop(0, `${c}cc`); q.addColorStop(.3, `${c}44`); q.addColorStop(1, `${c}00`); g.fillStyle = q; g.fillRect(x - r * 6, y - r * 6, r * 12, r * 12); g.fillStyle = campur('#fffbe0', '#ffc27a', rendah); g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
       const ln = 1440 - w.maghrib + w.terbit, km = ((m < w.maghrib ? m + 1440 : m) - w.maghrib) / ln;
       if (km > .02 && km < .98) { const [x, y] = lintas(km), r = 25 * u, umur = ((Date.now() / 864e5 - 10962.76) % 29.530588) / 29.530588, terang = umur < .5; q = g.createRadialGradient(x, y, r * .6, x, y, r * 5); q.addColorStop(0, '#fff6d355'); q.addColorStop(1, '#fff6d300'); g.fillStyle = q; g.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
@@ -4113,7 +4113,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     }
     // Siluet kampung: rumah, masjid, dan kelapa
     function kota(S, y, u, lampu) {
-      const c = S[4], nyala = campur(campur(c, '#ffffff', .16), '#ffd772', lampu), kanan = W < 700 ? W * .06 : W * .4, L = W - kanan, kotak = (x, yy, w, t2, r = 0) => { g.beginPath(); g.roundRect(x, yy, w, t2, r); g.fill(); }; g.fillStyle = c;
+      const c = S[4], nyala = campur(campur(c, '#ffffff', .16), '#ffd772', lampu), kanan = W < H * 1.3 ? W * .06 : W * .4, L = W - kanan, kotak = (x, yy, w, t2, r = 0) => { g.beginPath(); g.roundRect(x, yy, w, t2, r); g.fill(); }; g.fillStyle = c;
       for (let i = 0, x = kanan - 30; x < W + 40; i++) { const w = (38 + acak(i + 90) * 36) * u, t2 = (22 + acak(i + 40) * 20) * u; g.fillStyle = campur(c, S[3], acak(i) * .35); kotak(x, y - t2, w, t2 + 14); g.beginPath(); g.moveTo(x - 6 * u, y - t2); g.lineTo(x + w * .5, y - t2 - 17 * u); g.lineTo(x + w + 6 * u, y - t2); g.fill(); g.fillStyle = nyala; g.globalAlpha = .35 + lampu * .65; kotak(x + w * .2, y - t2 + 8 * u, 8 * u, 9 * u, 1); if (acak(i + 2) > .35) kotak(x + w * .62, y - t2 + 8 * u, 8 * u, 9 * u, 1); g.globalAlpha = 1; x += w + 5 * u + acak(i + 4) * 24 * u; }
       const mx = kanan + L * .6, s = u * 1.12; g.fillStyle = campur(c, '#000000', .16); kotak(mx - 62 * s, y - 50 * s, 124 * s, 64 * s); g.beginPath(); g.moveTo(mx - 36 * s, y - 50 * s); g.bezierCurveTo(mx - 52 * s, y - 88 * s, mx - 12 * s, y - 98 * s, mx, y - 118 * s); g.bezierCurveTo(mx + 12 * s, y - 98 * s, mx + 52 * s, y - 88 * s, mx + 36 * s, y - 50 * s); g.fill();
       for (const a of [-1, 1]) { const x = mx + a * 82 * s; kotak(x - 7 * s, y - 118 * s, 14 * s, 132 * s); kotak(x - 11 * s, y - 92 * s, 22 * s, 5 * s, 2); g.beginPath(); g.moveTo(x - 9 * s, y - 118 * s); g.quadraticCurveTo(x - 7 * s, y - 134 * s, x, y - 148 * s); g.quadraticCurveTo(x + 7 * s, y - 134 * s, x + 9 * s, y - 118 * s); g.fill(); }
@@ -4122,7 +4122,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     }
     // Tepi sungai: ayah dan anak main layangan (siang), berpayung (hujan), melepas lampion (malam)
     function sungai(S, dasar, u, lampu, t, kd) {
-      const y = dasar + 12 * u, T = H - y, hp = W < 700, malam = lampu > .55, hujan = kd >= 4; let q = g.createLinearGradient(0, y, 0, H);
+      const y = dasar + 12 * u, T = H - y, hp = W < H * 1.3, malam = lampu > .55, hujan = kd >= 4; let q = g.createLinearGradient(0, y, 0, H);
       q.addColorStop(0, campur(S[1], S[5], .3)); q.addColorStop(1, campur(S[0], '#04121f', .42)); g.fillStyle = q; g.fillRect(0, y, W, T);
       g.fillStyle = campur(S[2], '#ffffff', .35); for (let i = 0; i < 46; i++) { const l = 14 + acak(i + 3) * 46, x = (acak(i + 60) * (W + 80) + t * .006 * (1 + acak(i))) % (W + 80) - 60; g.globalAlpha = .12 + .3 * Math.abs(Math.sin(t / 1300 + i)); g.fillRect(x, y + 4 + acak(i + 17) * (T - 8), l, 1.6); } g.globalAlpha = 1;
       // teratai
@@ -4148,7 +4148,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     /* ---- panggung musik: piringan hitam, cincin gelombang, not melayang ---- */
     let mus = null, buka = 0, tMus = 0;
     function gambarMusik(t) {
-      const c = mus.warna, hp = W < 700, x = W * (hp ? .5 : .755), y = H * (hp ? .735 : .47), R = hp ? Math.min(W * .24, H * .19) : Math.min(H * .33, W * .17), denyutB = Math.pow(Math.max(0, Math.sin(t / 500 * Math.PI)), 3), gel = (i) => .22 + .78 * Math.abs(Math.sin(t / 310 + i * .73) * Math.sin(t / 530 + i * .31) * .75 + Math.sin(t / 190 + i * 1.7) * .25);
+      const c = mus.warna, hp = W < H * 1.3, x = W * (hp ? .5 : .755), y = H * (hp ? .735 : .47), R = hp ? Math.min(W * .24, H * .19) : Math.min(H * .33, W * .17), denyutB = Math.pow(Math.max(0, Math.sin(t / 500 * Math.PI)), 3), gel = (i) => .22 + .78 * Math.abs(Math.sin(t / 310 + i * .73) * Math.sin(t / 530 + i * .31) * .75 + Math.sin(t / 190 + i * 1.7) * .25);
       let q = g.createLinearGradient(0, 0, W, H); q.addColorStop(0, campur(c, '#0d0714', .84)); q.addColorStop(.55, campur(c, '#150a20', .6)); q.addColorStop(1, campur(c, '#1a0b2b', .3)); g.fillStyle = q; g.fillRect(0, 0, W, H);
       for (const [a, b, r, w] of [[.2, .9, .5, '#7c3aed'], [.95, .1, .46, '#f59e0b'], [.72, .55, .55, c]]) { const X = W * a + Math.sin(t / 2300 + r * 9) * 46, Y = H * b, Z = W * r * (.9 + denyutB * .12); q = g.createRadialGradient(X, Y, 0, X, Y, Z); q.addColorStop(0, `${w}66`); q.addColorStop(1, `${w}00`); g.fillStyle = q; g.fillRect(0, 0, W, H); }
       const n = hp ? 34 : 84, lb = W / n; for (let i = 0; i < n; i++) { const h2 = gel(i) * H * (hp ? .15 : .24); q = g.createLinearGradient(0, H - h2, 0, H); q.addColorStop(0, '#ffffffa0'); q.addColorStop(.3, `${c}cc`); q.addColorStop(1, `${c}22`); g.fillStyle = q; g.globalAlpha = .62; g.beginPath(); g.roundRect(i * lb + lb * .18, H - h2, lb * .64, h2 + 4, lb * .3); g.fill(); } g.globalAlpha = 1;
@@ -4161,7 +4161,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     }
     // Murottal: lengkung masjid, mushaf terbuka, dan cahaya tenang; tanpa gelombang musik
     function gambarNgaji(t) {
-      const hp = W < 700, x = W * (hp ? .5 : .755), dasar = H * (hp ? .985 : .95), s = hp ? H * .00172 : Math.min(H * .0029, W * .0011); let q = g.createLinearGradient(0, 0, W * .7, H); q.addColorStop(0, '#04211f'); q.addColorStop(.55, '#07403a'); q.addColorStop(1, '#0c6b5a'); g.fillStyle = q; g.fillRect(0, 0, W, H);
+      const hp = W < H * 1.3, x = W * (hp ? .5 : .755), dasar = H * (hp ? .985 : .95), s = hp ? H * .00172 : Math.min(H * .0029, W * .0011); let q = g.createLinearGradient(0, 0, W * .7, H); q.addColorStop(0, '#04211f'); q.addColorStop(.55, '#07403a'); q.addColorStop(1, '#0c6b5a'); g.fillStyle = q; g.fillRect(0, 0, W, H);
       const bintang = (X, Y, r, a, w, l) => { g.save(); g.translate(X, Y); g.rotate(a); g.strokeStyle = w; g.lineWidth = l; for (let k = 0; k < 2; k++) { g.rotate(Math.PI / 4); g.strokeRect(-r, -r, r * 2, r * 2); } g.beginPath(); g.arc(0, 0, r * .72, 0, 7); g.stroke(); g.restore(); };
       const p = hp ? 74 : 92; for (let j = 0, Y = 0; Y < H + p; Y += p, j++) for (let X = j % 2 * p / 2; X < W + p; X += p) bintang(X, Y, p * .27, 0, '#ffe7a312', 1.2);
       for (let i = 0; i < 34; i++) { const k = (acak(i + 9) + t / (26e3 + acak(i) * 2e4)) % 1; g.globalAlpha = Math.sin(k * Math.PI) * .6; g.fillStyle = '#ffe7a3'; g.beginPath(); g.arc(acak(i + 40) * W + Math.sin(t / 2600 + i) * 12, H * (1 - k), .8 + acak(i + 3) * 1.6, 0, 7); g.fill(); } g.globalAlpha = 1;
