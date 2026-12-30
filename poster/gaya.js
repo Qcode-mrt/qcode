@@ -1,5 +1,6 @@
-// Dua puluh gaya e-flyer. Tiap gaya: nama, pilihan warna, dan cara menggambarnya di semua ukuran.
+// Gaya e-flyer. Tiap gaya: nama, pilihan warna, dan cara menggambarnya di semua ukuran.
 import { TAU, alfa, campur, terang, tinta, acak, siluet, buram, ukur } from './mesin.js';
+import { GEROBAK } from './gerobak.js';
 
 const emas = (d, x, y, w) => d.lurus(x, y, x + w, y + w * .25, '#b98526', '#ffe9a8', '#d9a53d', '#fff3c4', '#b07c20');
 const gradEmas = (g) => (i, n, y0, y1) => { const q = g.createLinearGradient(0, y0, 0, y1); [['#fff6cf', 0], ['#f3cf73', .45], ['#c98f2b', .55], ['#ffe9a8', 1]].forEach(([c, s]) => q.addColorStop(s, c)); return q; };
@@ -192,3 +193,5 @@ function layar(d, foto, x, y, w, h, p, hp, r = 14) {
   else { d.kotak(x, y, 19 * u, h, '#1d1730'); K(3, 3, 9, 3, '#ffffff'); for (let i = 0; i < 6; i++) K(3, 11 + i * 5.500, 12 - (i % 3) * 2, 2, i ? '#ffffff55' : c); K(23, 3, 30, 3.500, '#2a2438'); K(80, 3, 16, 4, c, 2); for (let i = 0; i < 3; i++) { const q = 23 + i * 25; K(q, 10, 23, 12, '#ffffff', 1.800); K(q + 2.500, 12.500, 10, 1.800, '#c9c2d8'); K(q + 2.500, 16, 14 - i * 2, 3.600, [c, p.b, p.c][i]); } K(23, 25, 48, 28, '#ffffff', 1.800); [9, 14, 11, 18, 13, 21, 17].forEach((v, i) => K(26 + i * 6.300, 50 - v, 4, v, i === 5 ? c : alfa(c, .4), 1)); K(73, 25, 23, 28, '#ffffff', 1.800); g.lineWidth = 3.400 * u; [[c, 0, 3.600], [p.b, 3.600, 5.100], [p.c, 5.100, TAU]].forEach(([w3, a, b]) => { g.strokeStyle = w3; g.beginPath(); g.arc(x + 84.500 * u, y + 38 * u, 7 * u, a, b); g.stroke(); }); }
   g.restore();
 }
+// Desain jualan minuman ditaruh setelah semua gaya umum
+Object.assign(GAYA, GEROBAK);

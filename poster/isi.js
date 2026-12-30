@@ -1,6 +1,8 @@
 // Templat siap pakai dan penyusun isi otomatis dari satu kalimat.
+import { MINUMAN, cariMinuman } from './gerobak.js';
 export const BENDA = { toa: 'Toa', persen: 'Persen', tas: 'Tas belanja', hadiah: 'Hadiah', mangkuk: 'Bakso mi', kopi: 'Kopi', es: 'Es jeruk', kue: 'Kue tart', trofi: 'Piala', roket: 'Roket', lentera: 'Lentera', koper: 'Koper kerja', helm: 'Helm proyek', wisuda: 'Wisuda', balon: 'Balon', ponsel: 'HP', koin: 'Koin', kalender: 'Kalender', bintang3: 'Bintang', cincin: 'Cincin', pegas: 'Pegas', petir: 'Petir', ketupat: 'Ketupat' };
-export const KATEGORI = [['jualan', 'Jualan & promo'], ['makanan', 'Makanan & minuman'], ['acara', 'Acara & undangan'], ['islami', 'Islami'], ['kerja', 'Kerja & jasa'], ['sekolah', 'Sekolah & kelas'], ['ucapan', 'Ucapan & hari besar'], ['aplikasi', 'Aplikasi & web']];
+for (const [id, [n]] of Object.entries(MINUMAN)) BENDA[id] = n;
+export const KATEGORI = [['minuman', 'Minuman segar'], ['jualan', 'Jualan & promo'], ['makanan', 'Makanan'], ['acara', 'Acara & undangan'], ['islami', 'Islami'], ['kerja', 'Kerja & jasa'], ['sekolah', 'Sekolah & kelas'], ['ucapan', 'Ucapan & hari besar'], ['aplikasi', 'Aplikasi & web']];
 const T = (kat, id, gaya, warna, benda, isi) => ({ kat, id, gaya, warna, benda, ...isi });
 export const TEMPLAT = [
   T('jualan', 'diskon', 'ledak', 0, 'tas', { label: 'Cuma minggu ini!', judul: 'Diskon Besar', sub: 'Baju, tas, dan sepatu turun harga', harga: 'Hemat 50%', cta: 'Belanja sekarang' }),
@@ -41,6 +43,16 @@ export const TEMPLAT = [
   T('acara', 'jalansehat', 'tiket', 2, 'kalender', { label: 'Hari Minggu ceria', judul: 'Jalan Sehat Warga', sub: 'Minggu, 31 Januari 2027, kumpul pukul 06.00', daftar: 'Doorprize\nSenam bersama\nCek kesehatan\nSarapan', harga: 'Gratis' }),
   ...[['outbound', 0, 'Dashboard Outbound', 'Pantau antrean dan muatan truk dari satu layar.', 'Antrean truk\nInput laporan\nPantauan langsung\nBisa di HP'], ['forklift', 3, 'Checklist Forklift', 'Cek harian dan persetujuan tanpa kertas.', 'Isi dari HP\nFoto temuan\nPersetujuan online\nRekap otomatis'], ['antrean', 2, 'Papan Antrean Truk', 'Sopir tahu gilirannya tanpa bolak-balik bertanya.', 'Layar besar\nPanggilan suara\nStatus bongkar muat\nRiwayat harian'], ['wms', 1, 'Stok Gudang Online', 'Barang masuk, keluar, dan lokasi raknya tercatat.', 'Cari barang cepat\nStok minimum\nLokasi rak\nLaporan'], ['pempek', 3, 'Kasir Jualan Pempek', 'Catat pesanan dan lihat untung tiap hari.', 'Catat pesanan\nHitung kembalian\nLaporan harian\nBisa di HP']].map(([f, warna, judul, sub, daftar]) => T('aplikasi', `app-${f}`, 'aplikasi', warna, 'ponsel', { ...(/antrean|wms/.test(f) ? {} : { sampul: `${f}.jpg`, potong: false }), label: 'Aplikasi web', judul, sub, daftar, cta: 'Minta demo' })),
 ];
+// Minuman: tiap rasa dapat desainnya sendiri, warnanya mengikuti rasanya
+const SEGAR = { 'es-teh': 'Seduh tiap pagi', 'es-jeruk': 'Jeruk asli diperas', 'es-coklat': 'Coklatnya tebal', 'es-taro': 'Lembut dan wangi', 'es-matcha': 'Pahit manis pas', 'es-alpukat': 'Buah asli', 'es-thaitea': 'Creamy dan segar', 'es-milktea': 'Bobanya kenyal', 'es-kelapa': 'Kelapa muda asli', 'es-stroberi': 'Asam manis segar' };
+const GILIR = ['label', 'segar', 'lucu', 'bulat', 'label', 'lucu', 'segar', 'neon', 'label', 'kapur'];
+TEMPLAT.push(
+  T('minuman', 'menues', 'rakes', 1, 'es-jeruk', { judul: 'Aneka Es Segar', sub: 'Semua diracik saat dipesan', daftar: 'Es Teh | 5000\nEs Jeruk | 5000\nLemon Tea | 5000\nEs Coklat | 5000\nEs Taro | 5000\nThai Tea | 5000\nMatcha | 7000\nMilk Tea Boba | 8000\nCappuccino Cincau | 7000' }),
+  T('minuman', 'menues2', 'rakes', 6, 'es-stroberi', { judul: 'Menu Es Hari Ini', sub: '', daftar: 'Es Stroberi | 7000\nEs Mangga | 7000\nEs Alpukat | 8000\nEs Semangka | 6000\nEs Melon | 6000\nEs Leci | 8000' }),
+  T('minuman', 'menues3', 'kapur', 0, 'es-kopisusu', { judul: 'Es Kopi & Teh', sub: 'Buka sore sampai malam', daftar: 'Kopi susu | 8rb\nKopi hitam | 5rb\nTeh tarik | 7rb\nLemon tea | 5rb', harga: 'Mulai 5rb' }),
+  ...Object.entries(MINUMAN).map(([id, [n, , w]], i) => { const g = GILIR[i % GILIR.length], harga = `${5 + (i % 4)}000`; return T('minuman', id, g, g === 'neon' || g === 'kapur' ? i % 3 : w, id, { judul: n, label: g === 'label' ? SEGAR[id] || '' : '', sub: g === 'label' ? '' : SEGAR[id] || 'Dingin dan segar', harga, cta: g === 'segar' ? 'Pesan sekarang' : '' }); }),
+);
+
 
 /* ----- menyusun isi dari satu kalimat, tanpa internet ----- */
 const TEMA = [
@@ -55,7 +67,7 @@ const TEMA = [
   [/aplikasi|\bweb\b|website|software|kasir online|sistem/i, { kat: 'aplikasi', benda: 'ponsel', label: 'Aplikasi web', cta: 'Minta demo', gaya: ['aplikasi', 'kaca', 'kartu', 'swiss', 'tegas', 'stiker'], sub: 'Bisa dibuka di HP dan laptop' }],
   [/bakso|mi(?:e)? |ayam|seblak|nasi|sate|soto|pempek|tekwan|makan |warung|catering|katering|geprek|bebek|ikan|rendang|cilok|gorengan|martabak/i, { kat: 'makanan', benda: 'mangkuk', label: 'Menu andalan', cta: 'Pesan sekarang', gaya: ['menu', 'ledak', 'komik', 'retro', 'sinema', 'stiker'], sub: 'Dimasak saat dipesan' }],
   [/kopi|coffee|latte|cappu|espresso/i, { kat: 'makanan', benda: 'kopi', label: 'Menu favorit', cta: 'Pesan sekarang', gaya: ['panggung', 'retro', 'menu', 'swiss', 'tempel', 'kartu'], sub: 'Diseduh saat dipesan' }],
-  [/\bes\b|jus|minuman|teh|boba|thai|sirup|dawet|cendol/i, { kat: 'makanan', benda: 'es', label: 'Segarnya pas', cta: 'Pesan sekarang', gaya: ['retro', 'panggung', 'stiker', 'ledak', 'komik', 'menu'], sub: 'Dingin, manis, dan segar' }],
+  [/\bes\b|jus|minuman|teh|boba|thai|sirup|dawet|cendol/i, { kat: 'minuman', benda: 'es', label: 'Segarnya pas', cta: 'Pesan sekarang', gaya: ['segar', 'label', 'lucu', 'neon', 'kapur', 'retro'], sub: 'Dingin, manis, dan segar' }],
   [/kue|roti|brownies|bolu|donat|nastar|tart|bakery|cookies/i, { kat: 'makanan', benda: 'kue', label: 'Terima pesanan', cta: 'Pesan H-1', gaya: ['tempel', 'panggung', 'retro', 'pesta', 'menu', 'majalah'], sub: 'Dibuat sendiri setiap hari' }],
   [/diskon|promo|sale|cuci gudang|obral|murah/i, { kat: 'jualan', benda: 'persen', label: 'Hanya sebentar', cta: 'Belanja sekarang', gaya: ['ledak', 'ulang', 'stiker', 'komik', 'swiss', 'kartu'], sub: 'Selama persediaan masih ada' }],
   [/servis|service|jasa|tukang|pasang|bengkel|cuci|laundry|renovasi/i, { kat: 'kerja', benda: 'helm', label: 'Siap dipanggil', cta: 'Hubungi kami', gaya: ['tegas', 'kartu', 'stiker', 'swiss', 'aplikasi', 'tempel'], sub: 'Cepat, rapi, dan bergaransi' }],
@@ -79,7 +91,7 @@ export function bacaKalimat(teks) {
   let judul = kata[0] || (r.daftar ? 'Menu Hari Ini' : r.harga?.startsWith('Diskon') ? 'Diskon Besar' : tema.label || 'Judul Poster'); if (/loker|lowongan/i.test(teks) || /^(?:admin|kasir|karyawan|sopir|driver|helper)/i.test(judul)) judul = /lowongan|loker/i.test(judul) ? judul.replace(/loker/i, 'Lowongan') : `Lowongan ${judul}`; if (/ulang tahun|ultah/i.test(teks)) judul = judul.replace(/^(?:selamat )?(?:ulang tahun|ultah)(?:nya)?\s*/i, '') || judul; const potong = judul.split(' '); let sisa = ''; if (potong.length > 6) { judul = potong.slice(0, 5).join(' '); sisa = potong.slice(5).join(' '); } r.judul = judulkan(judul);
   const pendek = kata.slice(1).map((x) => x.replace(/^(?:topping|isi(?:nya)?|menu(?:nya)?|varian|rasa|syarat(?:nya)?|fasilitas|materi)\s+/i, '')); if (!r.daftar && !sisa && pendek.length > 1 && pendek.every((x) => x.split(' ').length < 6)) { r.daftar = pendek.slice(0, 6).map((x) => x[0].toUpperCase() + x.slice(1)).join('\n'); kata.length = 1; }
   const awal = (x) => x ? x[0].toUpperCase() + x.slice(1) : x, w = waktu.join(', '); r.sub = awal([w, r.tempat && w ? `di ${r.tempat}` : ''].filter(Boolean).join(' ')) || awal(kata[1] || sisa) || tema.sub; if (r.tempat && w) delete r.alamat; delete r.tempat; if (!r.daftar && kata.length > (w ? 2 : 3)) r.daftar = kata.slice(w ? 1 : 2, 7).map(awal).join('\n');
-  return { ...r, label: tema.label, cta: tema.cta, benda: tema.benda, kat: tema.kat, gaya: tema.gaya };
+  return { ...r, label: tema.label, cta: tema.cta, benda: tema.kat === 'minuman' ? cariMinuman(judul) : tema.benda, kat: tema.kat, gaya: tema.kat === 'minuman' && (r.daftar || '').includes('|') ? ['rakes', ...tema.gaya] : tema.gaya };
 }
 /** Perintah untuk Qcode AI: penulis naskah iklan yang membalas JSON. */
 export const perintah = (teks) => `Kamu penulis naskah iklan Indonesia. Susun isi e-flyer dari cerita ini: "${teks.slice(0, 700)}".

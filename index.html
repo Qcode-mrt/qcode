@@ -1929,6 +1929,15 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .mk-al{display:grid;gap:7px}.mk-al>b{font-size:13px;color:#ffe9dc}.mk-tr{display:grid;gap:2px;max-height:230px;overflow-y:auto;margin:0;padding:6px;list-style:none;border-radius:14px;background:#0005}.mk-tr button{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;width:100%;min-height:40px;align-items:center;padding:4px 10px;border:0;border-radius:9px;background:none;color:#fff;font:600 14px var(--d-font);text-align:left;cursor:pointer}.mk-tr button:hover{background:#ffffff1c}.mk-tr button small{opacity:.8;font-variant-numeric:tabular-nums}.mk-tr button[aria-current=true]{background:#fff;color:#2a0f1e}
 .ms-tabs.album button{border-radius:12px;text-align:left}
 .lg.ngaji .lm-k i{display:none}
+/* Ikon aplikasi bisa diganti */
+.d-ic.ada{background:var(--ik,var(--c));font-size:1.15em}.d-ic.bulat{border-radius:50%!important}.d-ic.lepas{background:none;box-shadow:none;border:0}.d-ic img{width:100%;height:100%;object-fit:cover;display:block}.d-ic.lepas img{object-fit:contain}.d-ic .em{font:400 20px/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.s-app .d-ic .em{font-size:19px}
+button.d-ic{border:0;padding:0;cursor:pointer;position:relative;overflow:visible}button.d-ic img{border-radius:inherit}button.d-ic::after{content:"";position:absolute;inset:-7px}button.d-ic:focus-visible{outline:3px solid var(--accent,#7c3aed);outline-offset:2px}
+.ik-d{width:min(520px,calc(100% - 20px))}.ik-i{display:grid;gap:14px;padding:18px;max-height:min(82dvh,760px);overflow-y:auto}.ik-i h2{margin:0;font-size:19px}.ik-i p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}.ik-lt{display:flex;align-items:center;gap:14px;padding:14px;border:1px solid var(--line);border-radius:16px}.ik-lt .d-ic{width:68px;height:68px;border-radius:18px;font-size:17px}.ik-lt .d-ic .em{font-size:38px}.ik-lt b{display:block;font-size:16px;line-height:1.3}.ik-lt small{color:var(--mut)}
+.ik-tb{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ik-tb button,.ik-bt button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:inherit;font:600 14px/1.2 inherit;font-family:inherit;cursor:pointer}.ik-tb button[aria-pressed=true],.ik-bt button[aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.ik-em{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:236px;overflow-y:auto}.ik-em button{height:46px;border:1px solid transparent;border-radius:12px;background:color-mix(in srgb,var(--ink) 5%,transparent);font-size:24px;line-height:1;cursor:pointer}.ik-em button[aria-pressed=true]{border-color:var(--ink);background:none}
+.ik-wn{display:flex;flex-wrap:wrap;gap:8px}.ik-wn button,.ik-wn label{width:40px;height:40px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);background:var(--w);cursor:pointer;padding:0;overflow:hidden;position:relative}.ik-wn button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--ink)}.ik-wn label{background:conic-gradient(#e11d48,#f59e0b,#16a34a,#0891b2,#7c3aed,#e11d48)}.ik-wn input{position:absolute;inset:-10px;width:70px;height:70px;opacity:0;cursor:pointer}
+.ik-bt{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.ik-i input[type=text]{width:100%;min-height:46px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:600 16px/1.3 inherit;font-family:inherit}.ik-ft{display:grid;place-items:center;gap:4px;min-height:96px;border:2px dashed var(--line);border-radius:16px;text-align:center;cursor:pointer;font-weight:700;padding:12px}.ik-ft small{font-weight:500;color:var(--mut)}.ik-ft:focus-within{border-color:var(--ink)}
+.ik-ak{display:flex;gap:8px;position:sticky;bottom:-18px;margin:0 -18px -18px;padding:12px 18px 18px;background:var(--surface);border-top:1px solid var(--line)}.ik-ak .btn{flex:1;min-height:46px;justify-content:center;text-align:center}.ik-i .err:empty{display:none}
 /* Adzan */
 .az{position:fixed;inset:auto 0 0;z-index:90;display:grid;justify-items:center;padding:14px;pointer-events:none}.az[hidden]{display:none}
 .az>div{pointer-events:auto;position:relative;overflow:hidden;width:min(520px,100%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 18px;border-radius:22px;color:#fff;font-family:var(--d-font);background:radial-gradient(120% 160% at 0 0,#0f8a6c,#0b4a46 55%,#0a2a3a);box-shadow:0 24px 60px -14px #000c}
@@ -2216,7 +2225,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 @media (max-width:900px){.s-row{grid-template-columns:minmax(0,1fr)}}
 .s-mst{display:none}
 @media (max-width:600px){.s-mst{display:inline-block;margin-left:6px;font:600 10px var(--d-font);padding:1px 6px;border-radius:999px;background:#d4f5e4;color:#0d7a55}.s-mst.dev{background:#fff1c7;color:#8a5a00}.s-mst.plan{background:#ece6ff;color:#5b3fc4}
-  .s-tbl td,.s-tbl th{padding:9px 6px}.s-app .d-ic{width:30px;height:30px}.s-tbl .d-star{width:32px;height:32px}.s-kpis{gap:10px}.s-kpi{padding:14px}.s-kpi b{font-size:24px}.s-kpi .ic{width:38px;height:38px}.s-hide{display:none}.s-app{min-width:0}}
+  .s-tbl td,.s-tbl th{padding:9px 6px}.s-app .d-ic{width:38px;height:38px}.s-app .d-ic .em{font-size:21px}.s-tbl .d-star{width:32px;height:32px}.s-kpis{gap:10px}.s-kpi{padding:14px}.s-kpi b{font-size:24px}.s-kpi .ic{width:38px;height:38px}.s-hide{display:none}.s-app{min-width:0}}
 
 /* ================= HALAMAN BELAJAR EXCEL ================= */
 .x-page{display:none}
@@ -2943,6 +2952,60 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 
   const ST_COL = { live:'#3ddc84', dev:'#ffc23d', plan:'#a78bfa' };
   const appCode = (a) => (a.code || AREAS[a.area]?.zone || 'APP').split('-')[0].slice(0, 5);
+  /* ===== IKON APLIKASI: tulisan, gambar, atau foto/logo sendiri =====
+     Disimpan di sheet Links sebagai baris khusus (label "#ikon1", "#ikon2", …) supaya ikut di semua perangkat
+     tanpa mengubah Apps Script. Isinya JSON pendek di bagian #ikon= pada alamat. */
+  const IKON = (() => {
+    const AWAL = 'https://qcode-mrt.vercel.app/#ikon=', POTONG = 440, MAKS = 6, ingat = new Map();
+    const khusus = (l) => /^#ikon\d*$/.test(l.label || ''), baris = (a) => (a?.links || []).filter(khusus);
+    const kode = (o) => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    const urai = (t) => JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0))));
+    const warna = (c) => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '';
+    const sah = (o) => { if (!o || typeof o !== 'object') return null; const x = { j:o.j, v:String(o.v || ''), c:warna(o.c), b:[0, 1, 2].includes(o.b) ? o.b : 0 };
+      return x.j === 'f' ? (/^data:image\/(webp|jpeg|png);base64,[\w+/=]+$/.test(x.v) ? x : null) : x.j === 't' || x.j === 'e' ? (x.v = [...x.v].slice(0, x.j === 't' ? 5 : 8).join(''), x.v ? x : null) : null; };
+    const baca = (a) => { const b = baris(a); if (!b.length) return null; const t = b.slice().sort((p, q) => (+p.label.slice(5) || 1) - (+q.label.slice(5) || 1)).map(l => l.url.split('#ikon=')[1] || '').join('');
+      if (!ingat.has(t)) { let o = null; try { o = sah(urai(t)); } catch { /* rusak: pakai ikon biasa */ } ingat.set(t, o); } return ingat.get(t); };
+    const pecah = (o) => { const t = kode(o), n = Math.ceil(t.length / POTONG); return Array.from({ length:n }, (_, i) => ({ label:`#ikon${i + 1}`, url:AWAL + t.slice(i * POTONG, (i + 1) * POTONG) })); };
+    const isi = (el, a, o) => { el.classList.toggle('ada', !!o); el.classList.toggle('bulat', o?.b === 1); el.classList.toggle('lepas', o?.b === 2); el.style.setProperty('--ik', o?.c || 'var(--c)');
+      el.replaceChildren(!o ? appCode(a) : o.j === 'f' ? h('img', {src:o.v, alt:''}) : o.j === 'e' ? h('span', {class:'em'}, o.v) : o.v); return el; };
+    /** Ikon siap tempel; di daftar aplikasi bisa dipencet untuk mengganti. */
+    const el = (a, bisa) => isi(bisa ? h('button', {type:'button', class:'d-ic', title:'Ganti ikon', 'aria-label':`Ganti ikon ${a.name}`, onclick:(e) => { e.stopPropagation(); buka(a); }}) : h('span', {class:'d-ic'}), a, baca(a));
+    /** Kecilkan foto sampai muat di sheet: potong persegi, turunkan mutu lalu ukuran. */
+    async function kecil(file, utuh) {
+      if (!/^image\//.test(file.type)) throw new Error('Pilih berkas gambar.'); const u = URL.createObjectURL(file), im = new Image(); im.src = u; try { await im.decode(); } catch { throw new Error('Gambar tidak bisa dibaca. Coba JPG atau PNG.'); } finally { setTimeout(() => URL.revokeObjectURL(u), 1e3); }
+      const w = im.naturalWidth || 256, t = im.naturalHeight || 256, c = document.createElement('canvas'), g = c.getContext('2d'); let kecilnya = '';
+      for (const s of [112, 96, 80, 64, 48]) { c.width = c.height = s; g.clearRect(0, 0, s, s); g.imageSmoothingQuality = 'high'; const k = utuh ? Math.min(s / w, s / t) : Math.max(s / w, s / t); g.drawImage(im, (s - w * k) / 2, (s - t * k) / 2, w * k, t * k);
+        for (const q of [.8, .62, .45, .3]) { let d = c.toDataURL('image/webp', q); if (!d.startsWith('data:image/webp')) { if (utuh) d = c.toDataURL('image/png'); else d = c.toDataURL('image/jpeg', q); } kecilnya = d; if (kode({ j:'f', v:d, c:'#ffffff', b:2 }).length <= POTONG * MAKS) return d; } }
+      return kode({ j:'f', v:kecilnya }).length <= POTONG * MAKS ? kecilnya : Promise.reject(new Error('Gambar ini terlalu rumit untuk ikon. Coba logo yang lebih sederhana.'));
+    }
+    const EMOJI = '📦 🚚 🚛 🚜 🏭 🏗️ 🔧 🛠️ ⚙️ 🔩 🧰 🪛 🧾 📋 📝 📊 📈 📉 🗂️ 📁 📅 ⏰ ⏱️ ✅ 🔒 🔑 🛡️ 👷 👥 🙋 🪪 🎓 🚪 🅿️ ⛽ 🔋 💡 🌡️ 🧪 ♻️ 🔥 💧 🧯 🩺 🛒 🏪 💰 💳 🧮 🍜 🍲 🍤 🥟 🍱 🧋 ☕ 🍊 🎁 🕌 📖 🌙 ⭐ ❤️ 🚀 🎯 🏆 📷 🎬 🎵 🎨 💻 📱 🖨️ 📡 🌐 📍 🗺️ 🏠 🌿 🌸 🐱 🦊'.split(' ');
+    const WARNA = ['#e11d48', '#ea580c', '#d97706', '#65a30d', '#059669', '#0891b2', '#2563eb', '#7c3aed', '#c026d3', '#78350f', '#334155', '#0f172a', '#ffffff'];
+    function buka(a) {
+      if (!isAdmin()) { setelahAdmin = () => { const b = state.apps.find(x => x.id === a.id); if (b) buka(b); }; return openLogin('Masukkan PIN admin untuk mengganti ikon.'); }
+      const lama = baca(a); let o = lama ? { ...lama } : { j:'t', v:appCode(a), c:'', b:0 }, berkas = null; const lihat = h('span', {class:'d-ic'}), err = h('div', {class:'err', role:'alert'}), wadah = h('div', {style:'display:grid;gap:14px'});
+      const d = h('dialog', {class:'ik-d', color:areaColor(a.area), 'aria-label':'Ganti ikon'}), segar = () => isi(lihat, a, o);
+      const tekan = (g, k) => [...g.children].forEach(b => b.dataset.k !== undefined && b.setAttribute('aria-pressed', String(b.dataset.k === String(k))));
+      const wn = h('div', {class:'ik-wn', role:'group', 'aria-label':'Warna'}, h('button', {type:'button', 'data-k':'', style:'--w:var(--c)', 'aria-label':'Warna zona', title:'Warna zona', onclick:() => pilihW('')}), ...WARNA.map(w => h('button', {type:'button', 'data-k':w, style:`--w:${w}`, 'aria-label':`Warna ${w}`, onclick:() => pilihW(w)})), h('label', {title:'Warna lain'}, h('input', {type:'color', 'aria-label':'Warna lain', oninput:(e) => pilihW(e.target.value)})));
+      const pilihW = (w) => { o.c = w; tekan(wn, w); segar(); };
+      const bt = h('div', {class:'ik-bt', role:'group', 'aria-label':'Bentuk'}, ...['Kotak', 'Bulat', 'Tanpa latar'].map((n, i) => h('button', {type:'button', 'data-k':i, onclick:async () => { o.b = i; tekan(bt, i); if (berkas && o.j === 'f') await pakai(berkas); segar(); }}, n)));
+      const pakai = async (f) => { err.textContent = ''; try { const v = await kecil(f, o.b === 2); berkas = f; Object.assign(o, { j:'f', v }); segar(); } catch (e) { err.textContent = e.message; } };
+      const TAB = {
+        f:() => { const inp = h('input', {type:'file', accept:'image/*', class:'sr', onchange:() => inp.files[0] && pakai(inp.files[0])}); return [h('label', {class:'ik-ft'}, 'Pilih foto atau logo', h('small', {}, 'Dipotong persegi otomatis. Logo PNG tembus pandang: pilih bentuk Tanpa latar.'), inp)]; },
+        e:() => { const g = h('div', {class:'ik-em', role:'group', 'aria-label':'Pilih gambar'}, ...EMOJI.map(m => h('button', {type:'button', 'data-k':m, 'aria-label':m, onclick:() => { Object.assign(o, { j:'e', v:m }); tekan(g, m); segar(); }}, m))), i = h('input', {type:'text', maxlength:'12', placeholder:'Atau ketik emoji sendiri', 'aria-label':'Emoji sendiri', oninput:() => { const v = i.value.trim(); if (v) { Object.assign(o, { j:'e', v }); tekan(g, v); segar(); } }}); tekan(g, o.j === 'e' ? o.v : ''); return [g, i]; },
+        t:() => { const i = h('input', {type:'text', maxlength:'5', 'aria-label':'Tulisan ikon', placeholder:'Paling banyak 5 huruf', oninput:() => { Object.assign(o, { j:'t', v:i.value.trim().toUpperCase() || appCode(a) }); segar(); }}); i.value = o.j === 't' ? o.v : ''; return [i]; } };
+      const tb = h('div', {class:'ik-tb', role:'group', 'aria-label':'Jenis ikon'}, ...[['f', 'Foto / logo'], ['e', 'Gambar'], ['t', 'Tulisan']].map(([k, n]) => h('button', {type:'button', 'data-k':k, onclick:() => tab(k)}, n))), tab = (k) => { tekan(tb, k); wadah.replaceChildren(...TAB[k]()); };
+      const simpan = async (e, hapus) => { const b = e.currentTarget, t = b.textContent, biasa = (a.links || []).filter(l => !khusus(l)), baru = hapus ? [] : pecah(sah(o) || { j:'t', v:appCode(a), c:'', b:0 }); err.textContent = '';
+        if (biasa.length + baru.length > 12) return void (err.textContent = 'Link lain di aplikasi ini terlalu banyak, jadi fotonya tidak muat. Pakai Gambar atau Tulisan.');
+        b.disabled = true; b.textContent = 'Menyimpan…'; try { applyData(await api('simpanLink', state.token, a.id, [...biasa, ...baru])); d.close(); toast(hapus ? 'Ikon kembali ke awal' : 'Ikon sudah diganti'); }
+        catch (x) { if (x.message === 'SESSION_EXPIRED') { state.token = null; ss.set(KEY.token, null); d.close(); buka(a); } else err.textContent = /tidak diizinkan/i.test(x.message) ? 'Pantau.gs dan Api.gs yang baru belum dipasang di Apps Script.' : x.message; } finally { b.disabled = false; b.textContent = t; } };
+      d.append(h('div', {class:'ik-i'}, h('h2', {}, 'Ganti ikon'), h('div', {class:'ik-lt'}, lihat, h('div', {}, h('b', {}, a.name), h('small', {}, 'Begini nanti tampilannya'))), tb, wadah, h('p', {}, 'Warna latar'), wn, h('p', {}, 'Bentuk'), bt, err,
+        h('div', {class:'ik-ak'}, lama ? h('button', {type:'button', class:'btn', onclick:(e) => simpan(e, true)}, 'Ikon awal') : h('button', {type:'button', class:'btn', onclick:() => d.close()}, 'Batal'), h('button', {type:'button', class:'btn primary', onclick:(e) => simpan(e)}, 'Simpan'))));
+      d.addEventListener('close', () => d.remove()); d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); $('#portal').append(d); segar(); tekan(wn, o.c); tekan(bt, o.b); tab(o.j === 't' && !lama ? 'f' : o.j); d.showModal();
+    }
+    return { el, baris, khusus, buka };
+  })();
+  let setelahAdmin = null;   // lanjutan setelah PIN benar, misalnya membuka jendela ganti ikon
+
   // Riwayat buka aplikasi (per browser): untuk "Terakhir dibuka" & grafik minggu ini
   const HIST = 'qcode.hist';
   const recordOpen = (a) => { const hs = ls.get(HIST, []); hs.push([a.id, Date.now()]); ls.set(HIST, hs.slice(-400)); };
@@ -2953,7 +3016,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const a = state.apps.find(x => x.url === l.getAttribute('href')); if (a) { recordOpen(a); setTimeout(renderDash, 300); }
   });
   // Satu aplikasi bisa punya beberapa halaman (form, dashboard, admin, …)
-  const linkLain = (a) => (a.links || []).filter(l => safeHttps(l.url));
+  const linkLain = (a) => (a.links || []).filter(l => safeHttps(l.url) && !IKON.khusus(l));
   const linkApp = (a, l, cls, ...kids) => h('a', {class:cls, href:l.url, target:'_blank', rel:'noopener noreferrer', onclick:() => { recordOpen(a); sapi('logOpen', a.id).catch(()=>{}); setTimeout(renderDash, 300); }}, ...kids);
   const barisChip = (a) => linkLain(a).length ? h('div', {class:'lk-ls', color:areaColor(a.area)}, ...linkLain(a).map(l => linkApp(a, l, '', l.label))) : null;
   const appLink = (a, cls, ...kids) => safeHttps(a.url)
@@ -2972,7 +3035,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     const row = (a) => {
       const fav = state.fav.has(a.id), ok = safeHttps(a.url);
       return h('tr', {},
-        h('td', {}, h('div', {class:'s-app', color:areaColor(a.area)}, h('span', {class:'d-ic'}, appCode(a)), h('div', {}, h('b', {}, a.name), h('small', {}, a.code || '—', h('span', {class:`s-mst ${a.status}`}, STATUS_LABEL[a.status] || '')), compact ? null : barisChip(a)))),
+        h('td', {}, h('div', {class:'s-app', color:areaColor(a.area)}, IKON.el(a, !compact), h('div', {}, h('b', {}, a.name), h('small', {}, a.code || '—', h('span', {class:`s-mst ${a.status}`}, STATUS_LABEL[a.status] || '')), compact ? null : barisChip(a)))),
         compact ? null : h('td', {class:'s-hide'}, h('span', {class:'s-zone', color:areaColor(a.area)}, h('i'), `${AREAS[a.area]?.label || '-'} · ${AREAS[a.area]?.zone || ''}`)),
         h('td', {class:'s-hide'}, h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status)),
         h('td', {class:'s-num s-hide'}, `${Number(a.opens) || 0}×`),
@@ -3800,7 +3863,7 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
     const card = (title, sub, ...kids) => h('section', {class:'d-card hx-card'}, h('h2', {}, title, sub ? h('small', {}, sub) : null), ...kids);
 
     $('#dHome').replaceChildren(
-      card('Buka cepat', 'alat yang paling sering dipakai', h('div', {class:'lg-alat'}, ...[['Poster', 'poster', '#e11d48', POSTER_URL], ['ID Card', 'idcard', '#c2410c', IDCARD_URL], ['Pas Foto', 'pasfoto', '#0f766e', FOTO_URL], ['Undangan', 'amplop', '#be185d', UNDANGAN_URL], ['Nota', 'nota', '#4d7c0f', DOKUMEN_URL], ['Label', 'odner', '#a16207', ODNER_URL], ['Video', 'video', '#7e22ce', VIDEO_URL], ['Qcode AI', 'ai', '#1d4ed8', AI_URL]]
+      card('Buka cepat', 'alat yang paling sering dipakai', h('div', {class:'lg-alat'}, ...[['Bikin Video', 'video', '#7e22ce', VIDEO_URL], ['Poster', 'poster', '#e11d48', POSTER_URL], ['ID Card', 'idcard', '#c2410c', IDCARD_URL], ['Pas Foto', 'pasfoto', '#0f766e', FOTO_URL], ['Undangan', 'amplop', '#be185d', UNDANGAN_URL], ['Nota', 'nota', '#4d7c0f', DOKUMEN_URL], ['Label', 'odner', '#a16207', ODNER_URL], ['Qcode AI', 'ai', '#1d4ed8', AI_URL]]
         .map(([l, ic, w, u]) => h('button', {type:'button', style:`--w:${w}`, onclick:() => bukaAlat(u)}, h('i', {'aria-hidden':'true'}, dsvg(ic)), l)))),
       NT.kartu(),
       h('div', {class:'s-kpis'},
@@ -4245,7 +4308,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     CK.res = state.apps.flatMap(a => [a, ...linkLain(a).map(l => ({ ...a, name:`${a.name}: ${l.label}`, url:l.url, links:[] }))]).filter(a => [a.name, a.code, AREAS[a.area]?.label, AREAS[a.area]?.zone, ...(a.tags || [])].join(' ').toLowerCase().includes(q)).slice(0, 30);
     CK.sel = Math.min(CK.sel, Math.max(0, CK.res.length - 1));
     CK.list.replaceChildren(...(CK.res.length ? CK.res.map((a, i) => h('li', {}, h('a', {href:'#', class: i === CK.sel ? 'sel' : '', color:areaColor(a.area), onclick:(e) => { e.preventDefault(); ckClose(); openApp(a); }},
-      h('span', {class:'d-ic'}, appCode(a)), a.name, h('small', {}, AREAS[a.area]?.label || ''))))
+      IKON.el(a), a.name, h('small', {}, AREAS[a.area]?.label || ''))))
       : [h('li', {class:'d-emp', style:'padding:16px;text-align:center'}, state.apps.length ? 'Tidak ada aplikasi yang cocok' : 'Masuk dulu untuk melihat aplikasi')]));
   };
   const ckOpen = () => { if ($('#portal').hidden) return; CK.box.hidden = false; CK.inp.value = ''; CK.sel = 0; ckDraw(); CK.inp.focus(); };
@@ -4602,7 +4665,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
       return h('article', {class:`d-app${cv ? ' has-cv' : ''}`, color:areaColor(a.area)},
         cv,
         h('div', {class:'d-app-top'},
-          h('span', {class:'d-ic'}, (a.code || AREAS[a.area]?.zone || 'APP').split('-')[0].slice(0, 5)),
+          IKON.el(a, true),
           h('span', {class:`d-pill ${a.status}`}, STATUS_LABEL[a.status] || a.status),
           h('button', {type:'button', class:`d-star${fav ? ' on' : ''}`, 'aria-pressed':String(fav), 'aria-label': fav ? 'Hapus dari favorit' : 'Jadikan favorit', onclick:() => toggleFav(a.id)}, fav ? '★' : '☆')),
         h('h3', {}, a.name),
@@ -4739,7 +4802,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   const KANTOR_URL = 'https://qcode-mrt.vercel.app/kantor/';   // Kantor AI (tim agent 3D)
   const AI_URL = 'https://qcode-mrt.vercel.app/ai/';   // Qcode AI (agent)
   const STATUS_URL = 'https://qcode-mrt.vercel.app/status/';   // kirim video ke status WA, IG, TikTok, FB
-  const VIDEO_URL = 'https://qcode-mrt.vercel.app/video/';   // bikin video story lalu kirim ke WA
+  const VIDEO_URL = 'https://qcode-mrt.vercel.app/video/studio/';   // Studio Video: foto/rekaman layar jadi video IG, TikTok, WA
   const PERCETAKAN_URL = 'https://qcode-mrt.vercel.app/percetakan/';   // kalender, Yasin, spanduk, kartu, ID card, paket ultah
   const KREASI_URL = 'https://qcode-mrt.vercel.app/kreasi/';   // stiker dinding, buku gambar, buku tulis
   const ODNER_URL = 'https://qcode-mrt.vercel.app/odner/';   // label odner, kirim barang, dan rak
@@ -4807,6 +4870,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   });
 
   // Buka dialog PIN admin (pesan opsional sebagai petunjuk)
+  $('#dlgLogin').addEventListener('close', () => { if (!isAdmin()) setelahAdmin = null; });
   function openLogin(msg = '') {
     $('#fPin').value = ''; $('#loginErr').textContent = msg;
     $('#dlgLogin').showModal(); $('#fPin').focus();
@@ -4816,7 +4880,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   async function adminEnter(pin, viaBio) {
     const { token } = await api('adminLogin', pin);
     state.token = token; ss.set(KEY.token, token);
-    $('#dlgLogin').close(); render(); toast('Mode admin aktif');
+    $('#dlgLogin').close(); render(); toast('Mode admin aktif'); const lanjut = setelahAdmin; setelahAdmin = null; if (lanjut) return lanjut();
     if (!viaBio && !BIO.enabled('admin') && !ls.get(KEY.bioSkipAdm) && await BIO.supported())
       setTimeout(() => bioDialog({ title:'Pakai sidik jari untuk admin?', ok:'Aktifkan',
         text:'Lain kali masuk mode admin cukup tempel jari, tanpa ketik PIN. PIN disimpan terenkripsi, hanya di perangkat ini.',
@@ -4911,6 +4975,8 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
     if (!payload.name) return void ($('#fErr').textContent = 'Nama aplikasi wajib diisi.');
     if (payload.url && !safeHttps(payload.url)) return void ($('#fErr').textContent = 'Link harus diawali https:// dan tanpa spasi.');
     const links = ambilLink();
+    const ikonnya = IKON.baris(state.apps.find(x => x.id === editingId));
+    if (links.length + ikonnya.length > 12) return void ($('#fErr').textContent = `Paling banyak ${12 - ikonnya.length} link karena ikon fotonya ikut tersimpan.`);
     if (links.some(l => !l.label || !safeHttps(l.url))) return void ($('#fErr').textContent = 'Link lain: isi nama dan alamat yang diawali https://.');
 
     const btn = $('#btnSave'); btn.disabled = true; btn.textContent = 'Menyimpan…';
@@ -4925,7 +4991,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
       }
       if (JSON.stringify(links) !== linkAwal) {
         const id = editingId || (data.apps.find(a => !before.has(a.id)) || {}).id; editingId = id;
-        try { data = await api('simpanLink', state.token, id, links); linkAwal = JSON.stringify(links); }
+        try { data = await api('simpanLink', state.token, id, [...links, ...ikonnya]); linkAwal = JSON.stringify(links); }
         catch (e) { applyData(data); throw /tidak diizinkan/i.test(e.message) ? new Error('Data aplikasi tersimpan, tapi link lainnya belum. Pasang dulu Pantau.gs dan Api.gs yang baru di Apps Script QCode.') : e; }
       }
       applyData(data);
