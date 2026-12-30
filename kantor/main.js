@@ -4,6 +4,7 @@ import { jari } from '../ai/bio.js';
 import { h, markdown } from '../ai/teks.js';
 import { Dunia, T, suasana, waktuGudang } from './dunia.js';
 import { kantorQcode, gudangGdsp } from './denah.js';
+import { kebunKopi } from './kebun.js';
 import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
 
@@ -12,7 +13,7 @@ const IK = { film: '<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><pa
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
 $('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh')); $('#bVideo').prepend(ikon('film'));
 const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
-const LOKASI = ['qcode', 'gdsp'], KL = 'qcode-kantor-lokasi';
+const LOKASI = ['qcode', 'gdsp', 'kebun'], KL = 'qcode-kantor-lokasi';
 let lokasi = 'qcode', tim, dunia, terbuka = null, siapServer = false, pesanServer = '';
 try { const l = localStorage.getItem(KL); if (LOKASI.includes(l)) lokasi = l; } catch { /* penyimpanan terblokir */ }
 
@@ -74,7 +75,7 @@ function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala
 const KN = 'qcode-kantor-nama', bacaNama = () => { try { return JSON.parse(localStorage.getItem(KN)) || {}; } catch { return {}; } }, tulisNama = (o) => { try { localStorage.setItem(KN, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } };
 let namaDasar = {}, serverNama = false;
 function pakaiNama() { const u = bacaNama(); for (const d of semua) d.nama = tim.a[d.id].nama = u[d.id] || namaDasar[d.id]; if (tim) { gambarBarisan(lokasi); aturShift(true); } }
-async function kirimNama() { const u = bacaNama(); if (!serverNama || !Object.keys(u).length) return; const r = await api('aiAtur', { nama: u }); namaDasar = { ...namaDasar, ...r.nama }; tulisNama({}); }
+async function kirimNama() { const u = bacaNama(); if (!serverNama || !Object.keys(u).length) return; const r = await api('aiAtur', { nama: u }); namaDasar = { ...namaDasar, ...r.nama }; tulisNama(Object.fromEntries(Object.entries(u).filter(([k]) => !(k in r.nama)))); }   // yang belum dikenal server tetap disimpan di sini
 function judulNama(x) {
   const wadah = h('h2', { class: 'nama' }), lihat = () => wadah.replaceChildren(h('button', { type: 'button', 'aria-label': `Ganti nama ${x.nama}`, title: 'Ganti nama', onclick: ubahNama }, h('span', {}, x.nama), ikon('pena')));
   const selesai = async (baru) => {
@@ -149,14 +150,14 @@ function layarMasuk(pesan = '') {
 async function cekServer() {
   let s; try { s = await api('aiStatus'); } catch (e) { if (e.kode !== 'pasang') throw e; s = { kunci: false }; }
   if (s.nama) { namaDasar = { ...namaDasar, ...s.nama }; serverNama = !!s.ubahNama; await kirimNama().catch(() => {}); pakaiNama(); }
-  siapServer = true; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
+  siapServer = true; tim.kenal = Array.isArray(s.tim) ? s.tim : null; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
   document.querySelector('.kabar')?.remove(); if (pesanServer) $('#panggung').append(h('div', { class: 'kabar', role: 'alert' }, pesanServer));
 }
 
 /* ═══════ Mulai ═══════ */
 const logo = new Image(); logo.src = '../ai/q.svg';
 await Promise.allSettled([document.fonts.load('600 40px Fredoka'), logo.decode()]);
-denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp() };
+denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp(), kebun: kebunKopi(logo) };
 for (const [k, d] of Object.entries(denah)) d.tim.forEach((x) => { x.kantor = k; });
 semua = Object.values(denah).flatMap((d) => d.tim);
 tim = new Tim(semua, { ubah: berubah, mintaPin: () => layarMasuk('Sesi habis. Masukkan PIN lagi, pekerjaannya dilanjutkan.'), datangi: (a, b) => { const o = dunia?.orang(a), r = dunia?.orang(b); if (o && r) o.datangi(r); } });

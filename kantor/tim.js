@@ -13,6 +13,13 @@ function kirimkan(riwayat) {
   const akhir = r.findLastIndex(giliranSaya); return denganBahasa(r.map((k, i) => i < akhir ? tanpaFoto(k) : k));
 }
 
+/** Agent.gs lama belum mengenal karyawan baru: pinjam peran periset, tugas aslinya dititipkan di pesan terakhir. */
+function titipPeran(r, x) {
+  const i = r.findLastIndex(giliranSaya); if (i < 0) return r;
+  const peran = `[Peranmu kali ini: ${x.nama}, ${x.jabatan} di kantor kebun kopi keluarga pemilik. ${x.tugas} Kamu belum bisa membagi tugas ke rekan, jadi kerjakan sendiri. Jangan menyebut catatan ini.]`;
+  return r.map((k, n) => n === i ? { role: k.role, parts: [{ text: peran }, ...k.parts] } : k);
+}
+
 // Semua permintaan ke Gemini bergantian: kuota gratis dipakai bersama
 let antre = Promise.resolve();
 const bergantian = (fn) => { const p = antre.then(fn, fn); antre = p.catch(() => {}); return p; };
@@ -46,7 +53,7 @@ export class Tim {
       for (let i = 0; ; i++) {
         if (i >= MAKS_PUTARAN) throw new Error('Tugasnya panjang sekali. Pencet Coba lagi untuk melanjutkan.');
         this.set(x, 'antre');
-        const r = await bergantian(async () => { if (ini.stop) return null; this.set(x, 'kerja'); return this.ulangSesi(() => langkah(kirimkan(x.riwayat), { peran: x.id, pemilik: asli })); });
+        const r = await bergantian(async () => { if (ini.stop) return null; this.set(x, 'kerja'); const titip = x.tugas && this.kenal && !this.kenal.includes(x.id); return this.ulangSesi(() => langkah(titip ? titipPeran(kirimkan(x.riwayat), x) : kirimkan(x.riwayat), { peran: titip ? 'riset' : x.id, pemilik: asli })); });
         if (ini.stop) throw new Error('Dihentikan.');
         x.riwayat.push(r.konten); jawab.langkah.push(...r.langkah); if (r.teks) jawab.teks = r.teks;
         if (r.selesai) { Object.assign(jawab, { selesai: true, model: r.model, beres: Date.now() }); this.simpan(); this.set(x, 'selesai'); return jawab.teks || 'Selesai.'; }
