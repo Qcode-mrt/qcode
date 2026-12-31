@@ -94,7 +94,7 @@ button.rg{border:0;pointer-events:auto;z-index:2;background:#f2a11f;color:#2b1a3
 
 /* Setel lagu */
 #chip .lgu{background:#c2255c;color:#fff}
-#chip{right:10px}#chip>button{flex:none}#chip.main .lgu,#chip.luar>button:not(.pst){display:none}#chip.main{flex-wrap:nowrap}
+#chip{right:10px}#chip>button{flex:none}#chip.main .lgu,#chip.luar>button:not(.pst,.hri),#chip.luar:not(.gudang)>.hri{display:none}#chip.main{flex-wrap:nowrap}
 #pemutar{flex:0 1 270px;min-width:0;width:auto;height:44px;margin:0;border:0;border-radius:14px;background:#c2255c;color:#fff;box-shadow:0 2px 8px #0003}#pemutar .pm-a{display:flex;align-items:center;gap:8px;height:44px;padding:4px 2px 4px 5px}#pemutar .pm-v{flex:none;width:52px;height:34px;aspect-ratio:auto;border-radius:9px}#pemutar .pm-t{flex:1;min-width:0;cursor:pointer}#pemutar .pm-t b{font-size:15px;line-height:1.2}#pemutar .pm-t small{color:#ffe3ec;font-size:12.5px;line-height:1.2}#pemutar .pm-b{flex:none;margin:0}#pemutar .pm-b .ik{display:none}#pemutar .pm-b .ik:nth-child(2){display:grid;min-height:0;width:38px;height:38px;padding:0;margin:0;background:none;color:#fff;box-shadow:none}#pemutar .pm-d{display:none}
 #chip i{font-style:normal}@media(max-width:520px){#chip{gap:6px}#chip>button{padding:0 11px 0 8px;gap:5px}#chip.main>button i{display:none}#pemutar .pm-v{width:46px}#chip.main .mtr span{display:none}#chip.main .mtr{padding:0 11px}}
 .naik #chip.main{display:flex!important;position:fixed;z-index:13;left:auto;top:calc(12px + env(safe-area-inset-top))}.naik #chip>button{display:none}.naik #pemutar{flex-basis:230px}
