@@ -1,12 +1,12 @@
 // Setel lagu dari obrolan: perintahnya dibaca di sini (tanpa server), lalu diputar lewat pemutar resmi YouTube.
-import { ALBUM, DAERAH, LAGU, SUASANA } from './lagu-data.js';
+import { ALBUM, DAERAH, DANGDUT, LAGU, RELIGI, SHOLAWAT, SUASANA } from './lagu-data.js';
 const SAYA = 'qcode.laguSaya';   // daftar yang sama dengan menu Musik di portal
 const baca = () => { try { return JSON.parse(localStorage.getItem(SAYA)) || []; } catch { return []; } }, tulis = (l) => { try { localStorage.setItem(SAYA, JSON.stringify(l.slice(0, 200))); return true; } catch { return false; } };
 const sah = (id) => /^[\w-]{11}$/.test(id), jadi = ([band, judul, id]) => ({ band, judul, id }), SEMUA = LAGU.map(jadi), PENUH = ALBUM.map(jadi), saya = () => baca().filter((l) => sah(l?.id)).map((l) => ({ band: 'Lagu saya', judul: String(l.judul || 'Lagu dari YouTube'), id: l.id }));
 const kecil = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f']/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(), kocok = (l) => l.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
 
 /* ---------- memahami perintah ---------- */
-const PUTAR = /\b(?:setel(?:in|kan|kah)?|stel(?:in|kan)?|put[ae]r(?:in|kan|kah)?|play|nyala(?:in|kan)|hidup(?:in|kan)|mainkan|dengar(?:in|kan)|dengerin|denger|pasang(?:in|kan)?)\b/, BENDA = /\b(?:lagu\w*|musik\w*|album|tembang|rejung\w*|gitar tunggal|batang ?hari|nyanyian)\b/;
+const PUTAR = /\b(?:setel(?:in|kan|kah)?|stel(?:in|kan)?|put[ae]r(?:in|kan|kah)?|play|nyala(?:in|kan)|hidup(?:in|kan)|mainkan|dengar(?:in|kan)|dengerin|denger|pasang(?:in|kan)?)\b/, BENDA = /\b(?:lagu\w*|musik\w*|album|tembang|rejung\w*|gitar tunggal|batang ?hari|nyanyian|sholawat\w*|shalawat\w*|solawat\w*|salawat\w*|dangdut\w*|koplo|nasyid|religi|qasidah)\b/;
 const BUKAN = /\b(?:lirik|kunci gitar|chord|arti|bikin|buatkan|buat (?:lagu|musik|video|gambar)|ciptakan|carikan berita|siapa|kenapa|apa itu|tulis\w*|terjemah\w*|alarm|ingatkan)\b/;
 const SUAS = [['Galau malam', /\b(?:galau|sedih|patah hati|mewek|nangis|hujan|kangen|rindu)\b/], ['Semangat kerja', /\b(?:semangat|kerja|olahraga|ngantuk|joget)\b/], ['Santai sore', /\b(?:santai|ngopi|kopi|tenang|adem|sore|tidur|istirahat)\b/], ['Lagu cinta', /\b(?:cinta|romantis|istri|sayang)\b/], ['Zaman sekolah', /\b(?:sekolah|nostalgia|jadul|kenangan|2000 ?an|lawas)\b/]];
 const TEMPAT = [['Lagu Semende', /\bsemend[eo]\b/], ['Lahat dan Besemah', /\b(?:lahat|besemah|pasemah|pagar ?alam)\b/], ['OKU Selatan', /\b(?:oku|okus|ranau|pulau beringin|serasan)\b/], ['Lagu Palembang', /\b(?:palembang|plembang)\b/], ['Gitar Tunggal Sumsel', /\b(?:gitar tunggal|batang ?hari(?: sembilan)?|rejung\w*)\b/]];
@@ -37,9 +37,13 @@ export function bacaLagu(teks, aktif) {
   }
   if (BUKAN.test(t)) return null; const putar = PUTAR.test(t), benda = BENDA.test(t); if (!putar && !(benda && /\b(?:mau|pengen|ingin|minta|request)\b/.test(t))) return null;
   const minta = kata(t.replace(PUTAR, ' ')), semua = [...saya(), ...SEMUA];
+  // sholawat, lagu islami, dan dangdut tanpa judul atau penyanyi
+  const jenis = [['sholawat', SHOLAWAT, /\bs(?:h?o|h?a)lawat\w*/], ['lagu islami', RELIGI, /\b(?:islami\w*|religi\w*|nasyid|ramadh?an)\b/], ['dangdut koplo', ['Dangdut Koplo'], /\bkoplo\b/], ['dangdut kenangan', DANGDUT.filter((n) => n !== 'Dangdut Koplo'), /\bdangdut\b.*\b(?:lawas|lama|jadul|kenangan|nostalgia)\b/], ['dangdut', DANGDUT, /\bdangdut\w*/]].find(([, , r]) => r.test(t));
+  if (jenis && !minta.some((k) => !/^(?:s(?:h?o|h?a)lawat\w*|nabi|islami\w*|religi\w*|nasyid|ramadh?an|dangdut\w*|koplo|lawas|lama|jadul|kenangan|nostalgia|acak|kocok|enak|merdu)$/.test(k))) { const a = kocok(SEMUA.filter((x) => jenis[1].includes(x.band))); return { jawab: `Saya setel **${jenis[0]}**, diacak dari ${a.length} lagu. Yang pertama ${a[0].judul}.`, antre: a }; }
+  const suasana = SUAS.some(([, r]) => r.test(t));
   // 1. judul yang disebut
   const nilai = [...semua, ...PENUH].map((l) => [cocok(minta, l.judul.replace(/\(.*?\)/g, '')) * (1 + Math.min(.3, kata(l.judul).length * .06)) + cocok(minta, l.band) * .2 + (/\balbum\b/.test(t) && PENUH.includes(l) ? .1 : 0), l]).sort((a, b) => b[0] - a[0]), [n, l] = nilai[0] || [0];
-  if (l && n >= .8 && (benda || putar)) { const teman = PENUH.includes(l) ? PENUH.filter((x) => x.band === l.band) : semua.filter((x) => x.band === l.band); return { jawab: `Siap, saya setel **${l.judul}**${l.band === 'Lagu saya' ? '' : ` (${l.band})`}${teman.length > 1 ? '. Habis itu lanjut ke lagu lain dari daftar yang sama.' : '.'}`, antre: teman, mulai: teman.indexOf(l) }; }
+  if (l && n >= (suasana ? 1 : .8) && (benda || putar)) { const teman = PENUH.includes(l) ? PENUH.filter((x) => x.band === l.band) : semua.filter((x) => x.band === l.band); return { jawab: `Siap, saya setel **${l.judul}**${l.band === 'Lagu saya' ? '' : ` (${l.band})`}${teman.length > 1 ? '. Habis itu lanjut ke lagu lain dari daftar yang sama.' : '.'}`, antre: teman, mulai: teman.indexOf(l) }; }
   // 2. daftar sendiri, daerah, penyanyi, suasana
   if (/\blagu (?:saya|aku|sendiri)\b/.test(t)) return saya().length ? { jawab: `Saya setel daftar **Lagu saya**, ada ${saya().length} lagu.`, antre: saya() } : { jawab: 'Daftar **Lagu saya** masih kosong. Kirim link YouTube-nya ke sini, nanti saya simpan dan langsung disetel.' };
   const tempat = TEMPAT.find(([, r]) => r.test(t)); if (tempat) { const a = SEMUA.filter((x) => x.band === tempat[0]); return { jawab: `Saya setel **${tempat[0]}**, ada ${a.length} lagu. Yang pertama ${a[0].judul}.`, antre: a }; }
@@ -47,7 +51,7 @@ export function bacaLagu(teks, aktif) {
   const band = [...new Set([...SEMUA, ...PENUH].map((x) => x.band))].map((b) => [cocok(minta, b), b]).sort((a, b) => b[0] - a[0])[0]; if (band[0] >= .8) { const p = PENUH.filter((x) => x.band === band[1]), s = SEMUA.filter((x) => x.band === band[1]), a = /\balbum\b/.test(t) && p.length || !s.length ? p : s; return { jawab: `Saya setel **${band[1]}**, mulai dari ${a[0].judul}.`, antre: a }; }
   if (!benda) return null;
   const s = SUAS.find(([, r]) => r.test(t)); if (s) { const a = kocok(SUASANA[s[0]].map((j) => SEMUA.find((x) => x.judul === j)).filter(Boolean)); return { jawab: `Saya setel suasana **${s[0]}**. Yang pertama ${a[0].judul} dari ${a[0].band}.`, antre: a }; }
-  const sisa = minta.filter((k) => !/^(?:acak|bebas|apa|terserah|enak|bagus|kocok|random)$/.test(k)).join(' '); if (!sisa) { const a = kocok(SEMUA); return { jawab: `Saya acak ya. Yang pertama **${a[0].judul}** (${a[0].band}).`, antre: a }; }
+  const sisa = minta.filter((k) => !/^(?:acak|bebas|apa|terserah|enak|bagus|kocok|random)$/.test(k)).join(' '); if (!sisa) { const a = kocok(SEMUA.filter((x) => !SHOLAWAT.includes(x.band) && !RELIGI.includes(x.band))); return { jawab: `Saya acak ya. Yang pertama **${a[0].judul}** (${a[0].band}).`, antre: a }; }
   return { jawab: `Lagu "${sisa}" belum ada di daftar. Pencet tombol di bawah untuk mencarinya, lalu kirim link-nya ke sini. Nanti saya setel dan saya simpan di **Lagu saya**.`, cari: sisa };
 }
 /** Kelompok lagu Sumatera Selatan untuk tombol lagu di Kantor AI. */

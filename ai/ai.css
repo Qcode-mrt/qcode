@@ -119,3 +119,5 @@ dialog[open]{animation:naik .22s ease-out}@keyframes naik{from{transform:transla
 @media (max-width:350px){.nama .q{display:none}}
 .aksi{flex-wrap:wrap}.aksi button span,.aksi small{white-space:nowrap}.daftar li>span>b{display:inline}
 .galeri{display:grid;gap:14px}.galeri:empty{display:none}.gbr{margin:10px 0 0;max-width:420px}.gbr.tegak{max-width:270px}.gbr.lebar{max-width:520px}.gbr img{display:block;width:100%;height:auto;border-radius:18px;background:var(--a2)}
+/* Arab, Urdu, Persia, dan Ibrani otomatis rata kanan */
+.md :is(p,li,h3,blockquote),.saya p,.awal .redup{unicode-bidi:plaintext;text-align:start}.awal .redup{text-align:inherit}

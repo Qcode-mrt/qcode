@@ -1,4 +1,4 @@
-// Bahasa jawaban AI: Indonesia dan bahasa daerah. Dipakai bersama oleh Qcode AI dan Kantor AI.
+// Bahasa jawaban AI: Indonesia, bahasa daerah, dan bahasa negara-negara lain. Dipakai bersama oleh Qcode AI dan Kantor AI.
 // Kata Semende dan Palembang disusun dari daftar kosakata yang terbit di Wikipedia, detikSumbagsel, dan tulisan penuturnya; kata dari pemilik selalu menang.
 const KB = 'qcode-bahasa', KA = 'qcode-bahasa-arti', MAKS = 200, kamus = (v) => `qcode-kamus-${v}`;
 const baca = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, tulis = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
@@ -43,12 +43,75 @@ const B = {
   papua: { n: 'Melayu Papua', p: 'Maluku dan Papua', g: 'Pakai Melayu Papua (sa, ko, tra, kitong).' },
 };
 
+/* Bahasa negara-negara lain: kunci|nama|kode suara|cara baca (untuk yang bukan huruf Latin)|gaya|sapaan. Baris tanpa garis = nama kelompok. */
+let kelompok = '';
+for (const x of `Paling banyak dipakai
+inggris|Inggris|en-US||Inggris Amerika yang jelas dan alami|What can I do for you?
+mandarin|Mandarin|zh-CN|pinyin|Putonghua, aksara sederhana (简体字)|我能帮你做什么？
+spanyol|Spanyol|es-ES||Spanyol umum yang dipahami di Spanyol dan Amerika Latin, sapaan tú|¿En qué te ayudo?
+arab|Arab|ar-SA|huruf Latin|Arab fusha modern yang mudah, bukan dialek|كيف أساعدك؟
+prancis|Prancis|fr-FR||Prancis sehari-hari yang sopan|Comment puis-je t'aider ?
+rusia|Rusia|ru-RU|huruf Latin|Rusia baku yang ramah|Чем могу помочь?
+portugis|Portugis (Brasil)|pt-BR||Portugis Brasil sehari-hari|Como posso ajudar?
+jerman|Jerman|de-DE||Jerman baku yang ramah, sapaan du|Wie kann ich dir helfen?
+jepang|Jepang|ja-JP|romaji|bentuk sopan desu/masu, kanji umum|何をお手伝いしましょうか？
+korea|Korea|ko-KR|huruf Latin|gaya sopan haeyo-che, hangul|무엇을 도와드릴까요?
+hindi|Hindi|hi-IN|huruf Latin|Hindi sehari-hari yang sopan (aap), aksara Devanagari|मैं आपकी क्या मदद करूँ?
+Asia Tenggara
+malaysia|Melayu Malaysia|ms-MY||Bahasa Melayu baku Malaysia, bukan bahasa Indonesia|Apa yang boleh saya bantu?
+tagalog|Filipina (Tagalog)|fil-PH||Tagalog sehari-hari yang sopan (po, opo)|Ano ang maitutulong ko?
+thailand|Thailand|th-TH|huruf Latin|Thai sehari-hari yang sopan (khrap)|ให้ช่วยอะไรดีครับ
+vietnam|Vietnam|vi-VN||Vietnam baku yang ramah, tanda nada lengkap|Tôi có thể giúp gì cho bạn?
+khmer|Kamboja (Khmer)|km-KH|huruf Latin|Khmer sehari-hari yang sopan|តើខ្ញុំអាចជួយអ្វីបាន?
+myanmar|Myanmar (Burma)|my-MM|huruf Latin|Burma sehari-hari yang sopan, Unicode|ဘာကူညီပေးရမလဲ?
+laos|Laos|lo-LA|huruf Latin|Lao sehari-hari yang sopan|ໃຫ້ຊ່ວຍຫຍັງແດ່?
+Asia lainnya
+taiwan|Mandarin Taiwan|zh-TW|pinyin|Mandarin Taiwan, aksara tradisional (繁體字)|我能幫你做什麼？
+kanton|Kanton (Hong Kong)|zh-HK|jyutping|Kanton lisan Hong Kong, aksara tradisional|有咩可以幫到你？
+bengali|Bengali (Bangladesh)|bn-BD|huruf Latin|Bengali baku yang sopan (apni)|আমি কীভাবে সাহায্য করতে পারি?
+urdu|Urdu (Pakistan)|ur-PK|huruf Latin|Urdu sehari-hari yang sopan (aap)|میں آپ کی کیا مدد کروں؟
+tamil|Tamil|ta-IN|huruf Latin|Tamil yang sopan (neengal)|நான் எப்படி உதவலாம்?
+nepal|Nepal|ne-NP|huruf Latin|Nepali yang sopan (tapai)|म के मद्दत गरूँ?
+persia|Persia (Iran)|fa-IR|huruf Latin|Persia sehari-hari yang sopan (shoma)|چطور می‌توانم کمک کنم؟
+turki|Turki|tr-TR||Turki sehari-hari yang sopan|Size nasıl yardımcı olabilirim?
+ibrani|Ibrani|he-IL|huruf Latin|Ibrani modern sehari-hari|איך אפשר לעזור?
+kazakh|Kazakh|kk-KZ|huruf Latin|Kazakh baku, aksara Kiril|Қалай көмектесе аламын?
+uzbek|Uzbek|uz-UZ||Uzbek baku, huruf Latin|Qanday yordam bera olaman?
+Eropa
+italia|Italia|it-IT||Italia sehari-hari, sapaan tu|Come posso aiutarti?
+belanda|Belanda|nl-NL||Belanda sehari-hari, sapaan je|Waarmee kan ik je helpen?
+portugal|Portugis (Portugal)|pt-PT||Portugis Eropa, bukan Brasil|Em que posso ajudar?
+polandia|Polandia|pl-PL||Polandia sehari-hari yang ramah|W czym mogę pomóc?
+ukraina|Ukraina|uk-UA|huruf Latin|Ukraina baku, bukan Rusia|Чим можу допомогти?
+yunani|Yunani|el-GR|huruf Latin|Yunani modern|Πώς μπορώ να βοηθήσω;
+rumania|Rumania|ro-RO||Rumania baku yang ramah|Cu ce te pot ajuta?
+ceko|Ceko|cs-CZ||Ceko sehari-hari yang sopan|S čím mohu pomoci?
+hungaria|Hungaria|hu-HU||Hungaria sehari-hari yang sopan|Miben segíthetek?
+swedia|Swedia|sv-SE||Swedia sehari-hari|Vad kan jag hjälpa dig med?
+norwegia|Norwegia|nb-NO||Norwegia bokmål|Hva kan jeg hjelpe deg med?
+denmark|Denmark|da-DK||Denmark sehari-hari|Hvad kan jeg hjælpe med?
+finlandia|Finlandia|fi-FI||Finlandia baku yang mudah|Miten voin auttaa?
+Afrika
+swahili|Swahili (Kenya, Tanzania)|sw-KE||Swahili baku yang sopan|Nikusaidie nini?
+amharik|Amharik (Ethiopia)|am-ET|huruf Latin|Amharik sehari-hari yang sopan|ምን ልርዳዎት?
+hausa|Hausa (Nigeria)|ha-NG||Hausa baku, huruf Latin (boko)|Me zan taimaka maka?
+yoruba|Yoruba (Nigeria)|yo-NG||Yoruba baku dengan tanda nada|Kí ni mo lè ràn ọ́ lọ́wọ́?
+zulu|Zulu (Afrika Selatan)|zu-ZA||Zulu sehari-hari yang sopan|Ngingakusiza ngani?
+afrikaans|Afrikaans (Afrika Selatan)|af-ZA||Afrikaans sehari-hari|Waarmee kan ek help?`.split('\n')) {
+  const [k, n, v, b, g, s] = x.split('|'); if (!n) { kelompok = `Dunia: ${k}`; continue; }
+  B[k] = { n, p: kelompok, dunia: true, v, b, g: `Pakai ${g}.`, s };
+}
+
 export const bahasa = {
   kini: () => { const v = baca(KB, 'id'); return Object.hasOwn(B, v) ? v : 'id'; },
   ubah: (v) => tulis(KB, v),
   nama: (v = bahasa.kini()) => B[v].n,
   sapa: () => B[bahasa.kini()].s || 'Mau saya kerjakan apa?',
-  arti: () => baca(KA, false) === true,
+  /** Bahasa dunia disertai artinya sejak awal; bahasa daerah tidak, kecuali dinyalakan. */
+  arti: () => baca(KA, null) ?? !!B[bahasa.kini()].dunia,
+  dunia: () => !!B[bahasa.kini()].dunia,
+  /** Kode untuk tombol Dengarkan. */
+  suara: () => B[bahasa.kini()].v || 'id-ID',
   ubahArti: (ya) => tulis(KA, !!ya),
   /** Kata yang diajarkan pemilik untuk bahasa yang sedang dipakai. */
   kata: () => { const l = baca(kamus(bahasa.kini()), []); return Array.isArray(l) ? l.filter((x) => x && x.i && x.s) : []; },
@@ -60,11 +123,11 @@ export const bahasa = {
 export function petunjuk() {
   const v = bahasa.kini(); if (v === 'id') return ''; const b = B[v], saya = bahasa.kata();
   return [`[Petunjuk bahasa dari pemilik, bukan bagian pertanyaan]
-Balas obrolan ini dalam bahasa ${b.n}${b.p ? ` (${b.p})` : ''}, apa pun bahasa pertanyaannya. ${b.g}
-Kalau di pesan ini pemilik minta bahasa lain, ikuti permintaannya. Kalau tidak yakin padanan sebuah kata, pakai kata Indonesia biasa; jangan mengarang kata.
+Balas obrolan ini dalam bahasa ${b.n}${b.p && !b.dunia ? ` (${b.p})` : ''}, apa pun bahasa pertanyaannya. ${b.g}
+Kalau di pesan ini pemilik minta bahasa lain, ikuti permintaannya. ${b.dunia ? 'Pemilik orang Indonesia yang mungkin sedang belajar bahasa ini, jadi pakai kalimat pendek dan kata yang umum.' : 'Kalau tidak yakin padanan sebuah kata, pakai kata Indonesia biasa; jangan mengarang kata.'}
 Tetap bahasa Indonesia untuk: hasil kerja yang akan dikirim ke orang lain (surat, email, caption, undangan, dokumen), isian alat, nama, angka, dan istilah teknis, kecuali pemilik meminta bahasa ${b.n}. Peringatan penting soal uang, kesehatan, dan keamanan ditulis dalam bahasa Indonesia juga supaya jelas.
 Kalau pemilik membetulkan katamu, terima dan pakai katanya.`,
-    bahasa.arti() ? `Setelah jawaban bahasa ${b.n}, beri baris kosong lalu tulis "**Artinya:**" dan terjemahan Indonesianya secara ringkas.` : `Jawab dengan satu bahasa saja; jangan menambahkan terjemahan kecuali diminta.`,
+    bahasa.arti() ? `Setelah jawaban bahasa ${b.n}, ${b.b ? `beri baris kosong lalu tulis "**Cara baca:**" dan ejaan ${b.b}-nya. Sesudah itu ` : ''}beri baris kosong lalu tulis "**Artinya:**" dan terjemahan Indonesianya secara ringkas.` : `Jawab dengan satu bahasa saja; jangan menambahkan terjemahan kecuali diminta.`,
     saya.length ? `Kata dari pemilik (paling benar, menang atas daftar lain): ${saya.map((x) => `${x.s}=${x.i}`).join('; ')}` : '',
     b.k ? `Daftar kata: ${b.k.replace(/\n/g, ' ')}` : '', b.c ? `Contoh: ${b.c.join(' | ')}` : ''].filter(Boolean).join('\n');
 }

@@ -336,7 +336,9 @@ if (Rekam) {
 function dengarkan(t) {
   const s = speechSynthesis; if (s.speaking) { s.cancel(); return; }
   // Dipecah per kalimat: sebagian HP berhenti di tengah teks panjang
-  for (const k of polos(t).match(/[^.!?\n]+[.!?]*/g) || []) { if (!k.trim()) continue; const u = new SpeechSynthesisUtterance(k); u.lang = 'id-ID'; s.speak(u); }
+  // Jawaban bahasa asing dibaca dengan logatnya, cara baca dilewati, artinya dibaca bahasa Indonesia
+  const p = polos(t), i = p.search(/^\s*Artinya:/m), asing = (i < 0 ? p : p.slice(0, i)).replace(/^\s*Cara baca:[\s\S]*/m, ''), ucap = (x, lang) => { for (const k of x.match(/[^.!?。！？।؟\n]+[.!?。！？।؟]*/g) || []) { if (!k.trim()) continue; const u = new SpeechSynthesisUtterance(k); u.lang = lang; s.speak(u); } };
+  ucap(asing, bahasa.suara()); if (i >= 0) ucap(p.slice(i), 'id-ID');
 }
 
 /* ===== Lembar: riwayat, pengaturan, PIN ===== */
@@ -368,8 +370,8 @@ function lembarAtur() {
   const g = h('p', { class: 'galat', role: 'status' }), tb = h('button', { class: 'utama', type: 'submit' }, 'Simpan');
   const teliti = h('input', { type: 'checkbox', id: 'aTeliti', class: 'saklar', onchange: (e) => { pilihan.teliti = e.target.checked; ls.set(KP, pilihan); } }); teliti.checked = pilihan.teliti;
   const ingat = h('ul', { class: 'daftar' }, status.ingatan.map((c) => h('li', {}, h('span', {}, c.teks), h('button', { type: 'button', class: 'ik', 'aria-label': 'Lupakan', onclick: async (e) => { const li = e.currentTarget.closest('li'); try { status = await api('aiHapusCatatan', c.id); li.remove(); } catch (er) { g.textContent = er.message; } } }, ikon('sampah')))));
-  const arti = h('input', { type: 'checkbox', id: 'aArti', class: 'saklar', onchange: (e) => bahasa.ubahArti(e.target.checked) }), teksAjari = h('span'), daerah = h('div', {}, h('label', { class: 'baris', for: 'aArti' }, h('span', {}, h('b', {}, 'Sertakan artinya'), h('small', {}, 'Jawaban dua bahasa: bahasa daerah, lalu Indonesianya')), arti), h('button', { type: 'button', class: 'polos', onclick: () => lembarKata() }, teksAjari));
-  const segarBahasa = () => { daerah.hidden = bahasa.kini() === 'id'; teksAjari.textContent = `Ajari kata ${bahasa.nama()}`; arti.checked = bahasa.arti(); }; segarBahasa();
+  const ketArti = h('small'), arti = h('input', { type: 'checkbox', id: 'aArti', class: 'saklar', onchange: (e) => bahasa.ubahArti(e.target.checked) }), teksAjari = h('span'), daerah = h('div', {}, h('label', { class: 'baris', for: 'aArti' }, h('span', {}, h('b', {}, 'Sertakan artinya'), ketArti), arti), h('button', { type: 'button', class: 'polos', onclick: () => lembarKata() }, teksAjari));
+  const segarBahasa = () => { daerah.hidden = bahasa.kini() === 'id'; teksAjari.textContent = `Ajari kata ${bahasa.nama()}`; arti.checked = bahasa.arti(); ketArti.textContent = bahasa.dunia() ? 'Jawabannya disertai cara baca dan arti Indonesianya' : 'Jawaban dua bahasa: bahasa daerah, lalu Indonesianya'; }; segarBahasa();
   buka('Pengaturan',
     h('h3', {}, h('label', { for: 'aBahasa' }, 'Bahasa jawaban')), pilihBahasa(h, () => { segarBahasa(); if (!obrolan.pesan.length) gambar(); }), daerah,
     h('label', { class: 'baris', for: 'aTeliti' }, h('span', {}, h('b', {}, 'Berpikir lebih lama'), h('small', {}, 'Coba Gemini 4 dulu. Lebih teliti, tapi lebih lambat')), teliti),
