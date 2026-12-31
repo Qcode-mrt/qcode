@@ -31,11 +31,13 @@ function gambarIsi() {
   mata.disconnect(); if (buku()) return $('#isi').replaceChildren(h('ul', { class: 'bk' }, Object.entries(SAMPUL).map(([k, s]) => { const id = `${S.jenis}-${k}`, o = () => ({ ...opsi(id), sampul: k, kali: false }); return h('li', {}, h('button', { type: 'button', class: 'kb', onclick: () => buka(id) }, h('span', { class: 'bb' }, kertas(() => lembarSampul(o())), kertas(() => contohIsi(o()))), h('strong', {}, s[0]), h('small', {}, '3 warna, stiker bisa diganti'))); })));
   $('#isi').replaceChildren(...kelompok().filter(([k]) => S.kel === 'semua' || S.kel === k).flatMap(([k, n]) => [h('h2', {}, n), h('ul', { class: 'st' }, Object.entries(STIKER).filter(([, s]) => s.kel === k).map(([id, s]) => kartu(id, s.nama, s.ket, () => pamerStiker(id, opsi(id)))))]));
 }
+const ulangKartu = () => ['#ffc9d6', '#d6336c', '#ffd9a0', '#6d1436', '#f48fb1'].map((w) => h('i', { style: `background:${w}` }));
 function halamanUtama() {
   const ada = buku(), data = (k, l, p) => isian(l, S[k], p, (v) => { S[k] = v; nanti(() => { simpan(); gambarIsi(); }); });
   app.replaceChildren(h('header', { class: 'atas' }, h('a', { class: 'bl', href: '/', 'aria-label': 'Kembali ke QCode' }, ik('kembali')), h('h1', {}, 'Stiker, Poster & Buku')),
     h('nav', { class: 'jn', 'aria-label': 'Jenis' }, Object.entries(MENU).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(k === S.jenis), onclick: () => { S.jenis = k; S.kel = 'semua'; simpan(); history.replaceState(null, '', `#${k}`); halamanUtama(); } }, n))),
     h('main', {}, h('div', { class: 'is' }, data('nama', 'Nama anak', 'Misal Aisyah'), S.jenis === 'poster' ? data('toko', 'Nama toko di bawah', 'Boleh kosong') : null, ada ? [data('kelas', 'Kelas', 'Misal 1A'), data('sekolah', 'Sekolah', 'Misal SDN 1'), S.jenis === 'tulis' ? data('pelajaran', 'Pelajaran', 'Misal Matematika') : null, data('toko', 'Nama toko di belakang', 'Boleh kosong')] : null),
+      S.jenis === 'stiker' || S.jenis === 'poster' ? h('a', { class: 'kd', href: '../dinding/' }, h('span', { 'aria-hidden': 'true' }, ulangKartu()), h('b', {}, 'Kolase dinding, kata & ayat'), h('small', {}, 'Baru: semua kartunya bisa diedit sendiri')) : null,
       ada ? null : h('nav', { class: 'kt', 'aria-label': 'Kelompok' }, Object.entries({ semua: 'Semua', ...Object.fromEntries(kelompok()) }).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(k === S.kel), onclick: (e) => { S.kel = k; simpan(); e.currentTarget.parentNode.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b === e.currentTarget))); gambarIsi(); } }, n))), h('div', { id: 'isi' })));
   gambarIsi();
 }
