@@ -4,9 +4,9 @@ import { pdf as susunPdf, cetak as cetakHal } from '../cetak/ekspor.js';
 import { label, lembar } from './label.js';
 const D = '../dokumen/fonts/', BERKAS = [['Bangers', 400, 'fonts/bangers-latin-400-normal'], ['Barlow', 700, `${D}barlow-condensed-latin-700-normal`], ['Nunito', 800, `${D}nunito-latin-800-normal`], ['Zilla', 700, `${D}zilla-slab-latin-700-normal`]]; let huruf;
 const url = (b) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(b); });
-const gaya = () => huruf ??= Promise.all(BERKAS.map(async ([n, w, f]) => { const r = await fetch(`${f}.woff2`); if (!r.ok) throw Error('huruf'); return `@font-face{font-family:${n};font-weight:${w};src:url(${await url(await r.blob())}) format("woff2")}`; })).then((l) => `<style>${l.join('')}</style>`).catch((e) => { huruf = null; throw e; });
+export const gaya = () => huruf ??= Promise.all(BERKAS.map(async ([n, w, f]) => { const r = await fetch(`${f}.woff2`); if (!r.ok) throw Error('huruf'); return `@font-face{font-family:${n};font-weight:${w};src:url(${await url(await r.blob())}) format("woff2")}`; })).then((l) => `<style>${l.join('')}</style>`).catch((e) => { huruf = null; throw e; });
 const jeda = (n) => new Promise((r) => setTimeout(r, n)); let pernah = 0;
-async function jpeg(svg, w, t) {
+export async function jpeg(svg, w, t) {
   const u = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' })), g = new Image(), kv = document.createElement('canvas'); kv.width = Math.round(w); kv.height = Math.round(t); const k = kv.getContext('2d');
   try {
     g.src = u; await g.decode(); const lukis = () => { k.fillStyle = '#fff'; k.fillRect(0, 0, kv.width, kv.height); k.drawImage(g, 0, 0, kv.width, kv.height); }; lukis();

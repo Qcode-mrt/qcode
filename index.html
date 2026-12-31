@@ -2310,6 +2310,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 .dsh.pg-excel #dHome,.dsh.pg-excel .d-hello,.dsh.pg-excel #dAll,.dsh.pg-excel #portal .main,.dsh.pg-excel .main{display:none!important}
 .x-hero{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:20px}
 .x-hero .x-ic{width:56px;height:56px;border-radius:14px;background:#107c41;color:#fff;display:grid;place-items:center;font:800 22px var(--d-head)}
+.x-bel{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:18px 20px;border-left:6px solid #107c41}.x-bel h2{margin:0;font:800 19px/1.25 var(--d-head)}.x-bel p{margin:3px 0 0;color:var(--mut);font-size:14px;max-width:60ch}
 .x-hero h1{margin:0;font:800 24px/1.2 var(--d-head)}
 .x-hero p{margin:4px 0 0;color:var(--mut);font-size:14px}
 .x-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
@@ -2940,6 +2941,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     belajar:'<path d="M4 20l1.500-5L16 4.500a2.100 2.100 0 0 1 3 0l.5.5a2.100 2.100 0 0 1 0 3L9 18.500z"/><path d="M14 6.500l3.500 3.500M13 20h7"/>',
     studio:'<rect x="4" y="8" width="12" height="13" rx="2"/><path d="M8 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M7.500 13h5M7.500 17h3"/>',
     idcard:'<rect x="4" y="6" width="16" height="15" rx="2"/><path d="M10 6V3h4v3M13.500 12h3.500M13.500 16h3.500"/><circle cx="9" cy="12.500" r="1.700"/><path d="M6.500 17.500c0-1.600 1-2.300 2.500-2.300s2.500.7 2.500 2.300"/>',
+    pdf:'<path d="M6 3h8.500L19 7.500V21H6z"/><path d="M14 3v5h5"/><path d="M12.500 11v6m-2.700-2.600l2.700 2.700 2.700-2.700"/>',
     pasfoto:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.500 21c0-4 2-6 4.500-6s4.500 2 4.500 6"/>',
     nota:'<path d="M6 3h12v18l-2.500-1.600L13.500 21 12 19.500 10.500 21l-2-1.600L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
     amplop:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.500 7.500 8.500 6 8.500-6"/>',
@@ -2969,6 +2971,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     belajar:[{ transform:'none' }, { transform:'rotate(-14deg) translateY(2px)' }, { transform:'rotate(10deg) translateX(3px)' }, { transform:'none' }],
     studio:[{ transform:'none' }, { transform:'translateX(-4px) rotate(-7deg)' }, { transform:'translateX(3px)' }, { transform:'none' }],
     idcard:[{ transform:'none' }, { transform:'rotate(-9deg)' }, { transform:'rotate(8deg)' }, { transform:'none' }],
+    pdf:[{ transform:'none' }, { transform:'scaleY(.8)' }, { transform:'scaleY(1.08)' }, { transform:'none' }],
     pasfoto:[{ transform:'none' }, { transform:'scale(.86)' }, { transform:'scale(1.12)' }, { transform:'none' }],
     nota:[{ transform:'none' }, { transform:'translateY(-4px) rotate(-6deg)' }, { transform:'translateY(1px)' }, { transform:'none' }],
     kantor:[{ transform:'none' }, { transform:'translateY(-4px) scale(1.12)' }, { transform:'scale(.92)' }, { transform:'none' }],
@@ -3201,6 +3204,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
     ['63_Dashboard_Keuangan_Pribadi.xlsx', 'Dashboard Keuangan Pribadi', 'Template', 'Dashboard', "Pilih bulan: pemasukan, pengeluaran, saldo, rasio menabung, grafik kategori & tren tahunan.", ["Dashboard", "SUMIFS", "Keuangan"], "Dashboard · Transaksi"],
     ['64_Dashboard_KPI_Gudang.xlsx', 'Dashboard KPI Gudang', 'Template', 'Dashboard', "Inbound, outbound, on-time delivery, akurasi order, produktivitas & tren harian.", ["KPI gudang", "OTD", "Grafik"], "Dashboard · Data Harian"],
     ['65_Dashboard_Penjualan_UMKM_Harian.xlsx', 'Dashboard Penjualan UMKM Harian', 'Template', 'Dashboard', "Omzet harian, transaksi, produk terlaris & omzet per channel (WA, GoFood, Shopee, dll).", ["UMKM", "Omzet", "Channel"], "Dashboard · Penjualan · Produk"],
+    ['66_Belajar_Rumus_Dasar_sampai_XLOOKUP.xlsx','Belajar Rumus, Dasar sampai XLOOKUP','Dasar','Latihan rumus','30 pelajaran dengan soal di sel kuning. Kolom Cek menandai Benar atau Belum, kuncinya di lembar terakhir.',['SUM','IF','VLOOKUP','INDEX MATCH','XLOOKUP','FILTER'],'Daftar · 30 pelajaran · Kunci'],
   ];
   const XL_CATS = ['Semua','Dashboard','Gudang & Kantor','Keuangan & Usaha','Sekolah & Pribadi','Latihan rumus'];
   let xlCat = 'Semua', xlQ = '';
@@ -3214,6 +3218,9 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
           h('p', {}, `${EXCEL.length} file mentahan Excel yang umum dipakai: ${nTpl} dashboard & template kantor, gudang, usaha, sekolah, dan pribadi, plus ${EXCEL.length - nTpl} file latihan rumus. Unduh, ganti data contoh, langsung pakai.`)),
         h('div', {class:'x-tips'}, ...[['🟨', 'Isi di kolom kuning'], ['⚡', 'Rumus & grafik otomatis'], ['📱', 'Excel · Google Sheets · WPS']]
           .map(([i, t]) => h('span', {}, h('b', {'aria-hidden':'true'}, i), t)))),
+      h('section', {class:'d-card x-bel'},
+        h('div', {}, h('h2', {}, 'Belajar rumus, dari dasar sampai XLOOKUP'), h('p', {}, '30 pelajaran pendek. Tulis rumusnya langsung di tabel, nanti diperiksa benar atau belum.')),
+        h('button', {type:'button', class:'d-btn', onclick:() => bukaAlat(RUMUS_URL)}, 'Mulai belajar')),
       h('div', {class:'x-bar'},
         h('div', {class:'x-chips', role:'group', 'aria-label':'Kategori'}, ...XL_CATS.map(c => h('button', {type:'button', class:'x-chip', 'aria-pressed':String(c === xlCat), onclick:() => { xlCat = c; renderExcel(); }},
           c, h('small', {}, c === 'Semua' ? EXCEL.length : EXCEL.filter(x => x[3] === c).length)))),
@@ -3872,7 +3879,8 @@ The Rain|Terlatih Patah Hati=ojNIbTsCoGo;Terlatih Patah Hati (akustik)=GLdu7SXBF
         ['status', 'Kirim ke Status', 'status', null, () => { bukaAlat(STATUS_URL); }],
         ['percetakan', 'Percetakan', 'percetakan', null, () => { bukaAlat(PERCETAKAN_URL); }],
         ['kreasi', 'Stiker, Poster & Buku', 'kreasi', null, () => { bukaAlat(KREASI_URL); }],
-        ['odner', 'Buat Label', 'odner', null, () => { bukaAlat(ODNER_URL); }]]
+        ['odner', 'Buat Label', 'odner', null, () => { bukaAlat(ODNER_URL); }],
+        ['pdf', 'Alat PDF', 'pdf', null, () => { bukaAlat(PDF_URL); }]]
         .map(([k, label, ic, n, go]) => h('button', {type:'button', class:`d-ni${(state.nav || 'home') === k ? ' on' : ''}`, 'data-an':k, onclick:go},
           dsvg(ic), h('span', {}, label), n == null ? null : h('span', {class:'n'}, n))),
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
@@ -4576,7 +4584,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
 
   /* ===== Tombol perkecil dan perbesar menu (komputer) ===== */
   (() => {
-    const KET = { home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel siap unduh', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar dan susun pas foto siap cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, poster belajar, dan buku', odner:'Label odner, vendor, dan minuman', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
+    const KET = { pdf:'Kompres PDF, PDF ke Word, gabung, dan pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, poster belajar, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
     const dsh = $('#dsh'), S = $('.d-side'), tip = h('div', {class:'d-tip', role:'tooltip', hidden:''}), PC = matchMedia('(min-width:901px)'), kecil = () => PC.matches && dsh.classList.contains('kecil'); document.body.append(tip);
     const b = h('button', {type:'button', class:'d-ciut', id:'dCiut'}); b.append($('#dMb svg').cloneNode(true)); S.prepend(b);
     const atur = (k) => { dsh.classList.toggle('kecil', k); ls.set('qcode.menuKecil', k); b.setAttribute('aria-label', k ? 'Perbesar menu' : 'Perkecil menu'); b.setAttribute('aria-expanded', String(!k)); tip.hidden = true; };
@@ -5118,6 +5126,8 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   const VIDEO_URL = 'https://qcode-mrt.vercel.app/video/studio/';   // Studio Video: foto/rekaman layar jadi video IG, TikTok, WA
   const PERCETAKAN_URL = 'https://qcode-mrt.vercel.app/percetakan/';   // kalender, Yasin, spanduk, kartu, ID card, paket ultah
   const KREASI_URL = 'https://qcode-mrt.vercel.app/kreasi/';   // stiker dinding, buku gambar, buku tulis
+  const PDF_URL = 'https://qcode-mrt.vercel.app/pdf/';   // kompres PDF, PDF ke Word, gabung, pisah
+  const RUMUS_URL = 'https://qcode-mrt.vercel.app/rumus/';   // belajar rumus Excel
   const ODNER_URL = 'https://qcode-mrt.vercel.app/odner/';   // label odner, kirim barang, dan rak
   // Di web QCode alat dibuka di tab yang sama, jadi tombol kembali (juga tombol HP) pulang ke portal. Di Apps Script tetap tab baru.
   /* Buka alat. Selama musik/murottal bunyi, alatnya dimuat di dalam portal supaya suaranya tidak terputus. */
