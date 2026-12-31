@@ -35,7 +35,7 @@ function pindah(k, awal) {
 /* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri, tersimpan di perangkat ini */
 const KTP = 'qcode-kantor-tempat', bacaTempat = () => { try { return JSON.parse(localStorage.getItem(KTP)) || {}; } catch { return {}; } }, tempat = (n) => bacaTempat()[n] || n;
 $('#bNama').onclick = () => {
-  lepasGaya(); terbuka = { tempat: true }; const l = [...new Set([...(denah[lokasi].ruang || [])].sort((a, b) => !!b[4] - !!a[4]).map((r) => r[0]))]; badan = h('div', { class: 'badan' }, h('div', { class: 'tpt' }, h('p', {}, 'Ketik nama yang kamu mau. Kosongkan untuk kembali ke nama awal.'), l.map((n) => h('label', {}, n, h('input', { value: bacaTempat()[n] || '', placeholder: n, maxlength: '28', autocomplete: 'off', oninput: (e) => { const o = bacaTempat(), v = e.target.value.replace(/\s+/g, ' ').trim(); if (v && v !== n) o[n] = v; else delete o[n]; try { localStorage.setItem(KTP, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } gambarBarisan(lokasi); aturShift(true); } })))));
+  lepasGaya(); terbuka = { tempat: true }; const l = [...new Set([...(denah[lokasi].ruang || [])].sort((a, b) => !!b[4] - !!a[4]).map((r) => r[0]))]; badan = h('div', { class: 'badan' }, h('div', { class: 'tpt' }, h('p', {}, 'Ketik nama yang kamu mau. Kosongkan untuk kembali ke nama awal.'), l.map((n) => h('label', {}, n, h('input', { value: bacaTempat()[n] || '', placeholder: n, maxlength: '28', autocomplete: 'off', oninput: (e) => { const o = bacaTempat(), v = e.target.value.replace(/\s+/g, ' ').trim(); if (v && v !== n) o[n] = v; else delete o[n]; try { localStorage.setItem(KTP, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } gambarBarisan(lokasi); aturShift(true); timHidup().forEach((d) => tulisGiat(d.id)); } })))));
   panel.replaceChildren(kepala('Nama tempat', 'Langsung berubah di peta', '#a4502c'), badan); tampilPanel();
 };
 /* ═══════ Cuaca asli Pulau Beringin dan musim kopi ═══════ */
@@ -149,7 +149,7 @@ function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala
 /* Nama karyawan bisa diganti. Selalu tersimpan di perangkat ini; bila server mendukung, ikut di semua perangkat. */
 const KN = 'qcode-kantor-nama', bacaNama = () => { try { return JSON.parse(localStorage.getItem(KN)) || {}; } catch { return {}; } }, tulisNama = (o) => { try { localStorage.setItem(KN, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } };
 let namaDasar = {}, serverNama = false;
-function pakaiNama() { const u = bacaNama(); for (const d of semua) d.nama = tim.a[d.id].nama = u[d.id] || namaDasar[d.id]; if (tim) { gambarBarisan(lokasi); aturShift(true); } }
+function pakaiNama() { const u = bacaNama(); for (const d of semua) d.nama = tim.a[d.id].nama = u[d.id] || namaDasar[d.id]; if (tim) { gambarBarisan(lokasi); aturShift(true); timHidup().forEach((d) => tulisGiat(d.id)); } }
 async function kirimNama() { const u = bacaNama(); if (!serverNama || !Object.keys(u).length) return; const r = await api('aiAtur', { nama: u }); namaDasar = { ...namaDasar, ...r.nama }; tulisNama(Object.fromEntries(Object.entries(u).filter(([k]) => !(k in r.nama)))); }   // yang belum dikenal server tetap disimpan di sini
 function judulNama(x) {
   const wadah = h('h2', { class: 'nama' }), lihat = () => wadah.replaceChildren(h('button', { type: 'button', 'aria-label': `Ganti nama ${x.nama}`, title: 'Ganti nama', onclick: ubahNama }, h('span', {}, x.nama), ikon('pena')));
