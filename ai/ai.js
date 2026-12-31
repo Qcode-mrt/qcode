@@ -3,6 +3,7 @@ import { api, sesi, langkah } from './api.js';
 import { jari } from './bio.js';
 import { h, markdown, polos } from './teks.js';
 import { bacaPrompt, buatGambar, kartuGambar, mintaGambar, perintahPrompt } from './gambar.js';
+import { bacaLagu, buatPemutar, kartuCari } from './lagu.js';
 import { bahasa, denganBahasa, pilihBahasa } from './bahasa.js';
 
 const $ = (s) => document.querySelector(s);
@@ -15,6 +16,7 @@ const IK = {
   atur: '<path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/>',
   foto: '<path d="m20 11-8.2 8.2a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7l-8.2 8.2a1.7 1.7 0 0 1-2.4-2.4l7.6-7.6"/>',
   mik: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>',
+  jeda: '<path d="M8 5v14M16 5v14" stroke-width="3.5"/>', putar: '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>', maju: '<path d="M5 5v14l10-7zM19 5v14" fill="currentColor"/>', mundur: '<path d="M19 5v14L9 12zM5 5v14" fill="currentColor"/>', daftar: '<path d="M4 6h12M4 12h9M4 18h7M18 18V9l3 1.500"/><circle cx="16" cy="18" r="2"/>',
   cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', silang: '<path d="M6 6l12 12M18 6 6 18"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>',
   jari: '<path d="M12 10a2 2 0 0 0-2 2c0 1-.1 2.5-.3 4M14 13.1c0 2.4 0 6.4-1 8.9M17.3 21c.1-.6.4-2.3.5-3M2 12a10 10 0 0 1 18-6M2 16h.01M21.8 16c.2-2 .1-5.4 0-6M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .3-2M8.7 22c.2-.7.4-1.3.6-2M9 6.8a6 6 0 0 1 9 5.2v2"/>',
   tampil: '<path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-.7-1.5-.7-2.5.8-1.5 1.7-1.5H17a4 4 0 0 0 4-4c0-4.5-4-8-9-8z"/><path d="M7.5 11.5h.01M10.5 7.5h.01M15 8h.01" stroke-width="3"/>',
@@ -23,6 +25,8 @@ const IK = {
 };
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
 for (const [id, n] of [['bRiwayat', 'riwayat'], ['bBaru', 'baru'], ['bAtur', 'atur'], ['bTampil', 'tampil'], ['bFoto', 'foto'], ['bMik', 'mik'], ['bKirim', 'kirim']]) $('#' + id).append(ikon(n));
+
+const pemutar = buatPemutar(h, ikon, $('#pemutar'));
 
 /* Maskot Q disisipkan sebagai SVG hidup supaya matanya bisa bergerak saat berpikir */
 let svgQ = '';
@@ -128,6 +132,7 @@ async function mulai() {
 const CONTOH = [
   ['Pagi ini', 'Cuaca hari ini, jadwal sholat, jadwal kalender, sama tugas saya yang belum selesai'],
   ['Bikin gambar', 'Buatkan gambar '],
+  ['Setel lagu', 'Setel lagu Sumatera Selatan'],
   ['Pengingat', 'Ingatkan saya besok jam 8 pagi: '],
   ['Baca foto', 'foto'],
   ['Pesan WA', 'Buatkan pesan WhatsApp yang sopan untuk '],
@@ -202,7 +207,15 @@ async function kirim(teks) {
   const b = balonAI(pa);
   isi.querySelector('.alur').append(balonSaya(ps), b.el);
   keBawah(true); simpan();
+  const lagu = !foto.length && bacaLagu(teks, pemutar.aktif()); if (lagu) return jawabLagu(lagu, pa, b);
   await (!foto.length && !status?.gambar && mintaGambar(teks, gambarTerakhir()) ? pintasGambar(teks, pa, b) : putar(pa, b));
+}
+
+/** Perintah lagu dijawab langsung di sini: tidak menunggu server dan tidak memakan kuota Gemini. */
+function jawabLagu(l, pa, b) {
+  if (l.aksi) pemutar.kendali(l.aksi); else if (l.antre) pemutar.setel(l.antre, l.mulai);
+  pa.teks = l.jawab; pa.selesai = true; if (l.antre) pa.langkah.push({ label: 'Setel lagu' }); if (l.cari) pa.langkah.push({ label: 'Cari di daftar lagu', kartu: [kartuCari(l.cari)] });
+  obrolan.riwayat.push({ role: 'model', parts: [{ text: l.jawab }] }); b.segar(); simpan();
 }
 
 /** Buat gambar lalu tampilkan di jawaban pa. */

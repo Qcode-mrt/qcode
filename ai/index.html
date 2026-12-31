@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Qcode AI</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.pollinations.ai; font-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://image.pollinations.ai; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://image.pollinations.ai; font-src 'self'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://image.pollinations.ai; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#fff7f3">
 <script src="tema.js"></script>
 <link rel="icon" href="q.svg">
@@ -22,6 +22,7 @@
   <button class="ik" id="bAtur" type="button" aria-label="Pengaturan"></button>
 </header>
 <main id="isi"></main>
+<section class="pemutar" id="pemutar" aria-label="Pemutar lagu" hidden></section>
 <form class="tulis" id="tulis" hidden>
   <div class="lampiran" id="lampiran" hidden></div>
   <div class="kotak">
