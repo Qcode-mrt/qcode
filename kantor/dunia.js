@@ -98,7 +98,9 @@ export class Bangunan {
 }
 
 /* ═══════ KARAKTER ═══════ */
-const bagian = (isi) => { const b = new Bangunan([0, 0, 1, 1]); isi(b); const g = T.mergeGeometries(b.tumpuk.padat); return new T.Mesh(g, BAHAN); };
+/** Diisi hidup.js: gerakan kerja dan alat yang dipegang. */
+export const POSE = {}, ALAT = {};
+export const bagian = (isi) => { const b = new Bangunan([0, 0, 1, 1]); isi(b); const g = T.mergeGeometries(b.tumpuk.padat); return new T.Mesh(g, BAHAN); };
 const BAHAN = new T.MeshLambertMaterial({ vertexColors: true });
 const MAT_BAYANG = new T.MeshBasicMaterial({ color: '#1a0f1f', transparent: true, opacity: .22, depthWrite: false });
 
@@ -131,23 +133,40 @@ export class Karyawan {
     this.lk.position.set(-.29, .97, 0); this.ln.position.set(.29, .97, 0); this.kk.position.set(-.115, .5, 0); this.kn.position.set(.115, .5, 0);
     if (this.sendi) [this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn].forEach((o, i) => o.rotation.copy(this.sendi[i].rotation));   // lanjutkan pose terakhir
     this.badan.remove(...dulu); dulu.forEach((o) => o.traverse((x) => x.geometry?.dispose())); this.sendi = [this.torso, this.kepala, this.lk, this.ln, this.kk, this.kn]; this.badan.add(...this.sendi);
+    const dipegang = this.dipegang; this.dipegang = ''; this.pegang(dipegang || ''); this.payung = null;
+  }
+  /** Alat kerja di tangan kanan atau di punggung. */
+  pegang(n) {
+    if (n === (this.dipegang || '')) return; this.alat?.parent?.remove(this.alat); this.alat?.geometry.dispose(); this.alat = null; this.dipegang = n; if (!ALAT[n]) return;
+    const [di, gambar, putar = 0] = ALAT[n], m = this.alat = bagian(gambar); if (di === 'tangan') { m.position.set(0, -.46, .03); m.rotation.x = putar; this.ln.add(m); } else this.badan.add(m);
   }
   get kursi() { return this.data.kursi; }
   /** Berdiri diam menghadap kamera selama lemari bajunya dibuka. */
   bergaya(kamera) { this.gaya = !!kamera; if (this.mode === 'pulang') return; if (!kamera) { if (this.mode === 'berdiri') this.tahan = 0; return; } this.mode = 'berdiri'; this.jalan = null; this.sampai = null; this.pulang = false; this.hadap = Math.atan2(kamera.x - this.akar.position.x, kamera.z - this.akar.position.z); this.tahan = 1e9; }
+  /* ----- kegiatan harian (hidup.js): jalan ke tempatnya, bekerja, lalu pindah ke titik berikutnya ----- */
+  get bebasTugas() { return !this.kerja && !this.izin && !this.gaya && !this.bertamu; }
+  aturRutin(r, langsung) { this.rutin = r; this.giliran = r.mulai || 0; if (!this.bebasTugas && !langsung) return; if (r.meja) { if (langsung) { this.akar.visible = true; this.pegang(''); this.pulang = false; this.duduk(); } else this.kembali(1.7); } else this.menuju(langsung); }
+  /** Turun dari teras atau keluar rumah sebelum berjalan. */
+  keluar() { this.akar.visible = true; if (this.dasar) { const [x, z] = this.dasar; this.akar.position.set(x, this.b.tinggi(x, z), z); this.dasar = null; } }
+  menuju(langsung) {
+    const r = this.rutin, [x, z, arah, o = {}] = r.tempat[this.giliran % r.tempat.length], p = this.akar.position; this.pulang = false; this.pegang(r.alat);
+    const tiba = () => { this.mode = 'giat'; this.arah = arah; this.pegang(r.alat); if (o.atas) { this.dasar = [x, z]; p.set(...o.atas); } else p.set(x, this.b.tinggi(x, z), z); if (langsung) this.akar.rotation.y = arah; this.akar.visible = !o.sembunyi; this.tahan = acak(9, 19); };
+    if (langsung) { this.dasar = null; return tiba(); } if (!this.akar.visible && o.sembunyi && Math.hypot(p.x - x, p.z - z) < .1) return tiba(); this.pergi(x, z, tiba, this.b.diluar?.(x, z) || this.b.diluar?.(p.x, p.z) ? 2.3 : 1.6);
+  }
   duduk() { const k = this.kursi; this.mode = 'duduk'; this.jalan = null; this.akar.position.set(k.x, this.b.tinggi(k.x, k.z), k.z); this.akar.rotation.y = k.arah; }
   pergi(x, z, sampai, cepat = 1.5) {
-    const p = this.akar.position, j = this.b.jalur(p.x, p.z, x, z); if (!j) { sampai?.(); return; }
+    this.keluar(); const p = this.akar.position; let j = (this.b.rute || this.b.jalur).call(this.b, p.x, p.z, x, z); if (waktuGudang.kali > 1 && j?.length > 70) { j = j.slice(-26); [p.x, p.z] = j[0]; }   // hari dipercepat: jalan jauhnya diringkas
+    if (!j) { sampai?.(); return; }
     this.mode = 'jalan'; this.jalan = j; this.ke = 0; this.sampai = sampai; this.laju = cepat;
   }
-  kembali(cepat = 1.5) { if (this.gaya) return; if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
+  kembali(cepat = 1.5) { if (this.gaya) return; if (this.rutin && !this.rutin.meja && !this.kerja && !this.izin) return this.menuju(); this.pegang(''); if (this.mode === 'duduk' || this.pulang) { this.laju = Math.max(this.laju || 0, cepat); return; } this.pulang = true; this.pergi(this.kursi.x, this.kursi.z, () => { this.pulang = false; this.duduk(); }, cepat); }
   /** Pulang lewat pintu, atau datang lagi. langsung = tanpa berjalan. */
   setHadir(v, langsung) {
     if (v === (this.hadir ?? true)) return; this.hadir = v; const [px, pz] = this.pintu;
     if (v) { this.akar.visible = true; if (langsung) return this.duduk(); this.mode = 'berdiri'; this.pulang = false; this.akar.position.set(px, 0, pz); this.kembali(2.4); }
     else { const hilang = () => { if (this.hadir) return; this.akar.visible = false; this.mode = 'pulang'; }; if (langsung) hilang(); else { this.pulang = false; this.pergi(px, pz, hilang, 1.8); } }
   }
-  setKerja(v) { if (v) this.setHadir(true); this.kerja = v; if (v && this.mode !== 'duduk' && !this.bertamu) this.kembali(2.6); }
+  setKerja(v) { if (v) { this.setHadir(true); if (!this.kerja && this.rutin) { this.keluar(); const p = this.akar.position; if (this.b.diluar?.(p.x, p.z)) p.set(this.b.gerbang[0], 0, this.b.gerbang[1]); } } else if (this.kerja) this.sisa = 6; this.kerja = v; if (v && this.mode !== 'duduk' && !this.bertamu) this.kembali(2.6); }
   /** Mendatangi meja rekan untuk memberi tugas, lalu pulang. */
   datangi(rekan) {
     if (tenang) return; const k = rekan.kursi, sx = k.x + Math.sin(k.arah) * 1.9, sz = k.z + Math.cos(k.arah) * 1.9; this.bertamu = true; this.pulang = false;
@@ -159,9 +178,13 @@ export class Karyawan {
     let ll = 0, lr = 0, kl = 0, kr = 0, y = 0, ky = 0, kx = 0, condong = 0;
     if (this.mode === 'jalan') {
       const tj = this.jalan[this.ke]; if (!tj) { const s = this.sampai; this.mode = 'berdiri'; this.sampai = null; s?.(); }
-      else { const dx = tj[0] - p.x, dz = tj[1] - p.z, d = Math.hypot(dx, dz), v = this.laju * dt; if (d <= v) { p.x = tj[0]; p.z = tj[1]; this.ke++; } else { p.x += dx / d * v; p.z += dz / d * v; } if (d > .01) this.akar.rotation.y = lerpSudut(this.akar.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 12)); }
+      else { const dx = tj[0] - p.x, dz = tj[1] - p.z, d = Math.hypot(dx, dz), v = this.laju * dt * (waktuGudang.kali || 1); if (d <= v) { p.x = tj[0]; p.z = tj[1]; this.ke++; } else { p.x += dx / d * v; p.z += dz / d * v; } if (d > .01) this.akar.rotation.y = lerpSudut(this.akar.rotation.y, Math.atan2(dx, dz), Math.min(1, dt * 12)); }
       p.y = this.b.tinggi(p.x, p.z); const a = Math.sin(t * 5.2 * this.laju / 1.5 * 1.25) * .62; kl = a; kr = -a; ll = -a * .8; lr = a * .8; y = Math.abs(Math.cos(t * 6.5)) * .035;
+    } else if (this.mode === 'giat') {
+      this.akar.rotation.y = lerpSudut(this.akar.rotation.y, this.arah, Math.min(1, dt * 7)); ({ ll = 0, lr = 0, kl = 0, kr = 0, y = 0, ky = 0, kx = 0, condong = 0 } = POSE[dunia.sorak && this.akar.visible ? 'sorak' : this.rutin.pose](t));
+      if (this.rutin.tempat.length > 1 && !tenang && (this.tahan -= dt * (waktuGudang.kali || 1)) < 0) { this.giliran++; this.menuju(); }
     } else if (this.mode === 'duduk') {
+      if (this.rutin && !this.rutin.meja && this.bebasTugas && (this.sisa = (this.sisa ?? 0) - dt) < 0) this.menuju();
       y = -.1; kl = kr = -1.5;
       if (this.kerja) { condong = .1; ll = -1.12 + Math.sin(t * 17) * .09; lr = -1.12 + Math.sin(t * 15 + 1.4) * .09; kx = .16 + Math.sin(t * 1.7) * .04; ky = Math.sin(t * .9) * .1; }
       else { ll = lr = -.85; ky = Math.sin(t * .45) * .38; kx = Math.sin(t * .8) * .05; }
@@ -171,19 +194,20 @@ export class Karyawan {
       ky = Math.sin(t * .7) * .25; if (this.bertamu) { lr = -1.1 + Math.sin(t * 6) * .25; }
       if ((this.tahan -= dt) < 0) { this.hadap = null; this.bertamu = false; this.pulang = false; this.kembali(this.kerja ? 2.4 : 1.4); }
     }
+    const hujan = this.mode === 'jalan' && this.b.rute && dunia.cuaca?.hujan > 0 && !(p.x > 3 && p.x < 19 && p.z > 0 && p.z < 10); if (hujan !== !!this.payung?.visible) { if (!this.payung) { this.payung = bagian(ALAT.payung[1]); this.badan.add(this.payung); } this.payung.visible = hujan; } if (hujan) lr = -1.25;
     if (this.izin) { lr = -2.9 + Math.sin(t * 7) * .22; kx = -.1; }   // angkat tangan minta ACC
     const n = Math.min(1, dt * 14), g = (o, s, v) => { o.rotation[s] += (v - o.rotation[s]) * n; };
     g(this.lk, 'x', ll); g(this.ln, 'x', lr); g(this.kk, 'x', kl); g(this.kn, 'x', kr); g(this.kepala, 'y', ky); g(this.kepala, 'x', kx); g(this.torso, 'x', condong);
     B.position.y += (y + Math.sin(t * 2) * .006 - B.position.y) * n;
     if (this.ganti > 0) { this.ganti = Math.max(0, this.ganti - dt); const u = 1 - this.ganti / .7, l = Math.sin(u * Math.PI); B.rotation.y = (1 - (1 - u) ** 3) * Math.PI * 2; B.position.y += l * .06; B.scale.set(1.12 * (1 - .12 * l), 1.12 * (1 + .14 * l), 1.12 * (1 - .12 * l)); if (!this.ganti) { B.rotation.y = 0; B.scale.setScalar(1.12); } }
   }
-  titikLabel(v) { return v.copy(this.akar.position).setY(this.akar.position.y + (this.mode === 'duduk' ? 1.62 : 1.8)); }
+  titikLabel(v) { return v.copy(this.akar.position).setY(this.akar.position.y + (this.mode === 'duduk' || (this.mode === 'giat' && this.dasar) ? 1.62 : 1.8)); }
 }
 
 /* ═══════ DUNIA ═══════ */
 const WAKTU = { siang: ['#dbe8cf', '#ffffff', '#b9a68c', 1.55, '#fff3dc', 2.5], sore: ['#f3c9a0', '#ffe4cc', '#a07a72', 1.45, '#ffb676', 2.3], malam: ['#171233', '#8f8ccb', '#3a2f4d', 1.25, '#a9adff', .55] };
 /** Jam di gudang (WIB). paksa = jam yang sedang dicoba lewat tombol waktu. */
-export const waktuGudang = { paksa: null, jam() { return this.paksa ?? Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24; } };
+export const waktuGudang = { paksa: null, kali: 1, jam() { return this.paksa ?? Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jakarta', hour: '2-digit', hour12: false }).format(new Date())) % 24; } };
 export const suasana = () => { const j = waktuGudang.jam(); return j >= 18 || j < 5 ? 'malam' : j >= 16 || j < 6 ? 'sore' : 'siang'; };
 
 export class Dunia {
@@ -241,7 +265,7 @@ export class Dunia {
     const datar = new T.Vector3(arah.x, 0, arah.z).normalize(), kanan = new T.Vector3(datar.z, 0, -datar.x); titik = titik.clone().addScaledVector(datar, t * sisaBawah / 2 / arah.y).addScaledVector(kanan, t * this.c.aspect * sisaKanan / 2);
     const pos = titik.clone().addScaledVector(arah, jarak); if (langsung || tenang) { this.o.target.copy(titik); this.c.position.copy(pos); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b: pos, c: this.o.target.clone(), d: titik, t: 0 };
   }
-  ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => !['duduk', 'pulang'].includes(x.mode)).length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
+  ajakSantai(o) { const L = this.kini; if (L.orang.filter((x) => !['duduk', 'pulang', 'giat'].includes(x.mode)).length >= 2) return; const s = L.santai[Math.floor(Math.random() * L.santai.length)]; o.pergi(s[0], s[1], () => { o.mode = 'berdiri'; o.hadap = s[2] ?? 0; o.tahan = acak(5, 12); }, 1.35); }
   bingkai(dt, t) {
     if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / (f.lama || .85)); const e = f.lama ? f.t * f.t * (3 - 2 * f.t) : 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
     const L = this.kini, q = this.o.target, j = L.jelajah || 24, [x0, x1, z0, z1] = L.batas || [L.tengah[0] - j, L.tengah[0] + j, L.tengah[1] - 24, L.tengah[1] + 24]; q.x = T.MathUtils.clamp(q.x, x0, x1); q.z = T.MathUtils.clamp(q.z, z0, z1);

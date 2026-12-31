@@ -9,6 +9,7 @@ import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
 import { bukaPotret } from './potret.js';
 import { naikMotor } from './naik.js';
+import { buatUnggun, jadwalHari, jamHalus, kegiatanKini, pasangRute } from './hidup.js';
 import { hitungTahun, jagaTahunBaru, musimPesta, pesta } from './pesta.js';
 import { buatPemutar, daerah, kocok, laguSaya } from '../ai/lagu.js';
 
@@ -28,7 +29,7 @@ function pindah(k, awal) {
   document.querySelectorAll('.lokasi button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
   // Desa satu dunia dengan Kebun Kopi: kameranya terbang, bukan ganti tempat
   if (dunia) { const rumah = k === 'desa' ? 'kebun' : k, baru = dunia.kini !== dunia.lokasi[rumah]; if (baru) dunia.pindah(rumah); if (k === 'desa') dunia.pandang(denah.desa.pandang, baru); else if (!baru) dunia.utuh(false, 2.6); }
-  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true); pasangAlam();
+  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); if (hariCepat && k !== 'kebun' && k !== 'desa') selesaiHari(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true); pasangAlam(); if (tim7()) { if (!Object.keys(giatLama).length) aturHidup(true); timKebun.forEach((d) => tulisGiat(d.id)); }
 }
 /* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri, tersimpan di perangkat ini */
 const KTP = 'qcode-kantor-tempat', bacaTempat = () => { try { return JSON.parse(localStorage.getItem(KTP)) || {}; } catch { return {}; } }, tempat = (n) => bacaTempat()[n] || n;
@@ -74,7 +75,7 @@ $('#bFoto').onclick = () => {
   bukaPotret({ h, dunia, ikon, logo, tempat: t, judul: tempat(n), ket: k || jam }).catch((e) => console.error(e));
 };
 function gambarBarisan(k) {
-  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${tempat(r[0])} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); if (r[4].lagu) { const { x, y, z, jarak, dari } = r[4], a = new T.Vector3(...dari).normalize().multiplyScalar(jarak); panelLagu(); return dunia?.pandang([[x + a.x, y + a.y, z + a.z], [x, y, z]]); } dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, tempat(r[0])) : h('b', { class: 'rg' }, tempat(r[0]))), ...(k === 'desa' ? [] : denah[k].tim).map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${tempat(r[0])} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); if (r[4].lagu) { const { x, y, z, jarak, dari } = r[4], a = new T.Vector3(...dari).normalize().multiplyScalar(jarak); panelLagu(); return dunia?.pandang([[x + a.x, y + a.y, z + a.z], [x, y, z]]); } dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, tempat(r[0])) : h('b', { class: 'rg' }, tempat(r[0]))), ...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama, h('small')))));
   $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, huruf(d.nama)), h('span', {}, d.nama), h('small', {}, d.jabatan))));
   if (terbuka) document.querySelectorAll(`[data-id="${terbuka.id}"]`).forEach((e) => e.classList.add('pilih')); denah[k].tim.forEach((d) => berubah(d.id));
 }
@@ -89,6 +90,29 @@ function aturShift(langsung) {
     if (e) { e.toggleAttribute('data-pulang', !ada); e.lastChild.textContent = d.shift ? `Jam ${a}–${b}` : ada ? d.jabatan : `Masuk jam ${a}`; } if (o && (ada || ['siap', 'selesai', 'gagal'].includes(x.status))) o.setHadir(ada, langsung); }
 }
 setInterval(() => aturShift(false), 3e4);
+/* ═══════ Kegiatan harian tim kebun: Subuh, bagi tugas, kerja, makan, pulang, tidur (isi jadwalnya di hidup.js) ═══════ */
+let unggun = null, hariCepat = null, giatLama = {}; const tim7 = () => lokasi === 'kebun' || lokasi === 'desa';
+const musimKini = () => CU.musim || musimBulan(bulanIni()), jamKebun = () => hariCepat ? hariCepat.jam : jamHalus(), jamTulis = (j) => `${String(Math.floor(j)).padStart(2, '0')}.${String(Math.floor(j % 1 * 60)).padStart(2, '0')}`;
+function aturHidup(langsung) {
+  if (!dunia || !tim7()) return; const jam = jamKebun(), hujan = (cuacaKini().hujan || 0) >= 1;
+  for (const d of timKebun) { const r = kegiatanKini(d.id, jam, musimKini(), hujan), o = dunia.orang(d.id); if (!r || !o || (giatLama[d.id]?.id === r.id && !langsung)) continue; giatLama[d.id] = r; o.aturRutin(r, langsung); tulisGiat(d.id); }
+  const pestaKini = Object.values(giatLama).some((r) => /tahunbaru|sorak/.test(r.id)); if (unggun) unggun.visible = pestaKini; dunia.sorak = pestaKini && !!document.querySelector('#pesta .ps-t h2');
+}
+/** Kegiatan yang sedang dikerjakan tampil di barisan bawah, di label nama saat didekati, dan di kepala panel. */
+function tulisGiat(id) {
+  const r = giatLama[id]; if (!r || !tim7()) return; const b = $(`#barisan [data-id="${id}"] small`), l = $(`#label [data-id="${id}"] small`); if (b) b.textContent = r.pendek; if (l) l.textContent = r.nama;
+  if (terbuka?.id === id) { const k = panel.querySelector('.kepala p'); if (k) k.textContent = `${tim.a[id].jabatan} · ${r.nama}`; panel.querySelectorAll('.hr-j li').forEach((e, i) => e.toggleAttribute('data-kini', i === r.i)); }
+}
+const daftarHari = (id) => { const J = jadwalHari(id, musimKini()), i = giatLama[id]?.i; return J.length ? h('details', { class: 'hr-j' }, h('summary', {}, 'Kegiatan hari ini'), h('ol', {}, J.map((x, n) => h('li', n === i ? { 'data-kini': '' } : {}, h('time', {}, jamTulis(x.jam)), h('span', {}, x.nama))))) : null; };
+/* Lihat sehari: pukul 04.20 sampai 22.00 diputar dalam dua menit */
+function mulaiHari() {
+  if (hariCepat) return selesaiHari(); tutupPanel(); hariCepat = { jam: 4.3, t: performance.now() }; waktuGudang.kali = 4; document.body.classList.add('sehari');
+  const detak = () => { if (!hariCepat) return; const k = performance.now(), dt = Math.min(200, k - hariCepat.t); hariCepat.t = k; hariCepat.jam += dt / 7000; const j = hariCepat.jam; if (j >= 22) return selesaiHari(); const f = suasana(); waktuGudang.paksa = j; if (f !== suasana()) dunia.waktu(); bHari.lastChild.textContent = `${jamTulis(j)} · Berhenti`; aturHidup(false); hariCepat.raf = requestAnimationFrame(detak); };
+  waktuGudang.paksa = 4.3; dunia.waktu(); giatLama = {}; aturHidup(true); detak();
+}
+function selesaiHari() { cancelAnimationFrame(hariCepat?.raf); hariCepat = null; waktuGudang.kali = 1; waktuGudang.paksa = null; bWaktu.lastChild.textContent = 'Otomatis'; document.body.classList.remove('sehari'); bHari.lastChild.textContent = 'Lihat sehari'; dunia.waktu(); giatLama = {}; aturHidup(true); }
+const bHari = h('button', { type: 'button', class: 'hri', title: 'Lihat kegiatan sehari, dari Subuh sampai malam', onclick: mulaiHari }, ikon('waktu'), h('span', {}, 'Lihat sehari')); chip.append(bHari);
+setInterval(() => aturHidup(false), 1000);
 document.querySelectorAll('.lokasi button').forEach((b) => { b.onclick = () => pindah(b.dataset.l); });
 /* Tombol waktu: mencoba suasana lain, lalu kembali mengikuti jam sebenarnya */
 const FASE = [['siang', 'Siang', 10], ['sore', 'Sore', 17], ['malam', 'Malam', 21]], bWaktu = $('#bWaktu');
@@ -103,7 +127,7 @@ $('#bUtuh').onclick = () => { tutupPanel(); if (lokasi === 'desa') dunia?.pandan
 const redaSelesai = {};
 function berubah(id) {
   if (!tim) return; const x = tim.a[id], o = dunia?.kini?.orang.find((q) => q.data.id === id);
-  if (o) { o.setKerja(['kerja', 'antre'].includes(x.status)); o.izin = x.status === 'izin'; if (o.izin) o.kembali(2.4); }
+  if (o) { const dulu = o.kerja, kerja = ['kerja', 'antre'].includes(x.status); o.setKerja(kerja); if (kerja && !dulu && terbuka?.id === id && o.rutin && !o.rutin.meja) dunia.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0); o.izin = x.status === 'izin'; if (o.izin) o.kembali(2.4); }
   document.querySelectorAll(`[data-id="${id}"]`).forEach((e) => { e.dataset.s = x.status; e.setAttribute('aria-label', `${x.nama}, ${x.jabatan}, ${NAMA_STATUS[x.status]}`); });
   clearTimeout(redaSelesai[id]); if (x.status === 'selesai') redaSelesai[id] = setTimeout(() => { if (x.status === 'selesai') tim.set(x, 'siap'); }, terbuka?.id === id ? 2500 : 20000);
   const acc = tim.menungguAcc(), b = $('#bAcc'); b.hidden = !acc.length || (terbuka && acc.length === 1 && acc[0].id === terbuka.id); if (acc.length) { b.replaceChildren(h('b', {}, '!'), acc.length === 1 ? `${acc[0].nama} butuh ACC` : `${acc.length} butuh ACC`); b.onclick = () => { const y = acc.find((q) => q.kantor === lokasi) || acc[0]; pindah(y.kantor); bukaOrang(y.id); }; }
@@ -113,7 +137,7 @@ function berubah(id) {
 const v3 = new T.Vector3();
 function gambarLabel(orang, proyeksi, jarak) {
   for (const r of denah[lokasi].ruang || []) { if (!r.el) continue; const [x, y, d] = proyeksi(v3.set(r[1], r[2], r[3])); r.el.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`; r.el.hidden = !d || jarak < 24; }
-  const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d || !o.akar.visible; e.classList.toggle('jauh', jauh); }
+  const jauh = jarak > 62; for (const o of orang) { const e = o.lb ||= $(`#label [data-id="${o.data.id}"]`); if (!e?.isConnected) { o.lb = null; continue; } const [x, y, d] = proyeksi(o.titikLabel(v3)); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; e.hidden = !d || !o.akar.visible || (tim7() && (lokasi === 'desa') !== o.akar.position.y < -14); e.classList.toggle('rinci', jarak < 27); e.classList.toggle('jauh', jauh); }
 }
 
 /* ═══════ Panel ═══════ */
@@ -148,7 +172,7 @@ function bukaOrang(id) {
   const suruh = (t) => { t = t.trim(); if (!t && !foto.length) return; if (!siapServer) return layarMasuk(); const f = foto; foto = []; gambarLamp(); teks.value = ''; tinggi(); tim.tugas(id, t, { foto: f }); badan.scrollTop = badan.scrollHeight; };
   teks.oninput = tinggi; teks.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && matchMedia('(pointer:fine)').matches) { e.preventDefault(); suruh(teks.value); } };
   tulis = { kirim, contoh: (t) => { teks.value = t; tinggi(); teks.focus(); } };
-  panel.replaceChildren(kepala(judulNama(x), x.jabatan, x.warna, h('button', { class: 'ik bBaju', type: 'button', 'aria-label': 'Ganti baju', 'aria-pressed': 'false', title: 'Ganti baju', onclick: () => { terbuka.baju = !terbuka.baju; panel.querySelector('.bBaju').setAttribute('aria-pressed', String(terbuka.baju)); panel.querySelector('.tulis').hidden = terbuka.baju; gambarPercakapan(true); if (terbuka.baju) { badan.scrollTop = 0; dunia?.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0, 9); } dunia?.orang(id)?.bergaya(terbuka.baju && dunia.c.position); } }, ikon('baju')), h('button', { class: 'ik', type: 'button', 'aria-label': 'Hapus percakapan', onclick: (e) => { const b = e.currentTarget; if (b.dataset.y) { tim.bersihkan(id); delete b.dataset.y; b.replaceChildren(ikon('sampah')); return; } b.dataset.y = '1'; b.textContent = 'Hapus?'; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.replaceChildren(ikon('sampah')); } }, 2600); } }, ikon('sampah'))), badan,
+  panel.replaceChildren(kepala(judulNama(x), giatLama[id] && x.kantor === 'kebun' ? `${x.jabatan} · ${giatLama[id].nama}` : x.jabatan, x.warna, h('button', { class: 'ik bBaju', type: 'button', 'aria-label': 'Ganti baju', 'aria-pressed': 'false', title: 'Ganti baju', onclick: () => { terbuka.baju = !terbuka.baju; panel.querySelector('.bBaju').setAttribute('aria-pressed', String(terbuka.baju)); panel.querySelector('.tulis').hidden = terbuka.baju; gambarPercakapan(true); if (terbuka.baju) { badan.scrollTop = 0; dunia?.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0, 9); } dunia?.orang(id)?.bergaya(terbuka.baju && dunia.c.position); } }, ikon('baju')), h('button', { class: 'ik', type: 'button', 'aria-label': 'Hapus percakapan', onclick: (e) => { const b = e.currentTarget; if (b.dataset.y) { tim.bersihkan(id); delete b.dataset.y; b.replaceChildren(ikon('sampah')); return; } b.dataset.y = '1'; b.textContent = 'Hapus?'; setTimeout(() => { if (b.dataset.y) { delete b.dataset.y; b.replaceChildren(ikon('sampah')); } }, 2600); } }, ikon('sampah'))), badan,
     h('form', { class: 'tulis', onsubmit: (e) => { e.preventDefault(); if (tim.a[id].jalan && !teks.value.trim() && !foto.length) tim.henti(id); else suruh(teks.value); } }, lamp, h('div', {}, h('button', { class: 'ik', type: 'button', 'aria-label': 'Lampirkan foto', onclick: () => berkas.click() }, ikon('foto')), teks, kirim), berkas));
   teks.addEventListener('input', tombolKirim); tampilPanel(); gambarPercakapan(true); requestAnimationFrame(() => dunia?.dekati(id, lebar.matches ? 0 : .5, lebar.matches ? .32 : 0)); berubah(id);
   function tombolKirim() { const hentikan = !!tim.a[id].jalan && !teks.value.trim(); if (kirim.dataset.h !== String(hentikan)) { kirim.dataset.h = String(hentikan); kirim.replaceChildren(ikon(hentikan ? 'henti' : 'kirim')); kirim.setAttribute('aria-label', hentikan ? 'Hentikan' : 'Kirim'); } } tulis.segar = tombolKirim; tombolKirim();
@@ -157,7 +181,7 @@ const LINK_UNDANGAN = (d) => `../undangan/#isi=${LZString.compressToEncodedURICo
 function gambarPercakapan(paksa) {
   const x = tim.a[terbuka.id], bawah = paksa || badan.scrollHeight - badan.scrollTop - badan.clientHeight < 120; tulis.segar?.();
   if (terbuka.baju) { if (!badan.querySelector('.lemari')) badan.replaceChildren(gambarLemari(h, denah[x.kantor].tim.find((d) => d.id === x.id), () => dunia?.orang(x.id)?.dandani(true))); return; }
-  if (!x.pesan.length) { badan.replaceChildren(h('div', { class: 'awal' }, h('p', {}, x.bisa), h('b', {}, 'Contoh tugas'), x.contoh.map((t) => h('button', { type: 'button', onclick: () => tulis.contoh(t) }, t)))); return; }
+  if (!x.pesan.length) { badan.replaceChildren(h('div', { class: 'awal' }, h('p', {}, x.bisa), daftarHari(x.id), h('b', {}, 'Contoh tugas'), x.contoh.map((t) => h('button', { type: 'button', onclick: () => tulis.contoh(t) }, t)))); return; }
   badan.replaceChildren(...x.pesan.map((p, i) => p.dari !== 'agen'
     ? h('div', { class: 'saya' + (p.dari === 'pemilik' ? '' : ' dalam') }, p.dari !== 'pemilik' && h('small', {}, `Dari ${p.dari}`), p.foto?.map((u) => h('img', { src: u, alt: 'Foto dari Anda' })), !p.foto?.length && p.jumlahFoto && h('small', {}, 'Dengan foto'), p.teks && h('p', {}, p.teks))
     : h('article', { class: 'ai' }, p.langkah.length > 0 && h('ul', { class: 'jejak' }, p.langkah.map((l) => h('li', { class: l.gagal ? 'gagal' : l.jalan ? 'jalan' : '' }, l.jalan ? h('i') : ikon(l.gagal ? 'tutup' : 'cek'), l.ke ? h('button', { type: 'button', onclick: () => bukaOrang(l.ke) }, l.label) : h('span', {}, l.label), l.gagal && h('small', {}, l.gagal)))),
@@ -207,7 +231,7 @@ const logo = new Image(); logo.src = '../ai/q.svg';
 await Promise.allSettled([document.fonts.load('600 40px Fredoka'), logo.decode()]);
 denah = { qcode: kantorQcode(logo), gdsp: gudangGdsp(), kebun: { tim: timKebun } };
 for (const [k, d] of Object.entries(denah)) d.tim.forEach((x) => { x.kantor = k; });
-semua = Object.values(denah).flatMap((d) => d.tim); denah.desa = { tim: timKebun }; const bangunKebun = () => { Object.assign(denah.kebun, kebunKopi(logo)); Object.assign(denah.desa, denah.kebun.desa); return denah.kebun; };
+semua = Object.values(denah).flatMap((d) => d.tim); denah.desa = { tim: timKebun }; const bangunKebun = () => { Object.assign(denah.kebun, kebunKopi(logo)); pasangRute(denah.kebun.b); denah.kebun.b.grup.add(unggun = buatUnggun()); Object.assign(denah.desa, denah.kebun.desa); return denah.kebun; };
 tim = new Tim(semua, { ubah: berubah, mintaPin: () => layarMasuk('Sesi habis. Masukkan PIN lagi, pekerjaannya dilanjutkan.'), datangi: (a, b) => { const o = dunia?.orang(a), r = dunia?.orang(b); if (o && r) o.datangi(r); } });
 try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });

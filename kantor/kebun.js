@@ -11,15 +11,16 @@ const DATAR = [[1.3, -2.4, 20.8, 24.6], [-9.4, 12.6, 40.6, 24.6]], RUMAH = { x: 
 const halus = (v) => { v = T.MathUtils.clamp(v, 0, 1); return v * v * (3 - 2 * v); };
 const jalanX = (z) => 11 + 9 * S((z - 24.4) * .085);
 /* Desa memanjang mengikuti jalan utamanya. t = jauh menyusuri jalan, s = ke kiri dari jalan. */
-const PANGKAL = [-44, -84], AX = [-.5, -.866], KIRI = [-.866, .5], titik = (t, s) => [PANGKAL[0] + AX[0] * t + KIRI[0] * s, PANGKAL[1] + AX[1] * t + KIRI[1] * s], sumbu = (x, z) => { const a = x - PANGKAL[0], c = z - PANGKAL[1]; return [a * AX[0] + c * AX[1], a * KIRI[0] + c * KIRI[1]]; };
+export const PANGKAL = [-44, -84], AX = [-.5, -.866], KIRI = [-.866, .5], titik = (t, s) => [PANGKAL[0] + AX[0] * t + KIRI[0] * s, PANGKAL[1] + AX[1] * t + KIRI[1] * s], sumbu = (x, z) => { const a = x - PANGKAL[0], c = z - PANGKAL[1]; return [a * AX[0] + c * AX[1], a * KIRI[0] + c * KIRI[1]]; };
 const lebarDesa = (t) => 27 - 14 * halus((t - 62) / 26) + 10 * halus((t - 104) / 22) - 14 * halus((t - 158) / 36);
-const sungaiS = (t) => lebarDesa(t) + 13 + 7 * S(t * .052 + .4) + 4 * S(t * .11 + 1), belok = (t) => 2.6 * S(t * .03) + 1.6 * S(t * .071);
+export const sungaiS = (t) => lebarDesa(t) + 13 + 7 * S(t * .052 + .4) + 4 * S(t * .11 + 1), belok = (t) => 2.6 * S(t * .03) + 1.6 * S(t * .071);
 const SUNGAI = (() => { const p = []; for (let t = 330; t >= -6; t -= 6) p.push(titik(t, sungaiS(t))); const q = sungaiS(-6); for (const [t, s2] of [[-12, 9], [-20, 21], [-24, 36], [-20, 52], [-12, 70], [-14, 92], [-26, 112], [-34, 136], [-28, 164], [-18, 196], [-24, 236]]) p.push(titik(t, q + s2)); return p; })();
 const jarakGaris = (P, x, z) => { let m = 1e9; for (let i = 1; i < P.length; i++) { const [a, c] = P[i - 1], [e, f] = P[i], u = e - a, v = f - c, k = T.MathUtils.clamp(((x - a) * u + (z - c) * v) / (u * u + v * v), 0, 1), q = Math.hypot(x - a - u * k, z - c - v * k); if (q < m) m = q; } return m; };
 /** Garis patah dihaluskan (Catmull-Rom). */
 const lengkung = (P, n = 10) => { const o = []; for (let i = 0; i < P.length - 1; i++) { const A = P[Math.max(0, i - 1)], B = P[i], D = P[i + 1], E = P[Math.min(P.length - 1, i + 2)]; for (let k = 0; k < n; k++) { const u = k / n, f = (j) => .5 * (2 * B[j] + (D[j] - A[j]) * u + (2 * A[j] - 5 * B[j] + 4 * D[j] - E[j]) * u * u + (3 * B[j] - A[j] - 3 * D[j] + E[j]) * u ** 3); o.push([f(0), f(1)]); } } o.push(P.at(-1)); return o; };
-const JALAN = lengkung([[-6.4, 22.6], [-15, 22.8], [-23, 17], [-26, 5], [-22, -9], [-26, -22], [-38, -31], [-40, -45], [-30, -58], [-33, -72], titik(2, 0)], 12);
-function tinggi(x, z) {
+export const GERBANG = [-6.4, 22.6];
+export const JALAN = lengkung([[-6.4, 22.6], [-15, 22.8], [-23, 17], [-26, 5], [-22, -9], [-26, -22], [-38, -31], [-40, -45], [-30, -58], [-33, -72], titik(2, 0)], 12);
+export function tinggi(x, z) {
   let d = 1e9; for (const [a, c, e, f] of DATAR) d = Math.min(d, Math.hypot(Math.max(a - x, 0, x - e), Math.max(c - z, 0, z - f)));
   if (d <= 0) return 0;
   let h = -LEMBAH * halus((d + 1.5) / 74) + LEMBAH * halus(1.5 / 74) + (S(x * .33 + 1) * C(z * .3) * .75 + S(x * .15 + z * .21) * .9) * halus(d / 7) * halus((80 - d) / 34);
