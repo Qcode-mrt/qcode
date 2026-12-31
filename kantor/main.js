@@ -4,13 +4,14 @@ import { jari } from '../ai/bio.js';
 import { h, markdown } from '../ai/teks.js';
 import { Dunia, T, suasana, waktuGudang } from './dunia.js';
 import { kantorQcode, gudangGdsp } from './denah.js';
-import { kebunKopi, timKebun } from './kebun.js';
+import { kebunKopi, timKebun, MUSIM, musimBulan } from './kebun.js';
 import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
 import { bukaPotret } from './potret.js';
+import { naikMotor } from './naik.js';
 
 const $ = (s) => document.querySelector(s), lebar = matchMedia('(min-width:900px)');
-const IK = { film: '<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><path d="m15 10.500 6-3v9l-6-3"/>', balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', waktu: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', pena: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', baju: '<path d="M8.500 4 3.500 7l2 4 2-1v10h9V10l2 1 2-4-5-3a3.500 3.500 0 0 1-7 0Z"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
+const IK = { awan: '<path d="M7 18h10a4 4 0 0 0 .6-7.960A6 6 0 0 0 6.200 11.500 3.300 3.300 0 0 0 7 18z"/>', motor: '<circle cx="5.500" cy="16" r="3.200"/><circle cx="18.500" cy="16" r="3.200"/><path d="M5.500 16l4-5h5.500l3.500 5M13 7h3l2.500 9M8 11h4"/>', film: '<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><path d="m15 10.500 6-3v9l-6-3"/>', balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', waktu: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', pena: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', baju: '<path d="M8.500 4 3.500 7l2 4 2-1v10h9V10l2 1 2-4-5-3a3.500 3.500 0 0 1-7 0Z"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
 $('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh')); $('#bVideo').prepend(ikon('film')); $('#bFoto').prepend(ikon('foto')); $('#bNama').append(ikon('pena'));
 const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
@@ -25,7 +26,7 @@ function pindah(k, awal) {
   document.querySelectorAll('.lokasi button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.l === k)));
   // Desa satu dunia dengan Kebun Kopi: kameranya terbang, bukan ganti tempat
   if (dunia) { const rumah = k === 'desa' ? 'kebun' : k, baru = dunia.kini !== dunia.lokasi[rumah]; if (baru) dunia.pindah(rumah); if (k === 'desa') dunia.pandang(denah.desa.pandang, baru); else if (!baru) dunia.utuh(false, 2.6); }
-  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true);
+  if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true); pasangAlam();
 }
 /* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri, tersimpan di perangkat ini */
 const KTP = 'qcode-kantor-tempat', bacaTempat = () => { try { return JSON.parse(localStorage.getItem(KTP)) || {}; } catch { return {}; } }, tempat = (n) => bacaTempat()[n] || n;
@@ -33,6 +34,20 @@ $('#bNama').onclick = () => {
   lepasGaya(); terbuka = { tempat: true }; const l = [...new Set([...(denah[lokasi].ruang || [])].sort((a, b) => !!b[4] - !!a[4]).map((r) => r[0]))]; badan = h('div', { class: 'badan' }, h('div', { class: 'tpt' }, h('p', {}, 'Ketik nama yang kamu mau. Kosongkan untuk kembali ke nama awal.'), l.map((n) => h('label', {}, n, h('input', { value: bacaTempat()[n] || '', placeholder: n, maxlength: '28', autocomplete: 'off', oninput: (e) => { const o = bacaTempat(), v = e.target.value.replace(/\s+/g, ' ').trim(); if (v && v !== n) o[n] = v; else delete o[n]; try { localStorage.setItem(KTP, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } gambarBarisan(lokasi); aturShift(true); } })))));
   panel.replaceChildren(kepala('Nama tempat', 'Langsung berubah di peta', '#a4502c'), badan); tampilPanel();
 };
+/* ═══════ Cuaca asli Pulau Beringin dan musim kopi ═══════ */
+const CUACA = { cerah: ['Cerah', {}], awan: ['Berawan', { gelap: .55 }], kabut: ['Berkabut', { gelap: .7, kabut: 1 }], gerimis: ['Gerimis', { gelap: .7, kabut: .35, hujan: .7 }], hujan: ['Hujan', { gelap: 1, kabut: .6, hujan: 1.6 }], petir: ['Hujan petir', { gelap: 1.2, kabut: .7, hujan: 2, petir: true }] };
+const CU = { asli: null, suhu: null, coba: '', musim: '' }, dariKode = (k) => k >= 95 ? 'petir' : k >= 61 && k <= 82 && k !== 66 && k !== 80 && k !== 61 ? 'hujan' : k >= 51 && k <= 82 ? 'gerimis' : k === 45 || k === 48 ? 'kabut' : k >= 2 ? 'awan' : 'cerah', bulanIni = () => Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Jakarta', month: 'numeric' }).format(new Date()));
+const cuacaKini = () => CUACA[CU.coba || CU.asli || 'cerah'][1], chip = h('div', { id: 'chip', hidden: true }), bCuaca = h('button', { type: 'button', onclick: panelCuaca }, ikon('awan'), h('span', {}, 'Cuaca')); chip.append(bCuaca, h('button', { type: 'button', class: 'mtr', onclick: mulaiNaik }, ikon('motor'), 'Naik motor')); $('#panggung').append(chip);
+let musimPasang = '';
+function pasangAlam() { const kebun = lokasi === 'kebun' || lokasi === 'desa'; chip.hidden = !kebun || !dunia; if (!kebun || !dunia) return; dunia.aturCuaca(cuacaKini()); const m = CU.musim || musimBulan(bulanIni()); if (denah.kebun.buah && m !== musimPasang) { denah.kebun.buah.atur(m); musimPasang = m; } bCuaca.lastChild.textContent = `${!CU.coba && CU.suhu != null ? `${CU.suhu}° ` : ''}${CUACA[CU.coba || CU.asli || 'cerah'][0]}`; }
+async function ambilCuaca() { try { const r = await fetch('https://api.open-meteo.com/v1/forecast?latitude=-4.502&longitude=103.637&current=temperature_2m,weather_code&timezone=Asia%2FJakarta'), d = (await r.json()).current; CU.suhu = Math.round(d.temperature_2m); CU.asli = dariKode(d.weather_code); pasangAlam(); if (terbuka?.cuaca) panelCuaca(); } catch { /* tanpa internet: tetap cerah */ } }
+function panelCuaca() {
+  lepasGaya(); terbuka = { cuaca: true }; const pil = (k, daftar, otomatis) => h('div', { class: 'pt-p', role: 'group' }, [['', otomatis], ...Object.entries(daftar).map(([a, [n]]) => [a, n])].map(([v, n]) => h('button', { type: 'button', 'aria-pressed': String(CU[k] === v), onclick: () => { CU[k] = v; pasangAlam(); panelCuaca(); } }, n))), m = CU.musim || musimBulan(bulanIni());
+  badan = h('div', { class: 'badan' }, h('div', { class: 'cm' }, h('p', {}, CU.asli ? `Sekarang di Pulau Beringin ${CUACA[CU.asli][0].toLowerCase()}, ${CU.suhu}°C.` : 'Cuaca aslinya belum terbaca. Cek internetnya.'), h('b', {}, 'Cuaca'), pil('coba', CUACA, 'Asli sekarang'), h('b', {}, 'Musim kopi'), h('p', {}, `${MUSIM[m][0]}. ${MUSIM[m][1]}.`), pil('musim', MUSIM, 'Sesuai bulan')));
+  panel.replaceChildren(kepala('Cuaca dan musim', 'Kebunnya ikut berubah', '#2f6b3a'), badan); tampilPanel();
+}
+let turun = null;
+function mulaiNaik() { if (!dunia || turun) return; tutupPanel(); turun = naikMotor({ h, dunia, ikon, logo, jalan: denah.kebun.jalan, nama: tempat('Motor Legend Ayah'), cuaca: cuacaKini, selesai: () => { turun = null; if (lokasi === 'desa') dunia.pandang(denah.desa.pandang, true); } }); }
 const LATAR = { qcode: ['Kantor QCode', ''], gdsp: ['Gudang GDSP', 'Gudang spare part'], kebun: ['Kebun Kopi', 'Pulau Beringin, Sumatera Selatan'], desa: ['Desa Pulau Beringin', 'Sumatera Selatan'] };
 $('#bFoto').onclick = () => {
   if (!dunia) return; tutupPanel(); const jam = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date()), [n, k] = LATAR[lokasi], desa = lokasi === 'desa';
@@ -179,6 +194,6 @@ try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });
   for (const [k, d] of Object.entries(denah)) if (k !== 'desa') dunia.tambah(k, () => k === 'kebun' ? bangunKebun() : d); $('#muat').remove();
 } catch (e) { console.error(e); $('#muat').textContent = 'HP atau browser ini tidak bisa menampilkan 3D. Karyawannya tetap bisa dipakai dari daftar di bawah.'; }
-namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama();
+namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama(); ambilCuaca(); setInterval(ambilCuaca, 12e5);
 if (sesi.ada()) cekServer().catch((e) => layarMasuk(e.kode === 'sesi' ? '' : e.message)); else layarMasuk();
-addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) tutupPanel(); });
+addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (turun && !document.querySelector('dialog[open]')) turun(); else if (!panel.hidden) tutupPanel(); });

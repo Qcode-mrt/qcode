@@ -202,11 +202,12 @@ export class Dunia {
     const putar = (t) => { requestAnimationFrame(putar); if (document.hidden || t - lalu < jeda || !this.kini || this.potret) return; const dt = Math.min(.08, (t - lalu) / 1000); lalu = t; this.bingkai(dt, t / 1000); }; requestAnimationFrame(putar);
     setInterval(() => this.waktu(), 6e4);
   }
-  waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; this.kini?.b.suasana(n); this.pasangLangit(); this.r.shadowMap.needsUpdate = true; }
+  waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; this.kini?.b.suasana(n); this.terang(); this.pasangLangit(); this.r.shadowMap.needsUpdate = true; }
   /** Lokasi terbuka punya langit bergradasi dan kabut sendiri: [atas, tengah, kaki langit, awal kabut, akhir kabut]. */
   pasangLangit() {
-    const L = this.kini?.langit?.[this.nw], lt = WAKTU[this.nw][0]; this.c.far = this.kini?.jauh || 240; this.c.updateProjectionMatrix(); this.o.maxPolarAngle = this.kini?.polar || 1.2; this.o.maxDistance = this.kini?.zum || 90;
+    let L = this.kini?.langit?.[this.nw]; const lt = WAKTU[this.nw][0]; this.c.far = this.kini?.jauh || 240; this.c.updateProjectionMatrix(); this.o.maxPolarAngle = this.kini?.polar || 1.2; this.o.maxDistance = this.kini?.zum || 90;
     if (!L) { this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); return; }
+    const cu = this.kini.air && this.cuaca; if (cu?.gelap) { const abu = { siang: ['#8794a0', '#a9b4bb', '#c3cbcf'], sore: ['#6c6a7c', '#a08f8c', '#b9a79c'], malam: ['#0a0d18', '#161b2b', '#222a3c'] }[this.nw], cm = (a, b2) => `#${new T.Color(a).lerp(new T.Color(b2), Math.min(1, cu.gelap)).getHexString()}`; L = [cm(L[0], abu[0]), cm(L[1], abu[1]), cm(L[2], abu[2]), L[3] * (1 - (cu.kabut || 0) * .8), L[4] * (1 - (cu.kabut || 0) * .72)]; }
     const c = document.createElement('canvas'); c.width = 4; c.height = 256; const k = c.getContext('2d'), g = k.createLinearGradient(0, 0, 0, 256); g.addColorStop(0, L[0]); g.addColorStop(.3, L[1]); g.addColorStop(.62, L[2]); k.fillStyle = g; k.fillRect(0, 0, 4, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; this.s.background = t; this.s.fog = new T.Fog(L[2], L[3], L[4]);
   }
   /** Terbang ke satu sudut pandang tertentu. */
@@ -219,12 +220,16 @@ export class Dunia {
   putarPotret(a, b, zum) { const v = this.c.position.clone().sub(this.o.target), r = v.length(), th = Math.atan2(v.x, v.z) + a, ph = T.MathUtils.clamp(Math.acos(v.y / r) + b, .3, 1.5), R = T.MathUtils.clamp(r * zum, 4, 260); this.c.position.set(R * Math.sin(ph) * Math.sin(th), R * Math.cos(ph), R * Math.sin(ph) * Math.cos(th)).add(this.o.target); this.c.lookAt(this.o.target); }
   /** Satu jepretan seukuran w x t. n = variasi untuk rol film: 1 lebih dekat, 2 dari sisi lain. */
   jepret(w, t, n = 0) { const simpan = [this.c.position.clone(), this.o.target.clone()]; if (n === 1) this.putarPotret(.35, .08, .62); if (n === 2) this.putarPotret(-.6, -.12, .85); w = Math.round(w); t = Math.round(t); this.r.setPixelRatio(1); this.r.setSize(w, t, false); this.c.aspect = w / t; this.c.updateProjectionMatrix(); this.r.render(this.s, this.c); this.balikPotret(simpan); const k = document.createElement('canvas'); k.width = w; k.height = t; k.getContext('2d').drawImage(this.k, 0, 0); return k; }
-  ukur() { if (this.potret) return; const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
+  /* ---- cuaca (hanya di lokasi terbuka) ---- */
+  aturCuaca(c) { this.cuaca = c; if (this.kini?.jalan) this.kini.jalan.cuaca = c; this.terang(); this.pasangLangit(); }
+  terang() { const [, , , h, , i] = WAKTU[this.nw], c = this.kini?.air && this.cuaca || {}, g = c.gelap || 0; this.hNyata = h * (1 - g * .18); this.langit.intensity = this.hNyata; this.matahari.intensity = i * (1 - g * .72); }
+  kilat(t) { if (!this.kini?.air || !this.cuaca?.petir || tenang) return; const q = t % 11, k = q < .5 ? Math.max(0, 1 - q / .5) : 0; this.langit.intensity = this.hNyata * (1 + k * .55); }
+  ukur() { if (this.potret) return; const p = this.k.parentNode, [w, h] = this.paksa || [p.clientWidth, p.clientHeight]; if (!w || !h) return; this.r.setPixelRatio(this.paksa ? 1 : Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
   tambah(id, buat) { this.lokasi[id] = buat; }
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
     let L = this.lokasi[id]; if (typeof L === 'function') { L = this.lokasi[id] = L(); L.b.selesai(); L.grup = L.b.grup; L.orang = L.tim.map((d) => { const o = new Karyawan(d, L.b); o.pintu = L.pintu || [0, 0]; L.grup.add(o.akar); return o; }); }
-    this.kini = L; this.s.add(L.grup); L.b.suasana(this.nw); this.pasangLangit(); const [x, z] = L.tengah; this.matahari.position.set(x + 16 * (L.sisi || 1), 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
+    this.kini = L; this.s.add(L.grup); L.b.suasana(this.nw); this.terang(); this.pasangLangit(); const [x, z] = L.tengah; this.matahari.position.set(x + 16 * (L.sisi || 1), 34, z + 6); this.matahari.target.position.set(x, 0, z); const g = L.bayang || 26, sk = this.matahari.shadow.camera; Object.assign(sk, { left: -g, right: g, top: g, bottom: -g }); sk.updateProjectionMatrix(); this.r.shadowMap.needsUpdate = true; this.ukur(); this.utuh(true);
   }
   orang(id) { return this.kini.orang.find((o) => o.data.id === id); }
   /** Seluruh lokasi terlihat; di layar tegak sedikit lebih dekat. */
@@ -240,7 +245,7 @@ export class Dunia {
   bingkai(dt, t) {
     if (this.terbang) { const f = this.terbang; f.t = Math.min(1, f.t + dt / (f.lama || .85)); const e = f.lama ? f.t * f.t * (3 - 2 * f.t) : 1 - (1 - f.t) ** 3; this.c.position.lerpVectors(f.a, f.b, e); this.o.target.lerpVectors(f.c, f.d, e); if (f.t === 1) this.terbang = null; }
     const L = this.kini, q = this.o.target, j = L.jelajah || 24, [x0, x1, z0, z1] = L.batas || [L.tengah[0] - j, L.tengah[0] + j, L.tengah[1] - 24, L.tengah[1] + 24]; q.x = T.MathUtils.clamp(q.x, x0, x1); q.z = T.MathUtils.clamp(q.z, z0, z1);
-    this.o.update(); for (const o of L.orang) o.langkah(dt, t, this); L.gerak?.(t, dt); this.r.render(this.s, this.c); this.gambarUlang(L.orang, (v) => { v.project(this.c); return [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h, v.z < 1]; }, this.c.position.distanceTo(this.o.target));
+    L.gerak?.(t, dt); if (this.ikut) this.ikut(dt, t); else this.o.update(); L.air?.langkah(t, this.c, this.cuaca?.hujan || 0); this.kilat(t); for (const o of L.orang) o.langkah(dt, t, this); this.r.render(this.s, this.c); this.sesudah?.(); this.gambarUlang(L.orang, (v) => { v.project(this.c); return [(v.x + 1) / 2 * this.w, (1 - v.y) / 2 * this.h, v.z < 1]; }, this.c.position.distanceTo(this.o.target));
   }
 }
 export { T };
