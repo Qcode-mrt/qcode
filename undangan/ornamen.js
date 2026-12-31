@@ -192,3 +192,5 @@ export const themeVars = (d) => {
   return { '--bg': p.bg, '--bg2': p.bg2, '--ink': p.ink, '--acc': p.acc, '--on': p.dark ? p.bg : '#fff',
     '--pt': t.pad[0], '--px': t.pad[1], '--pb': t.pad[2], '--pt2': t.pad2[0], '--px2': t.pad2[1], '--pb2': t.pad2[2], '--fn': t.font.name, '--fb': t.font.body, '--ft': t.font.title, '--ns': t.font.ns, '--bs': t.font.bs };
 };
+/** Ornamen dengan warna bebas, dipakai poster daftar barang. Hasilnya [svgAtas, svgBawah]. */
+export const ornamenWarna = (id, p, kecil) => { uid++; return draw[id](p, kecil); };
