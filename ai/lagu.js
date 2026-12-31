@@ -81,5 +81,5 @@ export function buatPemutar(h, ikon, wadah, kabari = () => {}) {
     if (!fr) return; if (a === 'tutup') { fr.remove(); fr = null; jalan = false; wadah.hidden = true; daftar.hidden = true; kabari(false); return; } if (a === 'maju') return mainkan(k + 1); if (a === 'mundur') return mainkan(k - 1);
     jalan = a === 'lanjut'; suruh(jalan ? 'playVideo' : 'pauseVideo'); segar();
   }
-  return { aktif: () => !!fr, kini: () => fr ? L[k]?.id : '', kendali, setel(antre, mulai = 0) { L = antre.map((x) => ({ ...x })); gagal = 0; isiDaftar(); mainkan(mulai); } };
+  return { aktif: () => !!fr, kini: () => fr ? L[k]?.id : '', lagu: () => fr ? { ...L[k], ke: k + 1, dari: L.length, jalan } : null, kendali, setel(antre, mulai = 0) { L = antre.map((x) => ({ ...x })); gagal = 0; isiDaftar(); mainkan(mulai); } };
 }
