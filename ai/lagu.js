@@ -50,15 +50,18 @@ export function bacaLagu(teks, aktif) {
   const sisa = minta.filter((k) => !/^(?:acak|bebas|apa|terserah|enak|bagus|kocok|random)$/.test(k)).join(' '); if (!sisa) { const a = kocok(SEMUA); return { jawab: `Saya acak ya. Yang pertama **${a[0].judul}** (${a[0].band}).`, antre: a }; }
   return { jawab: `Lagu "${sisa}" belum ada di daftar. Pencet tombol di bawah untuk mencarinya, lalu kirim link-nya ke sini. Nanti saya setel dan saya simpan di **Lagu saya**.`, cari: sisa };
 }
+/** Kelompok lagu Sumatera Selatan untuk tombol lagu di Kantor AI. */
+export const daerah = DAERAH.map((n) => [n, SEMUA.filter((l) => l.band === n)]);
+export { saya as laguSaya, kocok };
 export const kartuCari = (q) => ({ judul: `Cari "${q}" di YouTube`, ket: 'Salin link lagunya, lalu tempel di obrolan ini', url: `https://www.youtube.com/results?search_query=${encodeURIComponent(q)}` });
 
 /* ---------- pemutar di atas kotak tulis ---------- */
-export function buatPemutar(h, ikon, wadah) {
+export function buatPemutar(h, ikon, wadah, kabari = () => {}) {
   let fr = null, L = [], k = 0, jalan = false, gagal = 0; const judul = h('b'), ket = h('small'), daftar = h('ol', { class: 'pm-d', hidden: true }), layar = h('div', { class: 'pm-v' });
   const tb = (n, label, f) => h('button', { type: 'button', class: 'ik', 'aria-label': label, onclick: f }, ikon(n)), bJeda = tb('jeda', 'Jeda', () => kendali(jalan ? 'jeda' : 'lanjut')), bDaftar = tb('daftar', 'Daftar lagu', () => { daftar.hidden = !daftar.hidden; bDaftar.setAttribute('aria-expanded', String(!daftar.hidden)); daftar.querySelector('[aria-current]')?.scrollIntoView({ block: 'nearest' }); });
   wadah.append(h('div', { class: 'pm-a' }, layar, h('div', { class: 'pm-t', role: 'status' }, judul, ket), h('div', { class: 'pm-b' }, tb('mundur', 'Lagu sebelumnya', () => kendali('mundur')), bJeda, tb('maju', 'Lagu berikutnya', () => kendali('maju')), bDaftar, tb('silang', 'Tutup pemutar', () => kendali('tutup')))), daftar);
   const suruh = (func, args = []) => fr?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args }), '*');
-  const segar = () => { judul.textContent = L[k]?.judul || ''; ket.textContent = `${L[k]?.band || ''}${L.length > 1 ? ` · ${k + 1} dari ${L.length}` : ''}`; bJeda.replaceChildren(ikon(jalan ? 'jeda' : 'putar')); bJeda.setAttribute('aria-label', jalan ? 'Jeda' : 'Putar'); wadah.classList.toggle('jalan', jalan); [...daftar.children].forEach((li, i) => i === k ? li.firstChild.setAttribute('aria-current', 'true') : li.firstChild.removeAttribute('aria-current')); };
+  const segar = () => { kabari(jalan && !!fr, L[k]); judul.textContent = L[k]?.judul || ''; ket.textContent = `${L[k]?.band || ''}${L.length > 1 ? ` · ${k + 1} dari ${L.length}` : ''}`; bJeda.replaceChildren(ikon(jalan ? 'jeda' : 'putar')); bJeda.setAttribute('aria-label', jalan ? 'Jeda' : 'Putar'); wadah.classList.toggle('jalan', jalan); [...daftar.children].forEach((li, i) => i === k ? li.firstChild.setAttribute('aria-current', 'true') : li.firstChild.removeAttribute('aria-current')); };
   function mainkan(i) {
     k = (i + L.length) % L.length; jalan = true; wadah.hidden = false; try { if (parent !== window) parent.postMessage({ qcode: 'diam' }, location.origin); } catch { /* bukan di dalam portal */ }
     const asal = /^http/.test(location.origin) ? `&origin=${encodeURIComponent(location.origin)}` : ''; fr?.remove(); const f = fr = h('iframe', { title: `Pemutar ${L[k].judul}`, allow: 'autoplay; encrypted-media; fullscreen; picture-in-picture', referrerpolicy: 'strict-origin-when-cross-origin', src: `https://www.youtube-nocookie.com/embed/${L[k].id}?autoplay=1&playsinline=1&rel=0&enablejsapi=1${asal}` });
@@ -75,8 +78,8 @@ export function buatPemutar(h, ikon, wadah) {
   });
   const isiDaftar = () => daftar.replaceChildren(...L.map((l, i) => h('li', {}, h('button', { type: 'button', onclick: () => mainkan(i) }, h('span', {}, l.judul), h('small', {}, l.band)))));
   function kendali(a) {
-    if (!fr) return; if (a === 'tutup') { fr.remove(); fr = null; jalan = false; wadah.hidden = true; daftar.hidden = true; return; } if (a === 'maju') return mainkan(k + 1); if (a === 'mundur') return mainkan(k - 1);
+    if (!fr) return; if (a === 'tutup') { fr.remove(); fr = null; jalan = false; wadah.hidden = true; daftar.hidden = true; kabari(false); return; } if (a === 'maju') return mainkan(k + 1); if (a === 'mundur') return mainkan(k - 1);
     jalan = a === 'lanjut'; suruh(jalan ? 'playVideo' : 'pauseVideo'); segar();
   }
-  return { aktif: () => !!fr, kendali, setel(antre, mulai = 0) { L = antre.map((x) => ({ ...x })); gagal = 0; isiDaftar(); mainkan(mulai); } };
+  return { aktif: () => !!fr, kini: () => fr ? L[k]?.id : '', kendali, setel(antre, mulai = 0) { L = antre.map((x) => ({ ...x })); gagal = 0; isiDaftar(); mainkan(mulai); } };
 }

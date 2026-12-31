@@ -4,11 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Kantor AI · QCode</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src https://www.youtube-nocookie.com https://www.youtube.com; font-src 'self'; connect-src 'self' https://api.open-meteo.com https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex">
-<meta name="referrer" content="no-referrer">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#4a1d5e">
 <link rel="icon" href="../ai/q.svg">
+<link rel="stylesheet" href="../ai/pemutar.css">
 <link rel="stylesheet" href="kantor.css">
 </head>
 <body>
@@ -23,6 +24,7 @@
   <button class="ik" id="bPapan" type="button" aria-label="Papan kerja"></button>
 </header>
 <main id="panggung"><canvas id="kanvas" aria-label="Kantor 3D. Geser untuk berpindah, cubit untuk memperbesar, ketuk karyawan untuk memberi tugas."></canvas><div id="label"></div><p id="muat" role="status">Menyiapkan kantor…</p>
+  <section class="pemutar" id="pemutar" aria-label="Pemutar lagu" hidden></section>
   <div class="alat"><button class="ik" id="bNama" type="button" aria-label="Ganti nama tempat" title="Ganti nama tempat"></button><a id="bVideo" href="../video/#kantor" aria-label="Bikin video">Bikin video</a><button id="bFoto" type="button" title="Foto buat story">Foto</button><button id="bWaktu" type="button" title="Coba suasana siang, sore, atau malam"></button><button class="ik" id="bUtuh" type="button" aria-label="Lihat seluruh kantor"></button></div><button id="bAcc" type="button" hidden></button></main>
 <nav id="barisan" aria-label="Karyawan"></nav>
 <aside id="panel" aria-label="Panel karyawan" hidden></aside>
