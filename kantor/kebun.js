@@ -114,14 +114,14 @@ function motorTua(b, jalan) {
 
 /* ----- musim kopi: bunga, buah hijau, mulai merah, panen. Urutan bulan untuk robusta dataran tinggi Sumatera Selatan ----- */
 const BUAH = [];
-export const MUSIM = { bunga: ['Berbunga', 'Pohonnya memutih, harum bunga kopi'], hijau: ['Buah hijau', 'Buahnya masih muda dan keras'], merah: ['Mulai merah', 'Sebagian buah sudah berubah warna'], panen: ['Panen raya', 'Buah merah siap dipetik'] };
-export const musimBulan = (b) => b >= 5 && b <= 8 ? 'panen' : b >= 9 && b <= 11 ? 'bunga' : b === 4 ? 'merah' : 'hijau';
-const RUPA = { bunga: (a, c) => a < .8 ? ['#ffffff', 1.25] : c < .5 ? ['#9bbf4e', .55] : ['#fff6e6', .9], hijau: (a, c) => a > .9 ? ['#86a83c', 0] : [c < .5 ? '#86a83c' : '#6f9a35', .85], merah: (a) => a < .36 ? ['#86a83c', .92] : a < .68 ? [a < .52 ? '#e8912c' : '#e0b03a', 1] : ['#d6322c', 1.03], panen: (a, c) => a < .1 ? ['#e8912c', 1] : [c < .5 ? '#d6322c' : '#b3201f', 1.12] };
+export const MUSIM = { bunga: ['Berbunga', 'Pohonnya memutih, harum bunga kopi'], hijau: ['Buah hijau', 'Buahnya masih muda dan keras'], merah: ['Mulai petik', 'Baru sedikit yang merah, dipetik pilih-pilih'], panen: ['Musim panen', 'Banyak yang merah, tapi ada pohon yang belum'] };
+export const musimBulan = (b) => b >= 5 && b <= 8 ? 'panen' : b >= 9 && b <= 11 ? 'bunga' : b === 3 || b === 4 ? 'merah' : 'hijau';
+const RUPA = { bunga: (a, c) => a < .8 ? ['#ffffff', 1.25] : c < .5 ? ['#9bbf4e', .55] : ['#fff6e6', .9], hijau: (a, c) => a > .9 ? ['#86a83c', 0] : [c < .5 ? '#86a83c' : '#6f9a35', .85], merah: (a, c, p) => a < (p < .4 ? .3 : .05) ? ['#d6322c', 1.05] : a < (p < .4 ? .48 : .16) ? ['#e8912c', 1] : [c < .5 ? '#86a83c' : '#6f9a35', .92], panen: (a, c, p) => p < .28 ? (a < .22 ? ['#e8912c', 1] : a < .32 ? ['#d6322c', 1.03] : [c < .5 ? '#86a83c' : '#6f9a35', .94]) : a < .12 ? ['#e8912c', 1] : a < .18 ? ['#86a83c', .95] : [c < .5 ? '#d6322c' : '#b3201f', 1.12] };
 /** Satu benda untuk semua buah; ganti musim cukup menulis ulang warna dan ukurannya. */
 function kebunBuah() {
   const kecil = new T.SphereGeometry(1, 4, 2).toNonIndexed(), v = kecil.attributes.position, nv = kecil.attributes.normal, m = v.count, P = new Float32Array(BUAH.length * m * 3), W = new Float32Array(P.length), N = new Float32Array(P.length), g = new T.BufferGeometry(), e = new T.Euler(), t = new T.Vector3(), w = new T.Color();
   g.setAttribute('position', new T.Float32BufferAttribute(P, 3)); g.setAttribute('color', new T.Float32BufferAttribute(W, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(N, 3)); const mesh = new T.Mesh(g, new T.MeshLambertMaterial({ vertexColors: true })); mesh.frustumCulled = false;
-  mesh.atur = (k) => { const p = g.attributes.position.array, c = g.attributes.color.array, n = g.attributes.normal.array; BUAH.forEach(([x, y, z, u, a, q, r], i) => { const [warna, skala] = RUPA[k](q, r); w.set(warna); e.set(.7, a, 0); for (let j = 0; j < m; j++) { const o = (i * m + j) * 3; t.fromBufferAttribute(v, j).multiplyScalar(u * skala).applyEuler(e); p[o] = x + t.x; p[o + 1] = y + t.y; p[o + 2] = z + t.z; t.fromBufferAttribute(nv, j).applyEuler(e); n[o] = t.x; n[o + 1] = t.y; n[o + 2] = t.z; w.toArray(c, o); } }); for (const q of ['position', 'color', 'normal']) g.attributes[q].needsUpdate = true; };
+  mesh.atur = (k) => { const p = g.attributes.position.array, c = g.attributes.color.array, n = g.attributes.normal.array; BUAH.forEach(([x, y, z, u, a, q, r, p2], i) => { const [warna, skala] = RUPA[k](q, r, p2); w.set(warna); e.set(.7, a, 0); for (let j = 0; j < m; j++) { const o = (i * m + j) * 3; t.fromBufferAttribute(v, j).multiplyScalar(u * skala).applyEuler(e); p[o] = x + t.x; p[o + 1] = y + t.y; p[o + 2] = z + t.z; t.fromBufferAttribute(nv, j).applyEuler(e); n[o] = t.x; n[o + 1] = t.y; n[o + 2] = t.z; w.toArray(c, o); } }); for (const q of ['position', 'color', 'normal']) g.attributes[q].needsUpdate = true; };
   return mesh;
 }
 /** Hujan: dua lapis garis air yang turun bergantian, selalu berada di sekitar kamera. */
@@ -134,7 +134,7 @@ function hujan() {
 function kopi(b, x, z, n, s = 1) {
   const y = tinggi(x, z) - .04; b.tabung(x, y, z, .06 * s, .5 * s, '#6b4630', { sisi: 5 }).tutup(x, z, 1.1 * s, 1.1 * s);
   for (const [dx, h, dz, r] of [[0, .62, 0, .56], [acak(n) * .3 - .15, 1.12, acak(n + 1) * .3 - .15, .44], [acak(n + 2) * .2 - .1, 1.52, 0, .26]]) b.bola(x + dx * s, y + h * s, z + dz * s, r * s, DAUN[Math.floor(acak(n + h) * 3)], { kasar: true });
-  for (let i = 0; i < 16; i++) { const a = i * 2.4 + acak(n * 3 + i), h = .4 + (i % 8) / 8 * 1.12 + acak(n + i * 7) * .12, r = (h < .9 ? .57 : h < 1.35 ? .45 : .25) * s; BUAH.push([x + S(a) * r, y + h * s, z + C(a) * r, .082 * s, a, acak(n + i * 11), acak(n + i * 5 + 3)]); }
+  for (let i = 0; i < 16; i++) { const a = i * 2.4 + acak(n * 3 + i), h = .4 + (i % 8) / 8 * 1.12 + acak(n + i * 7) * .12, r = (h < .9 ? .57 : h < 1.35 ? .45 : .25) * s; BUAH.push([x + S(a) * r, y + h * s, z + C(a) * r, .082 * s, a, acak(n + i * 11), acak(n + i * 5 + 3), acak(n * 1.7 + 5)]); }
 }
 /** Benda bergerak dibuat terpisah dari bangunan supaya bisa dipindah tiap bingkai. */
 const lepas = (isi) => { const q = new Bangunan([0, 0, 1, 1]); isi(q); q.selesai(); q.grup.traverse((m) => { if (m.isMesh) m.castShadow = false; }); return q.grup; };

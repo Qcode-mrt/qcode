@@ -1,5 +1,6 @@
 // Tata letak strip dan gaya bingkainya. Semua dalam milimeter; hiasannya digambar dari kode.
 import { acak, bulat, kotak, hati, bintang, bunga, daun, biji, awan, selotip, letup, ketupat, kawung, jeruk, ceri, sebar, potongFoto, tulis } from './motif.js';
+import { SPESIAL } from './spesial.js';
 const kisi = (W, atas, bawah, H, kol, brs, tepi, sela) => { const w = (W - 2 * tepi - (kol - 1) * sela) / kol, h = (H - atas - bawah - (brs - 1) * sela) / brs; return Array.from({ length: kol * brs }, (_, i) => [tepi + (i % kol) * (w + sela), atas + Math.floor(i / kol) * (h + sela), w, h]); };
 export const TATA = {
   strip4: { n: 'Strip 4 foto', W: 50, H: 150, foto: kisi(50, 5, 19, 150, 1, 4, 4.5, 2.6) }, strip3: { n: 'Strip 3 foto', W: 50, H: 150, foto: kisi(50, 5, 23, 150, 1, 3, 4.5, 3) },
@@ -30,16 +31,17 @@ export const GAYA = {
   lebaran: { n: 'Lebaran', latar: (g, W, H) => { isi(g, W, H, '#125844'); g.strokeStyle = '#e3bf6340'; g.lineWidth = .3; sebar(W, H, 9, (x, y) => { for (let k = 0; k < 2; k++) { g.save(); g.translate(x, y); g.rotate(k * Math.PI / 4); g.strokeRect(-2.4, -2.4, 4.8, 4.8); g.restore(); } }, 0); }, depan: (g, W, H, S) => S.forEach(([x, y, w], i) => ketupat(g, i % 2 ? x + 3 : x + w - 3, y + 4.4, 2.6, i % 2 ? .15 : -.15)), font: F.klasik, tinta: '#f3d88e', r: 1.2, tepi: '#e3bf63' },
   tempel: { n: 'Buku tempel', latar: (g, W, H) => { isi(g, W, H, '#cfa877'); for (let i = 0; i < W * H / 9; i++) { g.fillStyle = i % 2 ? '#b98f5d40' : '#e6c79a50'; g.fillRect(acak(i) * W, acak(i + 3000) * H, .3 + acak(i + 7) * .9, .16); } }, depan: (g, W, H, S) => S.forEach(([x, y, w], i) => selotip(g, x + w / 2 + (acak(i) - .5) * w * .4, y, 12, ['#f28d8dcc', '#8fc7b8cc', '#f4cf6acc', '#a7b7e8cc'][i % 4], (acak(i + 4) - .5) * .3)), font: F.mesin, tinta: '#4d3216', r: 0, tepi: '#fff', miring: .035 },
 };
+Object.assign(TATA, SPESIAL);
 /** Gambar satu lembar strip di kanvas. foto[i] = { c: kanvas, x, y, z } atau kosong. */
 export function lukis(g, tata, gaya, foto, o = {}) {
-  const T = TATA[tata], G = GAYA[gaya], { W, H } = T; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); G.latar(g, W, H);
-  T.foto.forEach(([x, y, w, h], i) => {
-    const f = foto[i]; g.save(); if (G.miring) { g.translate(x + w / 2, y + h / 2); g.rotate((acak(i + 21) - .5) * 2 * G.miring); g.scale(.965, .965); g.translate(-x - w / 2, -y - h / 2); }
-    if (G.tepi) kotak(g, x - .9, y - .9, w + 1.8, h + 1.8, G.r ? G.r + .8 : 0, G.tepi); kotak(g, x, y, w, h, G.r); g.clip();
+  const T = TATA[tata], G = T.desain || GAYA[gaya], { W, H } = T; g.save(); g.beginPath(); g.rect(0, 0, W, H); g.clip(); G.latar(g, W, H, o);
+  T.foto.forEach(([x, y, w, h, b = {}], i) => {
+    const f = foto[i]; g.save(); if (b.a) { g.translate(x + w / 2, y + h / 2); g.rotate(b.a); g.translate(-x - w / 2, -y - h / 2); } if (G.miring) { g.translate(x + w / 2, y + h / 2); g.rotate((acak(i + 21) - .5) * 2 * G.miring); g.scale(.965, .965); g.translate(-x - w / 2, -y - h / 2); }
+    b.alas?.(g, x, y, w, h, i); if (G.tepi) kotak(g, x - .9, y - .9, w + 1.8, h + 1.8, G.r ? G.r + .8 : 0, G.tepi); if (b.bentuk) { g.beginPath(); b.bentuk(g, x, y, w, h); } else kotak(g, x, y, w, h, b.r ?? G.r ?? 0); g.clip();
     if (f?.c) { g.imageSmoothingQuality = 'high'; g.drawImage(f.c, ...potongFoto(f.c, w, h, f), x, y, w, h); }
     else { const p = ['#d8a7a0', '#a9c3b6', '#d9c08c', '#b3aecb', '#a5bccb', '#cfae93'][i % 6]; g.fillStyle = p; g.fillRect(x, y, w, h); const s = Math.min(w, h); g.fillStyle = '#ffffff70'; g.beginPath(); g.arc(x + w / 2, y + h * .42, s * .2, 0, 7); g.fill(); g.beginPath(); g.ellipse(x + w / 2, y + h * 1.02, s * .4, s * .36, 0, 0, 7); g.fill(); } g.restore();
   });
-  G.depan?.(g, W, H, T.foto); const bawah = Math.max(...T.foto.map((q) => q[1] + q[3])), sisa = H - bawah, k = W / 50, u = Math.min(sisa * .36, 6.2 * (W > 60 ? 1.5 : 1)) * (G.besar || 1), teks = o.teks?.trim(), tgl = o.tgl?.trim(), tengah = bawah + sisa / 2;
+  G.depan?.(g, W, H, T.foto, o); if (T.desain) { g.restore(); return; } const bawah = Math.max(...T.foto.map((q) => q[1] + q[3])), sisa = H - bawah, k = W / 50, u = Math.min(sisa * .36, 6.2 * (W > 60 ? 1.5 : 1)) * (G.besar || 1), teks = o.teks?.trim(), tgl = o.tgl?.trim(), tengah = bawah + sisa / 2;
   if (teks || tgl) { if (G.kartu) { g.font = G.font.replace('$', `${u}px`); const l = Math.min(W - 8 * k, Math.max(teks ? g.measureText(teks).width : 0, tgl ? 16 * k : 0) + 7 * k); kotak(g, (W - l) / 2, bawah + sisa * .17, l, sisa * .68, 2, G.kartu); }
     if (teks) tulis(g, teks, W / 2, tengah + (tgl ? u * .02 : u * .33), W - 11 * k, u, G.font, G.tinta); if (tgl) tulis(g, tgl, W / 2, tengah + (teks ? u * .3 + sisa * .16 : u * .2), W - 12 * k, Math.min(sisa * .17, 3 * (W > 60 ? 1.4 : 1)), '600 $ Albert', G.tinta); }
   g.restore();
