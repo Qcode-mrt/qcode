@@ -1,0 +1,6 @@
+// Simpanan buku di perangkat (IndexedDB): fotonya disimpan sebagai JPG, tidak pernah dikirim ke mana pun.
+let _db; const db = () => _db ??= new Promise((r, g) => { const q = indexedDB.open('qcode-kenangan', 1); q.onupgradeneeded = () => { q.result.createObjectStore('buku', { keyPath: 'id' }); q.result.createObjectStore('foto'); }; q.onsuccess = () => r(q.result); q.onerror = () => { _db = null; g(q.error); }; });
+const jalan = async (toko, mode, f) => { const t = (await db()).transaction(toko, mode), q = f(t.objectStore(toko)); return new Promise((r, g) => { t.oncomplete = () => r(q?.result); t.onerror = t.onabort = () => g(t.error); }); };
+export const semua = () => jalan('buku', 'readonly', (s) => s.getAll()), simpan = (b) => jalan('buku', 'readwrite', (s) => s.put(b)), ambilFoto = (id) => jalan('foto', 'readonly', (s) => s.get(id)), taruhFoto = (id, b) => jalan('foto', 'readwrite', (s) => s.put(b, id)), hapusFoto = (id) => jalan('foto', 'readwrite', (s) => s.delete(id));
+export const idFoto = (b) => [b.sampul, ...b.hal.flatMap((x) => x.foto)].filter(Boolean).map((f) => f.id);
+export async function hapus(b) { for (const id of idFoto(b)) await hapusFoto(id); await jalan('buku', 'readwrite', (s) => s.delete(b.id)); }
