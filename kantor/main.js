@@ -7,11 +7,12 @@ import { kantorQcode, gudangGdsp } from './denah.js';
 import { kebunKopi, timKebun } from './kebun.js';
 import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
+import { bukaPotret } from './potret.js';
 
 const $ = (s) => document.querySelector(s), lebar = matchMedia('(min-width:900px)');
 const IK = { film: '<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><path d="m15 10.500 6-3v9l-6-3"/>', balik: '<path d="M15 5l-7 7 7 7"/>', papan: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9.5l1.5 1.5L12 8.5M8 15.5l1.5 1.5 2.5-2.5M14.5 10H17M14.5 16H17"/>', waktu: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>', utuh: '<path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4"/>', tutup: '<path d="M6 6l12 12M18 6 6 18"/>', kirim: '<path d="M12 19V5M6 11l6-6 6 6"/>', henti: '<rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/>', foto: '<rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3.3"/><path d="M8.5 6l1.3-2h4.4l1.3 2"/>', pena: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1ZM14.5 6.5l3 3"/>', cek: '<path d="m5 12.5 4.5 4.5L19 7.5"/>', buka: '<path d="M8 16 17 7M9 7h8v8"/>', baju: '<path d="M8.500 4 3.500 7l2 4 2-1v10h9V10l2 1 2-4-5-3a3.500 3.500 0 0 1-7 0Z"/>', sampah: '<path d="M5 7h14M10 7V4.5h4V7M7 7l1 13h8l1-13"/>', salin: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>', jari: '<path d="M12 11v3a8 8 0 0 1-1 4M8.5 19a11 11 0 0 0 .5-4v-3a3 3 0 0 1 6 0v2M15 18v2M5.5 16V12a6.5 6.5 0 0 1 11-4.7M18.5 11v3.5"/>' };
 const ikon = (n) => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IK[n]}</svg>`; return t.content.firstChild; };
-$('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh')); $('#bVideo').prepend(ikon('film'));
+$('.atas a').append(ikon('balik')); $('#bPapan').append(ikon('papan')); $('#bUtuh').append(ikon('utuh')); $('#bVideo').prepend(ikon('film')); $('#bFoto').prepend(ikon('foto')); $('#bNama').append(ikon('pena'));
 const NAMA_STATUS = { siap: 'Siap', antre: 'Antre', kerja: 'Bekerja', menunggu: 'Menunggu tim', izin: 'Butuh ACC', selesai: 'Selesai', gagal: 'Terhenti' };
 const LOKASI = ['qcode', 'gdsp', 'kebun', 'desa'], KL = 'qcode-kantor-lokasi';
 let lokasi = 'qcode', tim, dunia, terbuka = null, siapServer = false, pesanServer = '';
@@ -26,8 +27,20 @@ function pindah(k, awal) {
   if (dunia) { const rumah = k === 'desa' ? 'kebun' : k, baru = dunia.kini !== dunia.lokasi[rumah]; if (baru) dunia.pindah(rumah); if (k === 'desa') dunia.pandang(denah.desa.pandang, baru); else if (!baru) dunia.utuh(false, 2.6); }
   if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true);
 }
+/* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri, tersimpan di perangkat ini */
+const KTP = 'qcode-kantor-tempat', bacaTempat = () => { try { return JSON.parse(localStorage.getItem(KTP)) || {}; } catch { return {}; } }, tempat = (n) => bacaTempat()[n] || n;
+$('#bNama').onclick = () => {
+  lepasGaya(); terbuka = { tempat: true }; const l = [...new Set([...(denah[lokasi].ruang || [])].sort((a, b) => !!b[4] - !!a[4]).map((r) => r[0]))]; badan = h('div', { class: 'badan' }, h('div', { class: 'tpt' }, h('p', {}, 'Ketik nama yang kamu mau. Kosongkan untuk kembali ke nama awal.'), l.map((n) => h('label', {}, n, h('input', { value: bacaTempat()[n] || '', placeholder: n, maxlength: '28', autocomplete: 'off', oninput: (e) => { const o = bacaTempat(), v = e.target.value.replace(/\s+/g, ' ').trim(); if (v && v !== n) o[n] = v; else delete o[n]; try { localStorage.setItem(KTP, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } gambarBarisan(lokasi); aturShift(true); } })))));
+  panel.replaceChildren(kepala('Nama tempat', 'Langsung berubah di peta', '#a4502c'), badan); tampilPanel();
+};
+const LATAR = { qcode: ['Kantor QCode', ''], gdsp: ['Gudang GDSP', 'Gudang spare part'], kebun: ['Kebun Kopi', 'Pulau Beringin, Sumatera Selatan'], desa: ['Desa Pulau Beringin', 'Sumatera Selatan'] };
+$('#bFoto').onclick = () => {
+  if (!dunia) return; tutupPanel(); const jam = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date()), [n, k] = LATAR[lokasi], desa = lokasi === 'desa';
+  const t = [...(denah[lokasi].ruang || [])].filter((r) => !r[4]?.ke).sort((a, b) => !!b[4] - !!a[4]).map((r) => ({ nama: tempat(r[0]), pandang: r[4]?.jarak ? { ...r[4], jarak: r[4].jarak * 1.5 } : { x: r[1], y: desa ? r[2] - 8 : Math.max(0, r[2] - 2), z: r[3], jarak: desa ? 72 : 24 } }));
+  bukaPotret({ h, dunia, ikon, logo, tempat: t, judul: tempat(n), ket: k || jam }).catch((e) => console.error(e));
+};
 function gambarBarisan(k) {
-  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${r[0]} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, r[0]) : h('b', { class: 'rg' }, r[0])), ...(k === 'desa' ? [] : denah[k].tim).map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
+  $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${tempat(r[0])} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, tempat(r[0])) : h('b', { class: 'rg' }, tempat(r[0]))), ...(k === 'desa' ? [] : denah[k].tim).map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama))));
   $('#barisan').replaceChildren(...denah[k].tim.map((d) => h('button', { type: 'button', 'data-id': d.id, style: `--w:${d.warna}`, onclick: () => bukaOrang(d.id) }, h('i', {}, huruf(d.nama)), h('span', {}, d.nama), h('small', {}, d.jabatan))));
   if (terbuka) document.querySelectorAll(`[data-id="${terbuka.id}"]`).forEach((e) => e.classList.add('pilih')); denah[k].tim.forEach((d) => berubah(d.id));
 }

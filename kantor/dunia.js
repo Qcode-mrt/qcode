@@ -199,7 +199,7 @@ export class Dunia {
     kanvas.addEventListener('pointerup', (e) => { if (!tk || Math.hypot(e.clientX - tk[0], e.clientY - tk[1]) > 8 || performance.now() - tk[2] > 500) return; const q = kanvas.getBoundingClientRect(), rc = new T.Raycaster(); rc.setFromCamera(new T.Vector2((e.clientX - q.left) / q.width * 2 - 1, -(e.clientY - q.top) / q.height * 2 + 1), this.c); const kena = this.kini.orang.map((x) => [x, rc.intersectObject(x.badan, true)[0]]).filter((x) => x[1]).sort((a, b) => a[1].distance - b[1].distance)[0]; klik(kena ? kena[0].data.id : null); });
     new ResizeObserver(() => this.ukur()).observe(kanvas.parentNode); this.waktu();
     const hp = matchMedia('(pointer:coarse)').matches; let lalu = 0; const jeda = hp ? 1000 / 31 : 1000 / 61;
-    const putar = (t) => { requestAnimationFrame(putar); if (document.hidden || t - lalu < jeda || !this.kini) return; const dt = Math.min(.08, (t - lalu) / 1000); lalu = t; this.bingkai(dt, t / 1000); }; requestAnimationFrame(putar);
+    const putar = (t) => { requestAnimationFrame(putar); if (document.hidden || t - lalu < jeda || !this.kini || this.potret) return; const dt = Math.min(.08, (t - lalu) / 1000); lalu = t; this.bingkai(dt, t / 1000); }; requestAnimationFrame(putar);
     setInterval(() => this.waktu(), 6e4);
   }
   waktu(paksa) { const n = paksa || suasana(); if (n === this.nw) return; this.nw = n; const [lt, a, b, h, m, i] = WAKTU[n]; this.s.background = new T.Color(lt); this.s.fog = new T.Fog(lt, 100, 230); this.langit.color.set(a); this.langit.groundColor.set(b); this.langit.intensity = h; this.matahari.color.set(m); this.matahari.intensity = i; document.documentElement.dataset.waktu = n; this.kini?.b.suasana(n); this.pasangLangit(); this.r.shadowMap.needsUpdate = true; }
@@ -211,7 +211,15 @@ export class Dunia {
   }
   /** Terbang ke satu sudut pandang tertentu. */
   pandang([p, q], langsung) { const b = new T.Vector3(...p), d = new T.Vector3(...q); if (this.c.aspect < 1) b.sub(d).multiplyScalar(1.4).add(d); if (langsung || tenang) { this.c.position.copy(b); this.o.target.copy(d); this.o.update(); this.terbang = null; } else this.terbang = { a: this.c.position.clone(), b, c: this.o.target.clone(), d, t: 0, lama: 2.6 }; }
-  ukur() { const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
+  /* ---- foto story: loop utama berhenti, kamera dipinjam, lalu dikembalikan ---- */
+  mulaiPotret() { this.potret = true; this.terbang = null; return [this.c.position.clone(), this.o.target.clone()]; }
+  selesaiPotret(k) { this.balikPotret(k); this.potret = false; this.ukur(); }
+  balikPotret([p, q]) { this.c.position.copy(p); this.o.target.copy(q); this.c.lookAt(q); }
+  arahPotret({ x, y, z, jarak, dari }) { const q = this.o.target.set(x, y, z), a = dari ? new T.Vector3(...dari).normalize() : new T.Vector3(.62 * (this.kini.sisi || 1), .42, 1).normalize(); this.c.position.copy(q).addScaledVector(a, jarak); this.c.lookAt(q); }
+  putarPotret(a, b, zum) { const v = this.c.position.clone().sub(this.o.target), r = v.length(), th = Math.atan2(v.x, v.z) + a, ph = T.MathUtils.clamp(Math.acos(v.y / r) + b, .3, 1.5), R = T.MathUtils.clamp(r * zum, 4, 260); this.c.position.set(R * Math.sin(ph) * Math.sin(th), R * Math.cos(ph), R * Math.sin(ph) * Math.cos(th)).add(this.o.target); this.c.lookAt(this.o.target); }
+  /** Satu jepretan seukuran w x t. n = variasi untuk rol film: 1 lebih dekat, 2 dari sisi lain. */
+  jepret(w, t, n = 0) { const simpan = [this.c.position.clone(), this.o.target.clone()]; if (n === 1) this.putarPotret(.35, .08, .62); if (n === 2) this.putarPotret(-.6, -.12, .85); w = Math.round(w); t = Math.round(t); this.r.setPixelRatio(1); this.r.setSize(w, t, false); this.c.aspect = w / t; this.c.updateProjectionMatrix(); this.r.render(this.s, this.c); this.balikPotret(simpan); const k = document.createElement('canvas'); k.width = w; k.height = t; k.getContext('2d').drawImage(this.k, 0, 0); return k; }
+  ukur() { if (this.potret) return; const p = this.k.parentNode, w = p.clientWidth, h = p.clientHeight; if (!w || !h) return; this.r.setPixelRatio(Math.min(devicePixelRatio, 2)); this.r.setSize(w, h, false); this.c.aspect = w / h; this.c.updateProjectionMatrix(); this.w = w; this.h = h; }
   tambah(id, buat) { this.lokasi[id] = buat; }
   pindah(id) {
     if (this.kini) this.s.remove(this.kini.grup);
