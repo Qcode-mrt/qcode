@@ -137,9 +137,10 @@ function lantai() {
   if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],section,article,figure')].slice(0, 260); } catch { /* halaman luar */ } }
   else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.rk-t,article,button,li,.az-br)')];
   semua.push(...document.querySelectorAll('#dNav .d-ni,#dsh .d-side .d-foot'));   // menu samping juga boleh dinaiki
+  const strip = document.querySelector('#rk')?.getBoundingClientRect().bottom;   // kartu persis di bawah strip kecil tidak dinaiki, supaya tulisannya tidak tertutup
   const L = [segar(DASAR)];
   for (const e of semua) {
-    const P = segar({ e, bawah: e.id === 'lg' }); if (!P || P.x2 - P.x1 < 76) continue; const a = e.getBoundingClientRect(); if (a.height < 26) continue;
+    const P = segar({ e, bawah: e.id === 'lg' }); if (!P || P.x2 - P.x1 < 76) continue; const a = e.getBoundingClientRect(); if (a.height < 26) continue; if (strip > 0 && a.y >= strip && a.y < strip + 40) continue;
     const d = e.ownerDocument.elementFromPoint(a.x + a.width / 2, P.bawah ? a.bottom - 4 : Math.max(2, a.y + 6)); if (d && !e.contains(d) && !d.contains(e)) continue;   // tertutup benda lain
     if (L.some(q => Math.abs(q.y - P.y) < 9 && q.x1 <= P.x1 + 6 && q.x2 >= P.x2 - 6)) continue;
     L.push(P); if (L.length > 72) break;

@@ -1714,13 +1714,6 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 :is([data-t=std],[data-t=stdd]) .d-donut b{background:var(--card)}
 :is([data-t=std],[data-t=stdd]) .d-rec a{color:var(--acc)}
 :is([data-t=std],[data-t=stdd]) .d-sec{font-size:18px;margin-top:4px}
-.s-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.s-kpi{padding:18px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start}
-.s-kpi .lb{display:block;color:var(--mut);font-size:13px;font-weight:600}
-.s-kpi b{display:block;font:800 30px/1.15 var(--d-head);margin-top:4px}
-.s-kpi .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
-.s-kpi .ic svg{width:22px;height:22px}
-.s-kpi small{grid-column:1/-1;color:var(--mut);font-size:12px;border-top:1px dashed var(--line);padding-top:8px;margin-top:6px}
 .s-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}
 .s-leg{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:14px}
 .s-leg li{display:flex;align-items:center;gap:8px}.s-leg i{width:10px;height:10px;border-radius:3px;background:var(--c)}.s-leg b{margin-left:auto}
@@ -1777,12 +1770,10 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .d-ni:hover>svg{transform:translateX(2px);transition:transform .2s}
 @keyframes niPop{0%{transform:scale(.6) rotate(-12deg)}60%{transform:scale(1.2) rotate(6deg)}100%{transform:none}}
 /* Dashboard */
-.hx-play .s-kpis>*,.hx-play .s-row>*,.hx-play .hx-row3>*{animation:hxUp .6s cubic-bezier(.2,.8,.2,1) both}
-.hx-play .s-kpis>:nth-child(2){animation-delay:.07s}.hx-play .s-kpis>:nth-child(3){animation-delay:.14s}.hx-play .s-kpis>:nth-child(4){animation-delay:.21s}
+.hx-play .s-row>*,.hx-play .hx-row3>*{animation:hxUp .6s cubic-bezier(.2,.8,.2,1) both}
 .hx-play .s-row>:nth-child(1){animation-delay:.25s}.hx-play .s-row>:nth-child(2){animation-delay:.32s}
 .hx-play .hx-row3>:nth-child(1){animation-delay:.4s}.hx-play .hx-row3>:nth-child(2){animation-delay:.47s}.hx-play .hx-row3>:nth-child(3){animation-delay:.54s}
 @keyframes hxUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
-.hx-play .s-kpi .ic{animation:hxIc .7s cubic-bezier(.2,.9,.3,1.5) .3s both}
 @keyframes hxIc{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
 .hx-play .hx-meter i,.hx-play .hx-bar .d-bt i{transform-origin:left;animation:hxGrow 1s cubic-bezier(.2,.8,.2,1) .45s both}
 @keyframes hxGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -1800,7 +1791,6 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 @keyframes hxRise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
 .hx-play .hx-pills span,.hx-play .hx-slots span,.hx-play .s-leg li,.hx-play .d-road li{animation:hxUp .45s ease-out both;animation-delay:.6s}
 .d-hello h1,.d-hello .hi{animation:hxUp .6s ease-out both}
-.s-kpi{transition:transform .2s,box-shadow .2s}.s-kpi:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px #0004}
 @media (prefers-reduced-motion:reduce){.d-bcode span,.d-caret,.hx-play *,.d-ni.on>svg{animation:none!important}}
 /* Alat dibuka di dalam portal selama musik atau murottal bunyi */
 /* Beranda: langit yang mengikuti jam, jadwal sholat, cuaca, dan peta */
@@ -1842,10 +1832,6 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .lg-peta{border:0;width:100%;flex:1 1 190px;min-height:190px;border-radius:14px;background:var(--line);display:block}
 .lg-tj{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.lg-tj .lg-b{padding:5px 6px;font-size:13px;text-align:center}
 .lg-cari{display:flex;gap:7px}.lg-cari input{flex:1;min-width:0;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:16px var(--d-font)}
-.lg-alat{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:9px}
-.lg-alat button{display:grid;justify-items:center;gap:8px;padding:13px 6px 11px;border:1px solid var(--line);border-radius:16px;background:none;color:var(--ink);font:700 13px/1.25 var(--d-font);cursor:pointer;transition:transform .2s,border-color .2s}
-.lg-alat button:hover{border-color:var(--w);transform:translateY(-3px)}
-.lg-alat i{display:grid;place-items:center;width:46px;height:46px;border-radius:15px;color:#fff;background:linear-gradient(145deg,color-mix(in srgb,var(--w) 72%,#fff),var(--w) 60%)}.lg-alat svg{width:23px;height:23px}
 .lg-dlg{width:min(430px,calc(100vw - 28px));border:0;border-radius:22px;padding:20px;background:var(--card);color:var(--ink);font-family:var(--d-font);box-shadow:0 30px 80px #0008}.lg-dlg::backdrop{background:#0009}
 .lg-dlg,.lg-dlg *{box-sizing:border-box}.lg-dlg[open]{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}.lg-dlg h2{margin:0;font:800 20px var(--d-head)}.lg-dlg p{margin:0;color:var(--mut);font-size:13.5px;line-height:1.5}
 .lg-dlg ul{display:grid;gap:6px;margin:0;padding:0;list-style:none;max-height:260px;overflow:auto}.lg-dlg li button{width:100%;justify-content:flex-start;text-align:left}
@@ -2316,8 +2302,7 @@ button.d-me[aria-expanded=true] .me-lock{background:var(--acc,#7c3aed);color:#ff
 .hx-slots span{display:grid;text-align:center;padding:8px 4px;border-radius:10px;background:var(--surface-2,var(--bg));border:1px solid var(--line)}
 .hx-slots small{font-size:11px;color:var(--mut);font-weight:600}.hx-slots b{font:800 16px var(--d-head)}
 @media (max-width:1100px){.hx-row3{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:600px){.hx-svg svg{height:170px}.hx-pills span{min-width:0;flex:1}}
-@media (max-width:1100px){.s-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.hx-svg svg{height:170px}.hx-pills span{min-width:0;flex:1 1 40%}}
 @media (max-width:900px){.s-row{grid-template-columns:minmax(0,1fr)}}
 .s-mst{display:none}
 @media (max-width:600px){.s-mst{display:inline-block;margin-left:6px;font:600 10px var(--d-font);padding:1px 6px;border-radius:999px;background:#d4f5e4;color:#0d7a55}.s-mst.dev{background:#fff1c7;color:#8a5a00}.s-mst.plan{background:#ece6ff;color:#5b3fc4}
@@ -2415,7 +2400,6 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 #dsh .d-ni[data-an=kantor]{--k:#6d2f88}.d-ni[data-an=home]{--k:#7c3aed}#dsh .d-ni[data-an=fav]{--k:#b45309}#dsh .d-ni[data-an=all]{--k:#be2d78}.d-ni[data-an=catatan]{--k:#1d6b4b}.d-ni[data-an=photobox]{--k:#a11a3e}.d-ni[data-an=kenangan]{--k:#1f6a62}.d-ni[data-an=pdf]{--k:#8f4a10}#dsh .d-ni[data-an=poster]{--k:#c2500c}
 #dsh .d-nav>.d-ni[hidden]{display:none!important}#dsh .d-gh{margin-top:3px;font-weight:700}#dsh .d-gh .ch{width:16px!important;height:16px!important;padding:0!important;background:none!important;flex:none;transition:transform .2s;opacity:.7}#dsh .d-gh[aria-expanded=true] .ch{transform:rotate(90deg)}#dsh .d-gh .n{margin-left:auto}#dsh .d-gh.punya{box-shadow:inset 3px 0 0 var(--k)}#dsh .d-gh[aria-expanded=true]{background:color-mix(in srgb,var(--k) 11%,transparent)}#dsh:not(.kecil) .d-nav>.d-ni[data-g]{margin-left:12px;width:calc(100% - 12px)}#dsh.kecil .d-gh .ch{display:none}
 #dsh .d-ni[data-an=g-kerja]{--k:#1f5f8b}#dsh .d-ni[data-an=g-cetak]{--k:#be2d78}#dsh .d-ni[data-an=g-foto]{--k:#b45309}
-@media(min-width:1200px){.d-main .lg-alat{grid-template-columns:repeat(9,minmax(0,1fr))}}
 .rk.d-hello{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.rk-t{display:flex;align-items:center;min-width:0;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);transition:border-color .2s}.rk-t:has([aria-expanded=true]){border-color:var(--w);box-shadow:0 0 0 1px var(--w)}
 .rk-b{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:60px;padding:8px 10px 8px 12px;border:0;border-radius:16px;background:none;color:inherit;font-family:var(--d-font);text-align:left;cursor:pointer}.rk-b:hover .rk-i{transform:scale(1.060)}.rk-i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--w) 17%,transparent);color:color-mix(in srgb,var(--w) 70%,var(--ink));transition:transform .2s}.rk-i svg{width:22px;height:22px}.rk-i svg[viewBox="0 0 32 32"]{width:30px;height:30px}
 .rk-x{flex:1;min-width:0;display:grid}.rk-x b{font:700 15px/1.3 var(--d-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-x small{font-size:13px;line-height:1.35;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rk-c{flex:none;width:16px;height:16px;opacity:.5;transition:transform .2s}[aria-expanded=true]>.rk-c{transform:rotate(180deg)}
@@ -4005,14 +3989,6 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     if (!MOTION || state.loading || Date.now() - dashAnimAt < 4000) return;
     dashAnimAt = Date.now();
     home.classList.remove('hx-play'); void home.offsetWidth; home.classList.add('hx-play');
-    // angka KPI menghitung naik
-    home.querySelectorAll('[data-count]').forEach((el) => {
-      const target = Number(String(el.dataset.count).replace(/\./g, '')); if (!isFinite(target) || !target) return;
-      const t0 = performance.now(), dur = 900;
-      const step = (now) => { const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-        el.textContent = Math.round(target * e).toLocaleString('id-ID'); if (k < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step);
-    });
   }
   function renderDash() {
     const apps = state.apps;
@@ -4115,27 +4091,17 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
       el.innerHTML = `<svg viewBox="0 0 140 140" role="img" aria-label="Status aplikasi"><circle r="${R}" cx="70" cy="70" fill="none" class="hx-track" stroke-width="16"/><g transform="rotate(-90 70 70)">${arcs}</g><text x="70" y="68" text-anchor="middle" class="hx-dn">${apps.length}</text><text x="70" y="88" text-anchor="middle" class="hx-ax">aplikasi</text></svg>`;
       return el;
     };
-    const kpi = (ic, c, v, l, sub, meter) => h('div', {class:'d-card s-kpi hx-kpi', color:c},
-      h('div', {}, h('span', {class:'lb'}, l), h('b', {'data-count':state.loading ? '' : String(v)}, state.loading ? '…' : v)), h('span', {class:'ic'}, dsvg(ic)),
-      meter == null ? null : h('div', {class:'hx-meter'}, h('i', {style:`width:${meter}%`})),
-      h('small', {}, sub));
     const card = (title, sub, ...kids) => h('section', {class:'d-card hx-card'}, h('h2', {}, title, sub ? h('small', {}, sub) : null), ...kids);
 
     $('#dHome').replaceChildren(
-      card('Buka cepat', 'alat yang paling sering dipakai', h('div', {class:'lg-alat'}, ...[['Catatan', 'catatan', '#1d6b4b', CATATAN_URL], ['Bikin Video', 'video', '#7e22ce', VIDEO_URL], ['Poster', 'poster', '#e11d48', POSTER_URL], ['ID Card', 'idcard', '#c2410c', IDCARD_URL], ['Pas Foto', 'pasfoto', '#0f766e', FOTO_URL], ['Undangan', 'amplop', '#be185d', UNDANGAN_URL], ['Nota', 'nota', '#4d7c0f', DOKUMEN_URL], ['Label', 'odner', '#a16207', ODNER_URL], ['Qcode AI', 'ai', '#1d4ed8', AI_URL]]
-        .map(([l, ic, w, u]) => h('button', {type:'button', style:`--w:${w}`, onclick:() => bukaAlat(u)}, h('i', {'aria-hidden':'true'}, dsvg(ic)), l)))),
       h('button', {type:'button', class:'hp-stb', 'aria-expanded':'false', onclick:(e) => { const b = e.currentTarget, buka = b.nextElementSibling.classList.toggle('buka'); b.setAttribute('aria-expanded', String(buka)); }}, dsvg('grid'), 'Statistik aplikasi', dsvg('chev')),
-      h('div', {class:'hp-st'}, h('div', {class:'s-kpis'},
-        kpi('apps', '#7c3aed', apps.length, 'Total aplikasi', `${zonesUsed.length} zona kerja`, null),
-        kpi('ok', '#10b981', live, 'Aplikasi aktif', `${pct(live, apps.length)}% dari semua aplikasi`, pct(live, apps.length)),
-        kpi('gear', '#f59e0b', dev + plan, 'Dalam pengembangan', `${dev} proses · ${plan} rencana`, pct(dev + plan, apps.length)),
-        kpi('eye', '#ec4899', opensTot.toLocaleString('id-ID'), 'Total dibuka', 'sejak aplikasi didaftarkan', null)),
-      h('div', {class:'s-row'},
+      h('div', {class:'hp-st'}, h('div', {class:'s-row'},
         card('Aktivitas 7 hari terakhir', 'jumlah buka aplikasi dari browser ini',
           h('div', {class:'hx-pills'},
             h('span', {}, h('small', {}, 'Minggu ini'), h('b', {}, wkTot)),
             h('span', {}, h('small', {}, 'Rata-rata/hari'), h('b', {}, (wkTot / 7).toLocaleString('id-ID', { maximumFractionDigits:1 }))),
-            h('span', {}, h('small', {}, 'Hari tersibuk'), h('b', {}, wkTot ? busiest.l : '–'))),
+            h('span', {}, h('small', {}, 'Hari tersibuk'), h('b', {}, wkTot ? busiest.l : '–')),
+            h('span', {}, h('small', {}, 'Total dibuka'), h('b', {}, opensTot.toLocaleString('id-ID')))),
           areaChart(days.map(d => d.n), days.map(d => d.l), 6),
           wkTot ? null : h('p', {class:'d-emp hx-emp'}, 'Grafik terisi otomatis setiap kamu membuka aplikasi dari dashboard.')),
         card('Status aplikasi', null, donut(),
