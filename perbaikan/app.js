@@ -1,6 +1,7 @@
 // Halaman 503 bersama. Dipakai lewat iframe oleh semua aplikasi.
 // ?gaya=paus  memakai satu gaya tetap   |   ?pilih  melihat semua gaya   |   tanpa keduanya: bergantian tiap dibuka
 import { GAYA } from './gambar.js';
+import { BULU } from '../bulu.js';
 
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), ids = Object.keys(GAYA), svg = $('gambar');
 let kini = ids.indexOf(q.get('gaya'));
@@ -17,8 +18,9 @@ else if (kini < 0) {
 function tampil() {
   const id = ids[kini], g = GAYA[id];
   document.body.className = `g-${id}`;
-  svg.innerHTML = g.svg();
-  $('pesan').textContent = g.pesan;
+  const w = BULU[Math.floor(Math.random() * BULU.length)], ganti = { '#f6973f':w.b, '#f9a552':w.h, '#d96d20':w.g, '#e67a2b':w.g };   // warna bulu berganti tiap tampil
+  svg.innerHTML = g.svg().replace(/#f6973f|#f9a552|#d96d20|#e67a2b/g, (x) => ganti[x]);
+  $('pesan').textContent = g.pesan.replace('Oren', w.nama);
   $('nama').textContent = `${kini + 1}/${ids.length} ${g.nama}`;
 }
 const geser = (n) => { kini = (kini + n + ids.length) % ids.length; tampil(); };
