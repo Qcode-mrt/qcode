@@ -2425,6 +2425,18 @@ html.merekam .d-ni[data-an=catatan]::after{content:"";width:10px;height:10px;bor
 #dsh.kecil .d-foot{flex-direction:column;flex-wrap:nowrap;gap:0}#dsh.kecil .d-foot .d-ni[data-an]{min-height:40px;flex:none}#dsh.kecil .d-foot .d-me{flex:none}
 html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10px;top:4px}
 @media(max-width:900px){#dsh .d-side{position:fixed;height:100dvh;width:min(300px,86vw);padding-top:calc(14px + env(safe-area-inset-top,0px))}:is([data-t=std],[data-t=stdd]) #dsh .d-side{background:var(--side)}#dsh .d-nav>.d-ni[data-an]{min-height:46px}}
+
+/* Tonjolan di tepi menu: meluncur ke menu yang sedang aktif, dan kalau dipencet memperkecil menu */
+.d-hd .d-brand{width:100%}
+#dCiut{position:fixed;z-index:31;left:0;top:0;width:22px;height:84px;margin:-42px 0 0 -1px;padding:0;border:0;border-radius:0;background:none;color:#fff;place-items:center;align-self:auto;transition:top .5s cubic-bezier(.3,1.35,.45,1),width .2s}
+#dCiut.ikut{transition:width .2s}#dCiut .bn{position:absolute;inset:0;width:100%;height:100%;padding:0;fill:color-mix(in srgb,var(--kx) 90%,#0d0818);filter:drop-shadow(3px 2px 5px color-mix(in srgb,var(--kx) 45%,transparent))}
+#dCiut .pn{position:relative;width:15px;height:15px;margin-right:5px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s}.dsh.kecil #dCiut .pn{transform:rotate(180deg)}
+#dCiut::after{content:"";position:absolute;inset:12px -8px 12px 0}#dCiut:hover{color:#fff;width:28px}#dCiut:focus-visible{outline:3px solid var(--kx);outline-offset:2px;border-radius:0 14px 14px 0}
+#dCiut.pencet .bn{animation:tjPencet .5s cubic-bezier(.2,.9,.3,1.3)}@keyframes tjPencet{0%{transform:scaleX(.25)}60%{transform:scaleX(1.3)}100%{transform:none}}#dCiut .bn{transform-origin:0 50%}
+.al-isi iframe{animation:alMasuk .32s cubic-bezier(.2,.8,.3,1)}.dsh:not(.pg-alat) .d-main{animation:alMasuk .32s cubic-bezier(.2,.8,.3,1)}@keyframes alMasuk{from{opacity:0;transform:translateX(-14px)}}
+.al-bar{position:relative}.al-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%;opacity:0}#dAlat.muat .al-bar::after{opacity:.9;transform:scaleX(.9);transition:transform 5s cubic-bezier(.1,.7,.2,1)}
+@media(max-width:900px){#dCiut{display:none}}
+@media(prefers-reduced-motion:reduce){#dCiut,#dCiut .bn,.al-isi iframe,.dsh .d-main{transition:none!important;animation:none!important}}
 </style>
 
 <!-- ================= COVER: PAPAN PEGBOARD ================= -->
@@ -4782,16 +4794,25 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   (() => {
     const KET = { catatan:'Ketik, bicara, foto, atau rekam rapat, lalu direkap', photobox:'Jepret 3, 2, 1, lalu cetak strip fotonya', kenangan:'Foto dan cerita keluarga jadi buku', pdf:'Kompres PDF dan foto, PDF ke Word, gabung, pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, kata, ayat, poster, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
     const dsh = $('#dsh'), S = $('.d-side'), tip = h('div', {class:'d-tip', role:'tooltip', hidden:''}), PC = matchMedia('(min-width:901px)'), kecil = () => PC.matches && dsh.classList.contains('kecil'); document.body.append(tip);
-    const b = h('button', {type:'button', class:'d-ciut', id:'dCiut'}); b.append($('#dMb svg').cloneNode(true)); S.prepend(h('div', {class:'d-hd'}, b, $('.d-brand')));
-    const atur = (k) => { dsh.classList.toggle('kecil', k); ls.set('qcode.menuKecil', k); b.setAttribute('aria-label', k ? 'Perbesar menu' : 'Perkecil menu'); b.setAttribute('aria-expanded', String(!k)); tip.hidden = true; };
+    const b = h('button', {type:'button', class:'d-ciut', id:'dCiut'}); const gbr = (kls, kotak, d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), q = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('class', kls); s.setAttribute('viewBox', kotak); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true'); q.setAttribute('d', d); s.append(q); return s; };
+    b.append(gbr('bn', '0 0 22 84', 'M0 0C0 16 22 17 22 34V50C22 67 0 68 0 84Z'), gbr('pn', '0 0 24 24', 'M15 5l-7 7 7 7')); S.prepend(h('div', {class:'d-hd'}, $('.d-brand'))); dsh.append(b);
+    // Tonjolan selalu sejajar dengan menu aktif; kalau menunya tergulir keluar, berhenti di ujung daftar
+    let menuLama = ''; const geser = (langsung) => { if (!PC.matches || $('#portal').hidden) return; const nav = $('#dNav').getBoundingClientRect(), on = $('#dNav > .d-ni.on')?.getBoundingClientRect(), y = on ? on.top + on.height / 2 : nav.top + nav.height / 2;
+      b.classList.toggle('ikut', !!langsung); b.style.left = `${S.getBoundingClientRect().right}px`; b.style.top = `${Math.round(Math.max(nav.top + 20, Math.min(nav.bottom - 20, y)))}px`; };
+    document.addEventListener('menuaktif', () => { const on = $('#dNav > .d-ni.on'), k = on?.dataset.an || ''; if (k === menuLama) return geser(true); const awal = !menuLama; menuLama = k; const n = $('#dNav'); if (on && (on.offsetTop < n.scrollTop || on.offsetTop + on.offsetHeight > n.scrollTop + n.clientHeight)) n.scrollTop = on.offsetTop - n.clientHeight / 2;
+      geser(awal); if (!awal) { b.classList.remove('pencet'); void b.offsetWidth; b.classList.add('pencet'); } });
+    $('#dNav').addEventListener('scroll', () => geser(true), { passive:true }); new ResizeObserver(() => geser(true)).observe(S); new ResizeObserver(() => geser(true)).observe($('#dNav'));
+    const atur = (k) => { dsh.classList.toggle('kecil', k); ls.set('qcode.menuKecil', k); b.setAttribute('aria-label', k ? 'Perbesar menu' : 'Perkecil menu'); b.setAttribute('aria-expanded', String(!k)); tip.hidden = true; $('#dNav > .d-ni.on')?.scrollIntoView({ block:'nearest' }); };
     b.addEventListener('click', () => atur(!dsh.classList.contains('kecil'))); atur(!!ls.get('qcode.menuKecil', false));
     document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'b' && PC.matches && !$('#portal').hidden && !e.target.closest('input,textarea,[contenteditable]')) { e.preventDefault(); b.click(); } });
     // Profil dan daftar aplikasi butuh ruang: menunya dibesarkan dulu
     S.addEventListener('click', (e) => { if (!kecil()) return; if (e.target.closest('.d-lbl-btn')) { state.navApps = false; atur(false); } else if (e.target.closest('#dMe')) atur(false); }, true);
     const tunjuk = (e) => { const x = e.target.closest?.('.d-ni,.d-ciut,.d-lbl-btn,#dMe'); if (!x || !PC.matches || (!kecil() && x !== b && !KET[x.dataset.an])) { tip.hidden = true; return; }
       const [j, k] = x === b ? [kecil() ? 'Perbesar menu' : 'Perkecil menu', kecil() ? 'Tampilkan lagi nama semua menu' : 'Menu jadi ikon saja, halaman lebih lega'] : x.id === 'dMe' ? ['Qaireen', 'Menu profil'] : x.classList.contains('d-lbl-btn') ? ['Aplikasi saya', 'Buka daftar aplikasi per zona'] : [x.querySelector('span')?.textContent || '', KET[x.dataset.an] || ''];
-      tip.replaceChildren(h('b', {}, j), k); tip.hidden = false; const r = x.getBoundingClientRect(); tip.style.left = `${r.right + 12}px`; tip.style.top = `${Math.max(8, Math.min(innerHeight - tip.offsetHeight - 8, r.top + r.height / 2 - tip.offsetHeight / 2))}px`; };
-    S.addEventListener('pointerover', (e) => { if (e.pointerType !== 'touch') tunjuk(e); }); S.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) tunjuk(e); }); S.addEventListener('pointerleave', () => { tip.hidden = true; }); S.addEventListener('focusout', () => { tip.hidden = true; }); S.addEventListener('scroll', () => { tip.hidden = true; }, true);
+      tip.replaceChildren(h('b', {}, j), k); tip.hidden = false; const r = x.getBoundingClientRect(); tip.style.left = `${r.right + (x === b ? 10 : 34)}px`; tip.style.top = `${Math.max(8, Math.min(innerHeight - tip.offsetHeight - 8, r.top + r.height / 2 - tip.offsetHeight / 2))}px`; };
+    let diam = null; S.addEventListener('click', (e) => { diam = e.target.closest('.d-ni'); tip.hidden = true; });   // keterangan tidak menutupi aplikasi yang baru dibuka
+    b.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') tunjuk(e); }); b.addEventListener('pointerleave', () => { tip.hidden = true; });
+    S.addEventListener('pointerover', (e) => { const x = e.target.closest('.d-ni'); if (x && diam && x.dataset.an === diam.dataset.an) return; diam = null; if (e.pointerType !== 'touch') tunjuk(e); }); S.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) tunjuk(e); }); S.addEventListener('pointerleave', () => { tip.hidden = true; }); S.addEventListener('focusout', () => { tip.hidden = true; }); S.addEventListener('scroll', () => { tip.hidden = true; }, true);
   })();
 
   // Menu HP (sidebar geser) + tombol bawah sidebar
@@ -5335,7 +5356,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   const AL_NAMA = { '/rumus/':'Belajar Rumus Excel', '/dinding/':'Stiker Dinding', '/poster/':'Studio Poster' };
   const adaBunyi = () => !!MS.src || !au.paused || !aud.paused, alKunci = (p) => p.replace(/index\.html$/, '');
   /** Warna menu samping dan bar atas mengikuti menu yang sedang aktif. */
-  function warnaMenu() { const on = $('#dNav > .d-ni.on'); $('#dsh').style.setProperty('--kx', (on && getComputedStyle(on).getPropertyValue('--k').trim()) || '#7c3aed'); }
+  function warnaMenu() { const on = $('#dNav > .d-ni.on'); $('#dsh').style.setProperty('--kx', (on && getComputedStyle(on).getPropertyValue('--k').trim()) || '#7c3aed'); document.dispatchEvent(new Event('menuaktif')); }
   function tandaiMenu(k) { state.nav = k; document.querySelectorAll('#dNav > .d-ni').forEach(b => { const a = b.dataset.an === k; b.classList.toggle('on', a); a ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'); }); warnaMenu(); }
   function alatBar() {
     if (!AL.kini) return; const nm = MS.src ? MS.band.nama : aud.src && MS.punya[MS.ke] ? MS.punya[MS.ke].nama : MR.no && au.src ? `Murottal ${SURAH[MR.no - 1].n}` : '', R = AL.rumah, file = MS.src ? null : aud.src && MS.punya[MS.ke] ? aud : au;
@@ -5352,7 +5373,8 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
   function alatBingkai(k, u) {
     const f = h('iframe', {src:u, title:AL_NAMA[k] || 'Alat QCode', allow:'camera; microphone; clipboard-read; clipboard-write; web-share; fullscreen; autoplay; geolocation; screen-wake-lock; publickey-credentials-get; publickey-credentials-create'});
     // Tombol "Portal" di dalam alat cukup pulang ke Beranda, bukan memuat portal kedua
-    f.addEventListener('load', () => { try { const w = f.contentWindow, akar = (p) => p === '/' || p === '/index.html'; if (akar(w.location.pathname)) { AL.pool.delete(k); f.remove(); if (AL.kini === k) showPage('home'); return; }
+    AL.rumah.classList.remove('muat'); void AL.rumah.offsetWidth; AL.rumah.classList.add('muat');
+    f.addEventListener('load', () => { AL.rumah.classList.remove('muat'); try { const w = f.contentWindow, akar = (p) => p === '/' || p === '/index.html'; if (akar(w.location.pathname)) { AL.pool.delete(k); f.remove(); if (AL.kini === k) showPage('home'); return; }
       if (AL.kini === k) { const p = alKunci(w.location.pathname); AL.jdl = p === k ? alatNama(k) : w.document.title.split(' · ')[0]; alatBar(); }
       w.document.addEventListener('click', (e) => { const a = e.target.closest?.('a[href]'); if (a && a.origin === location.origin && akar(a.pathname) && a.target !== '_blank') { e.preventDefault(); e.stopPropagation(); showPage('home'); } }, true); } catch { /* halaman luar */ } });
     AL.rumah.querySelector('.al-isi').append(f); AL.pool.set(k, f); return f;
