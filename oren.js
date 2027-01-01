@@ -84,12 +84,15 @@ function bosan(kini) {
   diam(acak(1800, 3600));
 }
 
-/** Tombol kecil di baris gaya tampilan untuk memanggil atau mengistirahatkan Si Oren. */
+/** Tombol di bawah menu samping untuk memanggil atau mengistirahatkan Si Oren. */
 function tombol() {
-  const b = $('#dThemes'); if (!b) return; let t = b.querySelector('.oren-tb');
-  if (!t) { t = Object.assign(document.createElement('button'), { type: 'button', className: 'oren-tb' }); t.onclick = () => { simpan.hidup = !simpan.hidup; aturMode(); }; b.append(t); }
-  const w = simpan.hidup ? 'Si Oren: main' : 'Si Oren: istirahat'; if (t.textContent !== w) t.textContent = w;
-  const p = String(simpan.hidup); if (t.getAttribute('aria-pressed') !== p) t.setAttribute('aria-pressed', p);
+  const k = $('#dLock'); if (!k) return; let t = $('#dOren');
+  if (!t) {
+    t = Object.assign(document.createElement('button'), { type: 'button', id: 'dOren', className: 'd-ni', title: 'Kucing yang main di layar' });
+    t.dataset.an = 'oren'; t.style.setProperty('--k', '#e67a2b'); t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4l5 3a11 11 0 0 1 6 0l5-3v7a8 8 0 0 1-16 0Z"/><path d="M9 12v.5M15 12v.5M11 15.500l1 1 1-1"/></svg><span></span>';
+    t.onclick = () => { simpan.hidup = !simpan.hidup; aturMode(); }; k.before(t);
+  }
+  const w = simpan.hidup ? 'Oren: main' : 'Oren: tidur', l = t.lastElementChild; if (l.textContent !== w) { l.textContent = w; t.setAttribute('aria-pressed', String(simpan.hidup)); }
 }
 const LOGIN = () => { const g = $('#login'); return g && !g.hidden ? g : null; };
 function aturMode() {
