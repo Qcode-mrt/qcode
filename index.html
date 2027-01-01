@@ -1802,14 +1802,9 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 .lg-atas{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
 .lg-k{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:6px 15px;border:1px solid #ffffff59;border-radius:99px;background:#0a1a4a8c;color:#fff;font:700 14px var(--d-font);cursor:pointer}
 .lg-k:hover{background:#0a1a4acc}.lg-k svg{width:17px;height:17px;flex:none}
-.lg-jam{display:flex;align-items:baseline;gap:10px;margin-top:12px;font:800 clamp(52px,8vw,84px)/1 var(--d-head);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
-.lg-jam small{font:700 17px var(--d-font);letter-spacing:0}
 .lg-bwh{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .lg-n{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 11px;border-radius:15px;background:#0a1a4aa6;border:1px solid #ffffff33;font-size:13.5px;line-height:1.3}
 .lg-n b{display:block;font-size:15.5px}.lg-n>svg{width:32px;height:32px;flex:none}
-.lg .acts{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.lg .acts .d-btn{background:#fff!important;color:#17264d!important;border-color:#fff!important;border-radius:12px;min-height:44px}
-.lg .acts .d-btn.ghost{background:#0a1a4a8c!important;color:#fff!important;border-color:#ffffff59!important}
 .lg-brs.d-hello{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
 .lg-brs .d-card{display:flex;flex-direction:column;gap:12px}.lg-brs h2{margin:0!important}
 .lg-lanjut{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap}
@@ -1840,12 +1835,12 @@ dialog.wide{width:min(1060px,calc(100% - 32px))}
 :root[data-t=std][data-fase=subuh]{--fs:#e4defb}:root[data-t=std][data-fase=pagi]{--fs:#fff0cf}:root[data-t=std][data-fase=siang]{--fs:#d9efff}:root[data-t=std][data-fase=sore]{--fs:#ffdcc4}:root[data-t=std][data-fase=malam]{--fs:#d5daf6}
 :root[data-t=stdd][data-fase=subuh]{--fs:#2a2050}:root[data-t=stdd][data-fase=pagi]{--fs:#33280f}:root[data-t=stdd][data-fase=siang]{--fs:#10304a}:root[data-t=stdd][data-fase=sore]{--fs:#422015}:root[data-t=stdd][data-fase=malam]{--fs:#151b45}
 @media(max-width:1180px){.lg-brs.d-hello{grid-template-columns:repeat(2,minmax(0,1fr))}.lg-brs>:last-child{grid-column:1/-1}}
-@media(max-width:760px){.lg-brs.d-hello{grid-template-columns:minmax(0,1fr)}.lg-brs>:last-child{grid-column:auto}.lg.d-hello{padding:16px;min-height:430px;border-radius:20px;align-content:start}.lg-bwh{margin-top:0}.lg::before{background:linear-gradient(#06143a9e,#06143a66 62%,#06143a00 84%)}.lg-n{flex:1 1 40%;padding:8px 10px;gap:8px;font-size:12.5px;min-width:0}.lg-n b{font-size:14px}.lg .acts{margin:0;flex:1 1 100%}.lg .acts .d-btn{flex:1;justify-content:center;text-align:center}.lg{padding-bottom:128px!important}.lg-alat{grid-template-columns:repeat(4,1fr);gap:7px}.lg-alat button{font-size:12px;padding:10px 2px 9px}}
+@media(max-width:760px){.lg-brs.d-hello{grid-template-columns:minmax(0,1fr)}.lg-brs>:last-child{grid-column:auto}.lg.d-hello{padding:16px;min-height:430px;border-radius:20px;align-content:start}.lg-bwh{margin-top:0}.lg::before{background:linear-gradient(#06143a9e,#06143a66 62%,#06143a00 84%)}.lg-n{flex:1 1 40%;padding:8px 10px;gap:8px;font-size:12.5px;min-width:0}.lg-n b{font-size:14px}.lg-alat{grid-template-columns:repeat(4,1fr);gap:7px}.lg-alat button{font-size:12px;padding:10px 2px 9px}}
 
 /* Beranda berubah jadi panggung musik selama lagu diputar */
 .lg-mus{position:absolute;inset:0;display:grid;align-content:space-between;gap:14px;padding:22px 24px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .45s,transform .45s,visibility .45s}
 .lg>div:not(.lg-mus){transition:opacity .35s}
-.lg.musik>div:not(.lg-mus){opacity:0;visibility:hidden}.lg.musik .lg-mus{opacity:1;visibility:visible;transform:none;transition-delay:.25s}
+.lg.musik>div:not(.lg-mus,.rk){opacity:0;visibility:hidden}.lg.musik .lg-mus{opacity:1;visibility:visible;transform:none;transition-delay:.25s}
 .lg-mus p{margin:0;font-size:14px;font-weight:600;color:#fff}.lg-mus .lm-k{display:inline-flex;align-items:center;gap:9px;padding:8px 14px;border-radius:99px;background:#0007;font-weight:700;width:fit-content}
 .lm-k i{display:flex;gap:2px;align-items:flex-end;height:14px}.lm-k i b{width:3px;height:100%;border-radius:2px;background:#fff;transform-origin:bottom;transform:scaleY(.4)}
 .lg-mus h2{margin:0 0 6px;max-width:min(56%,620px);color:#fff;font:800 clamp(24px,3.4vw,44px)/1.12 var(--d-head);text-wrap:balance;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;text-shadow:0 2px 18px #0008}
@@ -1985,7 +1980,6 @@ button.d-ic{border:0;padding:0;cursor:pointer;position:relative;overflow:visible
 @media(max-width:760px){
 .lg.d-hello{min-height:400px;gap:10px;padding:14px!important}.lg::before{background:linear-gradient(#06143a80,#06143a33 52%,#06143a00 74%)}
 .lg-atas{justify-content:space-between}#lgHari{width:44px;padding:0;justify-content:center}#lgHari span{display:none}.lg-k{background:#0a1a4a66;border-color:#ffffff40;padding:6px 13px}
-.lg-jam{margin-top:4px;font-size:60px}.lg-jam small{font-size:14px;opacity:.85}
 .lg h1.lg-h{font-size:19px!important;font-weight:700!important;margin-top:4px}.lg p.lg-t{margin-top:2px;font-size:14px}
 .lg-bwh{flex-wrap:nowrap;gap:7px}.lg-n{flex:0 1 auto;min-height:0;padding:5px 12px 5px 8px;border-radius:99px;white-space:nowrap}.lg-n svg{width:22px;height:22px}#lgSisa{display:none}.lg-n>span{font-size:0}.lg .acts{display:none}
 .hr-hit{gap:5px}.hr-hit div{padding:7px 2px 6px}.hr-mlm>p,.lg-ft>span,.d-main .d-card>h2 small{display:none}.hr-mlm h2 small{display:inline!important}
@@ -2406,6 +2400,26 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 .rk-p{flex:none;width:44px;height:44px;margin-right:8px;border:0;border-radius:12px;background:#0369a1;color:#fff;font:800 15px var(--d-font);cursor:pointer}.rk-p:active{transform:scale(.92)}.rk-t:has(.rk-p) .rk-c{display:none}:is(.rk-b,.rk-p):focus-visible{outline:3px solid var(--w);outline-offset:1px}
 .lg-brs.d-hello:not([data-buka]),.lg-brs>.d-card{display:none!important}.lg-brs.d-hello[data-buka]{display:block}.lg-brs[data-buka=lgSholat]>#lgSholat,.lg-brs[data-buka=lgCuaca]>#lgCuaca,.lg-brs[data-buka=hrMinum]>#hrMinum{display:flex!important}.lg-brs[data-buka=lgPeta]>#lgPeta{display:flex!important}.lg-bwh>.lg-n{display:none!important}
 @media(min-width:900px){.lg-brs[data-buka=lgPeta]>#lgPeta{display:grid!important}#lgSholat .lg-wkt{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:1180px){.rk.d-hello{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.rk.d-hello{gap:8px}.rk-b{min-height:54px;padding:6px 8px;gap:8px}.rk-i{width:32px;height:32px;border-radius:10px}.rk-i svg{width:19px;height:19px}.rk-x b{font-size:14px}.rk-x small{font-size:12px}.rk-c{display:none}.rk-p{width:34px;height:40px;margin-right:5px;font-size:13.5px}.rk-t:has(.rk-p) .rk-b{padding:6px 2px 6px 6px;gap:5px}.rk-t:has(.rk-p) .rk-i{width:26px}.rk-t:has(.rk-p) .rk-x b{letter-spacing:-.02em}#dsh:not([class*="pg-"]) .d-main>.rk{order:2}#dsh:not([class*="pg-"]) .d-main>.lg-brs{order:2}}
+/* Jam beranda: lima gaya, dipencet untuk ganti */
+.lg-jam{display:flex;align-items:flex-end;gap:10px;width:fit-content;margin:14px 0 10px;padding:0;border:0;background:none;color:#fff;font:800 76px/1 var(--d-head);font-variant-numeric:tabular-nums;cursor:pointer;text-align:left;--k:1}
+.lg-jam:focus-visible{outline:3px solid #fff;outline-offset:6px;border-radius:12px}.lg-jam small{font:700 15px var(--d-font);padding-bottom:6px;text-shadow:0 1px 6px #0009}.lg-jam>span{display:flex;align-items:center;gap:calc(6px*var(--k))}
+.jp{position:relative;display:block;width:calc(58px*var(--k));height:calc(84px*var(--k));perspective:400px;border-radius:calc(11px*var(--k));box-shadow:0 10px 22px -8px #000b}
+.jp u{position:absolute;left:0;right:0;height:50%;overflow:hidden;text-decoration:none;font:800 calc(68px*var(--k))/calc(84px*var(--k)) var(--d-head);text-align:center;color:#fff8ea;backface-visibility:hidden}
+.jp u.a{top:0;border-radius:calc(11px*var(--k)) calc(11px*var(--k)) 0 0;background:linear-gradient(#34373f,#25272e);transform-origin:50% 100%}.jp u.b{bottom:0;border-radius:0 0 calc(11px*var(--k)) calc(11px*var(--k));background:linear-gradient(#1b1d22,#2a2d34);transform-origin:50% 0}.jp u.b span{display:block;margin-top:calc(-42px*var(--k))}.jp u.a span{display:block}
+.jp::after{content:"";position:absolute;inset:calc(50% - 1px) 0 auto;height:2px;background:#0c0d10;z-index:3}.jp.dt{width:calc(34px*var(--k));height:calc(48px*var(--k));align-self:flex-end;border-radius:calc(8px*var(--k))}.jp.dt u{font-size:calc(28px*var(--k));line-height:calc(48px*var(--k));color:#ffb648}.jp.dt u.b span{margin-top:calc(-24px*var(--k))}
+.jt{display:grid;gap:calc(14px*var(--k));padding:0 calc(3px*var(--k))}.jt i{width:calc(9px*var(--k));height:calc(9px*var(--k));border-radius:50%;background:#ffb648;box-shadow:0 0 10px #ffb648aa}
+.lg-jam[data-g=neon]>span{font:700 calc(88px*var(--k))/1 var(--d-head);letter-spacing:-.02em;color:#fffaf0;text-shadow:0 0 6px #ffcf7a,0 0 18px #ff9a3c,0 0 42px #ff6a00,0 0 80px #ff6a0099}.lg-jam[data-g=neon] em{font-style:normal}
+.lg-jam[data-g=titik] svg{display:block;height:calc(78px*var(--k));width:auto;padding:calc(10px*var(--k)) calc(12px*var(--k));border-radius:14px;background:#07090ee6;box-shadow:inset 0 0 0 1px #ffffff24,0 10px 24px -10px #000}
+.lg-jam[data-g=analog] svg{display:block;height:calc(122px*var(--k));width:calc(122px*var(--k));filter:drop-shadow(0 8px 16px #0009)}.lg-jam[data-g=analog]{align-items:center}.lg-jam[data-g=analog] small{padding:14px 0 0}.lg-jam[data-g=analog] b{font:800 calc(46px*var(--k))/1 var(--d-head);margin-left:8px}
+.lg-jam[data-g=besar]>span{font:800 calc(112px*var(--k))/.84 var(--d-head);letter-spacing:-.06em;background:linear-gradient(180deg,#fff 30%,#ffffff8c);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:8px}
+@media(prefers-reduced-motion:no-preference){.jt i{animation:jamDetak 2s ease-in-out infinite}@keyframes jamDetak{50%{opacity:.35}}}
+/* Ringkasan hari ini: satu bar kaca di dalam pemandangan */
+#rk{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;background:#08122ea8;border:1px solid #ffffff38;backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);color:#fff}
+#rk .rk-t{border:0;border-radius:17px;background:none;color:#fff;box-shadow:none;position:relative}#rk .rk-t+.rk-t::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#ffffff2e}
+#rk .rk-t:has([aria-expanded=true]){background:#ffffff24}#rk .rk-b:hover{background:#ffffff14}#rk .rk-i{background:none;width:30px;color:color-mix(in srgb,var(--w) 45%,#fff)}#rk .rk-i svg{width:25px;height:25px}#rk .rk-x small{color:#e2e8f5}#rk .rk-p{background:#fff;color:#0b3a5c;border-radius:99px;width:42px;height:42px}#rk :is(.rk-b,.rk-p):focus-visible{outline-color:#fff}
+.lg.d-hello{min-height:400px}.lg.musik .lg-mus{padding-bottom:104px}
+@media(max-width:1180px) and (min-width:761px){#rk .rk-c{display:none}#rk .rk-b{padding:8px 6px 8px 10px;gap:7px}}
+@media(max-width:760px){.lg-jam{--k:.72;margin:8px 0 4px}.lg-jam small{font-size:13px;opacity:1}#rk{grid-template-columns:repeat(2,minmax(0,1fr));background:#08122ec2}#rk .rk-t:nth-child(3)::before{display:none}#rk .rk-t:nth-child(n+3){border-top:1px solid #ffffff2e;border-radius:0 0 17px 17px}#rk .rk-b{min-height:52px}#rk .rk-p{width:36px;height:40px;margin-right:4px}.lg.d-hello{min-height:500px;padding:14px!important;align-content:space-between}#rk .rk-t:has(.rk-p) .rk-b{padding:6px 0 6px 8px;gap:4px}#rk .rk-t:has(.rk-p) .rk-i{width:24px}#rk .rk-t:has(.rk-p) .rk-i svg{width:20px;height:20px}.lg.musik .lg-mus{padding-bottom:142px}}
 html.merekam .d-ni[data-an=catatan]::after{content:"";width:10px;height:10px;border-radius:50%;background:#e5352b;box-shadow:0 0 0 3px #e5352b40;margin-left:auto;flex:none}
 #dsh .d-foot{display:flex;flex-wrap:wrap;gap:0;padding:5px;border:1px solid color-mix(in srgb,var(--kx) 22%,transparent);border-radius:18px;background:color-mix(in srgb,var(--kx) 9%,transparent)}
 #dsh .d-foot .d-me{order:-1;flex:1 0 100%;margin:0;padding:7px 8px 8px;border:0;border-radius:13px;background:none;box-shadow:none}#dsh .d-foot .d-me:hover{background:color-mix(in srgb,var(--kx) 12%,transparent)}
@@ -2526,16 +2540,15 @@ html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10
     </div>
     <div class="d-hello lg" id="lg"><canvas id="lgLangit" aria-hidden="true"></canvas>
       <div><div class="lg-atas"><button type="button" class="lg-k" id="lgLok" title="Ganti lokasi"><span id="lgNama">Tangerang</span></button><span class="lg-kn"><button type="button" class="lg-k" id="lgLatar" aria-label="Ganti pemandangan" title="Ganti pemandangan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.500" width="18" height="15" rx="3"/><circle cx="8.500" cy="9.500" r="1.600"/><path d="m4 17 5-4 3.500 2.500L16 11l5 5"/></svg></button><button type="button" class="lg-k" id="lgHari" aria-label="Lihat sehari" title="Lihat sehari"><span>Lihat sehari</span></button></span></div>
-        <div class="lg-jam" id="lgJam"><span>--.--</span><small id="lgTz"></small></div>
+        <button type="button" class="lg-jam" id="lgJam" title="Ganti gaya jam"><span>--.--</span><small id="lgTz"></small></button>
         <h1 class="lg-h" id="dGreet">Selamat datang</h1><p class="lg-t" id="dToday"></p></div>
-      <div class="lg-bwh"><div class="lg-n" id="lgNC" hidden></div><div class="lg-n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V16h22v12zM9 16c-3-6 5-7 7-11 2 4 10 5 7 11z" fill="#fde68a"/><path d="M14 28v-5a2 2 0 0 1 4 0v5z" fill="#17264d"/></svg><span><b id="lgNS">Jadwal sholat</b><span id="lgSisa"></span></span></div>
-        <div class="acts"><button class="d-btn ghost" type="button" id="dGoFav">★ Favorit</button><button class="d-btn" type="button" id="dGoAll">Semua aplikasi →</button></div></div>
+      <div class="lg-bwh"><div class="lg-n" id="lgNC" hidden></div><div class="lg-n"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 28V16h22v12zM9 16c-3-6 5-7 7-11 2 4 10 5 7 11z" fill="#fde68a"/><path d="M14 28v-5a2 2 0 0 1 4 0v5z" fill="#17264d"/></svg><span><b id="lgNS">Jadwal sholat</b><span id="lgSisa"></span></span></div></div>
+      <div class="rk" id="rk" role="group" aria-label="Ringkasan hari ini"><div class="rk-t" style="--w:#7c3aed"><button type="button" class="rk-b" data-r="lgSholat" aria-expanded="false" aria-controls="lgSholat"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-8h16v8M6 13c-2-5 4-6 6-10 2 4 8 5 6 10M10 21v-3a2 2 0 0 1 4 0v3"/></svg></span><span class="rk-x"><b>Jadwal sholat</b><small></small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="rk-t" style="--w:#d97706"><button type="button" class="rk-b" data-r="lgCuaca" aria-expanded="false" aria-controls="lgCuaca"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1.500A3.300 3.300 0 0 1 17 18z"/></svg></span><span class="rk-x"><b>Cuaca</b><small>Memuat</small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="rk-t" style="--w:#0284c7"><button type="button" class="rk-b" data-r="hrMinum" aria-expanded="false" aria-controls="hrMinum"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.500 18h-9zM6.700 11h10.600"/></svg></span><span class="rk-x"><b>Minum</b><small></small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="rk-p" id="rkPlus" aria-label="Tambah satu gelas" title="Tambah satu gelas">+1</button></div><div class="rk-t" style="--w:#15803d"><button type="button" class="rk-b" data-r="lgPeta" aria-expanded="false" aria-controls="lgPeta"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="rk-x"><b>Peta sekitar</b><small>Masjid, SPBU</small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
       <div class="lg-mus" id="lgMus" aria-live="polite"><div class="lm-k"><i aria-hidden="true"><b></b><b></b><b></b></i><span id="lmJam"></span></div>
         <div><h2 id="lmJudul"></h2><p id="lmBand"></p></div>
         <div class="lm-t"><button type="button" data-a="mundur" aria-label="Lagu sebelumnya"><svg viewBox="0 0 24 24"><path d="M6 5h2.5v14H6zM20 5v14L9.5 12z"/></svg></button><button type="button" data-a="jeda" aria-label="Jeda"><svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></button><button type="button" data-a="maju" aria-label="Lagu berikutnya"><svg viewBox="0 0 24 24"><path d="M4 5l10.5 7L4 19zM15.5 5H18v14h-2.5z"/></svg></button><button type="button" data-a="daftar">Pilih lagu</button><button type="button" data-a="stop">Berhenti</button></div></div>
     </div>
     <div class="d-hello hr-brs"><section class="d-card" id="hrMomen" hidden></section><section class="d-card" id="hrMinum"></section></div>
-    <div class="d-hello rk" id="rk" role="group" aria-label="Ringkasan hari ini"><div class="rk-t" style="--w:#7c3aed"><button type="button" class="rk-b" data-r="lgSholat" aria-expanded="false" aria-controls="lgSholat"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-8h16v8M6 13c-2-5 4-6 6-10 2 4 8 5 6 10M10 21v-3a2 2 0 0 1 4 0v3"/></svg></span><span class="rk-x"><b>Jadwal sholat</b><small></small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="rk-t" style="--w:#d97706"><button type="button" class="rk-b" data-r="lgCuaca" aria-expanded="false" aria-controls="lgCuaca"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1 0-8 5.500 5.500 0 0 1 10.500 1.500A3.300 3.300 0 0 1 17 18z"/></svg></span><span class="rk-x"><b>Cuaca</b><small>Memuat</small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div><div class="rk-t" style="--w:#0284c7"><button type="button" class="rk-b" data-r="hrMinum" aria-expanded="false" aria-controls="hrMinum"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12l-1.500 18h-9zM6.700 11h10.600"/></svg></span><span class="rk-x"><b>Minum</b><small></small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" class="rk-p" id="rkPlus" aria-label="Tambah satu gelas" title="Tambah satu gelas">+1</button></div><div class="rk-t" style="--w:#15803d"><button type="button" class="rk-b" data-r="lgPeta" aria-expanded="false" aria-controls="lgPeta"><span class="rk-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg></span><span class="rk-x"><b>Peta sekitar</b><small>Masjid, SPBU</small></span><svg class="rk-c" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
     <div class="d-hello lg-brs"><section class="d-card" id="lgSholat"></section><section class="d-card" id="lgCuaca"></section><section class="d-card" id="lgPeta"></section></div>
     <div class="d-themes" id="dThemes" role="group" aria-label="Pilih gaya tampilan"><span>Gaya tampilan:</span></div>
     <div id="dHome"></div>
@@ -4421,7 +4434,7 @@ function tesLaporQcode() {
       [w.ashar, ['#3489d8', '#93c9ee', '#ffeec9', '#93b2b4', '#5b9560', '#39693f', 0]], [w.maghrib - 45, ['#4472c4', '#f3b685', '#ffda8c', '#a0828f', '#6b6a55', '#43432f', .05]], [w.maghrib, ['#38388c', '#dd5a78', '#ffab58', '#7a3f72', '#46284f', '#291831', .5]], [w.isya, ['#121749', '#412f7a', '#8c4a86', '#33286a', '#1f1a49', '#120f2f', .9]], [w.isya + 50, MALAM], [1500, MALAM]];
     const suasana = (m, w) => { const K = kunci(w); let i = K.findIndex(k => k[0] > m); if (i < 1) i = 1; const [a, A] = K[i - 1], [b, B] = K[i], k = (m - a) / Math.max(1, b - a); return A.map((v, n) => n === 6 ? v + (B[n] - v) * k : campur(v, B[n], k)); };
     function gambarLangit(t) {
-      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(sekarang().kode)[1] : 1, dasar = H * (W < H * 1.3 ? .88 : .79), u = Math.min(W / 1000, 1) * .5 + .5;
+      if (!W) return; const b = kini(), { w } = hariIni(b), m = putarJam ?? b.mnt, S = suasana(m, w), lampu = S[6], kd = cu && putarJam == null ? CUACA(sekarang().kode)[1] : 1, dasar = H * (W < H * 1.3 ? .68 : .72), u = Math.min(W / 1000, 1) * .5 + .5;
       let q = g.createLinearGradient(0, 0, 0, dasar); q.addColorStop(0, S[0]); q.addColorStop(.6, S[1]); q.addColorStop(1, S[2]); g.fillStyle = q; g.fillRect(0, 0, W, H);
       if (lampu > .05 && kd < 5) for (let i = 0; i < 90; i++) { g.globalAlpha = lampu * (.35 + .65 * Math.abs(Math.sin(t / 900 + i * 2.1))) * (.4 + acak(i) * .6); g.fillStyle = '#fff'; g.beginPath(); g.arc(acak(i + 7) * W, acak(i + 31) * dasar * .72, .6 + acak(i + 3) * 1.1, 0, 7); g.fill(); }
       g.globalAlpha = 1;
@@ -4592,13 +4605,46 @@ function tesLaporQcode() {
 
     /* ---- detak jam ---- */
     const HIJRI = (d, tahun = true) => { try { const x = pecahHijri(d, lok.tz); return `${x.d} ${x.m}${tahun ? ` ${x.y} H` : ''}`; } catch { return ''; } };
+    /* Jam beranda. Tiap gaya menggambar dari menit dan detik; gayanya diingat di browser ini. */
+    const JAM = (() => {
+      const el = $('#lgJam'), isi = el.firstElementChild, GAYA = ['papan', 'neon', 'titik', 'analog', 'besar'], NAMA = ['Papan lipat', 'Lampu neon', 'Papan LED', 'Jarum', 'Huruf besar'];
+      let g = Math.max(0, GAYA.indexOf(ls.get('qcode.jam', 'papan'))), lalu = '', menit = '';
+      const LED = { 0:'eHHHHHe', 1:'4c4444e', 2:'eH1248V', 3:'eH161He', 4:'26aHV22', 5:'VGu11He', 6:'eGGuHHe', 7:'V124488', 8:'eHHeHHe', 9:'eHHf11e' }, HEKS = { H:17, V:31, G:16, u:30, f:15 };
+      const svg = (vb, s) => { const d = h('span'); d.innerHTML = `<svg viewBox="${vb}" aria-hidden="true">${s}</svg>`; return d.firstChild; };   // isinya angka buatan sendiri
+      const kartu = (c, kelas) => h('span', {class:`jp ${kelas || ''}`, 'data-c':c}, h('u', {class:'a'}, h('span', {}, c)), h('u', {class:'b'}, h('span', {}, c)));
+      /** Lipat satu kartu: separuh atas lama jatuh, lalu separuh bawah baru menyusul. */
+      const lipat = (k, c, gerak) => {
+        if (k.dataset.c === c) return; const [a, b] = k.querySelectorAll('u:not(.x)'), lama = k.dataset.c; k.dataset.c = c; k.querySelectorAll('.x').forEach(x => x.remove());
+        a.firstChild.textContent = c; if (!gerak) { b.firstChild.textContent = c; return; }
+        const at = h('u', {class:'a x'}, h('span', {}, lama)), bw = h('u', {class:'b x'}, h('span', {}, c)); at.style.zIndex = bw.style.zIndex = 2; k.append(at, bw);
+        at.animate([{ transform:'rotateX(0)' }, { transform:'rotateX(-90deg)' }], { duration:220, easing:'ease-in', fill:'forwards' });
+        bw.animate([{ transform:'rotateX(90deg)' }, { transform:'rotateX(0)' }], { duration:260, delay:220, easing:'cubic-bezier(.3,1.5,.6,1)', fill:'both' }).finished.then(() => { b.firstChild.textContent = c; at.remove(); bw.remove(); }, () => {});
+      };
+      const lukis = {
+        papan(j, d, baru, gerak) { const c = [...j.replace('.', ''), ...d]; if (baru) isi.replaceChildren(kartu(c[0]), kartu(c[1]), h('span', {class:'jt'}, h('i'), h('i')), kartu(c[2]), kartu(c[3]), kartu(c[4], 'dt'), kartu(c[5], 'dt')); else isi.querySelectorAll('.jp').forEach((k, i) => lipat(k, c[i], gerak)); },
+        neon(j) { isi.replaceChildren(h('em', {}, j.replace('.', ':'))); },
+        besar(j) { isi.textContent = j; },
+        titik(j, d) { let s = '', x = 0; for (const c of j) { if (c === '.') { const n = Number(d) % 2 ? '#3a2a10' : '#ffb020'; s += `<circle cx="${x + .5}" cy="2.500" r=".42" fill="${n}"/><circle cx="${x + .5}" cy="4.500" r=".42" fill="${n}"/>`; x += 2; continue; }
+          [...LED[c]].forEach((v, y) => { const n = HEKS[v] ?? parseInt(v, 16); for (let i = 0; i < 5; i++) s += `<circle cx="${x + i + .5}" cy="${y + .5}" r=".42" fill="${n >> (4 - i) & 1 ? '#ffb020' : '#1d1a16'}"/>`; }); x += 6; }
+          isi.replaceChildren(svg(`0 0 ${x - 1} 7`, s)); },
+        analog(j, d) { const [a, b] = j.split('.').map(Number), t = Number(d), jr = (sd, p, l, w) => `<path d="M50 ${50 + (w ? 0 : 10)}V${50 - p}" stroke="${l > 3 ? '#1c2233' : '#e0532d'}" stroke-width="${l}" stroke-linecap="round" transform="rotate(${sd} 50 50)"/>`;
+          isi.replaceChildren(svg('0 0 100 100', `<circle cx="50" cy="50" r="47" fill="#fdf8ee" stroke="#c9963f" stroke-width="5"/>${Array.from({ length:12 }, (_, i) => `<path d="M50 9v${i % 3 ? 4 : 8}" stroke="#1c2233" stroke-width="${i % 3 ? 2 : 3.500}" stroke-linecap="round" transform="rotate(${i * 30} 50 50)"/>`).join('')}${jr(a % 12 * 30 + b / 2, 22, 6, 1)}${jr(b * 6 + t / 10, 33, 4, 1)}${jr(t * 6, 36, 1.600)}<circle cx="50" cy="50" r="3.500" fill="#e0532d"/>`), h('b', {}, j)); },
+      };
+      /** mnt = menit sejak tengah malam (boleh pecahan). cepat = putaran "Lihat sehari", tanpa lipatan. */
+      const gambar = (mnt, cepat) => {
+        const j = jamTeks(Math.floor(mnt)), d = cepat ? '00' : String(Math.floor(mnt * 60 + .001) % 60).padStart(2, '0'), G = GAYA[g], baru = el.dataset.g !== G, k = ['neon', 'besar'].includes(G) ? j : j + d; if (!baru && k === lalu) return;
+        lalu = k; el.dataset.g = G; lukis[G](j, d, baru, !cepat && MOTION && !document.hidden); if (menit !== j && !cepat) { menit = j; el.setAttribute('aria-label', `Jam ${j}. Pencet untuk ganti gaya jam`); }
+      };
+      el.addEventListener('click', () => { g = (g + 1) % GAYA.length; ls.set('qcode.jam', GAYA[g]); gambar(putarJam ?? kini().mnt); toast(`Gaya jam: ${NAMA[g]}`); if (MOTION) isi.animate([{ opacity:0, transform:'translateY(8px)' }, { opacity:1, transform:'none' }], { duration:280, easing:'ease-out' }); });
+      return gambar;
+    })();
     let terakhirK = '';
     function detik() {
       const d = new Date(), b = kini(), { w } = hariIni(b), n = lanjutan(b), hr = b.hour, f = fase(b.mnt, w), sisa = Math.max(0, Math.round((n.m - b.mnt) * 60));
       if (putarJam == null) document.documentElement.dataset.fase = f;
       $('#dGreet').textContent = HERO.sapa || `Selamat ${hr >= 4 && hr < 10 ? 'pagi' : hr >= 10 && hr < 15 ? 'siang' : hr >= 15 && hr < 18 ? 'sore' : 'malam'}, Qaireen`;
       $('#dToday').textContent = `${new Intl.DateTimeFormat('id-ID', { timeZone:lok.tz, weekday:'long', day:'numeric', month:HP.matches ? 'short' : 'long', ...(HP.matches ? {} : { year:'numeric' }) }).format(d)} · ${HIJRI(d, !HP.matches)}`;
-      if (putarJam == null) $('#lgJam').firstChild.textContent = jamTeks(Math.floor(b.mnt));
+      if (putarJam == null) JAM(b.mnt);
       $('#lgTz').textContent = KODE_TZ[lok.tz] || ''; $('#lgNama').textContent = lok.nama;
       const kj = `${n.k}${b.day}${lok.lat}`; if (kj !== terakhirK) { const telat = b.mnt - w[n.kini]; if (terakhirK && umum === terakhirK && telat >= 0 && telat < 5) { if (AZ.bunyi(n.kini)) AZ.putar(n.kini); else toast(`Sudah masuk waktu ${namaW(n.kini, b)}.`); } terakhirK = umum = kj; gambarSholat(); }
       const jm = Math.floor(sisa / 3600), mn = Math.floor(sisa / 60) % 60;
@@ -4607,7 +4653,7 @@ function tesLaporQcode() {
       if (!MOTION && b.second === 0) lukis(4e4);
     }
     // Putar sehari penuh dalam 12 detik supaya semua suasana kelihatan
-    function sehari() { if (putarJam != null) return; const awal = kini().mnt, t0 = performance.now(), { w } = hariIni(kini()), jl = (t) => { const k = Math.min(1, (t - t0) / 12e3); putarJam = (awal + k * 1440) % 1440; $('#lgJam').firstChild.textContent = jamTeks(Math.floor(putarJam)); document.documentElement.dataset.fase = fase(putarJam, w); if (!MOTION) lukis(4e4); if (k < 1) requestAnimationFrame(jl); else { putarJam = null; detik(); } }; requestAnimationFrame(jl); }
+    function sehari() { if (putarJam != null) return; const awal = kini().mnt, t0 = performance.now(), { w } = hariIni(kini()), jl = (t) => { const k = Math.min(1, (t - t0) / 12e3); putarJam = (awal + k * 1440) % 1440; JAM(putarJam, true); document.documentElement.dataset.fase = fase(putarJam, w); if (!MOTION) lukis(4e4); if (k < 1) requestAnimationFrame(jl); else { putarJam = null; detik(); } }; requestAnimationFrame(jl); }
     function semua() { terakhirK = ''; detik(); gambarPeta(); ambilCuaca(); if (!MOTION) lukis(4e4); }
     $('#lgLok').addEventListener('click', bukaLokasi); $('#lgHari').addEventListener('click', sehari); $('#lgLatar').addEventListener('click', () => { gantiLatar(); toast(ADEGAN[adg].nama); }); setInterval(() => { if (!document.hidden && tampak && putarJam == null) gantiLatar(); }, 18e4);
     $('#lgLok').prepend(dsvg('map')); $('#lgHari').prepend(dsvg('sun'));
@@ -4857,8 +4903,6 @@ function tesLaporQcode() {
     $('#dPal').replaceChildren(dsvg(dark ? 'sun' : 'moon')); $('#dPal').setAttribute('aria-label', dark ? 'Mode terang' : 'Mode gelap'); $('#dPal').title = dark ? 'Mode terang' : 'Mode gelap'; };
   setMode(ls.get('qcode.dmode', 'light') === 'dark');
   $('#dPal').addEventListener('click', () => setMode(document.documentElement.dataset.t !== 'stdd'));
-  $('#dGoFav').addEventListener('click', () => toAll('fav'));
-  $('#dGoAll').addEventListener('click', () => toAll('all'));
 
   // Ctrl+K: cari & buka aplikasi cepat
   const CK = { box:$('#cmdK'), inp:$('#cmdIn'), list:$('#cmdList'), sel:0, res:[] };

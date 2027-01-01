@@ -1,4 +1,5 @@
 import { BULU } from './bulu.js';
+import { RUMAH, SELIMUT } from './rumah.js';
 
 // Kucing yang hidup di QCode. Menunggu di halaman masuk, ikut ke dashboard, mengejar kursor, lalu main di tombol.
 // Kucingnya tidak pernah menghalangi klik (pointer-events:none). Elusan dibaca dari titik klik yang kosong.
@@ -38,7 +39,8 @@ const CSS = `
 .orn.ulat .arah{transform:none}.orn.ulat svg{animation:orUlat 1.400s ease-in-out}@keyframes orUlat{30%{transform:scale(1.220,.74)}65%{transform:scale(.88,1.160)}}
 .orBrg{position:fixed;left:0;top:0;pointer-events:none;z-index:56;will-change:transform}.orBrg svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px #0004)}.orBrg[hidden]{display:none}@media(min-width:901px){#dsh.ada-rumah .d-side .d-foot{margin-top:122px}#dsh.kecil.ada-rumah .d-side .d-foot{margin-top:66px}}#orBantal{z-index:57;transform-origin:0 0}#orBantal svg{transform-origin:50% 100%}#orBantal.mini .pot{display:none}#orSelimut{z-index:60;transform-origin:0 0}#orSelimut svg{transform-origin:60% 100%}#anak.rumah{z-index:59}#orBantal .cahya{animation:orCahya 3s ease-in-out infinite}@keyframes orCahya{50%{opacity:.25}}
 #orenPanel .op-a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#orenPanel .op-a button{min-height:64px;display:grid;justify-items:center;align-content:center;gap:4px;border:0;border-radius:13px;background:#e67a2b1f}#orenPanel .op-a svg{width:30px;height:24px}
-#orenPanel{position:fixed;z-index:120;width:min(316px,calc(100vw - 16px));padding:14px;border-radius:18px;background:var(--card,#fff);color:var(--ink,#1f2937);border:1px solid var(--line,#e5e7eb);box-shadow:0 18px 50px #0005;font-family:var(--d-font,system-ui)}#orenPanel b{display:block;font-size:15px;margin-bottom:8px}
+#orenPanel .op-w.op-r{grid-template-columns:repeat(3,1fr)}#orenPanel .op-w.op-r svg{width:70px;height:54px}.orJejak{position:fixed;z-index:55;pointer-events:none;color:#ffb35c}.orJejak svg{position:absolute;left:-10px;top:3px;fill:currentColor;animation:orJjk 1.400s ease-out both}.orJejak i{position:absolute;left:-4px;top:-7px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:orDebu .5s ease-out both;--dx:-24px}.orJejak i:nth-child(2){--dx:24px}.orJejak i:nth-child(3){--dx:12px;scale:.7}@keyframes orDebu{to{transform:translate(var(--dx),-9px) scale(1.700);opacity:0}}@keyframes orJjk{0%{opacity:0;transform:scale(.4)}18%,55%{opacity:.9;transform:none}100%{opacity:0}}#orBantal .asap circle{animation:orAsap 3.400s ease-in-out infinite}#orBantal .asap circle+circle{animation-delay:-1.600s}@keyframes orAsap{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translate(6px,-14px)}}@media(prefers-reduced-motion:reduce){#orBantal .asap circle{animation:none}}
+#orenPanel{max-height:calc(100dvh - 16px);overflow:auto;position:fixed;z-index:120;width:min(316px,calc(100vw - 16px));padding:14px;border-radius:18px;background:var(--card,#fff);color:var(--ink,#1f2937);border:1px solid var(--line,#e5e7eb);box-shadow:0 18px 50px #0005;font-family:var(--d-font,system-ui)}#orenPanel b{display:block;font-size:15px;margin-bottom:8px}
 #orenPanel .op-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#orenPanel button{font:600 12.500px var(--d-font,system-ui);color:inherit;cursor:pointer}#orenPanel .op-w button{display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:13px;border:2px solid transparent;background:color-mix(in srgb,currentColor 6%,transparent)}#orenPanel .op-w button[aria-pressed=true]{border-color:#e67a2b}#orenPanel .op-w svg{width:46px;height:37px}
 #orenPanel .op-s{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;border:0;background:none;font-size:14px}#orenPanel .op-s i{flex:none;width:44px;height:26px;border-radius:99px;background:#9ca3af;position:relative;transition:.2s}#orenPanel .op-s i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}#orenPanel .op-s[aria-checked=true] i{background:#16a34a}#orenPanel .op-s[aria-checked=true] i::after{left:21px}#orenPanel button:focus-visible{outline:3px solid #e67a2b;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){.orn *{animation:none!important}}
@@ -137,10 +139,9 @@ function lantai() {
   if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],section,article,figure')].slice(0, 260); } catch { /* halaman luar */ } }
   else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.rk-t,article,button,li,.az-br)')];
   semua.push(...document.querySelectorAll('#dNav .d-ni,#dsh .d-side .d-foot'));   // menu samping juga boleh dinaiki
-  const strip = document.querySelector('#rk')?.getBoundingClientRect().bottom;   // kartu persis di bawah strip kecil tidak dinaiki, supaya tulisannya tidak tertutup
   const L = [segar(DASAR)];
   for (const e of semua) {
-    const P = segar({ e, bawah: e.id === 'lg' }); if (!P || P.x2 - P.x1 < 76) continue; const a = e.getBoundingClientRect(); if (a.height < 26) continue; if (strip > 0 && a.y >= strip && a.y < strip + 40) continue;
+    const P = segar({ e, bawah: e.id === 'lg' }); if (!P || P.x2 - P.x1 < 76) continue; const a = e.getBoundingClientRect(); if (a.height < 26) continue;
     const d = e.ownerDocument.elementFromPoint(a.x + a.width / 2, P.bawah ? a.bottom - 4 : Math.max(2, a.y + 6)); if (d && !e.contains(d) && !d.contains(e)) continue;   // tertutup benda lain
     if (L.some(q => Math.abs(q.y - P.y) < 9 && q.x1 <= P.x1 + 6 && q.x2 >= P.x2 - 6)) continue;
     L.push(P); if (L.length > 72) break;
@@ -173,6 +174,15 @@ function rute(P, G, x0, gx) {
     }
   }
 }
+/** Kotak yang diinjak melesak lalu memantul, ikonnya ikut meloncat, dan jejak kakinya tertinggal sebentar. */
+function injak(Q, o) {
+  if (TENANG || !Q.e || Q.dasar || Q.rumah) return; const e = Q.e, b = o === S ? 1 : .5, besar = e.offsetHeight > 150, t = (besar ? 3 : 7) * b, puncak = (y, k = 0) => ({ transform: `translateY(${y}px) rotate(${k}deg)` });
+  const r = kotak(e), sisi = r && !besar && r.width < 420 ? Math.max(-1, Math.min(1, (o.x - r.left - r.width / 2) / (r.width / 2))) * 1.600 * b : 0;   // miring ke sisi yang diinjak
+  if (!Q.bawah) e.animate([puncak(0), { ...puncak(t, sisi), offset: .22 }, { ...puncak(-t * .55, -sisi * .5), offset: .5 }, { ...puncak(t * .2, sisi * .2), offset: .75 }, puncak(0)], { duration: 560, easing: 'ease-out', composite: 'add' });
+  if (!besar) for (const g of [...e.querySelectorAll('.rk-i,svg')].slice(0, 1)) g.animate([puncak(0), { ...puncak(-9 * b, -12), offset: .35 }, { ...puncak(2, 7), offset: .68 }, puncak(0)], { duration: 620, delay: 90, easing: 'ease-out', composite: 'add' });
+  const j = document.createElement('div'); j.className = 'orJejak'; j.setAttribute('aria-hidden', 'true'); j.style.cssText = `left:${o.x.toFixed(0)}px;top:${Q.y.toFixed(0)}px`; j.innerHTML = '<i></i><i></i><i></i><svg viewBox="-10 -10 20 18" width="20" height="18"><ellipse cy="3" rx="5" ry="4"/><circle cx="-6" cy="-3" r="2.200"/><circle cx="-2" cy="-6" r="2.200"/><circle cx="2.500" cy="-6" r="2.200"/><circle cx="6.500" cy="-3" r="2.200"/></svg>'; if (o !== S) j.style.scale = '.65';
+  el.before(j); setTimeout(() => j.remove(), 1500);
+}
 /** Satu langkah menuju lantai G di titik gx. Selalu berpijak: lari mendatar, lalu lompat ke lantai lain. true = sampai. */
 function langkah(o, dt, G, gx, laju) {
   laju *= LAJU;
@@ -182,7 +192,7 @@ function langkah(o, dt, G, gx, laju) {
     o.x = U.x0 + (U.x - U.x0) * u; o.y = U.y0 + (y1 - U.y0) * s - 4 * U.h * u * (1 - u);
     const sudut = Math.max(-26, Math.min(22, Math.atan2(o.y - yl, Math.abs(o.x - xl) + 1.5) * 32)); o.el.style.setProperty('--mr', `${(o.el.classList.contains('kiri') ? -sudut : sudut).toFixed(1)}deg`);
     o.el.classList.add('udara'); if (u < 1) return false;
-    o.udara = null; o.P = Q; o.y = Q.y; o.el.classList.remove('udara'); o.el.style.setProperty('--mr', '0deg'); o.darat = performance.now(); if (o === S) sekali('mendarat', 200); return false;
+    o.udara = null; o.P = Q; o.y = Q.y; o.el.classList.remove('udara'); o.el.style.setProperty('--mr', '0deg'); o.darat = performance.now(); if (o === S) sekali('mendarat', 200); injak(Q, o); return false;
   }
   const P = segar(o.P); if (!P) { const Q = lantaiDekat(o.x, o.y); loncat(o, Q, Q.dasar ? Math.max(Q.x1 + 20, Math.min(Q.x2 - 20, o.x)) : jepit(o.x, Q)); return false; }   // lantainya hilang (digulir): turun
   o.y = P.y; if (!segar(G)) return true;
@@ -295,8 +305,9 @@ function kejar(o, m, t, dt, awal, pelan, cepat) {
 /* ---------- bantal, ikan, dan bola ---------- */
 const IKAN = '<path d="M2 14C9 3 24 2 33 12L42 4q3 10 0 20L33 16C24 26 9 25 2 14Z" fill="#5aa9d6"/><path d="M6 17q12 9 24 1" fill="none" stroke="#c9e8f7" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="12" r="2" fill="#2b1a2e"/>', BOLA = '<circle cx="16" cy="16" r="15" fill="#e2607a"/><path d="M4 10q12 9 25 3M2 18q14 9 28 2M12 2q-7 14 3 28" fill="none" stroke="#b93f5b" stroke-width="2.500" stroke-linecap="round"/>';
 const barang = (w, t, isi) => { const d = document.createElement('div'); d.className = 'orBrg'; d.hidden = true; d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<svg width="${w}" height="${t}" viewBox="0 0 ${w} ${t}">${isi}</svg>`; el.before(d); return d; };
-const selimut = barang(226, 132, '<path d="M84 127C82 111 96 107 112 109 130 112 150 112 166 108 182 106 192 113 188 127 160 134 112 134 84 127Z" fill="#7c6ce8" stroke="#4f41b5" stroke-width="2"/><path d="M87 115q24-7 50-3t49-4" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><g fill="#ffe08a"><circle cx="104" cy="123" r="2.600"/><circle cx="128" cy="126" r="2.200"/><circle cx="150" cy="122" r="2.600"/><circle cx="172" cy="123" r="2.200"/></g>'); selimut.id = 'orSelimut';
-const bantal = barang(226, 132, `<path d="M70 122V62h132v60z" fill="#ffe9cf"/><path d="M70 122V62h132v60z" fill="none" stroke="#c98f5c" stroke-width="2.5"/><path d="M74 24l6-22 20 14zM198 24l-6-22-20 14z" fill="#e9738f" stroke="#b94a68" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 66C66 34 96 12 136 12s70 22 78 54q-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0Z" fill="#f48ba5" stroke="#b94a68" stroke-width="2.500" stroke-linejoin="round"/><path d="M88 40q22-17 48-17" stroke="#ffc4d2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M136 51c-14-9-9-19 0-12 9-7 14 3 0 12Z" fill="#fff"/><path d="M90 122V104a46 34 0 0 1 92 0v18z" fill="#5b3550"/><ellipse class="cahya" cx="136" cy="112" rx="44" ry="26" fill="#ffc46b" opacity=".45"/><path d="M90 122V104a46 34 0 0 1 92 0v18" fill="none" stroke="#c98f5c" stroke-width="4"/><path d="M84 121q52-19 104 0 6 7-4 9H88q-10-2-4-9Z" fill="#9fd8e8" stroke="#5aa3b8" stroke-width="2"/><path d="M98 119q38-9 76 0" stroke="#e6f8fd" stroke-width="5" stroke-linecap="round" fill="none"/><g class="pot"><path d="M207 122l-3-15h19l-3 15z" fill="#d9774a"/><path d="M213 107c-10-6-11-18-5-24 4 8 6 15 5 24zM214 107c8-5 11-14 7-21-6 6-8 13-7 21z" fill="#58b271"/></g>`), dIkan = barang(44, 28, IKAN), dMangsa = barang(48, 26, '<path d="M14 14C4 14 6 22-2 22" fill="none" stroke="#e79aa8" stroke-width="2.600" stroke-linecap="round"/><path d="M12 16C12 8 22 7 30 8 39 9 45 13 47 19 44 24 32 25 21 24 14 24 12 21 12 16Z" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="5.500" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="3" fill="#f4b3bf"/><path d="M38 15l4 3M42 15l-4 3" stroke="#2b1a2e" stroke-width="1.500" stroke-linecap="round"/>'), dLubang = barang(52, 16, '<ellipse cx="26" cy="8" rx="25" ry="7.500" fill="#2b2230"/><ellipse cx="26" cy="10" rx="19" ry="4.500" fill="#120d15"/>'), dBola = barang(32, 32, `<g class="gl">${BOLA}</g>`); bantal.id = 'orBantal';
+let gayaRumah = 0; try { gayaRumah = Number(localStorage.getItem('qcode.rumah')) || 0; if (!RUMAH[gayaRumah]) gayaRumah = 0; } catch { /* diblokir */ }
+const selimut = barang(226, 132, SELIMUT(RUMAH[gayaRumah].kain)); selimut.id = 'orSelimut';
+const bantal = barang(226, 132, RUMAH[gayaRumah].isi), dIkan = barang(44, 28, IKAN), dMangsa = barang(48, 26, '<path d="M14 14C4 14 6 22-2 22" fill="none" stroke="#e79aa8" stroke-width="2.600" stroke-linecap="round"/><path d="M12 16C12 8 22 7 30 8 39 9 45 13 47 19 44 24 32 25 21 24 14 24 12 21 12 16Z" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="5.500" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="3" fill="#f4b3bf"/><path d="M38 15l4 3M42 15l-4 3" stroke="#2b1a2e" stroke-width="1.500" stroke-linecap="round"/>'), dLubang = barang(52, 16, '<ellipse cx="26" cy="8" rx="25" ry="7.500" fill="#2b2230"/><ellipse cx="26" cy="10" rx="19" ry="4.500" fill="#120d15"/>'), dBola = barang(32, 32, `<g class="gl">${BOLA}</g>`); bantal.id = 'orBantal';
 const Br = { jenis: '', x: 0, y: 0, vx: 0, vy: 0, sudut: 0 };
 /** Rumah kucing selalu di menu samping, tepat di atas kartu nama. Menunya dikecilkan: rumahnya ikut mengecil. Di HP di sudut kiri bawah. */
 const RUMAH_P = { e: null, rumah: true };
@@ -311,6 +322,12 @@ function taruhBantal(ada) {
   const baru = ada && bantal.hidden; $('#dsh')?.classList.toggle('ada-rumah', ada); bantal.hidden = !ada; if (!ada) { selimut.hidden = true; for (const x of [el, anak]) x.classList.remove('rumah'); return; }
   const r = tempat(); if (!segar(r.P)) return; bantal.classList.toggle('mini', r.mini); const kecil = innerWidth < 641; for (const x of [el, anak]) x.style.setProperty('--rm', (r.k * (kecil ? 1.260 : 1) * (x === anak ? 1.060 : 1)).toFixed(3));
   bantal.style.transform = selimut.style.transform = `translate3d(${r.kiri.toFixed(1)}px,${(r.P.y + 3 - 132 * r.k).toFixed(1)}px,0) scale(${r.k})`; if (baru && !TENANG) bantal.firstElementChild.animate([{ transform: 'translateY(100%) scale(.7,.3)' }, { transform: 'translateY(-7%) scale(.96,1.080)', offset: .7 }, { transform: 'none' }], { duration: 620, easing: 'ease-out' });
+}
+/** Ganti gaya rumah; kalau rumahnya sedang tampil, langsung berubah di tempat. */
+function pakaiRumah(i) {
+  gayaRumah = i; try { localStorage.setItem('qcode.rumah', i); } catch { /* diblokir */ }
+  bantal.firstElementChild.innerHTML = RUMAH[i].isi; selimut.firstElementChild.innerHTML = SELIMUT(RUMAH[i].kain);
+  if (!bantal.hidden && !TENANG) bantal.firstElementChild.animate([{ transform: 'scale(.82,.7)' }, { transform: 'scale(1.040,1.080)', offset: .6 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
 }
 function pakaiSelimut() { if (!selimut.hidden) return; selimut.hidden = false; if (!TENANG) selimut.firstElementChild.animate([{ transform: 'translateY(16px) scale(.9,.2)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 700, easing: 'ease-out' }); }
 function beresBarang() { Br.jenis = ''; dIkan.hidden = dBola.hidden = true; }
@@ -449,19 +466,19 @@ function kejarAnak(t, dt) {
   if (kejar(S, An, t, dt, t < S.batas - 7000, 150, 205)) { S.v = 0; pose('duduk'); arah(S, An.x - S.x); } else gayaLari();
 }
 
-/* ---------- tombol dan pilihan warna ---------- */
+/* ---------- tombol, pilihan warna, dan pilihan rumah ---------- */
 const kepala = (w) => `<svg viewBox="8 -12 104 80" aria-hidden="true">${MUKA(w)}${MATA(39, w.i, w.m).replace('class="nyl"', 'opacity="0"')}${MATA(81, w.i, w.m).replace('class="nyl"', 'opacity="0"')}<path d="M56.500 46.500q3.500-2 7 0-1 3.500-3.500 4-2.500-.5-3.500-4Z" fill="#ef6f86"/></svg>`;
 let panel;
 function bukaPanel(b) {
   if (panel) return tutupPanel(); panel = document.createElement('div'); panel.id = 'orenPanel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Pengaturan kucing');
   const isi = () => {
-    panel.innerHTML = `<div class="op-a"><button type="button" data-a="ikan"><svg viewBox="0 0 44 28" aria-hidden="true">${IKAN}</svg>Kasih ikan</button><button type="button" data-a="bola"><svg viewBox="0 0 32 32" aria-hidden="true">${BOLA}</svg>Lempar bola</button><button type="button" data-a="tidur"><svg viewBox="0 0 116 40" aria-hidden="true"><path d="M4 26C4 8 24 4 58 4s54 4 54 22-20 12-54 12S4 40 4 26Z" fill="#b98ac0"/><ellipse cx="58" cy="15" rx="42" ry="9" fill="#ecd6ef"/></svg>${simpan.tidur || S.aksi === 'bobok' ? 'Bangunkan' : 'Suruh tidur'}</button></div><b>Warna kucing</b><div class="op-w">${BULU.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === warna}">${kepala(w)}<span>${w.nama}</span></button>`).join('')}</div>
+    panel.innerHTML = `<div class="op-a"><button type="button" data-a="ikan"><svg viewBox="0 0 44 28" aria-hidden="true">${IKAN}</svg>Kasih ikan</button><button type="button" data-a="bola"><svg viewBox="0 0 32 32" aria-hidden="true">${BOLA}</svg>Lempar bola</button><button type="button" data-a="tidur"><svg viewBox="0 0 116 40" aria-hidden="true"><path d="M4 26C4 8 24 4 58 4s54 4 54 22-20 12-54 12S4 40 4 26Z" fill="#b98ac0"/><ellipse cx="58" cy="15" rx="42" ry="9" fill="#ecd6ef"/></svg>${simpan.tidur || S.aksi === 'bobok' ? 'Bangunkan' : 'Suruh tidur'}</button></div><b>Warna kucing</b><div class="op-w">${BULU.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === warna}">${kepala(w)}<span>${w.nama}</span></button>`).join('')}</div><b>Rumah kucing</b><div class="op-w op-r">${RUMAH.map((x, i) => `<button type="button" data-h="${i}" aria-pressed="${i === gayaRumah}"><svg viewBox="38 -14 192 148" aria-hidden="true">${x.isi}</svg><span>${x.nama}</span></button>`).join('')}</div>
       <button type="button" class="op-s" data-s="hidup" role="switch" aria-checked="${simpan.hidup}"><span>Tampilkan kucing</span><i></i></button><button type="button" class="op-s" data-s="tikus" role="switch" aria-checked="${simpan.tikus}"><span>Tikus kecil muncul</span><i></i></button><button type="button" class="op-s" data-s="anak" role="switch" aria-checked="${simpan.anak}"><span>Anak kucing ikut</span><i></i></button>`;
   };
   panel.addEventListener('click', (e) => {
     const a = e.target.closest('[data-a]')?.dataset.a;
     if (a) { tutupPanel(); const lelap = S.aksi === 'bobok'; if (!simpan.hidup) { simpan.hidup = true; aturMode(); } $('#dsh').classList.remove('open'); a !== 'tidur' ? lempar(a) : simpan.tidur || lelap ? bangunkan() : suruhTidur(); return; }
-    const w = e.target.closest('[data-w]'), s = e.target.closest('[data-s]'); if (w) { warna = Number(w.dataset.w); pakaiBulu(true); } if (s) { simpan[s.dataset.s] = !simpan[s.dataset.s]; if (!simpan.tikus) { usir(); if (S.aksi === 'buru') diam(600); } aturMode(); if (!bantal.hidden) taruhBantal(true); }
+    const w = e.target.closest('[data-w]'), s = e.target.closest('[data-s]'), hm = e.target.closest('[data-h]'); if (hm) { pakaiRumah(Number(hm.dataset.h)); isi(); panel.querySelector(`[data-h="${gayaRumah}"]`).focus(); return; } if (w) { warna = Number(w.dataset.w); pakaiBulu(true); } if (s) { simpan[s.dataset.s] = !simpan[s.dataset.s]; if (!simpan.tikus) { usir(); if (S.aksi === 'buru') diam(600); } aturMode(); if (!bantal.hidden) taruhBantal(true); }
     if (w || s) { const k = w ? `[data-w="${w.dataset.w}"]` : `[data-s="${s.dataset.s}"]`; isi(); panel.querySelector(k).focus(); }
   });
   isi(); document.body.append(panel); const r = b.getBoundingClientRect(); panel.style.left = `${Math.max(8, Math.min(innerWidth - panel.offsetWidth - 8, r.left - 20))}px`; panel.style.bottom = `${Math.max(8, innerHeight - r.top + 8)}px`; b.setAttribute('aria-expanded', 'true');
