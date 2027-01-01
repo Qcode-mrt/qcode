@@ -19,6 +19,15 @@ const kirim = async (fn, args) => {
   return j.data;
 };
 
+/* Catatan dan penyamaan antar perangkat cukup memakai sesi login portal; sesi PIN admin jadi cadangan. */
+const kunciPortal = () => [[localStorage, 'qcode.session'], [sessionStorage, 'qcode.session'], [sessionStorage, 'tonclau.admin'], [sessionStorage, 'qcode-ai-sesi']].map(([g, k]) => { try { const v = g.getItem(k); if (!v) return ''; try { const j = JSON.parse(v); return typeof j === 'string' ? j : v; } catch { return v; } } catch { return ''; } }).filter((v, i, a) => v && a.indexOf(v) === i);
+let basi = new Set();
+export const adaSesi = () => kunciPortal().some((k) => !basi.has(k));
+/** Panggil server dengan sesi mana pun yang masih berlaku. */
+export async function apiSesi(fn, ...args) {
+  let galat = new Galat('sesi', 'Masuk dulu ke portal QCode.'); for (const k of kunciPortal()) { if (basi.has(k)) continue; try { return await kirim(fn, [k, ...args]); } catch (e) { if (e.kode !== 'sesi') throw e; basi.add(k); galat = e; } } throw galat;
+}
+
 const KT = 'qcode-ai-sesi';
 const baca = () => { try { return sessionStorage.getItem(KT) || ''; } catch { return ''; } };
 const simpan = (v) => { try { v ? sessionStorage.setItem(KT, v) : sessionStorage.removeItem(KT); } catch { /* penyimpanan terblokir */ } };

@@ -11,6 +11,7 @@ import { bukaPotret } from './potret.js';
 import { naikMotor } from './naik.js';
 import { bukaRekam } from './rekam.js';
 import { SUDUT } from './sudut.js';
+import { samakan, titipNama } from './sama.js';
 import { daftarGdsp, hidupkanGdsp, kegiatanGdsp, peragakanGdsp } from './gdsp.js';
 import { buatUnggun, jadwalHari, jamHalus, kegiatanKini, pasangRute } from './hidup.js';
 import { hitungTahun, jagaTahunBaru, musimPesta, pesta } from './pesta.js';
@@ -34,7 +35,7 @@ function pindah(k, awal) {
   if (dunia) { const rumah = k === 'desa' ? 'kebun' : k, baru = dunia.kini !== dunia.lokasi[rumah]; if (baru) dunia.pindah(rumah); if (k === 'desa') dunia.pandang(denah.desa.pandang, baru); else if (!baru) dunia.utuh(false, 2.6); }
   if (terbuka && tim.a[terbuka.id]?.kantor !== k) tutupPanel(); if (hariCepat && hariCepat.gdsp !== (k === 'gdsp')) selesaiHari(); gambarBarisan(k); $('#barisan').scrollLeft = 0; aturShift(true); pasangAlam(); if (dunia) { const L = timHidup(); if (L.some((d) => !giatLama[d.id])) aturHidup(true); L.forEach((d) => tulisGiat(d.id)); }
 }
-/* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri, tersimpan di perangkat ini */
+/* Nama tempat (Motor Legend Ayah, Rumah Giling, dan lainnya) bisa diganti sendiri; disamakan antar perangkat lewat sama.js */
 const KTP = 'qcode-kantor-tempat', bacaTempat = () => { try { return JSON.parse(localStorage.getItem(KTP)) || {}; } catch { return {}; } }, tempat = (n) => bacaTempat()[n] || n;
 $('#bNama').onclick = () => {
   lepasGaya(); terbuka = { tempat: true }; const l = [...new Set([...(denah[lokasi].ruang || [])].sort((a, b) => !!b[4] - !!a[4]).map((r) => r[0]))]; badan = h('div', { class: 'badan' }, h('div', { class: 'tpt' }, h('p', {}, 'Ketik nama yang kamu mau. Kosongkan untuk kembali ke nama awal.'), l.map((n) => h('label', {}, n, h('input', { value: bacaTempat()[n] || '', placeholder: n, maxlength: '28', autocomplete: 'off', oninput: (e) => { const o = bacaTempat(), v = e.target.value.replace(/\s+/g, ' ').trim(); if (v && v !== n) o[n] = v; else delete o[n]; try { localStorage.setItem(KTP, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } gambarBarisan(lokasi); aturShift(true); timHidup().forEach((d) => tulisGiat(d.id)); } })))));
@@ -157,7 +158,9 @@ function kepala(judul, ket, warna, ...tombol) { return h('div', { class: 'kepala
 const KN = 'qcode-kantor-nama', bacaNama = () => { try { return JSON.parse(localStorage.getItem(KN)) || {}; } catch { return {}; } }, tulisNama = (o) => { try { localStorage.setItem(KN, JSON.stringify(o)); } catch { /* penyimpanan terblokir */ } };
 let namaDasar = {}, serverNama = false;
 function pakaiNama() { const u = bacaNama(); for (const d of semua) d.nama = tim.a[d.id].nama = u[d.id] || namaDasar[d.id]; if (tim) { gambarBarisan(lokasi); aturShift(true); timHidup().forEach((d) => tulisGiat(d.id)); } }
-async function kirimNama() { const u = bacaNama(); if (!serverNama || !Object.keys(u).length) return; const r = await api('aiAtur', { nama: u }); namaDasar = { ...namaDasar, ...r.nama }; tulisNama(Object.fromEntries(Object.entries(u).filter(([k]) => !(k in r.nama)))); }   // yang belum dikenal server tetap disimpan di sini
+/* Otak karyawannya (Agent.gs) ikut diberi tahu nama barunya; daftar lengkapnya tetap disimpan di sini dan disamakan lewat sama.js */
+let namaTerkirim = '';
+async function kirimNama() { const u = bacaNama(), s = JSON.stringify(u); if (!serverNama || s === '{}' || s === namaTerkirim) return; await api('aiAtur', { nama: u }); namaTerkirim = s; }
 function judulNama(x) {
   const wadah = h('h2', { class: 'nama' }), lihat = () => wadah.replaceChildren(h('button', { type: 'button', 'aria-label': `Ganti nama ${x.nama}`, title: 'Ganti nama', onclick: ubahNama }, h('span', {}, x.nama), ikon('pena')));
   const selesai = async (baru) => {
@@ -231,7 +234,7 @@ function layarMasuk(pesan = '') {
 }
 async function cekServer() {
   let s; try { s = await api('aiStatus'); } catch (e) { if (e.kode !== 'pasang') throw e; s = { kunci: false }; }
-  if (s.nama) { namaDasar = { ...namaDasar, ...s.nama }; serverNama = !!s.ubahNama; await kirimNama().catch(() => {}); pakaiNama(); }
+  if (s.nama) { titipNama(Object.fromEntries(Object.entries(s.nama).filter(([k, n]) => namaDasar[k] && n !== namaDasar[k]))); serverNama = !!s.ubahNama; await kirimNama().catch(() => {}); pakaiNama(); }
   siapServer = true; tim.kenal = Array.isArray(s.tim) ? s.tim : null; pesanServer = !s.kunci ? 'Kunci Gemini belum terpasang di Apps Script.' : !s.tim ? 'Karyawannya belum bisa bekerja. Ganti dulu isi Agent.gs di Apps Script dengan yang baru, lalu Deploy versi baru.' : '';
   document.querySelector('.kabar')?.remove(); if (pesanServer) $('#panggung').append(h('div', { class: 'kabar', role: 'alert' }, pesanServer));
 }
@@ -247,7 +250,13 @@ try {
   dunia = new Dunia($('#kanvas'), { klik: (id) => id ? bukaOrang(id) : null, gambar: gambarLabel });
   for (const [k, d] of Object.entries(denah)) if (k !== 'desa') dunia.tambah(k, () => k === 'kebun' ? bangunKebun() : d); $('#muat').remove();
 } catch (e) { console.error(e); $('#muat').textContent = 'HP atau browser ini tidak bisa menampilkan 3D. Karyawannya tetap bisa dipakai dari daftar di bawah.'; }
-namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama(); ambilCuaca(); setInterval(ambilCuaca, 12e5);
+namaDasar = Object.fromEntries(semua.map((d) => [d.id, d.nama])); pindah(lokasi, true); pakaiNama();
+/* Diubah di HP, laptop ikut. Begitu juga sebaliknya. */
+samakan((ruang) => {
+  if (ruang.has('nama')) { pakaiNama(); kirimNama().catch(() => {}); if (terbuka?.id) { const s = panel.querySelector('.nama button span'); if (s) s.textContent = tim.a[terbuka.id].nama; } } else if (ruang.has('tempat')) pakaiNama();
+  if (ruang.has('baju')) for (const L of Object.values(dunia?.lokasi || {})) L.orang?.forEach((o) => o.dandani());
+});
+ ambilCuaca(); setInterval(ambilCuaca, 12e5);
 if (sesi.ada()) cekServer().catch((e) => layarMasuk(e.kode === 'sesi' ? '' : e.message)); else layarMasuk();
 addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (turun && !document.querySelector('dialog[open]')) turun(); else if (!panel.hidden) tutupPanel(); });
 jagaTahunBaru(jedaLagu);
