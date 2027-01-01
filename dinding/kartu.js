@@ -1,7 +1,8 @@
 // Satu kartu = latar + benda di atasnya. Semua benda punya letak tengah (x, y), lebar w, tinggi h, dan putaran r. Bidang 100 x 140.
 import { tempel, NAMA } from '../belajar/gambar.js';
 import { q, nomor, dadu, K, G, garis, aman, lebar } from '../kreasi/alat.js';
-import { ADEGAN, POLA, GAMBARAN } from './adegan2.js';
+import { ADEGAN } from './adegan3.js';
+import { hero, GENG } from './hero.js';
 import { karakter, SIAP_KAR } from './karakter.js';
 import { GAYA, RESEP, KATA, susun, tebal } from './kata.js';
 import { AYAT } from './ayat.js';
@@ -19,6 +20,7 @@ function arab(teks, w, h) {
 const GAMBAR = {
   k: (o, p) => (GAYA[o.g] || GAYA.polos)[1](o.t || ' ', o.w, o.h, o.f, warna(o.c, p), warna(o.d, p)),
   g: (o) => tempel(o.id, -o.w / 2, -o.h / 2, o.w, 'warna', 4.6), c: (o) => G(`scale(${q(o.w / 200)}) translate(-100 -92)`, karakter(o.o)),
+  h: (o) => G(`scale(${q(o.w / 200)}) translate(-100 -126)`, hero(o.o)),
   a: (o, p) => { const [, ar, id, sb] = AYAT[o.i], c = warna(o.c, p), hA = o.arti ? o.h * .56 : o.h * .86, S = arab(ar, o.w, hA), n = S.b.length; let y = -o.h / 2 + hA / 2; const s = S.b.map((x, i) => `<text x="0" y="${q(y + S.uk * .28 + (i - (n - 1) / 2) * S.uk * 1.85)}" font-family="Amiri" font-weight="400" font-size="${q(S.uk)}" text-anchor="middle" direction="rtl" xml:lang="ar" fill="${c}">${x}</text>`).join('');
     const bawah = -o.h / 2 + hA; if (!o.arti) return s + `<text y="${q(o.h / 2 - 1)}" font-family="${o.f}" font-weight="${tebal(o.f)}" font-size="4.2" text-anchor="middle" fill="${warna(o.d, p)}">${aman(sb)}</text>`;
     const T = susun(id, o.w * .96, o.h * .3, o.f, 1.24), uk = Math.min(T.uk, 6.8), m = T.baris.length * uk * 1.24; return s + garis(`M-9 ${q(bawah + 2)}H9`, warna(o.d, p), .7) + T.baris.map((x, i) => `<text y="${q(bawah + 6 + uk * .9 + i * uk * 1.24)}" font-family="${o.f}" font-weight="${tebal(o.f)}" font-size="${q(uk)}" text-anchor="middle" fill="${c}">${aman(x)}</text>`).join('') + `<text y="${q(bawah + 11.5 + m)}" font-family="${o.f}" font-weight="${tebal(o.f)}" font-size="4" text-anchor="middle" fill="${warna(o.d, p)}">${aman(sb)}</text>`; },
@@ -40,7 +42,11 @@ export const kartuAyat = (i, n) => { const [l, c, d, y, w, h] = RA[((n % RA.leng
 export const kartuGambar = (l, b) => ({ l, b: b || l, o: [] });
 const LK = ['polos', 'titik', 'kotak', 'gradasi', 'sinar', 'catur', 'hatikecil', 'bungakecil', 'awanatas', 'garis', 'terazo', 'gelombang', 'terang', 'bintangkecil'];
 export const kartuKarakter = (o, n) => ({ l: LK[n % LK.length], b: `c${n}`, o: [{ j: 'c', o: { ...o }, x: 50, y: 74, w: 82, h: 82, r: 0 }] });
+/* kartu jagoan: [latar, gaya judul, huruf, warna judul, warna pinggir] */
+const RH = [['ledakan', 'komik', 'QBangers', 3, 4], ['raster', 'komik', 'QLilita', 0, 4], ['kotasiang', 'tepi', 'QBangers', 5, 4], ['garislaju', 'kotakhuruf', 'QAnton', 0, 4], ['duawarna', 'tepi', 'QShrik', 0, 4], ['kilatlatar', 'tepi', 'QBangers', 0, 4], ['sinar', 'komik', 'QBangers', 3, 4], ['bintangkecil', 'tepi', 'QLilita', 5, 3]];
+export const kartuHero = (x, n, polos) => { const [l, g, f, c, d] = RH[n % RH.length]; return { l, b: `h${n}`, o: [{ j: 'h', o: { ...x.o }, x: 50, y: polos ? 72 : 78, w: polos ? 90 : 78, h: polos ? 117 : 101.4, r: 0 }, ...(polos ? [] : [kataBaru(x.nama, { g, f, c, d, y: 17, w: 90, h: 24 }), kataBaru(x.kata, { g: 'label', f: 'QBarlow', c: 0, d: 4, y: 132, w: 92, h: 9 })])] }; };
 export const kartuLucu = (id, n) => ({ l: LK[n % LK.length], b: `g${n}`, o: [{ j: 'g', id, x: 50, y: 70, w: 78, h: 78, r: 0 }] });
 export const kartuFoto = (id) => ({ l: 'polos', b: id, o: [], lf: { id, s: 'tema', z: 1, gx: 0, gy: 0 } });
 export const TOKOH = Object.keys(NAMA).filter((i) => i !== 'quran' && !/^kueumur/.test(i));
-export { POLA, GAMBARAN, SIAP_KAR, KATA, AYAT, ADEGAN, NAMA };
+const POLA = Object.keys(ADEGAN).filter((k) => ADEGAN[k][2]), GAMBARAN = Object.keys(ADEGAN).filter((k) => !ADEGAN[k][2]);
+export { POLA, GAMBARAN, GENG, SIAP_KAR, KATA, AYAT, ADEGAN, NAMA };
