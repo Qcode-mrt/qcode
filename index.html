@@ -1949,14 +1949,14 @@ button.d-ic{border:0;padding:0;cursor:pointer;position:relative;overflow:visible
 .hr-hit b{font:800 27px/1.1 var(--d-head)}
 .hr-bsr{font:800 30px/1.1 var(--d-head);text-wrap:balance}
 /* gelas */
-.mn-at{display:flex;align-items:center;gap:16px}.mn-at>div{min-width:0;flex:1;display:grid;gap:5px}
-.mn-gl{width:92px;height:118px;flex:none}.mn-gl .air{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
-.mn-gr{font:800 21px/1.15 var(--d-head);color:var(--ink)}.mn-at span{font-size:13.5px;line-height:1.45;color:var(--mut)}
-.mn-bt{display:flex;gap:7px}.mn-bt .lg-b:first-child{flex:1;background:#0369a1;border-color:#0369a1;color:#fff}
-.mn-ls{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0;padding:0;list-style:none}
-.mn-ls button{display:grid;justify-items:center;gap:3px;width:100%;min-height:62px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--mut);font:600 12.5px var(--d-font);font-variant-numeric:tabular-nums;cursor:pointer}
-.mn-ls svg{width:22px;height:27px}.mn-ls .isi{border-color:#0369a1;color:var(--ink)}.mn-ls .kini{border:2px solid #f59e0b;color:var(--ink)}.mn-ls .lwt{color:#b91c1c}:is([data-t=stdd],[data-g=dark]) .mn-ls .lwt{color:#fca5a5}
-.mn-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:12px;color:var(--mut);text-align:center}.mn-mg i{display:flex;align-items:flex-end;height:26px;border-radius:6px;overflow:hidden;background:var(--line);margin-bottom:2px}.mn-mg i::before{content:"";width:100%;height:var(--p);background:#0ea5e9}
+#hrMinum{grid-column:1/-1;display:flex;flex-direction:row;align-items:center;gap:14px;padding:11px 16px;min-width:0}.mn-gl{width:36px;height:46px;flex:none}.mn-gl .air{transition:transform .9s cubic-bezier(.3,1.3,.5,1)}
+.mn-tk{display:grid;gap:1px;flex:none;min-width:136px}.mn-tk b{font:800 16px/1.25 var(--d-head);color:var(--ink)}.mn-tk span{font-size:13px;color:var(--mut)}.mn-tk .lwt{color:#b91c1c}:is([data-t=stdd],[data-g=dark]) .mn-tk .lwt{color:#fca5a5}
+.mn-ls{display:flex;flex:1;min-width:0;margin:0;padding:0;list-style:none}.mn-ls li{flex:1;min-width:0}.mn-ls button{display:grid;justify-items:center;align-content:center;gap:1px;width:100%;min-height:46px;padding:3px 0;border:0;border-radius:10px;background:none;color:var(--mut);font:600 12px var(--d-font);font-variant-numeric:tabular-nums;cursor:pointer}
+.mn-ls button:hover{background:color-mix(in srgb,#0ea5e9 12%,transparent)}.mn-ls svg{width:19px;height:23px}.mn-ls .isi{color:#0369a1}:is([data-t=stdd],[data-g=dark]) .mn-ls .isi{color:#7dd3fc}.mn-ls .kini{color:var(--ink);background:color-mix(in srgb,#f59e0b 20%,transparent)}
+.mn-plus{flex:none;background:#0369a1;border-color:#0369a1;color:#fff}.mn-plus:hover{color:#fff}.mn-at{flex:none;width:44px;padding:0;display:grid;place-items:center}.mn-at svg{width:18px;height:18px}
+@media(max-width:700px){#hrMinum{flex-wrap:wrap;gap:6px 10px;padding:10px 12px}.mn-gl{width:30px;height:38px}.mn-tk{flex:1;min-width:0}.mn-ls{flex:1 0 100%;order:9}.mn-ls button{min-height:44px;font-size:11.5px}.mn-ls:has(li:nth-child(9)) span{display:none}}
+.mn-mg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:12px;color:var(--mut);text-align:center}.mn-mg i{display:flex;align-items:flex-end;height:34px;border-radius:6px;overflow:hidden;background:var(--line);margin-bottom:2px}.mn-mg i::before{content:"";width:100%;height:var(--p);background:#0ea5e9}
+.lg-brs>#lgPeta{order:9}@media(min-width:900px){.lg-brs>#lgPeta{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:10px 16px}#lgPeta>h2{grid-column:1/-1}#lgPeta>.lg-peta{grid-row:2/4;min-height:190px;height:100%}#lgPeta>.lg-tj{align-content:start}}
 @media(prefers-reduced-motion:no-preference){.mn-gl .omb{animation:mnOmb 3.2s linear infinite}.mn-gl.plk{animation:mnPlk .55s}@keyframes mnOmb{to{transform:translateX(-60px)}}@keyframes mnPlk{35%{transform:rotate(-7deg) scale(1.06)}70%{transform:rotate(5deg)}}}
 .kl-mini{display:flex;gap:15px;align-items:center}
 .kl-sbk{width:104px;flex:none;border-radius:14px;overflow:hidden;text-align:center;border:1px solid var(--line);background:#fff;color:#1b1b1f;box-shadow:0 5px 0 -2px #e9e6df,0 9px 0 -4px #d8d4ca}
@@ -2002,8 +2002,7 @@ button.d-ic{border:0;padding:0;cursor:pointer;position:relative;overflow:visible
 .lg-jam{margin-top:4px;font-size:60px}.lg-jam small{font-size:14px;opacity:.85}
 .lg h1.lg-h{font-size:19px!important;font-weight:700!important;margin-top:4px}.lg p.lg-t{margin-top:2px;font-size:14px}
 .lg-bwh{flex-wrap:nowrap;gap:7px}.lg-n{flex:0 1 auto;min-height:0;padding:5px 12px 5px 8px;border-radius:99px;white-space:nowrap}.lg-n svg{width:22px;height:22px}#lgSisa{display:none}.lg-n>span{font-size:0}.lg .acts{display:none}
-.hr-hit{gap:5px}.hr-hit div{padding:7px 2px 6px}.hr-mlm>p,.lg-ft>span,.mn-mg,.d-main .d-card>h2 small{display:none}.hr-mlm h2 small{display:inline!important}
-.mn-at span+span{display:none}.mn-gl{width:62px;height:80px}
+.hr-hit{gap:5px}.hr-hit div{padding:7px 2px 6px}.hr-mlm>p,.lg-ft>span,.d-main .d-card>h2 small{display:none}.hr-mlm h2 small{display:inline!important}
 #dsh:not([class*="pg-"]) .d-main>*{order:6}#dsh:not([class*="pg-"]) .d-main>.d-topbar{order:0}#dsh:not([class*="pg-"]) .d-main>.lg{order:1}
 #dsh:not([class*="pg-"]) .hr-brs,#dsh:not([class*="pg-"]) #dHome{display:contents}#hrMomen{order:2}#dHome>*{order:5}#dHome>.d-card:first-child{order:3}#hrMinum,#dsh:not([class*="pg-"]) .d-main>.lg-brs{order:4}
 .hp-stb{display:flex;align-items:center;gap:10px;min-height:52px;padding:0 16px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:700 15px var(--d-font);text-align:left}.hp-stb svg{width:20px;height:20px}.hp-stb svg:last-child{margin-left:auto;transform:rotate(90deg);transition:transform .2s}.hp-stb[aria-expanded=true] svg:last-child{transform:rotate(-90deg)}
@@ -2027,7 +2026,7 @@ button.d-ic{border:0;padding:0;cursor:pointer;position:relative;overflow:visible
 .dsh.kecil .d-me{justify-content:center;padding:8px 0}.dsh.kecil .d-lbl-btn{min-height:44px}.dsh.kecil .d-lbl-btn .ch{width:18px;height:18px}
 }
 @media(prefers-reduced-motion:reduce){.dsh{transition:none}}
-@media(min-width:1000px){.lg-brs.d-hello:has(#hrMinum){grid-template-columns:repeat(2,minmax(0,1fr))}}.hr-brs[hidden]{display:none!important}
+@media(min-width:1000px){.lg-brs.d-hello{grid-template-columns:repeat(2,minmax(0,1fr))}}.hr-brs[hidden]{display:none!important}
 @media(max-width:1100px){.dsh.pg-kalender .hr-kal{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.kl-gr>button{min-height:62px;padding:6px 2px 4px;justify-items:center;text-align:center}.kl-gr>button>b{font-size:19px}.kl-gr em{display:none}.kl-gr .ada::before{content:"";position:absolute;bottom:4px;width:6px;height:6px;border-radius:50%;background:var(--w)}.kl-hd{padding:12px;gap:6px}.kl-gr>button>small:last-of-type:not(:first-of-type){display:none}.ps-w li{padding:8px 7px}.hr-brs.d-hello{gap:14px}}
 /* Adzan */
@@ -4163,7 +4162,9 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     const isi = (judul, badan, kaki) => { dlg.replaceChildren(h('div', {class:'nt-hd'}, h('h2', {}, judul), h('button', {type:'button', class:'lg-b', onclick:() => dlg.close()}, 'Tutup')), h('div', {class:'nt-bd'}, ...badan), h('div', {class:'nt-ft'}, ...kaki)); if (!dlg.open) dlg.showModal(); };
 
+    addEventListener('qcode:kucing', () => gambar());   // kucing baru siap: ulangi kabar yang sudah masuk
     function gambar() {
+      const o = data.isi.find(x => !x.dibaca); dispatchEvent(new CustomEvent('qcode:kabar', { detail:{ belum:data.belum, judul:o ? `${o.judul}, ${o.appNama}` : 'notifikasi baru', kunci:`${o?.judul}|${o?.terakhir}` } }));   // kucingnya mengantar kabar
       angka.hidden = !data.belum; angka.textContent = data.belum > 99 ? '99+' : data.belum; tombol.setAttribute('aria-label', data.belum ? `Notifikasi, ${data.belum} belum dibaca` : 'Notifikasi');
       const k = $('#ntKartu'); if (k) k.replaceWith(kartu());
     }
@@ -4369,8 +4370,9 @@ function tesLaporQcode() {
         cu = d; ls.set('qcode.cuaca', { k, t:Date.now(), d });
         if (d.timezone && d.timezone !== lok.tz) { lok = { ...lok, tz:d.timezone }; ls.set('qcode.lokasi', lok); simpanW = null; detik(); }
       } catch { cuGagal = !cu; }
-      gambarCuaca();
+      gambarCuaca(); if (cu) dispatchEvent(new CustomEvent('qcode:cuaca', { detail:{ basah:sekarang().basah } }));
     }
+    addEventListener('qcode:kucing', () => { if (cu) dispatchEvent(new CustomEvent('qcode:cuaca', { detail:{ basah:sekarang().basah } })); });
     /** Cuaca sekarang: koreksi pengguna > pengamatan stasiun terdekat > perkiraan model. */
     const koreksi = () => { const x = ls.get('qcode.cuacaKoreksi', null); return x && x.k === `${lok.lat},${lok.lon}` && Date.now() - x.t < 90 * 6e4 ? x : null; };
     function sekarang() {
@@ -4686,24 +4688,22 @@ function tesLaporQcode() {
     function percik(el) { const r = el?.getBoundingClientRect(); if (!r) return; for (let i = 0; i < 22; i++) { const a = Math.random() * 6.3, j = 60 + Math.random() * 90, p = h('i', {style:`position:fixed;z-index:99;left:${r.left + r.width / 2}px;top:${r.top + 24}px;width:9px;height:11px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:${['#0ea5e9', '#7dd3fc', '#ffd23f'][i % 3]};pointer-events:none`}); document.body.append(p); p.animate([{ transform:'none', opacity:1 }, { transform:`translate(${Math.cos(a) * j}px,${Math.sin(a) * j - 40}px)`, opacity:1, offset:.55 }, { transform:`translate(${Math.cos(a) * j * 1.2}px,${Math.sin(a) * j + 90}px)`, opacity:0 }], { duration:1100, easing:'ease-out' }).onfinish = () => p.remove(); } }
     function gambarMinum() {
       const el = $('#hrMinum'); if (!el) return; const b = kini(), k = sudah(b.n), N = mn.target, J = jadwalMinum(b.n), p = Math.min(1, k / N), pu = sedangPuasa(b.n), tahan = pu && b.mnt >= wkt(b.n).imsak && b.mnt < wkt(b.n).maghrib, berikut = J.filter(m => m > b.mnt).sort((x, y) => x - y)[0], kurang = J.filter(m => m <= b.mnt && !(pu && m < 720)).length - k;
-      const t = document.createElement('template'); t.innerHTML = `<svg class="mn-gl" viewBox="0 0 92 118" role="img" aria-label="${k} dari ${N} gelas"><defs><clipPath id="mnC"><path d="M13 8h66l-8 94a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6z"/></clipPath></defs><g clip-path="url(#mnC)"><rect width="92" height="118" fill="#e0f2fe"/><g class="air" style="transform:translateY(${Math.round(108 - p * 92)}px)"><path class="omb" d="M-10 4q15-9 30 0t30 0 30 0 30 0 30 0 30 0V130H-10z" fill="#38bdf8"/><path d="M-10 9q15 7 30 0t30 0 30 0 30 0V130H-10z" fill="#0284c7" opacity=".62"/></g></g><path d="M13 8h66l-8 94a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6z" fill="none" stroke="#7cc4ea" stroke-width="4" stroke-linejoin="round"/><path d="M24 20l5 66" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".65"/></svg>`;
-      el.replaceChildren(h('h2', {}, 'Jadwal minum', h('small', {}, pu ? 'pola puasa: berbuka sampai sahur' : `${N} gelas sehari`)),
-        h('div', {class:'mn-at'}, t.content.firstChild, h('div', {}, h('b', {class:'mn-gr'}, gelar(k)), h('span', {}, `${k} dari ${N} gelas, kira-kira ${(k * .25).toLocaleString('id-ID')} liter.`),
-          h('span', {}, k >= N ? 'Target hari ini sudah penuh.' : tahan ? `Lagi puasa. Lanjut minum pukul ${jt(wkt(b.n).maghrib)}.` : `${kurang > 0 ? `Kurang ${kurang} gelas dari jadwal. ` : ''}${berikut == null ? '' : `Berikutnya pukul ${jt(berikut)}.`}`))),
-        h('div', {class:'mn-bt'}, h('button', {type:'button', class:'lg-b', onclick:() => setMinum(k + 1)}, 'Minum segelas'), h('button', {type:'button', class:'lg-b', disabled:!k, onclick:() => setMinum(k - 1)}, 'Batal satu')),
-        h('ul', {class:'mn-ls', 'aria-label':'Jadwal tiap gelas'}, ...J.map((m, i) => h('li', {}, h('button', {type:'button', class:i < k ? 'isi' : i === k ? (m <= b.mnt && !tahan ? 'kini lwt' : 'kini') : '', 'aria-pressed':String(i < k), 'aria-label':`Gelas ${i + 1}, pukul ${jt(m)}`, onclick:() => setMinum(i < k ? i : i + 1)}, gelasKecil(i < k), jt(m))))),
-        h('div', {class:'mn-mg', 'aria-label':'Tujuh hari terakhir'}, ...[...Array(7)].map((_, i) => { const n = b.n - 6 + i; return h('span', {title:`${tulis(n, false)}: ${sudah(n)} gelas`}, h('i', {style:`--p:${Math.min(100, sudah(n) / N * 100)}%`}), HARI[dari(n).h].slice(0, 3)); })),
-        h('div', {class:'lg-ft'}, h('span', {}, mn.ingat ? 'Pengingat nyala selama web terbuka.' : 'Pengingat mati.'), h('button', {type:'button', class:'lg-b', onclick:aturMinum}, 'Atur')));
+      const t = document.createElement('template'); t.innerHTML = `<svg class="mn-gl" viewBox="0 0 92 118" role="img" aria-label="${k} dari ${N} gelas"><defs><clipPath id="mnC"><path d="M13 8h66l-8 94a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6z"/></clipPath></defs><g clip-path="url(#mnC)"><rect width="92" height="118" fill="#e0f2fe"/><g class="air" style="transform:translateY(${Math.round(108 - p * 92)}px)"><path class="omb" d="M-10 4q15-9 30 0t30 0 30 0 30 0 30 0 30 0V130H-10z" fill="#38bdf8"/><path d="M-10 9q15 7 30 0t30 0 30 0 30 0V130H-10z" fill="#0284c7" opacity=".62"/></g></g><path d="M13 8h66l-8 94a7 7 0 0 1-7 6H28a7 7 0 0 1-7-6z" fill="none" stroke="#7cc4ea" stroke-width="6" stroke-linejoin="round"/></svg>`;
+      const ket = k >= N ? 'Target hari ini penuh' : tahan ? `Puasa, lanjut pukul ${jt(wkt(b.n).maghrib)}` : kurang > 0 ? `Kurang ${kurang} dari jadwal` : berikut == null ? gelar(k) : `Berikutnya ${jt(berikut)}`;
+      el.replaceChildren(t.content.firstChild, h('div', {class:'mn-tk'}, h('b', {}, `Minum ${k} dari ${N}`), h('span', {class:kurang > 0 && k < N && !tahan ? 'lwt' : ''}, ket)),
+        h('ul', {class:'mn-ls', 'aria-label':'Jadwal tiap gelas'}, ...J.map((m, i) => h('li', {}, h('button', {type:'button', class:i < k ? 'isi' : i === k ? 'kini' : '', 'aria-pressed':String(i < k), 'aria-label':`Gelas ${i + 1}, pukul ${jt(m)}`, title:`Gelas ${i + 1}, pukul ${jt(m)}`, onclick:() => setMinum(i < k ? i : i + 1)}, gelasKecil(i < k), h('span', {}, jt(m)))))),
+        h('button', {type:'button', class:'lg-b mn-plus', onclick:() => setMinum(k + 1)}, 'Minum'), h('button', {type:'button', class:'lg-b mn-at', 'aria-label':'Riwayat dan pengaturan minum', title:'Riwayat dan pengaturan', onclick:aturMinum}, dsvg('gear')));
     }
     const dlg = h('dialog', {class:'lg-dlg'}); document.body.append(dlg); dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); }); dlg.addEventListener('close', () => dlg.querySelector('video')?.pause());
     const bukaDlg = (nama, kelas, ...isi) => { dlg.className = `lg-dlg ${kelas}`; dlg.setAttribute('aria-label', nama); dlg.replaceChildren(h('h2', {}, nama), ...isi, h('button', {type:'button', class:'lg-b', onclick:() => dlg.close()}, 'Tutup')); if (!dlg.open) dlg.showModal(); };
     function aturMinum() {
       const v = h('output', {}, `${mn.target} gelas`), r = h('input', {type:'range', min:'4', max:'12', step:'1', value:String(mn.target), 'aria-label':'Target gelas', style:'width:100%;min-height:44px'}); r.addEventListener('input', () => { mn.target = +r.value; v.textContent = `${mn.target} gelas`; simpanMinum(); gambarMinum(); });
       const c = h('input', {type:'checkbox', style:'width:20px;height:20px'}); c.checked = mn.ingat; c.addEventListener('change', () => { mn.ingat = c.checked; simpanMinum(); gambarMinum(); if (c.checked && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().catch(() => {}); });
-      bukaDlg('Atur jadwal minum', '', h('p', {}, 'Target sehari: ', v), r, h('label', {style:'display:flex;gap:10px;align-items:center;min-height:44px'}, c, 'Ingatkan saat jamnya minum'), h('p', {}, 'Satu gelas dihitung 250 ml. Kebutuhan tiap orang beda, tergantung badan, cuaca, dan kerjaan. Kalau dokter membatasi minum, ikuti kata dokter.'));
+      const b = kini(), N = mn.target, k = sudah(b.n), mg = h('div', {class:'mn-mg', 'aria-label':'Tujuh hari terakhir'}, ...[...Array(7)].map((_, i) => { const n = b.n - 6 + i; return h('span', {title:`${tulis(n, false)}: ${sudah(n)} gelas`}, h('i', {style:`--p:${Math.min(100, sudah(n) / N * 100)}%`}), HARI[dari(n).h].slice(0, 3)); }));
+      bukaDlg('Jadwal minum', '', h('p', {}, `Hari ini ${k} dari ${N} gelas, kira-kira ${(k * .25).toLocaleString('id-ID')} liter. Gelar: ${gelar(k)}.`), mg, k ? h('button', {type:'button', class:'lg-b', onclick:() => { setMinum(k - 1); aturMinum(); }}, 'Batalkan satu gelas') : '', h('p', {}, 'Target sehari: ', v), r, h('label', {style:'display:flex;gap:10px;align-items:center;min-height:44px'}, c, 'Ingatkan saat jamnya minum'), h('p', {}, 'Satu gelas dihitung 250 ml. Kebutuhan tiap orang beda, tergantung badan, cuaca, dan kerjaan. Kalau dokter membatasi minum, ikuti kata dokter.'));
     }
     let sudahIngat = '';
-    function ingatMinum(b) { if (!mn.ingat) return; const k = sudah(b.n), m = Math.floor(b.mnt), id = `${b.n}-${m}`; if (k >= mn.target || sudahIngat === id || !jadwalMinum(b.n).includes(m)) return; sudahIngat = id; toast(`Waktunya minum gelas ke-${k + 1}`); gambarMinum(); try { if (document.hidden && Notification.permission === 'granted') new Notification('Waktunya minum', { body:`Gelas ke-${k + 1} dari ${mn.target}` }); } catch { /* Android hanya mengizinkan lewat service worker */ } }
+    function ingatMinum(b) { if (!mn.ingat) return; const k = sudah(b.n), m = Math.floor(b.mnt), id = `${b.n}-${m}`; if (k >= mn.target || sudahIngat === id || !jadwalMinum(b.n).includes(m)) return; sudahIngat = id; toast(`Waktunya minum gelas ke-${k + 1}`); dispatchEvent(new CustomEvent('qcode:minum', { detail:{ ke:k + 1 } })); gambarMinum(); try { if (document.hidden && Notification.permission === 'granted') new Notification('Waktunya minum', { body:`Gelas ke-${k + 1} dari ${mn.target}` }); } catch { /* Android hanya mengizinkan lewat service worker */ } }
 
     /* ---- kartu kalender ---- */
     const liburBerikut = (n0, j) => { const o = []; for (let n = n0; n < n0 + 400 && o.length < j; n++) if (libur(n)) o.push([n, libur(n)]); return o; };
