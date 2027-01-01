@@ -4,14 +4,15 @@ import { BULU } from './bulu.js';
 // Kucingnya tidak pernah menghalangi klik (pointer-events:none). Elusan dibaca dari titik klik yang kosong.
 const KUNCI = 'qcode.oren', $ = (s) => document.querySelector(s), acak = (a, b) => a + Math.random() * (b - a);
 const TENANG = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const simpan = { get hidup() { try { return localStorage.getItem(KUNCI) !== '0'; } catch { return true; } }, set hidup(v) { try { localStorage.setItem(KUNCI, v ? '1' : '0'); } catch { /* diblokir */ } } };
+const baca = (k) => { try { return localStorage.getItem(k) !== '0'; } catch { return true; } }, tulis = (k, v) => { try { localStorage.setItem(k, v ? '1' : '0'); } catch { /* diblokir */ } };
+const simpan = { get tikus() { return baca('qcode.tikus'); }, set tikus(v) { tulis('qcode.tikus', v); }, get hidup() { try { return localStorage.getItem(KUNCI) !== '0'; } catch { return true; } }, set hidup(v) { try { localStorage.setItem(KUNCI, v ? '1' : '0'); } catch { /* diblokir */ } } };
 
 const CSS = `
 #oren{position:fixed;left:0;top:0;width:96px;height:96px;margin:-92px 0 0 -48px;z-index:58;pointer-events:none;will-change:transform;contain:layout style}
 #oren[hidden]{display:none}#oren.masuk{z-index:91}@media(max-width:640px){#oren{width:76px;height:76px;margin:-73px 0 0 -38px}}
-#oren svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px #0004)}
+#oren svg{display:block;width:100%;height:100%;overflow:visible;transform:rotate(var(--mr,0deg));transform-origin:50% 92%;filter:drop-shadow(0 3px 4px #0004)}
 #oren .arah{transform-origin:60px 60px;transition:transform .16s}#oren.kiri .arah{transform:scaleX(-1)}
-#oren .pz{display:none}#oren[data-p=lari] .p-lari,#oren[data-p=duduk] .p-duduk,#oren[data-p=tepuk] .p-duduk,#oren[data-p=tutup] .p-duduk,#oren[data-p=tidur] .p-tidur,#oren[data-p=gantung] .p-gantung{display:inline}#oren[data-p=gantung] .arah{animation:orAyun 1s ease-in-out infinite;transform-origin:60px -10px}#oren.puff .arah{animation:orPuff .5s}
+#oren .pz{display:none}#oren[data-p=lari] .p-lari,#oren[data-p=duduk] .p-duduk,#oren[data-p=tepuk] .p-duduk,#oren[data-p=tutup] .p-duduk,#oren[data-p=tidur] .p-tidur,#oren[data-p=gantung] .p-gantung{display:inline}#oren[data-p=gantung] .arah{animation:orAyun 1s ease-in-out infinite;transform-origin:60px -10px}#oren.puff svg{animation:orPuff .5s}
 #tikus{position:fixed;left:0;top:0;width:46px;height:34px;margin:-32px 0 0 -23px;z-index:57;pointer-events:none;will-change:transform}#tikus[hidden]{display:none}#tikus svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #0004)}#tikus.kiri svg{transform:scaleX(-1)}#tikus .tk1,#tikus .tk2{transform-box:fill-box;transform-origin:50% 0;animation:orKaki .14s linear infinite alternate}#tikus .tk2{animation-direction:alternate-reverse}#tikus.henti .tk1,#tikus.henti .tk2{animation:none}#tikus .eko{transform-origin:12px 24px;animation:orEkor .5s ease-in-out infinite}#tikus.henti .kpl{transform-origin:34px 22px;animation:orEndus .22s ease-in-out infinite alternate}
 #oren .kp{transition:transform .25s;transform-box:view-box}#oren[data-p=lari] .kp{transform:translate(28px,13px)}#oren[data-p=tidur] .kp{transform:translate(17px,35px) rotate(6deg)}
 #oren .mnk{transform:translate(var(--px,0),var(--py,0));transition:transform .12s}
@@ -28,6 +29,12 @@ const CSS = `
 @keyframes orKaki{from{transform:rotate(36deg)}to{transform:rotate(-36deg)}}@keyframes orLoncat{to{transform:translateY(-5px) rotate(-3deg)}}@keyframes orTepuk{from{transform:rotate(-30deg)}to{transform:rotate(24deg)}}
 @keyframes orGeleng{25%{transform:translateX(-5px) rotate(-7deg)}75%{transform:translateX(5px) rotate(7deg)}}@keyframes orZ{0%{opacity:0;transform:translate(0,8px)}35%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px)}}
 @keyframes orHati{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--hx),-58px) scale(1.200)}}
+#oren.mendarat svg{animation:orDarat .2s ease-out}#oren.udara .k1,#oren.udara .k2,#oren.udara .loncat{animation:none!important}#oren.udara .k1{transform:rotate(46deg)}#oren.udara .k2{transform:rotate(-46deg)}#oren.pelan:not(.udara) :is(.k1,.k2){animation-duration:.42s}#oren.pelan .loncat{animation-duration:.42s!important}
+#tikus svg{transform:rotate(var(--mr,0deg))}#tikus.kiri svg{transform:rotate(var(--mr,0deg)) scaleX(-1)}
+@keyframes orDarat{0%{transform:scale(1.140,.82)}60%{transform:scale(.97,1.040)}100%{transform:none}}
+#orenPanel{position:fixed;z-index:120;width:min(316px,calc(100vw - 16px));padding:14px;border-radius:18px;background:var(--card,#fff);color:var(--ink,#1f2937);border:1px solid var(--line,#e5e7eb);box-shadow:0 18px 50px #0005;font-family:var(--d-font,system-ui)}#orenPanel b{display:block;font-size:15px;margin-bottom:8px}
+#orenPanel .op-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#orenPanel button{font:600 12.500px var(--d-font,system-ui);color:inherit;cursor:pointer}#orenPanel .op-w button{display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:13px;border:2px solid transparent;background:color-mix(in srgb,currentColor 6%,transparent)}#orenPanel .op-w button[aria-pressed=true]{border-color:#e67a2b}#orenPanel .op-w svg{width:46px;height:37px}
+#orenPanel .op-s{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;gap:10px;padding:0 4px;border:0;background:none;font-size:14px}#orenPanel .op-s i{flex:none;width:44px;height:26px;border-radius:99px;background:#9ca3af;position:relative;transition:.2s}#orenPanel .op-s i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}#orenPanel .op-s[aria-checked=true] i{background:#16a34a}#orenPanel .op-s[aria-checked=true] i::after{left:21px}#orenPanel button:focus-visible{outline:3px solid #e67a2b;outline-offset:1px}
 @media(prefers-reduced-motion:reduce){#oren *{animation:none!important}}`;
 
 const T = '#2b1a2e';
@@ -50,13 +57,12 @@ tikus.innerHTML = '<svg viewBox="0 0 46 34"><path class="eko" d="M12 24C2 26 0 1
 document.head.append(Object.assign(document.createElement('style'), { textContent: CSS }));
 document.body.append(tikus, el);
 
-/** Ganti warna bulu. Tiap kali portal dibuka, bangun tidur, atau dielus dua kali. */
-let warna = 0; try { warna = (Number(localStorage.getItem('qcode.bulu') ?? -1) + 1) % BULU.length || 0; } catch { /* diblokir */ }
-function pakaiBulu(puff) { el.firstElementChild.innerHTML = gambar(BULU[warna]); try { localStorage.setItem('qcode.bulu', warna); } catch { /* diblokir */ } if (puff) sekali('puff', 520); }
-const gantiBulu = () => { warna = (warna + 1 + Math.floor(Math.random() * (BULU.length - 1))) % BULU.length; pakaiBulu(true); };
+/** Warna bulu dipilih sendiri lewat tombol Kucing. */
+let warna = 0; try { warna = Number(localStorage.getItem('qcode.bulu2')) || 0; if (!BULU[warna]) warna = 0; } catch { /* diblokir */ }
+function pakaiBulu(puff) { el.firstElementChild.innerHTML = gambar(BULU[warna]); try { localStorage.setItem('qcode.bulu2', warna); } catch { /* diblokir */ } if (puff) sekali('puff', 520); }
 
-const S = { mode: '', x: -80, y: 200, tx: 0, ty: 0, laju: 0, jangkar: null, sampai: null, aksi: 'diam', tunggu: 0, kejar: 0, lompat: null, rantai: 0 };
-const kur = { x: innerWidth / 2, y: innerHeight / 2, t: 0, gerak: 0, sentuh: false };
+const S = { mode: '', x: -80, y: 200, tx: 0, ty: 0, P: null, v: 0, aksi: 'diam', tunggu: 0, kejar: 0, lompat: null, udara: null, rantai: 0 };
+const kur = { x: innerWidth / 2, y: innerHeight / 2, t: 0, gerak: 0 };
 const pose = (p) => { if (el.dataset.p !== p) el.dataset.p = p; };
 const sekali = (k, ms) => { el.classList.remove(k); void el.offsetWidth; el.classList.add(k); clearTimeout(sekali[k]); sekali[k] = setTimeout(() => el.classList.remove(k), ms); };
 const bicara = (t, ms = 2200) => {
@@ -64,6 +70,9 @@ const bicara = (t, ms = 2200) => {
   el.style.setProperty('--bx', `${Math.round(Math.max(w, Math.min(innerWidth - w, S.x)) - S.x)}px`); sekali('bicara', ms);
 };
 const hati = () => { sekali('senang', 1500); for (let i = 0; i < 4; i++) { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '-16 -14 32 26'); s.setAttribute('class', 'ht'); s.innerHTML = '<path d="M0 10C-18-4-11-16 0-8 11-16 18-4 0 10Z"/>'; s.style.setProperty('--hx', `${(i - 1.5) * 20}px`); s.style.animationDelay = `${i * 90}ms`; el.append(s); setTimeout(() => s.remove(), 1800); } };
+const diam = (ms, p = 'duduk') => { S.aksi = 'diam'; S.v = 0; S.tunggu = performance.now() + ms; pose(p); };
+
+/* ---------- lantai: tempat kucing dan tikus boleh berpijak ---------- */
 /** Aplikasi yang sedang terbuka di dalam portal, kalau ada. */
 const bingkai = () => $('#dsh')?.classList.contains('pg-alat') ? document.querySelector('#dAlat iframe:not([hidden])') : null;
 /** Kotak elemen dalam ukuran layar portal, juga untuk elemen di dalam aplikasi. */
@@ -71,72 +80,198 @@ function kotak(e) {
   if (!e?.isConnected) return null; const r = e.getBoundingClientRect(); if (e.ownerDocument === document) return r;
   const f = e.ownerDocument.defaultView?.frameElement; if (!f || f.hidden) return null; const b = f.getBoundingClientRect(); return new DOMRect(r.x + b.x, r.y + b.y, r.width, r.height);
 }
-const terlihat = (e) => { const r = kotak(e); if (!r) return null; const a = e.getBoundingClientRect(), d = e.ownerDocument.elementFromPoint(a.x + a.width / 2, a.y + a.height / 2); if (d && !e.contains(d) && !d.contains(e)) return null; return r.width > 24 && r.height > 14 && r.top > 84 && r.top < innerHeight - 20 && r.left > -4 && r.right < innerWidth + 4 ? r : null; };
-
-/** Pergi ke titik (x, y); lompat = melengkung ke atas, untuk naik ke tombol. */
-function pergi(x, y, laju, sampai, lompat) {
-  S.jangkar = null; S.sampai = sampai || null; S.laju = laju; S.aksi = 'jalan';
-  S.tx = Math.max(30, Math.min(innerWidth - 30, x)); S.ty = Math.max(90, Math.min(innerHeight - 6, y));
-  S.lompat = lompat ? { x: S.x, y: S.y, t: 0, d: Math.max(.32, Math.hypot(x - S.x, y - S.y) / 620) } : null; if (S.lompat) { S.tx = x; S.ty = y; }
+const kiriLayar = () => { const r = innerWidth > 900 && $('#dsh .d-side')?.getBoundingClientRect(); return r && r.width && r.right < innerWidth / 2 ? r.right : 0; };
+/** Ukuran terbaru satu lantai; null kalau sudah hilang dari layar. */
+function segar(P) {
+  if (!P) return null; if (P.dasar) { P.x1 = kiriLayar() + 8; P.x2 = innerWidth - 8; P.y = innerHeight - 5; return P; }
+  const r = kotak(P.e); if (!r || r.width < 60) return null; P.x1 = r.left; P.x2 = r.right; P.y = P.bawah ? r.bottom - 7 : r.top + 2;
+  return P.y > 96 && P.y < innerHeight - 24 && P.x2 > 20 && P.x1 < innerWidth - 20 ? P : null;
 }
-const diam = (ms, p = 'duduk') => { S.aksi = 'diam'; S.tunggu = performance.now() + ms; pose(p); };
+const DASAR = { dasar: true }; let daftar = [DASAR], daftarSampai = 0;
+function lantai() {
+  const t = performance.now(); if (t < daftarSampai) return daftar; daftarSampai = t + 600;
+  const f = bingkai(); let semua = [];
+  if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],section,article,figure')].slice(0, 260); } catch { /* halaman luar */ } }
+  else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.lg-n,article,button,li,.az-br)')];
+  const L = [segar(DASAR)];
+  for (const e of semua) {
+    const P = segar({ e, bawah: e.id === 'lg' }); if (!P || P.x2 - P.x1 < 76) continue; const a = e.getBoundingClientRect(); if (a.height < 26) continue;
+    const d = e.ownerDocument.elementFromPoint(a.x + a.width / 2, P.bawah ? a.bottom - 4 : Math.max(2, a.y + 6)); if (d && !e.contains(d) && !d.contains(e)) continue;   // tertutup benda lain
+    if (L.some(q => Math.abs(q.y - P.y) < 9 && q.x1 <= P.x1 + 6 && q.x2 >= P.x2 - 6)) continue;
+    L.push(P); if (L.length > 48) break;
+  }
+  return daftar = L;
+}
+const jepit = (x, P, s = 20) => Math.max(P.x1 + Math.min(s, (P.x2 - P.x1) / 2), Math.min(P.x2 - Math.min(s, (P.x2 - P.x1) / 2), x));
+const sama = (a, b) => !!a && !!b && (a === b || (a.dasar && b.dasar) || (!!a.e && a.e === b.e));
+/** Lantai terbaik untuk mendekati titik (x, y): di bawah titik itu dan paling dekat. */
+function lantaiDekat(x, y) {
+  let baik = DASAR, nilai = Infinity;
+  for (const P of lantai()) { const jx = Math.max(0, P.x1 - x, x - P.x2), dy = P.y - y, n = jx * 2 + (dy < -12 ? -dy * 3 + 60 : dy); if (n < nilai) { nilai = n; baik = P; } }
+  return baik;
+}
 
-/** Naik ke tepi atas sebuah tombol, lalu menepuknya. */
-function mainTombol(b) {
-  const r = terlihat(b); if (!r) return diam(900);
-  const f = Math.random() * .6 + .2, dasar = Math.min(innerHeight - 8, r.bottom + 30);
-  const naik = () => { const q = terlihat(b); if (!q) return diam(800); pergi(q.left + q.width * f, q.top + 2, 0, () => {
-    S.jangkar = { e: b, f }; const lanjut = S.rantai-- > 0; diam(lanjut ? 900 : 2200, 'tepuk'); let n = 0; const tepuk = () => { if (S.jangkar?.e !== b || n++ > 3) return; b.animate([{ rotate:'0deg' }, { rotate:'-2.500deg' }, { rotate:'2.500deg' }, { rotate:'0deg' }], 360); setTimeout(tepuk, 620); }; tepuk();
-    if (Math.random() < .3) bicara(['Meong', 'Ini tombol apa?', 'Pencet jangan?'][Math.floor(Math.random() * 3)], 1700);
-  }, true); };
-  Math.hypot(r.left + r.width * f - S.x, r.top - S.y) > 300 ? pergi(r.left + r.width * f + (S.x < r.left ? -50 : 50), dasar, 250, naik) : naik();
+/* ---------- lari dan lompat ---------- */
+const arah = (o, dx) => { if (Math.abs(dx) > 2) o.el.classList.toggle('kiri', dx < 0); };
+function loncat(o, Q, x, tambah = 0) {
+  const naik = o.y - Q.y, dx = x - o.x; o.udara = { Q, x0: o.x, y0: o.y, x, h: Math.max(naik > 20 ? 26 : 20, Math.abs(dx) * .12) + tambah, t: 0, d: .26 + Math.hypot(dx, naik) / 1250 + tambah / 700 }; o.rencana = null; arah(o, dx);
+}
+/** Cari jalan lewat pijakan terdekat (Dijkstra). Satu lompatan paling jauh 170 ke samping dan 230 ke atas, jadi tidak ada lompatan menyeberangi layar. */
+function rute(P, G, x0, gx) {
+  const L = [P, ...lantai().filter(q => !sama(q, P) && !sama(q, G)), G], n = L.length, biaya = Array(n).fill(Infinity), xs = Array(n).fill(0), asal = Array(n).fill(-1), beres = Array(n).fill(false); biaya[0] = 0; xs[0] = x0;
+  for (;;) {
+    let i = -1; for (let k = 0; k < n; k++) if (!beres[k] && biaya[k] < Infinity && (i < 0 || biaya[k] < biaya[i])) i = k;
+    if (i < 0) return null; if (i === n - 1) { while (asal[i] > 0) i = asal[i]; return L[i]; } beres[i] = true; const A = L[i];
+    for (let k = 1; k < n; k++) {
+      if (beres[k]) continue; const B = L[k], sela = Math.max(0, B.x1 - A.x2, A.x1 - B.x2), naik = A.y - B.y; if (sela > 170 || naik > 340 || (sela > 90 && naik > 150)) continue;
+      const x = jepit(k === n - 1 ? gx : xs[i], B), c = biaya[i] + Math.abs(x - xs[i]) + Math.abs(naik) * .9 + 30 + (naik > 230 ? 500 : 0); if (c < biaya[k]) { biaya[k] = c; xs[k] = x; asal[k] = i; }
+    }
+  }
+}
+/** Satu langkah menuju lantai G di titik gx. Selalu berpijak: lari mendatar, lalu lompat ke lantai lain. true = sampai. */
+function langkah(o, dt, G, gx, laju) {
+  const U = o.udara;
+  if (U) {
+    const Q = segar(U.Q) || segar(DASAR), y1 = Q.y; U.t = Math.min(1, U.t + dt / U.d); const u = U.t, s = y1 < U.y0 ? 1 - (1 - u) * (1 - u) : u * u, yl = o.y, xl = o.x;
+    o.x = U.x0 + (U.x - U.x0) * u; o.y = U.y0 + (y1 - U.y0) * s - 4 * U.h * u * (1 - u);
+    const sudut = Math.max(-26, Math.min(22, Math.atan2(o.y - yl, Math.abs(o.x - xl) + 1.5) * 32)); o.el.style.setProperty('--mr', `${(o.el.classList.contains('kiri') ? -sudut : sudut).toFixed(1)}deg`);
+    o.el.classList.add('udara'); if (u < 1) return false;
+    o.udara = null; o.P = Q; o.y = Q.y; o.el.classList.remove('udara'); o.el.style.setProperty('--mr', '0deg'); o.darat = performance.now(); if (o === S) sekali('mendarat', 200); return false;
+  }
+  const P = segar(o.P); if (!P) { const Q = lantaiDekat(o.x, o.y); loncat(o, Q, Q.dasar ? Math.max(Q.x1 + 20, Math.min(Q.x2 - 20, o.x)) : jepit(o.x, Q)); return false; }   // lantainya hilang (digulir): turun
+  o.y = P.y; if (!segar(G)) return true;
+  o.v += (laju - o.v) * Math.min(1, dt * 7); const maju = (x) => { const dx = x - o.x, l = o.v * dt; arah(o, dx); if (Math.abs(dx) <= l + 1) { o.x = x; return true; } o.x += Math.sign(dx) * l; return false; };
+  if (sama(P, G)) { o.rencana = null; return maju(gx); }
+  // Beda lantai: pilih pijakan antara kalau terlalu tinggi, lari ke titik tolak, lalu lompat
+  let R = o.rencana; const kini = performance.now();
+  if (!R || R.sampai < kini || !sama(R.G, G)) {
+    const Q = rute(P, G, o.x, gx); if (!Q) return true;   // tidak ada jalan ke sana
+    // Mendarat di titik yang paling dekat, menolak sedikit sebelum tepinya
+    const pas = Math.max(Math.min(o.x, gx), Math.min(Math.max(o.x, gx), jepit(sama(Q, G) ? gx : o.x, Q))), x = jepit(Math.abs(pas - jepit(pas, P)) > 150 ? jepit(pas, P) : pas, Q), sisi = Math.sign(x - o.x) || 1, jauh = Math.min(105, 45 + Math.abs(P.y - Q.y) * .25);
+    R = o.rencana = { G, Q, x, tolak: Math.max(P.x1 + 6, Math.min(P.x2 - 6, Math.abs(x - o.x) < jauh ? o.x : x - sisi * jauh)), sampai: kini + 2500 };
+  }
+  if (maju(R.tolak)) { if (!segar(R.Q)) { o.rencana = null; return false; } loncat(o, R.Q, jepit(R.x, R.Q)); }
+  return false;
+}
+function gayaLari() { pose('lari'); el.classList.toggle('pelan', S.v < 190); }
+/** Kucing pergi ke lantai G, lalu menjalankan f. */
+const ke = (G, x, laju, f) => { S.aksi = 'pergi'; S.G = G; S.gx = x; S.laju = laju; S.f = f || (() => diam(1200)); S.rencana = null; };
+
+/* ---------- tingkah di dashboard dan aplikasi ---------- */
+function mainTombol(P) {
+  const b = P.e; S.akhir = b;
+  ke(P, jepit(P.x1 + (P.x2 - P.x1) * acak(.15, .85), P), 300, () => {
+    const lanjut = S.rantai-- > 0; diam(lanjut ? 800 : 2300, 'tepuk'); let n = 0;
+    const tepuk = () => { if (!sama(S.P, P) || S.aksi !== 'diam' || n++ > 2) return; b.animate([{ rotate: '0deg' }, { rotate: '-1.5deg' }, { rotate: '1.5deg' }, { rotate: '0deg' }], 340); setTimeout(tepuk, 600); }; tepuk();
+    if (Math.random() < .25) bicara(['Meong', 'Ini tombol apa?', 'Pencet jangan?'][Math.floor(Math.random() * 3)], 1700);
+  });
 }
 function pilihan(dekat) {
-  let semua; const f = bingkai();
-  if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],h1,h2')].slice(0, 160); } catch { semua = []; } semua.push(...document.querySelectorAll('#dNav .d-ni')); }
-  else semua = [...document.querySelectorAll('#dsh .d-btn,#dsh .d-ico,#dsh .d-srch,#dsh .d-main button,#dsh .d-main a,#dHome article,#dNav .d-ni')];
-  let c = semua.filter(e => e !== S.akhir && terlihat(e));
-  if (dekat) { const d = c.filter(e => { const r = kotak(e); return Math.hypot(r.x + r.width / 2 - S.x, r.y - S.y) < 340; }); if (d.length) c = d; }
-  return S.akhir = c[Math.floor(Math.random() * c.length)];
+  let c = lantai().filter(P => P.e && !P.bawah && P.e !== S.akhir && !sama(P, S.P)); if (!c.length) return null;
+  if (dekat) { const d = c.filter(P => Math.hypot(jepit(S.x, P) - S.x, P.y - S.y) < 320); if (d.length) c = d; }
+  return c[Math.floor(Math.random() * c.length)];
 }
-/** Kursor diam: main tombol, jalan-jalan, atau tidur. */
+/** Kursor diam: lompat dari tombol ke tombol, jalan-jalan, atau tidur. */
 function bosan(kini) {
-  const lama = kini - Math.max(kur.t, S.bangun || 0);
-  if (lama > 45000) { if (S.aksi !== 'tidur') { S.aksi = 'tidur'; pose('tidur'); } S.tunggu = kini + 4000; return; }
-  if (S.rantai > 0) { const b = pilihan(true); if (b) return mainTombol(b); } S.rantai = 0;
+  if (kini - Math.max(kur.t, S.bangun || 0) > 45000) { if (S.aksi !== 'tidur') { S.aksi = 'tidur'; pose('tidur'); } S.tunggu = kini + 4000; return; }
+  if (S.rantai > 0) { const P = pilihan(true); if (P) return mainTombol(P); } S.rantai = 0;
   const a = Math.random();
-  if (a < .62) { S.rantai = Math.floor(Math.random() * 4); const b = pilihan(); if (b) return mainTombol(b); }
-  if (a < .84) return pergi(acak(60, innerWidth - 60), acak(innerHeight * .45, innerHeight - 20), 110, () => diam(acak(1500, 3500)));
+  if (a < .6) { S.rantai = Math.floor(Math.random() * 4); const P = pilihan(); if (P) return mainTombol(P); }
+  if (a < .85) { const P = segar(S.P) || DASAR; return ke(P, jepit(acak(P.x1, P.x2), P), 115, () => diam(acak(1500, 3500))); }
   diam(acak(1800, 3600));
 }
-
-/** Tombol di bawah menu samping untuk memanggil atau mengistirahatkan Si Oren. */
-function tombol() {
-  const k = $('#dLock'); if (!k) return; let t = $('#dOren');
-  if (!t) {
-    t = Object.assign(document.createElement('button'), { type: 'button', id: 'dOren', className: 'd-ni', title: 'Kucing yang main di layar' });
-    t.dataset.an = 'oren'; t.style.setProperty('--k', '#e67a2b'); t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4l5 3a11 11 0 0 1 6 0l5-3v7a8 8 0 0 1-16 0Z"/><path d="M9 12v.5M15 12v.5M11 15.500l1 1 1-1"/></svg><span></span>';
-    t.onclick = () => { simpan.hidup = !simpan.hidup; aturMode(); }; k.before(t);
-  }
-  const w = simpan.hidup ? 'Kucing: main' : 'Kucing: tidur', l = t.lastElementChild; if (l.textContent !== w) { l.textContent = w; t.setAttribute('aria-pressed', String(simpan.hidup)); }
+function kejarKursor(t, dt) {
+  if (t > S.batas) { S.kejar = t + 9000; diam(1800); if (Math.random() < .5) bicara('Capek, istirahat dulu', 1600); return; }
+  if (!S.udara && (!S.G || t > (S.nilik || 0))) { S.nilik = t + 200; S.G = lantaiDekat(kur.x, kur.y + 30); S.gx = jepit(kur.x + (S.x < kur.x ? -30 : 30), S.G); }
+  if (S.udara || !sama(S.P, S.G) || Math.abs(S.gx - S.x) > 14) { S.dapat = 0; if (langkah(S, dt, S.G, S.gx, 440) && !sama(S.P, S.G)) { S.G = S.P; S.gx = jepit(kur.x, S.P); S.nilik = t + 900; } gayaLari(); return; }
+  langkah(S, dt, S.G, S.x, 0); arah(S, kur.x - S.x); if (!S.dapat) { S.dapat = t; S.lonjak = t + 250; } pose('tepuk');
+  const tinggi = S.y - 74 - kur.y; if (tinggi > 10 && tinggi < 170 && t > S.lonjak) { S.lonjak = t + 1000; loncat(S, S.P, S.x, Math.min(130, tinggi + 16)); pose('tepuk'); }   // kursornya di atas: melonjak menggapai
+  else if (t - S.dapat > 2600) { S.kejar = t + 5000; S.dapat = 0; diam(1500); if (Math.random() < .4) bicara('Kena!', 1300); }
 }
+
+/* ---------- tikus kecil ---------- */
+const Tk = { el: tikus, ada: false, x: 0, y: 0, v: 0, P: null, udara: null, teman: 0 };
+function usir() { Tk.ada = false; Tk.udara = null; tikus.hidden = true; }
+function munculTikus(t) {
+  const kiri = !kiriLayar() && Math.random() < .5;
+  Object.assign(Tk, { ada: true, pulang: false, dapat: false, teman: 0, lahir: t, henti: 0, belok: 0, v: 0, udara: null, rencana: null, P: DASAR, x: kiri ? -24 : innerWidth + 24, y: innerHeight - 5 });
+  tujuanTikus(); tikus.hidden = false; if (S.aksi === 'tidur') S.bangun = t;
+  S.rantai = 0; S.aksi = 'buru'; S.v = 0; S.kaget = t + 750; if (!S.udara) { pose('duduk'); arah(S, Tk.x - S.x); } sekali('geleng', 500); bicara('Tikus!', 1200);
+}
+/** Tikus memilih satu tujuan lalu lari sampai tujuan itu, menjauhi kucing. */
+function tujuanTikus() {
+  const L = lantai().filter(P => P.dasar || P.x2 - P.x1 > 90), P0 = Tk.P, c = [];
+  for (const P of L) for (const x of [P.x1 + 24, (P.x1 + P.x2) / 2, P.x2 - 24]) { const jauhKucing = Math.hypot(x - S.x, P.y - S.y), jarak = Math.hypot(x - Tk.x, P.y - Tk.y); if (jarak < 130 || jarak > 760) continue; c.push({ P, x, n: Math.min(jauhKucing, 420) - jarak * .25 + (sama(P, P0) ? 60 : 0) - (Math.sign(x - Tk.x) === Math.sign(S.x - Tk.x) && Math.abs(P.y - S.y) < 40 ? 260 : 0) + Math.random() * 170 }); }
+  c.sort((a, b) => b.n - a.n); const g = c[0] || { P: DASAR, x: acak(kiriLayar() + 40, innerWidth - 40) }; Tk.G = g.P; Tk.gx = jepit(g.x, segar(g.P) || segar(DASAR)); Tk.rencana = null;
+}
+function gerakTikus(t, dt) {
+  const d = Math.hypot(S.x - Tk.x, S.y - Tk.y);
+  if (Tk.teman) { const P = segar(Tk.P); if (P) Tk.y = P.y; if (t > Tk.teman) { Tk.teman = 0; Tk.pulang = true; } }
+  else {
+    if (!Tk.pulang && t - Tk.lahir > 17000) Tk.pulang = true;
+    if (Tk.pulang) { Tk.G = DASAR; Tk.gx = kiriLayar() || Tk.x > innerWidth / 2 ? innerWidth + 50 : -50; Tk.henti = 0; }
+    else if (d < 130 && !Tk.udara && t > Tk.belok && (t < Tk.henti || (Tk.gx - Tk.x) * (S.x - Tk.x) > 0)) { Tk.belok = t + 900; Tk.henti = 0; tujuanTikus(); }
+    if (t > Tk.henti && langkah(Tk, dt, Tk.G, Tk.gx, Tk.pulang ? 460 : d < 200 ? 390 : 270)) {
+      if (Tk.pulang) { usir(); S.tikusNanti = t + (bingkai() ? acak(50000, 90000) : acak(28000, 55000)); if (S.aksi === 'buru') { diam(1800); if (!Tk.dapat) bicara('Yah, kabur', 1500); } return; }
+      Tk.henti = t + acak(350, 1000); Tk.v = 0; tujuanTikus();
+    }
+    // Tertangkap: bukan dimakan, malah jadi teman sebentar.
+    if (!Tk.pulang && !Tk.udara && !S.udara && t - Tk.lahir > 6500 && sama(S.P, Tk.P) && Math.abs(S.x - Tk.x) < 52 && S.aksi === 'buru') { Tk.dapat = true; Tk.teman = t + 2400; Tk.x = S.x + (Tk.x < S.x ? -46 : 46); tikus.classList.toggle('kiri', Tk.x > S.x); arah(S, Tk.x - S.x); diam(3200); hati(); bicara('Dapat! Temenan yuk', 2200); }
+  }
+  tikus.classList.toggle('henti', !!Tk.teman || t < Tk.henti);
+  tikus.style.transform = `translate3d(${Tk.x.toFixed(1)}px,${Tk.y.toFixed(1)}px,0)`;
+}
+function buruTikus(t, dt) {
+  if (!Tk.ada) return diam(900); if (t < S.kaget && !S.udara) { const P = segar(S.P); if (P) S.y = P.y; return; }
+  const G = Tk.udara ? Tk.udara.Q : Tk.P, tx = Tk.udara ? Tk.udara.x : Tk.x, gx = segar(G) ? (G.dasar ? Math.max(G.x1 + 20, Math.min(G.x2 - 20, tx)) : jepit(tx, G)) : S.x, awal = t - Tk.lahir < 6500, dekat = sama(S.P, Tk.P) && Math.abs(Tk.x - S.x) < 95;
+  if (langkah(S, dt, G, gx, awal && dekat ? 190 : awal ? 340 : 450) && !sama(S.P, G)) { S.v = 0; pose('duduk'); arah(S, Tk.x - S.x); } else gayaLari();
+}
+
+/* ---------- tombol dan pilihan warna ---------- */
+const kepala = (w) => `<svg viewBox="14 -10 92 74" aria-hidden="true"><path d="M25 24L27-4Q28-7 31-5L50 9ZM95 24L93-4Q92-7 89-5L70 9Z" fill="${w.b}"/><path d="M21 32C21 13 37 3 60 3s39 10 39 29-16 27-39 27S21 51 21 32Z" fill="${w.h}"/>${w.t ? `<path d="M62 3.100C82 3 96 11 98.500 27 88 27 76 24 72 15 69 9 64 8 62 3.100Z" fill="${w.t}"/>` : ''}<path d="M60 4v11M51 5l2 9M69 5l-2 9" stroke="${w.g}" stroke-width="4" stroke-linecap="round"/><ellipse cx="60" cy="46" rx="17" ry="11" fill="${w.k}"/><circle cx="44" cy="31" r="6" fill="${T}"/><circle cx="76" cy="31" r="6" fill="${T}"/><path d="M56 40h8l-4 4z" fill="#e2607a"/></svg>`;
+let panel;
+function bukaPanel(b) {
+  if (panel) return tutupPanel(); panel = document.createElement('div'); panel.id = 'orenPanel'; panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Pengaturan kucing');
+  const isi = () => {
+    panel.innerHTML = `<b>Warna kucing</b><div class="op-w">${BULU.map((w, i) => `<button type="button" data-w="${i}" aria-pressed="${i === warna}">${kepala(w)}<span>${w.nama}</span></button>`).join('')}</div>
+      <button type="button" class="op-s" data-s="hidup" role="switch" aria-checked="${simpan.hidup}"><span>Kucing main di layar</span><i></i></button><button type="button" class="op-s" data-s="tikus" role="switch" aria-checked="${simpan.tikus}"><span>Tikus kecil muncul</span><i></i></button>`;
+  };
+  panel.addEventListener('click', (e) => {
+    const w = e.target.closest('[data-w]'), s = e.target.closest('[data-s]'); if (w) { warna = Number(w.dataset.w); pakaiBulu(true); } if (s) { simpan[s.dataset.s] = !simpan[s.dataset.s]; if (!simpan.tikus) { usir(); if (S.aksi === 'buru') diam(600); } aturMode(); }
+    if (w || s) { const k = w ? `[data-w="${w.dataset.w}"]` : `[data-s="${s.dataset.s}"]`; isi(); panel.querySelector(k).focus(); }
+  });
+  isi(); document.body.append(panel); const r = b.getBoundingClientRect(); panel.style.left = `${Math.max(8, Math.min(innerWidth - panel.offsetWidth - 8, r.left - 20))}px`; panel.style.bottom = `${Math.max(8, innerHeight - r.top + 8)}px`; b.setAttribute('aria-expanded', 'true');
+  setTimeout(() => { addEventListener('pointerdown', luar, true); addEventListener('keydown', esc, true); });
+}
+function tutupPanel() { panel?.remove(); panel = null; $('#dOren')?.setAttribute('aria-expanded', 'false'); removeEventListener('pointerdown', luar, true); removeEventListener('keydown', esc, true); }
+const luar = (e) => { if (!panel?.contains(e.target) && !e.target.closest?.('#dOren')) tutupPanel(); }, esc = (e) => { if (e.key === 'Escape') { tutupPanel(); $('#dOren')?.focus(); } };
+/** Tombol "Kucing" di bawah menu samping. */
+function tombol() {
+  const k = $('#dLock'); if (!k || $('#dOren')) return;
+  const t = Object.assign(document.createElement('button'), { type: 'button', id: 'dOren', className: 'd-ni', title: 'Warna dan pengaturan kucing' });
+  t.dataset.an = 'oren'; t.style.setProperty('--k', '#e67a2b'); t.setAttribute('aria-expanded', 'false');
+  t.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11V4l5 3a11 11 0 0 1 6 0l5-3v7a8 8 0 0 1-16 0Z"/><path d="M9 12v.5M15 12v.5M11 15.500l1 1 1-1"/></svg><span>Kucing</span>';
+  t.onclick = () => bukaPanel(t); k.before(t);
+}
+
+/* ---------- halaman masuk ---------- */
+/** Lompatan bebas, hanya dipakai di halaman masuk (ke tali lampu dan ke atas kartu). */
+function pergi(x, y, f) { S.aksi = 'jalan'; S.sampai = f; S.jangkar = null; S.tx = x; S.ty = y; S.lompat = { x: S.x, y: S.y, t: 0, d: Math.max(.4, Math.hypot(x - S.x, y - S.y) / 700) }; }
 const LOGIN = () => { const g = $('#login'); return g && !g.hidden ? g : null; };
 function aturMode() {
   const g = LOGIN(), d = $('#dsh'), p = $('#portal');
   let m = '';
-  if (simpan.hidup) {
-    if (g && !(g.classList.contains('closing'))) m = 'masuk';
-    // Tidak ikut ke halaman ibadah, murottal, dan cetak Yasin.
-    else if (p && !p.hidden && !document.querySelector('.pst') && $('#cover')?.hidden !== false && !/pg-(ibadah|murottal)/.test(d.className) && !/\/percetakan\//.test(bingkai()?.src || '')) m = 'rumah';
-  }
-  tombol(); pasangTelinga(); if (m === S.mode) return;
-  const dulu = S.mode; S.mode = m; el.hidden = !m; el.classList.toggle('masuk', m === 'masuk'); el.classList.remove('gelap', 'intip', 'bicara'); usir(); S.jangkar = null; S.lompat = null;
-  if (m === 'masuk') { S.x = -60; S.y = innerHeight - 20; S.lit = null; S.pernah = 0; }
+  if (g && !g.classList.contains('closing')) m = 'masuk';   // di halaman masuk kucingnya selalu ada
+  // Tidak ikut ke halaman ibadah, murottal, dan cetak Yasin.
+  else if (simpan.hidup && !g && p && !p.hidden && !document.querySelector('.pst') && $('#cover')?.hidden !== false && !/pg-(ibadah|murottal)/.test(d.className) && !/\/percetakan\//.test(bingkai()?.src || '')) m = 'rumah';
+  tombol(); pasangTelinga(); if (m === S.mode || (g && !m && S.mode === 'masuk')) return;
+  const dulu = S.mode; S.mode = m; el.hidden = !m; el.classList.toggle('masuk', m === 'masuk'); el.classList.remove('gelap', 'intip', 'bicara', 'udara', 'pelan'); el.style.setProperty('--mr', '0deg'); usir(); S.jangkar = null; S.lompat = null; S.udara = null; S.rencana = null; S.v = 0;
+  if (m === 'masuk') { S.x = -60; S.y = innerHeight - 20; S.lit = null; S.pernah = 0; S.aksi = 'diam'; }
   if (m === 'rumah') {
-    S.bangun = performance.now(); kur.gerak = 0; S.tikusNanti = S.bangun + acak(12000, 20000);
-    if (dulu !== 'masuk') { S.x = -50; S.y = innerHeight * .7; }
-    const s = $('#dGreet'), r = s && terlihat(s), j = new Date().getHours();
-    pergi(r ? Math.min(r.left + 420, innerWidth - 110) : innerWidth * .5, r ? r.bottom + (innerWidth < 641 ? 165 : 105) : innerHeight * .6, 460, () => { diam(2600); if (dulu === 'masuk') { bicara(`Selamat ${j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam'}! Aku ikut masuk.`, 3000); hati(); } });
+    S.bangun = performance.now(); kur.gerak = 0; S.tikusNanti = S.bangun + acak(12000, 20000); daftarSampai = 0;
+    if (dulu === 'masuk') S.P = null; else { S.P = DASAR; S.x = innerWidth + 50; S.y = innerHeight - 5; }   // dari login: turun ke kartu terdekat
+    const L = lantai(), G = L.find(P => P.bawah) || DASAR, j = new Date().getHours(); segar(G);
+    ke(G, jepit(G.x1 + (innerWidth < 641 ? 230 : 440), G), 380, () => { diam(2600); if (dulu === 'masuk') { bicara(`Selamat ${j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam'}! Aku ikut masuk.`, 3000); hati(); } });
   }
 }
 
@@ -150,43 +285,7 @@ function tarikLampu(kini, g) {
     return;
   }
   if (S.aksi !== 'diam' || S.pernah > 2 || kini < S.tarikNanti || p.matches(':active') || g.classList.contains('opening') && kini < S.tarikNanti + 1500) return;
-  const r = bola.getBoundingClientRect(); pergi(r.x + r.width / 2, r.y + el.offsetHeight * 1.060, 0, () => { S.aksi = 'gantung'; S.mulai = performance.now(); pose('gantung'); }, true);
-}
-
-/* ---------- tikus kecil ---------- */
-const Tk = { ada: false, x: 0, y: 0, tx: 0, ty: 0, henti: 0, lahir: 0, pergi: false };
-function usir() { Tk.ada = false; tikus.hidden = true; }
-function munculTikus(t) {
-  const kiri = Math.random() < .5, batas = $('#dsh .d-side')?.getBoundingClientRect(), x0 = innerWidth > 900 && batas ? batas.right : 0;
-  Object.assign(Tk, { ada: true, pergi: false, teman: 0, lahir: t, henti: 0, x0, x: kiri ? x0 + 4 : innerWidth + 24, y: acak(innerHeight * .35, innerHeight - 30) });
-  tikus.hidden = false; arahTikus(); if (S.aksi === 'tidur') { S.bangun = t; gantiBulu(); } S.jangkar = null; S.lompat = null; S.rantai = 0; S.aksi = 'buru'; S.terkam = t + 2500; sekali('geleng', 500); bicara('Tikus!', 1200); el.classList.toggle('kiri', Tk.x < S.x); pose('duduk'); S.kaget = t + 650;
-}
-const arahTikus = () => { Tk.tx = acak(Tk.x0 + 40, innerWidth - 40); Tk.ty = acak(innerHeight * .25, innerHeight - 24); };
-function kabur() { Tk.pergi = true; Tk.henti = 0; Tk.tx = Tk.x > innerWidth / 2 ? innerWidth + 60 : -60; Tk.ty = Tk.y + acak(-40, 40); }
-function gerakTikus(t, dt) {
-  const d = Math.hypot(S.x - Tk.x, S.y - Tk.y);
-  if (Tk.teman) { if (t > Tk.teman) { Tk.teman = 0; kabur(); } }
-  else {
-    if (!Tk.pergi && t - Tk.lahir > 16000) kabur();
-    if (!Tk.pergi && d < 110 && t > (Tk.belok || 0)) { Tk.belok = t + 420; Tk.henti = 0; const a = Math.atan2(Tk.y - S.y, Tk.x - S.x) + acak(-.9, .9); Tk.tx = Tk.x + Math.cos(a) * 320; Tk.ty = Tk.y + Math.sin(a) * 240; if (Tk.tx < Tk.x0 + 30 || Tk.tx > innerWidth - 30 || Tk.ty < 110 || Tk.ty > innerHeight - 12) arahTikus(); }
-    if (t > Tk.henti) {
-      const dx = Tk.tx - Tk.x, dy = Tk.ty - Tk.y, j = Math.hypot(dx, dy), l = (Tk.pergi ? 560 : d < 150 ? 470 : 300) * dt;
-      if (j <= l) { Tk.x = Tk.tx; Tk.y = Tk.ty; if (Tk.pergi) { usir(); S.tikusNanti = t + (bingkai() ? acak(50000, 90000) : acak(28000, 55000)); if (S.aksi === 'buru') { diam(1600); if (!Tk.dapat) bicara('Yah, kabur', 1500); } Tk.dapat = false; return; } Tk.henti = t + acak(250, 1100); arahTikus(); }
-      else { Tk.x += dx / j * l; Tk.y += dy / j * l; if (Math.abs(dx) > 3) tikus.classList.toggle('kiri', dx < 0); }
-    }
-    // Tertangkap: bukan dimakan, malah jadi teman sebentar.
-    if (!Tk.pergi && t - Tk.lahir > 6000 && d < 46 && S.aksi === 'buru') { Tk.dapat = true; Tk.teman = t + 2400; Tk.y = S.y; Tk.x = S.x + (Tk.x < S.x ? -46 : 46); tikus.classList.toggle('kiri', Tk.x > S.x); S.lompat = null; el.classList.toggle('kiri', Tk.x < S.x); diam(3200); hati(); bicara('Dapat! Temenan yuk', 2200); }
-  }
-  tikus.classList.toggle('henti', !!Tk.teman || t < Tk.henti);
-  tikus.style.transform = `translate3d(${Tk.x.toFixed(1)}px,${Tk.y.toFixed(1)}px,0)`;
-}
-function buruTikus(t, dt) {
-  if (!Tk.ada) return void (S.aksi === 'buru' && diam(900)); if (t < S.kaget) return;
-  const dx = Tk.x - S.x, dy = Tk.y - S.y, j = Math.hypot(dx, dy) || 1, v = Math.min(j / dt, 250 + j * .9, 620);
-  if (Math.abs(dx) > 6) el.classList.toggle('kiri', dx < 0);
-  if (S.lompat) return;
-  if (t > S.terkam && j > 90 && j < 260) { S.terkam = t + acak(1800, 3200); pergi(Tk.x, Tk.y, 0, () => { S.aksi = 'buru'; }, true); return; }   // menerkam
-  S.x += dx / j * v * dt; S.y += dy / j * v * dt; pose('lari');
+  const r = bola.getBoundingClientRect(); pergi(r.x + r.width / 2, r.y + el.offsetHeight * 1.060, () => { S.aksi = 'gantung'; S.mulai = performance.now(); pose('gantung'); });
 }
 
 /** Halaman masuk: duduk di tepi atas kartu, menutup mata saat sandi diketik. */
@@ -201,7 +300,7 @@ function diLogin(kini) {
   if (S.aksi === 'jalan') return;
   if (S.naik && kini > S.tunggu) {
     S.naik = false; const r = kartu.getBoundingClientRect();
-    return pergi(r.left + r.width * .8, r.top + 2, 0, () => { S.jangkar = { e: kartu, f: .8 }; diam(0); if (S.seruan) { bicara(S.seruan, 2600); S.seruan = ''; } }, true);
+    return pergi(r.left + r.width * .8, r.top + 2, () => { S.jangkar = { e: kartu, f: .8 }; diam(0); if (S.seruan) { bicara(S.seruan, 2600); S.seruan = ''; } });
   }
   if (!S.jangkar) return;
   if (kini < (S.tepukSampai || 0)) return;
@@ -218,36 +317,24 @@ function putar(t) {
   if (S.mode === 'masuk') diLogin(t);
   kur.gerak *= Math.pow(.25, dt);
 
-  if (S.mode === 'rumah' && !TENANG) {
-    if (!Tk.ada && t > S.tikusNanti && S.aksi !== 'jalan' && !document.querySelector('dialog[open]')) { if (t - (S.ketik || 0) < 5000) S.tikusNanti = t + 8000; else munculTikus(t); }   // jangan muncul saat sedang mengetik
-    if (Tk.ada) gerakTikus(t, dt);
-    if (S.aksi === 'buru') buruTikus(t, dt);
-    const jauh = Math.hypot(kur.x - S.x, kur.y + 40 - S.y);
-    // Kursor bergerak cukup jauh: bangun dan kejar. Setelah beberapa detik dia bosan dan main sendiri dulu.
-    if (kur.gerak > 260 && jauh > 120 && t > S.kejar && !S.lompat && t - kur.t < 400 && S.aksi !== 'kejar' && S.aksi !== 'buru' && !Tk.ada) { if (S.aksi === 'tidur') gantiBulu(); S.rantai = 0; S.aksi = 'kejar'; S.jangkar = null; S.batas = t + 7000; }
-    if (S.aksi === 'kejar') {
-      const sx = kur.x + (S.x < kur.x ? -46 : 46), sy = Math.min(innerHeight - 6, kur.y + 44), dx = sx - S.x, dy = sy - S.y, j = Math.hypot(dx, dy);
-      if (t > S.batas) { S.kejar = t + 9000; diam(1600); if (Math.random() < .5) bicara('Capek, istirahat dulu', 1600); }
-      else if (j < 16) { if (!S.dapat) { S.dapat = t; pose('tepuk'); el.classList.toggle('kiri', kur.x < S.x); } if (t - S.dapat > 1900) { S.kejar = t + 5000; S.dapat = 0; diam(1500); if (Math.random() < .35) bicara('Kena!', 1300); } }
-      else if (!S.dapat || j > 60) { S.dapat = 0; const v = Math.min(j / dt, 190 + j * 1.700, 760); S.x += dx / j * v * dt; S.y += dy / j * v * dt; if (Math.abs(dx) > 6) el.classList.toggle('kiri', dx < 0); pose('lari'); }
-    } else if ((S.aksi === 'diam' || S.aksi === 'tidur') && t > S.tunggu) bosan(t);
-  }
-
-  if (S.aksi === 'jalan') {
-    pose('lari');
-    if (S.lompat) {
-      const L = S.lompat; L.t = Math.min(1, L.t + dt / L.d); const e = L.t * L.t * (3 - 2 * L.t);
-      S.x = L.x + (S.tx - L.x) * e; S.y = L.y + (S.ty - L.y) * e - Math.sin(L.t * Math.PI) * Math.max(44, Math.abs(S.tx - L.x) * .16); if (Math.abs(S.tx - L.x) > 8) el.classList.toggle('kiri', S.tx < L.x);
-      if (L.t === 1) { S.lompat = null; S.aksi = 'diam'; const f = S.sampai; S.sampai = null; f?.(); }
-    } else {
-      const dx = S.tx - S.x, dy = S.ty - S.y, j = Math.hypot(dx, dy), l = S.laju * dt; if (Math.abs(dx) > 4) el.classList.toggle('kiri', dx < 0);
-      if (j <= l || j < 2) { S.x = S.tx; S.y = S.ty; S.aksi = 'diam'; S.tunggu = t + 900; const f = S.sampai; S.sampai = null; f ? f() : pose('duduk'); } else { S.x += dx / j * l; S.y += dy / j * l; }
+  if (S.mode === 'rumah') {
+    if (TENANG) { const P = segar(S.P) || DASAR; S.P = P; S.x = jepit(S.aksi === 'pergi' ? S.gx : S.x, segar(P)); S.y = P.y; if (S.aksi === 'pergi') { S.P = S.G; S.f(); } }
+    else {
+      // Tikus tidak muncul saat sedang mengetik
+      if (simpan.tikus && !Tk.ada && t > S.tikusNanti && S.aksi !== 'pergi' && !S.udara && !panel && !document.querySelector('dialog[open]')) { if (t - (S.ketik || 0) < 5000) S.tikusNanti = t + 8000; else munculTikus(t); }
+      if (Tk.ada) gerakTikus(t, dt);
+      // Kursor bergerak cukup jauh: bangun dan kejar. Setelah beberapa detik dia bosan dan main sendiri dulu.
+      if (kur.gerak > 260 && t > S.kejar && t - kur.t < 400 && !Tk.ada && !['kejar', 'buru'].includes(S.aksi) && !S.udara && Math.hypot(kur.x - S.x, kur.y + 40 - S.y) > 120) { S.aksi = 'kejar'; S.rantai = 0; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 8000; }
+      if (S.aksi === 'buru') buruTikus(t, dt);
+      else if (S.aksi === 'kejar') kejarKursor(t, dt);
+      else if (S.aksi === 'pergi') { const tiba = langkah(S, dt, S.G, S.gx, S.laju); gayaLari(); if (tiba) { S.v = 0; S.f(); } }
+      else { if (S.udara || !segar(S.P)) { langkah(S, dt, DASAR, S.x, 0); pose('lari'); if (!S.udara) pose('duduk'); } else S.y = S.P.y; if (t > S.tunggu && !S.udara) bosan(t); }   // kartunya digulir: ikut, atau turun kalau hilang
     }
-  } else if (S.jangkar) {   // duduk di tombol: ikut kalau halamannya digulir, turun kalau tombolnya hilang dari layar
-    const { e, f } = S.jangkar, r = kotak(e);
-    if (r && r.width && (S.mode === 'masuk' || (r.top > 70 && r.top < innerHeight))) { S.x = r.left + r.width * f; S.y = r.top + 2; }
-    else { S.jangkar = null; if (S.mode === 'rumah') pergi(S.x, Math.min(innerHeight - 20, Math.max(160, S.y)) + 20, 300, () => diam(1200)); }
-  }
+  } else if (S.aksi === 'jalan') {
+    pose('lari'); const L = S.lompat; L.t = Math.min(1, L.t + dt / L.d); const e = L.t * L.t * (3 - 2 * L.t);
+    S.x = L.x + (S.tx - L.x) * e; S.y = L.y + (S.ty - L.y) * e - Math.sin(L.t * Math.PI) * 44; arah(S, S.tx - L.x); el.classList.add('udara');
+    if (L.t === 1) { S.lompat = null; S.aksi = 'diam'; el.classList.remove('udara'); const f = S.sampai; S.sampai = null; f?.(); }
+  } else if (S.jangkar) { const r = kotak(S.jangkar.e); if (r) { S.x = r.left + r.width * S.jangkar.f; S.y = r.top + 2; } }
   // Mata mengikuti kursor, atau kolom yang sedang diisi
   const f = S.mode === 'masuk' && document.activeElement?.id === 'lgUser' ? document.activeElement.getBoundingClientRect() : null, mx = f ? f.left + Math.min(f.width - 20, 50 + document.activeElement.value.length * 9) : kur.x, my = f ? f.top + 20 : kur.y;
   const ex = mx - S.x, ey = my - (S.y - 60), ej = Math.hypot(ex, ey) || 1, m = Math.min(1, ej / 90) * 3, ar = el.classList.contains('kiri') ? -1 : 1;
@@ -261,10 +348,10 @@ function klik(e, ox, oy) {
   const r = el.getBoundingClientRect(), kena = x > r.left + 8 && x < r.right - 8 && y > r.top && y < r.bottom, sentuh = e.pointerType === 'touch';
   if (sentuh) { kur.x = x; kur.y = y; kur.t = t; }
   if (kena && bebas && !el.classList.contains('gelap')) {
-    hati(); if (t - (S.elus || 0) < 2500) { S.elus = 0; gantiBulu(); bicara('Ganti baju!', 1300); } else { S.elus = t; bicara(['Prrr', 'Meong', 'Lagi dong'][Math.floor(Math.random() * 3)], 1300); }
-    if (S.aksi === 'tidur' || S.aksi === 'kejar') diam(1600); return;
+    hati(); bicara(['Prrr', 'Meong', 'Lagi dong'][Math.floor(Math.random() * 3)], 1300);
+    if (S.mode === 'rumah' && !S.udara && S.aksi !== 'buru') { S.bangun = t; diam(1600); } return;
   }
-  if (S.mode === 'rumah' && sentuh && bebas && !S.lompat && !Tk.ada && !TENANG) { S.bangun = t; S.rantai = 0; pergi(x + (S.x < x ? -34 : 34), y + 34, 480, () => diam(1500, 'tepuk')); }   // di HP: lari ke tempat yang disentuh
+  if (S.mode === 'rumah' && sentuh && bebas && !S.udara && !Tk.ada && !TENANG) { S.bangun = t; S.rantai = 0; S.aksi = 'kejar'; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 5000; }   // di HP: lari ke tempat yang disentuh
 }
 function dengar(w, asal) {
   w.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const [x, y] = asal(); geser(e.clientX + x, e.clientY + y); }, { passive: true, capture: true });
@@ -282,4 +369,4 @@ function pasangTelinga() {
 // Salah sandi: geleng kepala
 const salah = $('#lgErr'); if (salah) new MutationObserver(() => { if (salah.textContent && S.mode === 'masuk') { sekali('geleng', 1000); bicara('Yah, coba lagi', 2000); } }).observe(salah, { childList: true });
 
-pakaiBulu(); pose('duduk'); requestAnimationFrame(putar);
+S.el = el; pakaiBulu(); pose('duduk'); requestAnimationFrame(putar);

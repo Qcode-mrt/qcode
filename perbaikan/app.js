@@ -18,7 +18,8 @@ else if (kini < 0) {
 function tampil() {
   const id = ids[kini], g = GAYA[id];
   document.body.className = `g-${id}`;
-  const w = BULU[Math.floor(Math.random() * BULU.length)], ganti = { '#f6973f':w.b, '#f9a552':w.h, '#d96d20':w.g, '#e67a2b':w.g };   // warna bulu berganti tiap tampil
+  let w = BULU[0]; try { w = BULU[Number(localStorage.getItem('qcode.bulu2'))] || w; } catch { /* diblokir */ }
+  const ganti = { '#f6973f':w.b, '#f9a552':w.h, '#d96d20':w.g, '#e67a2b':w.g };   // warna bulu mengikuti pilihan di QCode
   svg.innerHTML = g.svg().replace(/#f6973f|#f9a552|#d96d20|#e67a2b/g, (x) => ganti[x]);
   $('pesan').textContent = g.pesan.replace('Oren', w.nama);
   $('nama').textContent = `${kini + 1}/${ids.length} ${g.nama}`;
