@@ -35,3 +35,4 @@ input[type=text]{width:100%;min-height:50px;padding:8px 14px;border:2px solid va
 .tab{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:14px;background:#ecd6bf}.tab button{min-height:48px;border:0;border-radius:11px;background:none;font-weight:600}.tab button[aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #38111b30}.jm{margin:12px 0 10px;color:var(--r)}
 .besar button{width:128px}.besar canvas{height:186px;max-width:128px}@media(min-width:900px){.besar button{width:150px}.besar canvas{height:216px;max-width:150px}}
 @media(min-width:900px){.pg:has(+.at:not([hidden])){min-height:300px}.pg:has(+.at:not([hidden])) #strip{height:calc(100dvh - 440px)}}
+#cetak{display:none}@media print{body{background:#fff!important}body>*:not(#cetak){display:none!important}#cetak{display:block}#cetak img{display:block;width:102mm;height:152mm}}

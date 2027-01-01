@@ -28,7 +28,9 @@ const lampu = (g, y) => { for (let i = 0; i < 13; i++) { const u = (i + .5) / 13
 const IK = [[5.2, 5], [55.2, 5], [5.2, 80], [55.2, 80]].map(([x, y]) => [x, y, 39.6, 53, {}]);
 const potongIK = (g, W, H) => { g.strokeStyle = '#9a9a9a'; g.lineWidth = .2; g.setLineDash([1.4, 1.2]); g.beginPath(); g.moveTo(50, 0); g.lineTo(50, H); g.moveTo(0, 75); g.lineTo(W, 75); g.stroke(); g.setLineDash([]); };
 const tulisIK = (warna) => (g, W, H, S, o) => S.forEach(([x, y, w, h], i) => { const c = Array.isArray(warna) ? warna[i] : warna; tulis(g, o.teks || '', x + w / 2, y + h + (o.tgl ? 8 : 9.5), w - 2, 6.2, F.sambung, c); tulis(g, o.tgl || '', x + w / 2, y + h + 12, w - 4, 2.5, F.kecil, c); });
+import { BARU } from './baru.js';
 export const SPESIAL = {
+  ...BARU,
   gantung: D('Foto instan gantung', 100, 150, '#e9b9c4', GT, (g, W, H) => { turun(g, W, H, '#fbeeee', '#f4d5da', '#ecc0c9'); g.fillStyle = '#ffffff40'; poliIsi(g, [[0, 0], [46, 0], [0, 88]], '#ffffff45'); sebar(W, H, 21, (x, y, i) => hati(g, x, y, 1 + acak(i), '#e88fa35c', acak(i) - .5)); tali(g, 20, '#a07a52'); tali(g, 82, '#a07a52'); },
     (g, W, H, S, o) => { jepitSemua(g, S, '#d8a96c', '#a87a44'); tulis(g, o.teks || 'Kenangan kita', 50, 142, 84, 10, F.sambung, '#8c2f49'); tulis(g, o.tgl || '', 50, 147, 60, 3, F.kecil, '#8c2f49'); }),
   gantunglampu: D('Gantung lampu malam', 100, 150, '#2a1c33', GT, (g, W, H) => { turun(g, W, H, '#221833', '#3b2748', '#5b3650'); for (let r = 0; r < 19; r++) for (let i = 0; i < 7; i++) { g.fillStyle = `rgba(255,255,255,${(.015 + acak(r * 9 + i) * .035).toFixed(3)})`; g.fillRect(i * 17 - (r % 2) * 8.5 + .4, r * 8 + .4, 16.2, 7.2); } tali(g, 20, '#15101c'); tali(g, 82, '#15101c'); lampu(g, 20); lampu(g, 82); },

@@ -1,6 +1,7 @@
 // Gambar garis asli QCode, kotak 200x200. Satu gambar dipakai untuk tiga gaya: garis, warna, siluet.
 import { tambahan } from './tokoh.js';
 import { buahSayur } from './buah.js';
+import { profesi } from './profesi.js';
 const T = '#1a1a1a';
 const p = (d, f = 'none', x = '') => `<path d="${d}" fill="${f === 'none' ? f : `@${f}`}" ${x}/>`;
 const e = (x, y, a, b, f, r) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="@${f}"${r ? ` transform="rotate(${r} ${x} ${y})"` : ''}/>`;
@@ -106,6 +107,7 @@ export const GAMBAR = {
 };
 Object.assign(GAMBAR, buahSayur({ p, e, c, k, mata, senyum, putar, q }));
 Object.assign(GAMBAR, tambahan({ p, e, c, k, mata, senyum, putar, bintang, q, GAMBAR, T }));
+{ const g = (t, x) => `<g transform="${t}">${x}</g>`; Object.assign(GAMBAR, profesi({ p, e, c, k, mata, senyum, bintang, g, lengan: (d, f, w) => `<path d="${d}" fill="none" stroke-width="${w}"/><path d="${d}" fill="none" stroke="@${f}" stroke-width="~l${w}~"/>`, sepatu: (x, y, f, a = 1) => g(`translate(${x} ${y}) scale(${a} 1)`, p('M-9 -8H8C10 -2 22 -3 23 7H-9Z', f) + p('M-9 2H22')) })); }
 export const NAMA = Object.fromEntries(Object.entries(GAMBAR).map(([i, g]) => [i, g[0]]));
 const simpanan = {};
 /** Isi SVG satu gambar. gaya: garis (untuk diwarnai), warna (contoh), siluet (bayangan). */

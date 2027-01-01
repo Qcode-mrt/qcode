@@ -2437,6 +2437,11 @@ html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10
 .al-bar{position:relative}.al-bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:#fff;transform:scaleX(0);transform-origin:0 50%;opacity:0}#dAlat.muat .al-bar::after{opacity:.9;transform:scaleX(.9);transition:transform 5s cubic-bezier(.1,.7,.2,1)}
 @media(max-width:900px){#dCiut{display:none}}
 @media(prefers-reduced-motion:reduce){#dCiut,#dCiut .bn,.al-isi iframe,.dsh .d-main{transition:none!important;animation:none!important}}
+
+/* Saklar aplikasi */
+.sk-ls{list-style:none;margin:0;padding:0;display:grid;gap:8px}.sk-ls li{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);border-radius:14px;padding:10px 12px}.sk-ls li>div{min-width:0;display:grid}.sk-ls span{font-size:13.5px;color:var(--mut)}.sk-ls .sk-on{color:#15803d}.sk-ls .sk-off{color:#c2410c}
+.sk-t{appearance:none;flex:none;width:58px;height:34px;border:0;border-radius:99px;background:#9ca3af;position:relative;cursor:pointer;padding:0}.sk-t::after{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .18s}.sk-t[aria-checked=true]{background:#15803d}.sk-t[aria-checked=true]::after{transform:translateX(24px)}.sk-t:disabled{opacity:.5}.sk-t:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.nt-ls .sk-h{margin-top:7px;min-height:40px}.d-ni[data-an=saklar]{--k:#0f766e}
 </style>
 
 <!-- ================= COVER: PAPAN PEGBOARD ================= -->
@@ -3008,6 +3013,7 @@ html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10
     status:'<path d="M20.500 3.500 10 14"/><path d="m20.500 3.500-6.500 17-4-6.500L3.500 10z"/>',
     video:'<rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="m15 10.500 6-3.500v10l-6-3.500"/><path d="m7.500 9.800 3.6 2.200-3.6 2.200z"/>',
     percetakan:'<path d="M7 8V3.500h10V8"/><path d="M5 16.500H3.500V8h17v8.500H19"/><path d="M7 13h10v7.500H7z"/><path d="M9.500 16h5M9.500 18.300h3"/>',
+    saklar:'<rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="2.600"/>',
     catatan:'<path d="M6 3.500h9l4 4V20.500H6z"/><path d="M15 3.500v4h4"/><path d="M9 11h6M9 14.500h4"/><circle cx="16.500" cy="16.500" r="1.600"/>',
     kreasi:'<path d="M5 4h14v9l-6 7H5z"/><path d="M19 13h-6v7"/><path d="M12 6.500l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200L8.800 8.800 11 8.500z"/>',
     odner:'<rect x="5" y="3" width="6.500" height="18" rx="1.500"/><rect x="13" y="3" width="6.500" height="18" rx="1.500"/><circle cx="8.250" cy="16.500" r="1.200"/><circle cx="16.250" cy="16.500" r="1.200"/><path d="M7.500 7h1.500M15.500 7H17"/>',
@@ -4009,7 +4015,8 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     const nav = [
       ...[['', ['home', 'Beranda', 'home', null, () => showPage('home')],
           ['fav', 'Favorit', 'star', state.fav.size, () => toAll('fav')],
-          ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')]],
+          ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')],
+          ['saklar', 'Saklar Aplikasi', 'saklar', apps.filter(a => a.berhenti).length || null, () => { closeDrawer(); NT.saklar(); }]],
         ['Kerja', ['kantor', 'Kantor AI', 'kantor', null, () => { bukaAlat(KANTOR_URL); }],
           ['ai', 'Qcode AI', 'ai', null, () => { bukaAlat(AI_URL); }],
           ['catatan', 'Catatan & Rekam', 'catatan', null, () => { bukaAlat(CATATAN_URL); }],
@@ -4147,7 +4154,9 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     let data = { belum:0, isi:[] }, siap = null, jam = 0, terakhirBelum = -1;   // siap: null = belum dicek, false = Pantau.gs belum dipasang
     const RUPA = { login_gagal:['lock', '#dc2626'], login_ok:['ok', '#15803d'], error:['gear', '#c2410c'], web_mati:['eye', '#b91c1c'], web_hidup:['ok', '#15803d'], info:['star', '#1d4ed8'], tes:['ok', '#0f766e'] };
     const lalu = (t) => { const m = Math.round((Date.now() - t) / 6e4); return m < 1 ? 'baru saja' : m < 60 ? `${m} menit lalu` : m < 1440 ? `${Math.floor(m / 60)} jam lalu` : new Intl.DateTimeFormat('id-ID', { timeZone:'Asia/Jakarta', day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' }).format(t); };
-    const baris = (o) => { const [ic, w] = RUPA[o.jenis] || RUPA.info; return h('li', {class:o.dibaca ? '' : 'baru', style:`--w:${w}`}, h('i', {'aria-hidden':'true'}, dsvg(ic)), h('div', {}, h('b', {}, `${o.judul}${o.kali > 1 ? ` ${o.kali}×` : ''} · ${o.appNama}`), o.detail ? h('span', {}, o.detail) : null, h('time', {}, lalu(o.terakhir)))); };
+    const baris = (o) => { const [ic, w] = RUPA[o.jenis] || RUPA.info; return h('li', {class:o.dibaca ? '' : 'baru', style:`--w:${w}`}, h('i', {'aria-hidden':'true'}, dsvg(ic)), h('div', {}, h('b', {}, `${o.judul}${o.kali > 1 ? ` ${o.kali}×` : ''} · ${o.appNama}`), o.detail ? h('span', {}, o.detail) : null, h('time', {}, lalu(o.terakhir)), tindakan(o))); };
+    /** Salah login: aplikasinya bisa langsung dihentikan dari notifikasi. */
+    const tindakan = (o) => { const a = state.apps.find(x => x.id === o.appId); return a?.saklar && (o.jenis === 'login_gagal' || o.jenis === 'error') ? h('div', {}, h('button', {type:'button', class:'lg-b sk-h', onclick:(e) => alih(a, e.currentTarget)}, a.berhenti ? 'Jalankan lagi' : 'Hentikan aplikasinya')) : null; };
     const BELUM = 'Notifikasi belum dipasang di Apps Script QCode. Tempel dulu Pantau.gs dan Api.gs yang baru, lalu Deploy versi baru.';
     const tombol = $('#dNt'), angka = tombol.querySelector('.nt-n');
     const dlg = h('dialog', {class:'nt-dlg', 'aria-label':'Notifikasi'}); document.body.append(dlg);
@@ -4173,7 +4182,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     }
     function buka() {
       isi('Notifikasi', [siap === false ? h('p', {}, BELUM) : data.isi.length ? h('ul', {class:'nt-ls'}, ...data.isi.map(baris)) : h('p', {}, 'Belum ada kejadian.')],
-        siap === false ? [] : [h('button', {type:'button', class:'lg-b', onclick:atur}, 'Pengaturan'), data.belum ? h('button', {type:'button', class:'lg-b ut', onclick:async () => { try { data = await sapi('notifBaca'); terakhirBelum = 0; gambar(); buka(); } catch (e) { toast(e.message); } }}, 'Tandai sudah dibaca') : null].filter(Boolean));
+        siap === false ? [] : [h('button', {type:'button', class:'lg-b', onclick:saklar}, 'Saklar aplikasi'), h('button', {type:'button', class:'lg-b', onclick:atur}, 'Pengaturan'), data.belum ? h('button', {type:'button', class:'lg-b ut', onclick:async () => { try { data = await sapi('notifBaca'); terakhirBelum = 0; gambar(); buka(); } catch (e) { toast(e.message); } }}, 'Tandai sudah dibaca') : null].filter(Boolean));
       if (siap !== false) muat().then(() => { if (dlg.open && dlg.querySelector('h2').textContent === 'Notifikasi' && data.isi.length !== dlg.querySelectorAll('.nt-ls li').length) buka(); });
     }
     const perluAdmin = (pesan) => { if (isAdmin()) return false; dlg.close(); openLogin(pesan); return true; };
@@ -4185,11 +4194,25 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
       isi('Pengaturan', [h('label', {class:'nt-f'}, 'Kirim ke email', email), h('p', {}, 'Kosongkan kalau cukup lihat di dashboard.'), h('label', {class:'nt-f'}, 'Email salah login dikirim', mulai), h('label', {class:'nt-c'}, cek, 'Cek semua web tiap jam, kabari kalau ada yang tidak bisa dibuka')],
         [h('button', {type:'button', class:'lg-b', onclick:(e) => simpan(e, true)}, 'Tes email'), h('button', {type:'button', class:'lg-b ut', onclick:(e) => simpan(e, false)}, 'Simpan')]);
     }
+    /** Saklar: satu tombol untuk menghentikan atau menjalankan lagi tiap aplikasi. */
+    async function alih(a, b) {
+      const jalan = !!a.berhenti; b.disabled = true;
+      try { const r = await sapi('saklarApp', a.id, jalan, ''); a.berhenti = r.jalan ? 0 : r.sejak; toast(r.jalan ? `${a.name} jalan lagi.` : `${a.name} dihentikan.`); renderDash(); gambar(); if (dlg.open) dlg.querySelector('h2').textContent === 'Notifikasi' ? buka() : saklar(); }
+      catch (e) { toast(/tidak diizinkan/i.test(e.message) ? 'Pantau.gs dan Api.gs yang baru belum dipasang.' : e.message); b.disabled = false; }
+    }
+    function saklar() {
+      const L = state.apps.filter(a => safeHttps(a.url)), g = dlg.querySelector('.nt-bd')?.scrollTop || 0;
+      isi('Saklar aplikasi', [h('p', {}, 'Matikan untuk menghentikan aplikasinya. Yang membuka akan melihat tulisan sedang istirahat. Nyalakan lagi kapan saja.'),
+        L.length ? h('ul', {class:'sk-ls'}, ...L.map(a => { const siapkan = !a.saklar; return h('li', {}, h('div', {}, h('b', {}, a.name), h('span', {class:a.berhenti ? 'sk-off' : siapkan ? '' : 'sk-on'}, a.berhenti ? `Berhenti sejak ${lalu(a.berhenti)}` : siapkan ? 'Belum disambungkan' : 'Jalan')),
+          siapkan ? h('button', {type:'button', class:'lg-b', onclick:() => { if (!perluAdmin('Masukkan PIN admin untuk menyambungkan aplikasi.')) sambung(a); }}, 'Sambungkan') : h('button', {type:'button', class:'sk-t', role:'switch', 'aria-checked':String(!a.berhenti), 'aria-label':`${a.name} ${a.berhenti ? 'berhenti' : 'jalan'}`, onclick:(e) => alih(a, e.currentTarget)})); })) : h('p', {}, 'Belum ada aplikasi.')],
+        [h('button', {type:'button', class:'lg-b', onclick:buka}, 'Lihat notifikasi')]);
+      dlg.querySelector('.nt-bd').scrollTop = g;
+    }
     const gagalAdmin = (e) => { if (e.message === 'SESSION_EXPIRED') { state.token = null; ss.set(KEY.token, null); dlg.close(); openLogin('Sesi admin habis. Masukkan PIN lagi.'); } else toast(/tidak diizinkan/i.test(e.message) ? 'Pantau.gs belum dipasang di Apps Script QCode.' : e.message); };
     /** Kode untuk ditempel di Apps Script web lain. */
     async function sambung(a) {
       let k; try { k = await api('pantauKunci', state.token, a.id); } catch (e) { return gagalAdmin(e); }
-      const kode = `// Lapor.gs: kirim kejadian dari web ini ke notifikasi QCode
+      const kode = `// Lapor.gs: sambungan ke QCode (notifikasi dan saklar berhenti/jalan)
 const QCODE = {
   url: '${API_URL}',
   app: '${k.app}',
@@ -4206,17 +4229,39 @@ function laporQcode(jenis, isi) {
   } catch (e) { console.warn('Lapor QCode gagal: ' + e.message); }
 }
 
+/** true kalau aplikasi ini sedang dihentikan dari QCode. Kalau QCode tidak bisa dihubungi, aplikasinya tetap jalan. */
+function qcodeBerhenti() {
+  const cache = CacheService.getScriptCache(); let s = cache.get('qcode_jalan');
+  if (!s) {
+    s = '1';
+    try {
+      const r = JSON.parse(UrlFetchApp.fetch(QCODE.url, { method: 'post', contentType: 'text/plain', muteHttpExceptions: true, payload: JSON.stringify({ fn: 'cekJalan', args: [QCODE.app, QCODE.kunci] }) }).getContentText());
+      if (r.ok && r.data.jalan === false) s = '0';
+    } catch (e) { console.warn('Cek saklar QCode gagal: ' + e.message); }
+    cache.put('qcode_jalan', s, 30);   // saklar terasa paling lama 30 detik
+  }
+  return s === '0';
+}
+
+/** Halaman pengganti saat aplikasi dihentikan. */
+function halamanIstirahat() {
+  return HtmlService.createHtmlOutput('<div style="font-family:system-ui,sans-serif;min-height:90vh;display:grid;place-content:center;text-align:center;padding:24px;color:#1f2937"><h1 style="margin:0 0 8px;font-size:26px">Sedang istirahat</h1><p style="margin:0 0 20px;font-size:17px">Aplikasi ini dihentikan sementara. Coba lagi nanti ya.</p><a href="' + ScriptApp.getService().getUrl() + '" target="_top" style="justify-self:center;background:#1f2937;color:#fff;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:700">Coba lagi</a></div>')
+    .setTitle('Sedang istirahat').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+}
+
 /** Jalankan sekali dari editor: memberi izin dan mengirim notifikasi percobaan. */
-function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }`;
-      const baris1 = "laporQcode('login_gagal', { user: username });", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
+function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); CacheService.getScriptCache().remove('qcode_jalan'); qcodeBerhenti(); }`;
+      const baris1 = "laporQcode('login_gagal', { user: username });", baris2 = 'if (qcodeBerhenti()) return halamanIstirahat();', baris3 = "if (qcodeBerhenti()) throw new Error('Aplikasi sedang istirahat.');", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
       isi(`Sambungkan ${a.name}`, [h('p', {}, a.lapor ? `Sudah tersambung. Laporan terakhir ${lalu(a.lapor)}.` : 'Belum pernah melapor.'),
         h('p', {}, '1. Di Apps Script web itu, buat berkas baru bernama Lapor, lalu tempel kode ini.'), h('pre', {class:'nt-kode', tabindex:'0'}, kode), h('button', {type:'button', class:'lg-b ut', onclick:() => salin(kode, 'Kode disalin.')}, 'Salin kode'),
         h('p', {}, '2. Pilih fungsi tesLaporQcode, tekan Run, lalu beri izin. Notifikasi percobaan muncul di dashboard.'),
         h('p', {}, '3. Di fungsi login, tepat sebelum baris yang menjawab sandi salah, tempel baris ini. Ganti username dengan nama variabelnya. Jangan kirim sandinya.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris1), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris1, 'Baris disalin.')}, 'Salin baris'),
-        h('p', {}, '4. Deploy, Manage deployments, Edit, New version.')], []);
+        h('p', {}, '4. Supaya bisa dihentikan dari QCode: di dalam fungsi doGet, tempel baris ini paling atas.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris2), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris2, 'Baris disalin.')}, 'Salin baris doGet'),
+        h('p', {}, '5. Supaya halaman yang sudah terlanjur terbuka juga berhenti menyimpan: tempel baris ini paling atas di fungsi yang menyimpan data.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris3), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris3, 'Baris disalin.')}, 'Salin baris simpan'),
+        h('p', {}, '6. Deploy, Manage deployments, Edit, New version.')], []);
     }
     tombol.prepend(dsvg('bel')); tombol.addEventListener('click', buka);
-    return { kartu, sambung, mulai() { if (jam) return; jam = setInterval(muat, 3 * 6e4); muat(); document.addEventListener('visibilitychange', muat); } };
+    return { kartu, sambung, saklar, mulai() { if (jam) return; jam = setInterval(muat, 3 * 6e4); muat(); document.addEventListener('visibilitychange', muat); } };
   })();
 
   /* ===== Adzan otomatis. Rekaman: Ahmed Khalaf (github.com/nandxorandor/Athan), CC BY 4.0, volume diratakan ===== */
@@ -4792,7 +4837,7 @@ function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); }
 
   /* ===== Tombol perkecil dan perbesar menu (komputer) ===== */
   (() => {
-    const KET = { catatan:'Ketik, bicara, foto, atau rekam rapat, lalu direkap', photobox:'Jepret 3, 2, 1, lalu cetak strip fotonya', kenangan:'Foto dan cerita keluarga jadi buku', pdf:'Kompres PDF dan foto, PDF ke Word, gabung, pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, kata, ayat, poster, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
+    const KET = { saklar:'Hentikan atau jalankan lagi aplikasimu', poster:'Bikin poster aplikasi', catatan:'Ketik, bicara, foto, atau rekam rapat, lalu direkap', photobox:'Jepret 3, 2, 1, lalu cetak strip fotonya', kenangan:'Foto dan cerita keluarga jadi buku', pdf:'Kompres PDF dan foto, PDF ke Word, gabung, pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, kata, ayat, poster, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
     const dsh = $('#dsh'), S = $('.d-side'), tip = h('div', {class:'d-tip', role:'tooltip', hidden:''}), PC = matchMedia('(min-width:901px)'), kecil = () => PC.matches && dsh.classList.contains('kecil'); document.body.append(tip);
     const b = h('button', {type:'button', class:'d-ciut', id:'dCiut'}); const gbr = (kls, kotak, d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), q = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('class', kls); s.setAttribute('viewBox', kotak); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true'); q.setAttribute('d', d); s.append(q); return s; };
     b.append(gbr('bn', '0 0 22 84', 'M0 0C0 16 22 17 22 34V50C22 67 0 68 0 84Z'), gbr('pn', '0 0 24 24', 'M15 5l-7 7 7 7')); S.prepend(h('div', {class:'d-hd'}, $('.d-brand'))); dsh.append(b);
