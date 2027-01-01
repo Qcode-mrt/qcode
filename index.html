@@ -2423,14 +2423,15 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 .lg-brs.d-hello:not([data-buka]),.lg-brs>.d-card{display:none!important}.lg-brs.d-hello[data-buka]{display:block}.lg-brs[data-buka=lgSholat]>#lgSholat,.lg-brs[data-buka=lgCuaca]>#lgCuaca,.lg-brs[data-buka=hrMinum]>#hrMinum{display:flex!important}.lg-brs[data-buka=lgPeta]>#lgPeta{display:flex!important}.lg-bwh>.lg-n{display:none!important}
 @media(min-width:900px){.lg-brs[data-buka=lgPeta]>#lgPeta{display:grid!important}#lgSholat .lg-wkt{grid-template-columns:repeat(6,minmax(0,1fr))}}@media(max-width:1180px){.rk.d-hello{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:760px){.rk.d-hello{gap:8px}.rk-b{min-height:54px;padding:6px 8px;gap:8px}.rk-i{width:32px;height:32px;border-radius:10px}.rk-i svg{width:19px;height:19px}.rk-x b{font-size:14px}.rk-x small{font-size:12px}.rk-c{display:none}.rk-p{width:34px;height:40px;margin-right:5px;font-size:13.5px}.rk-t:has(.rk-p) .rk-b{padding:6px 2px 6px 6px;gap:5px}.rk-t:has(.rk-p) .rk-i{width:26px}.rk-t:has(.rk-p) .rk-x b{letter-spacing:-.02em}#dsh:not([class*="pg-"]) .d-main>.rk{order:2}#dsh:not([class*="pg-"]) .d-main>.lg-brs{order:2}}
 html.merekam .d-ni[data-an=catatan]::after{content:"";width:10px;height:10px;border-radius:50%;background:#e5352b;box-shadow:0 0 0 3px #e5352b40;margin-left:auto;flex:none}
-#dsh .d-foot{display:flex;flex-wrap:wrap;gap:4px;padding-top:8px;border-top-color:color-mix(in srgb,var(--kx) 24%,transparent)}
-#dsh .d-foot .d-ni[data-an]{flex:1 1 0;width:auto;min-width:0;flex-direction:column;gap:2px;justify-content:center;text-align:center;min-height:56px;padding:4px 2px;font-size:12px;line-height:1.2}#dsh .d-foot .d-ni[hidden]{display:none}
-#dsh .d-foot .d-ni[data-an]>svg{width:28px;height:28px;padding:5px;color:color-mix(in srgb,var(--k) 62%,currentColor)}
-#dsh .d-foot .d-me{flex:1 0 100%;margin-top:4px;padding:8px 10px;background:color-mix(in srgb,var(--kx) 12%,transparent)}
-#dsh .d-foot .d-me-menu{bottom:66px}
+#dsh .d-foot{display:flex;flex-wrap:wrap;gap:0;padding:5px;border:1px solid color-mix(in srgb,var(--kx) 22%,transparent);border-radius:18px;background:color-mix(in srgb,var(--kx) 9%,transparent)}
+#dsh .d-foot .d-me{order:-1;flex:1 0 100%;margin:0;padding:7px 8px 8px;border:0;border-radius:13px;background:none;box-shadow:none}#dsh .d-foot .d-me:hover{background:color-mix(in srgb,var(--kx) 12%,transparent)}
+#dsh .d-foot .d-ni[data-an]{flex:1 1 0;width:auto;min-width:0;flex-direction:column;gap:3px;justify-content:center;text-align:center;min-height:54px;padding:6px 1px 5px;border-radius:12px!important;font-size:12px;line-height:1.2;white-space:nowrap;border-top:0}#dsh .d-foot .d-ni[hidden]{display:none}#dsh .d-foot .d-ni[data-an]:hover{background:color-mix(in srgb,var(--k) 15%,transparent)}
+#dsh .d-foot .d-ni[data-an]>svg{width:22px;height:22px;padding:0;background:none;color:color-mix(in srgb,var(--k) 62%,currentColor)}#dsh .d-foot .d-ni.nyala::after{content:"";position:absolute;top:6px;left:calc(50% + 9px);width:8px;height:8px;border-radius:50%;background:#16a34a}
+#dsh .d-foot .d-me-menu{bottom:calc(100% + 6px)}
 .dsh.kecil .d-hd{flex-direction:column}.dsh.kecil .d-hd .d-ciut{order:0}#dsh.kecil .d-hd .d-brand{width:100%;flex:none;padding:6px 0!important}
 #dsh.kecil .d-lbl{padding:0;margin:6px 14px;height:1px;font-size:0;background:currentColor;opacity:.18}#dsh.kecil .d-nav>.d-ni[data-an]{padding:3px 0;gap:0}#dsh.kecil .d-nav>.d-ni[data-an]>svg{width:36px;height:36px;padding:8px}
-#dsh.kecil .d-foot{flex-direction:column;flex-wrap:nowrap;gap:0}#dsh.kecil .d-foot .d-ni[data-an]{min-height:40px;flex:none}#dsh.kecil .d-foot .d-me{flex:none}
+#dsh.kecil .d-foot{flex-direction:column;flex-wrap:nowrap;padding:4px}#dsh.kecil .d-foot .d-me{flex:none;padding:5px 0}#dsh.kecil .d-foot .d-ni[data-an]{flex:none;min-height:38px;padding:0}#dsh.kecil .d-nav{scrollbar-width:none;overflow-x:hidden}
+#dsh .d-nav .d-lbl-btn{min-height:42px;margin:3px 0 0;padding:3px 10px 3px 6px;gap:10px;font-size:14.5px;opacity:1;background:none;height:auto}#dsh .d-nav .d-lbl-btn:hover{background:color-mix(in srgb,var(--kx) 13%,transparent)}#dsh .d-nav .d-lbl-btn>svg:first-child{flex:none;width:32px;height:32px;padding:7px;border-radius:10px;color:color-mix(in srgb,#0f766e 52%,currentColor);background:color-mix(in srgb,#0f766e 17%,transparent)}#dsh .d-nav .d-lbl-btn .ch{width:16px;height:16px;opacity:.7}#dsh.kecil .d-nav .d-lbl-btn{padding:3px 0}#dsh.kecil .d-nav .d-lbl-btn>svg:first-child{width:36px;height:36px;padding:8px}#dsh.kecil .d-nav .d-lbl-btn .ch{display:none}
 html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10px;top:4px}
 @media(max-width:900px){#dsh .d-side{position:fixed;height:100dvh;width:min(300px,86vw);padding-top:calc(14px + env(safe-area-inset-top,0px))}:is([data-t=std],[data-t=stdd]) #dsh .d-side{background:var(--side)}#dsh .d-nav>.d-ni[data-an]{min-height:46px}}
 
@@ -2520,9 +2521,9 @@ html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10
     <div class="d-brand"><span id="dBrandQ"></span><span class="sr">QCode · Portal Pribadi</span></div>
     <nav class="d-nav" id="dNav"></nav>
     <div class="d-foot">
-      <button class="d-ni" type="button" data-an="admin" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Mode admin</span></button>
+      <button class="d-ni" type="button" data-an="admin" id="dAdmin"><span data-ic="gear"></span><span id="dAdminLbl">Admin</span></button>
       <button class="d-ni" type="button" data-an="bio" id="dBio" hidden><span data-ic="finger"></span><span id="dBioT">Sidik jari</span></button>
-      <button class="d-ni" type="button" data-an="lock" id="dLock"><span data-ic="lock"></span><span>Kunci portal</span></button>
+      <button class="d-ni" type="button" data-an="lock" id="dLock"><span data-ic="lock"></span><span>Kunci</span></button>
       <button class="d-me" type="button" id="dMe" aria-haspopup="menu" aria-expanded="false" aria-controls="dMeMenu"><span class="d-ava" id="dAva">Q</span><div><b id="dName">Qaireen</b><small>Pemilik QCode</small></div><span class="me-lock" id="dMeLock" aria-hidden="true"></span></button>
     </div>
   </aside>
@@ -4017,7 +4018,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     const apps = state.apps;
     const name = 'Qaireen'; // pemilik portal (nama tampil, bukan username login)
     $('#dName').textContent = name; $('#dAva').textContent = name.trim().charAt(0).toUpperCase() || 'Q';
-    $('#dAdminLbl').textContent = isAdmin() ? 'Keluar admin' : 'Mode admin';
+    $('#dAdminLbl').textContent = isAdmin() ? 'Keluar' : 'Admin';
     // Sidebar: menu + aplikasi per zona (bisa dibuka-tutup)
     const open = new Set([...document.querySelectorAll('#dNav details[open]')].map(d => d.dataset.k));
     const first = !document.querySelector('#dNav details');
@@ -4051,7 +4052,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
       // Judul "Aplikasi saya" = tombol buka/tutup seluruh daftar zona (default tertutup)
       h('button', {type:'button', class:'d-lbl d-lbl-btn', 'aria-expanded':String(!!state.navApps), 'aria-controls':'dGrps',
         onclick:(e) => { state.navApps = !state.navApps; e.currentTarget.setAttribute('aria-expanded', String(state.navApps)); $('#dGrps').hidden = !state.navApps; }},
-        h('span', {}, 'Aplikasi saya'), h('span', {class:'n'}, apps.length), dsvg('chev', 'ch')),
+        dsvg('apps'), h('span', {}, 'Aplikasi saya'), h('span', {class:'n'}, apps.length), dsvg('chev', 'ch')),
     ];
     const grps = [];
     Object.entries(AREAS).forEach(([k, z], i) => {
@@ -6197,7 +6198,7 @@ function tesLaporQcode() {
     const sup = await BIO.supported(), on = BIO.enabled('portal'), adm = BIO.enabled('admin');
     $('#lgBio').hidden = !(sup && on);
     $('#dBio').hidden = !sup;
-    $('#dBioT').textContent = on ? 'Sidik jari: aktif' : 'Aktifkan sidik jari';
+    $('#dBioT').textContent = 'Sidik jari'; $('#dBio').classList.toggle('nyala', !!on); $('#dBio').title = on ? 'Sidik jari aktif' : 'Aktifkan sidik jari';
     $('#admBio').hidden = !(sup && adm); $('#admBioOff').hidden = !(sup && adm);
   }
   // Dialog kecil (tawaran / konfirmasi / minta sandi)
