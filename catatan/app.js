@@ -135,7 +135,7 @@ async function rekam(c, ai) {
   if (c.jenis === 'catatan') c.jenis = 'rapat'; R = { c, p }; await simpan(c); gambarBar(); buka === c ? gambarCatatan() : pergi(c.id);
 }
 function gambarBar() {
-  const w = $('#bar'); if (!R) return w.replaceChildren(); const b = h('b', {}, '0:00'), i = h('i'), jd = h('button', { type: 'button', onclick: () => { R.p.tahan(!R.p.jeda()); jd.textContent = R.p.jeda() ? 'Lanjut' : 'Jeda'; } }, 'Jeda');
+  const w = $('#bar'); try { parent.document.documentElement.classList.toggle('merekam', !!R); } catch { /* dibuka sendiri */ } if (!R) return w.replaceChildren(); const b = h('b', {}, '0:00'), i = h('i'), jd = h('button', { type: 'button', onclick: () => { R.p.tahan(!R.p.jeda()); jd.textContent = R.p.jeda() ? 'Lanjut' : 'Jeda'; } }, 'Jeda');
   w.replaceChildren(h('div', { class: 'pr', role: 'group', 'aria-label': 'Sedang merekam' }, b, h('span', { class: 'kr' }, i), jd, h('button', { type: 'button', class: 'sl', onclick: selesai }, 'Selesai')));
   const putar = () => { if (!R || !b.isConnected) return; b.textContent = menit(R.p.detik()); i.style.transform = `scaleX(${R.p.keras()})`; setTimeout(putar, 120); }; putar();
 }

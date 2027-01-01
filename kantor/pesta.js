@@ -29,7 +29,9 @@ export function hitungTahun(kini = Date.now()) {
   const d = new Date(kini + WIB), des = d.getUTCMonth() === 11, y = d.getUTCFullYear() + (des ? 1 : 0);
   return { y, detik: (kini - (Date.UTC(y, 0, 1) - WIB)) / 1000 };
 }
-export const musimPesta = () => { const { detik } = hitungTahun(); return detik > -86400 && detik < 86400; };
+/* Dari sehari sebelum pergantian tahun sampai 1 Januari pukul 05.00, lalu hilang sendiri dan muncul lagi tahun berikutnya */
+const SELESAI = 5 * 3600;
+export const musimPesta = () => { const { detik } = hitungTahun(); return detik > -86400 && detik < SELESAI; };
 const pernah = () => { try { return Number(localStorage.getItem(KUNCI)); } catch { return 0; } };
 const catat = (y) => { try { localStorage.setItem(KUNCI, String(y)); } catch { /* penyimpanan terblokir */ } };
 
@@ -62,7 +64,7 @@ export function jagaTahunBaru(sebelum) {
   const cek = () => {
     if (tutupPesta || document.hidden) return; const { y, detik } = hitungTahun();
     if (detik >= -10 && detik < 0) pesta(detik, y, sebelum);
-    else if (detik >= 0 && detik < 3 * 86400 && pernah() !== y) pesta(detik < AKHIR - 8 ? detik : -3, y, sebelum);
+    else if (detik >= 0 && detik < SELESAI && pernah() !== y) pesta(detik < AKHIR - 8 ? detik : -3, y, sebelum);
   };
   setInterval(cek, 500); cek();
 }

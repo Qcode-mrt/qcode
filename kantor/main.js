@@ -56,7 +56,7 @@ function panelCuaca() {
 /* ═══════ Lagu Sumatera Selatan: diputar lewat pemutar resmi YouTube ═══════ */
 const pemutar = buatPemutar(h, ikon, $('#pemutar'), (bunyi) => { const m = denah?.kebun?.musik; if (m) { m.bunyi = bunyi; m.kamera = dunia?.c; } document.body.classList.toggle('bunyi', bunyi); aturChip(); if (terbuka?.lagu) tandaiLagu(); });
 chip.append($('#pemutar')); $('#pemutar .pm-t').onclick = () => panelLagu(); $('#pemutar .pm-b').append(h('button', { type: 'button', class: 'gl', onclick: () => panelLagu() }, ikon('lagu'), 'Ganti lagu'));   // yang diputar menempel di tempat tombol Setel lagu
-/* Malam tahun baru: pestanya otomatis; tombolnya cuma ada sehari sebelum dan sesudah pergantian tahun */
+/* Malam tahun baru: pestanya otomatis; tombolnya cuma ada sehari sebelum sampai subuh 1 Januari */
 const jedaLagu = () => { if (pemutar.lagu()?.jalan) pemutar.kendali('jeda'); }, bPesta = h('button', { type: 'button', class: 'pst', hidden: true, 'aria-label': 'Coba pesta kembang api', title: 'Coba pesta kembang api', onclick: () => pesta(-4, hitungTahun().y, jedaLagu) }, ikon('api')); chip.append(bPesta);
 function aturChip() { const kebun = lokasi === 'kebun' || lokasi === 'desa', main = !$('#pemutar').hidden; chip.hidden = !dunia || (!kebun && !main && !musimPesta() && lokasi !== 'gdsp'); bPesta.hidden = !musimPesta(); chip.classList.toggle('luar', !kebun); chip.classList.toggle('gudang', lokasi === 'gdsp'); chip.classList.toggle('main', main); }
 let rakLagu = 'Serunting Jaya', cariLagu = '';
