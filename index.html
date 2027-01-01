@@ -4205,7 +4205,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
       isi('Saklar aplikasi', [h('p', {}, 'Matikan untuk menghentikan aplikasinya. Yang membuka akan melihat halaman sedang dalam perbaikan. Nyalakan lagi kapan saja.'),
         L.length ? h('ul', {class:'sk-ls'}, ...L.map(a => { const siapkan = !a.saklar; return h('li', {}, h('div', {}, h('b', {}, a.name), h('span', {class:a.berhenti ? 'sk-off' : siapkan ? '' : 'sk-on'}, a.berhenti ? `Berhenti sejak ${lalu(a.berhenti)}` : siapkan ? 'Belum disambungkan' : 'Jalan')),
           siapkan ? h('button', {type:'button', class:'lg-b', onclick:() => { if (!perluAdmin('Masukkan PIN admin untuk menyambungkan aplikasi.')) sambung(a); }}, 'Sambungkan') : h('button', {type:'button', class:'sk-t', role:'switch', 'aria-checked':String(!a.berhenti), 'aria-label':`${a.name} ${a.berhenti ? 'berhenti' : 'jalan'}`, onclick:(e) => alih(a, e.currentTarget)})); })) : h('p', {}, 'Belum ada aplikasi.')],
-        [h('button', {type:'button', class:'lg-b', onclick:buka}, 'Lihat notifikasi')]);
+        [h('a', {class:'lg-b', href:'https://qcode-mrt.vercel.app/perbaikan/?pilih', target:'_blank', rel:'noopener'}, 'Lihat animasi 503'), h('button', {type:'button', class:'lg-b', onclick:buka}, 'Lihat notifikasi')]);
       dlg.querySelector('.nt-bd').scrollTop = g;
     }
     const gagalAdmin = (e) => { if (e.message === 'SESSION_EXPIRED') { state.token = null; ss.set(KEY.token, null); dlg.close(); openLogin('Sesi admin habis. Masukkan PIN lagi.'); } else toast(/tidak diizinkan/i.test(e.message) ? 'Pantau.gs belum dipasang di Apps Script QCode.' : e.message); };
