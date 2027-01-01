@@ -4202,7 +4202,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     }
     function saklar() {
       const L = state.apps.filter(a => safeHttps(a.url)), g = dlg.querySelector('.nt-bd')?.scrollTop || 0;
-      isi('Saklar aplikasi', [h('p', {}, 'Matikan untuk menghentikan aplikasinya. Yang membuka akan melihat tulisan sedang istirahat. Nyalakan lagi kapan saja.'),
+      isi('Saklar aplikasi', [h('p', {}, 'Matikan untuk menghentikan aplikasinya. Yang membuka akan melihat halaman sedang dalam perbaikan. Nyalakan lagi kapan saja.'),
         L.length ? h('ul', {class:'sk-ls'}, ...L.map(a => { const siapkan = !a.saklar; return h('li', {}, h('div', {}, h('b', {}, a.name), h('span', {class:a.berhenti ? 'sk-off' : siapkan ? '' : 'sk-on'}, a.berhenti ? `Berhenti sejak ${lalu(a.berhenti)}` : siapkan ? 'Belum disambungkan' : 'Jalan')),
           siapkan ? h('button', {type:'button', class:'lg-b', onclick:() => { if (!perluAdmin('Masukkan PIN admin untuk menyambungkan aplikasi.')) sambung(a); }}, 'Sambungkan') : h('button', {type:'button', class:'sk-t', role:'switch', 'aria-checked':String(!a.berhenti), 'aria-label':`${a.name} ${a.berhenti ? 'berhenti' : 'jalan'}`, onclick:(e) => alih(a, e.currentTarget)})); })) : h('p', {}, 'Belum ada aplikasi.')],
         [h('button', {type:'button', class:'lg-b', onclick:buka}, 'Lihat notifikasi')]);
@@ -4245,8 +4245,8 @@ function qcodeBerhenti() {
 
 /** Halaman pengganti saat aplikasi dihentikan. */
 function halamanIstirahat() {
-  return HtmlService.createHtmlOutput('<div style="font-family:system-ui,sans-serif;min-height:90vh;display:grid;place-content:center;text-align:center;padding:24px;color:#1f2937"><h1 style="margin:0 0 8px;font-size:26px">Sedang istirahat</h1><p style="margin:0 0 20px;font-size:17px">Aplikasi ini dihentikan sementara. Coba lagi nanti ya.</p><a href="' + ScriptApp.getService().getUrl() + '" target="_top" style="justify-self:center;background:#1f2937;color:#fff;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:700">Coba lagi</a></div>')
-    .setTitle('Sedang istirahat').addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  return HtmlService.createHtmlOutput('<div style="font-family:system-ui,sans-serif;min-height:90vh;display:grid;place-content:center;text-align:center;padding:24px;color:#1f2937"><h1 style="margin:0 0 8px;font-size:26px">Sedang dalam perbaikan</h1><p style="margin:0 0 20px;font-size:17px">Aplikasi ini ditutup sementara (503). Data yang sudah tersimpan aman. Kalau mendesak, hubungi admin.</p><a href="' + ScriptApp.getService().getUrl() + '" target="_top" style="justify-self:center;background:#1f2937;color:#fff;padding:13px 24px;border-radius:12px;text-decoration:none;font-weight:700">Coba lagi</a></div>')
+    .setTitle('Sedang dalam perbaikan').addMetaTag('viewport', 'width=device-width, initial-scale=1');
 }
 
 /** Jalankan sekali dari editor: memberi izin dan mengirim notifikasi percobaan. */
@@ -4255,7 +4255,7 @@ function tesLaporQcode() {
   laporQcode('tes', { teks: 'Sambungan berhasil.' }); CacheService.getScriptCache().remove('qcode_jalan');
   Logger.log(qcodeBerhenti() ? 'Tersambung, aplikasi sedang dihentikan.' : 'Selesai. Cek notifikasi di QCode.');
 }`;
-      const baris1 = "laporQcode('login_gagal', { user: username });", baris2 = 'if (qcodeBerhenti()) return halamanIstirahat();', baris3 = "if (qcodeBerhenti()) throw new Error('Aplikasi sedang istirahat.');", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
+      const baris1 = "laporQcode('login_gagal', { user: username });", baris2 = 'if (qcodeBerhenti()) return halamanIstirahat();', baris3 = "if (qcodeBerhenti()) throw new Error('Aplikasi sedang dalam perbaikan.');", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
       isi(`Sambungkan ${a.name}`, [h('p', {}, a.lapor ? `Sudah tersambung. Laporan terakhir ${lalu(a.lapor)}.` : 'Belum pernah melapor.'),
         h('p', {}, '1. Di Apps Script web itu, buat berkas baru bernama Lapor, lalu tempel kode ini.'), h('pre', {class:'nt-kode', tabindex:'0'}, kode), h('button', {type:'button', class:'lg-b ut', onclick:() => salin(kode, 'Kode disalin.')}, 'Salin kode'),
         h('p', {}, '2. Pilih fungsi tesLaporQcode, tekan Run, lalu beri izin. Centang semua izinnya. Notifikasi percobaan muncul di dashboard.'),
