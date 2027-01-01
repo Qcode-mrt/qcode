@@ -9,6 +9,8 @@ import { Tim } from './tim.js';
 import { gambarLemari } from './baju.js';
 import { bukaPotret } from './potret.js';
 import { naikMotor } from './naik.js';
+import { bukaRekam } from './rekam.js';
+import { SUDUT } from './sudut.js';
 import { daftarGdsp, hidupkanGdsp, kegiatanGdsp, peragakanGdsp } from './gdsp.js';
 import { buatUnggun, jadwalHari, jamHalus, kegiatanKini, pasangRute } from './hidup.js';
 import { hitungTahun, jagaTahunBaru, musimPesta, pesta } from './pesta.js';
@@ -52,7 +54,7 @@ function panelCuaca() {
 }
 /* ═══════ Lagu Sumatera Selatan: diputar lewat pemutar resmi YouTube ═══════ */
 const pemutar = buatPemutar(h, ikon, $('#pemutar'), (bunyi) => { const m = denah?.kebun?.musik; if (m) { m.bunyi = bunyi; m.kamera = dunia?.c; } document.body.classList.toggle('bunyi', bunyi); aturChip(); if (terbuka?.lagu) tandaiLagu(); });
-chip.append($('#pemutar')); $('#pemutar .pm-t').onclick = () => panelLagu();   // yang diputar menempel di tempat tombol Setel lagu
+chip.append($('#pemutar')); $('#pemutar .pm-t').onclick = () => panelLagu(); $('#pemutar .pm-b').append(h('button', { type: 'button', class: 'gl', onclick: () => panelLagu() }, ikon('lagu'), 'Ganti lagu'));   // yang diputar menempel di tempat tombol Setel lagu
 /* Malam tahun baru: pestanya otomatis; tombolnya cuma ada sehari sebelum dan sesudah pergantian tahun */
 const jedaLagu = () => { if (pemutar.lagu()?.jalan) pemutar.kendali('jeda'); }, bPesta = h('button', { type: 'button', class: 'pst', hidden: true, 'aria-label': 'Coba pesta kembang api', title: 'Coba pesta kembang api', onclick: () => pesta(-4, hitungTahun().y, jedaLagu) }, ikon('api')); chip.append(bPesta);
 function aturChip() { const kebun = lokasi === 'kebun' || lokasi === 'desa', main = !$('#pemutar').hidden; chip.hidden = !dunia || (!kebun && !main && !musimPesta() && lokasi !== 'gdsp'); bPesta.hidden = !musimPesta(); chip.classList.toggle('luar', !kebun); chip.classList.toggle('gudang', lokasi === 'gdsp'); chip.classList.toggle('main', main); }
@@ -68,12 +70,17 @@ function panelLagu() {
   panel.replaceChildren(kepala('Lagu Sumatera Selatan', 'Pencet judulnya, langsung disetel', '#c2255c'), badan); isi(); tampilPanel();
 }
 let turun = null;
-function mulaiNaik() { if (!dunia || turun) return; tutupPanel(); turun = naikMotor({ h, dunia, ikon, logo, jalan: denah.kebun.jalan, nama: tempat('Motor Legend Ayah'), cuaca: cuacaKini, selesai: () => { turun = null; if (lokasi === 'desa') dunia.pandang(denah.desa.pandang, true); } }); }
+function mulaiNaik() { if (!dunia || turun) return; tutupPanel(); turun = naikMotor({ h, dunia, ikon, logo, jalan: denah.kebun.jalan, nama: tempat('Motor Legend Ayah'), cuaca: cuacaKini, jeda: jedaLagu, selesai: () => { turun = null; if (lokasi === 'desa') dunia.pandang(denah.desa.pandang, true); } }); }
 const LATAR = { qcode: ['Kantor QCode', ''], gdsp: ['Gudang GDSP', 'Gudang spare part'], kebun: ['Kebun Kopi', 'Pulau Beringin, Sumatera Selatan'], desa: ['Desa Pulau Beringin', 'Sumatera Selatan'] };
 $('#bFoto').onclick = () => {
   if (!dunia) return; tutupPanel(); const jam = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date()), [n, k] = LATAR[lokasi], desa = lokasi === 'desa';
   const t = [...(denah[lokasi].ruang || [])].filter((r) => !r[4]?.ke).sort((a, b) => !!b[4] - !!a[4]).map((r) => ({ nama: tempat(r[0]), pandang: r[4]?.jarak ? { ...r[4], jarak: r[4].jarak * 1.5 } : { x: r[1], y: desa ? r[2] - 8 : Math.max(0, r[2] - 2), z: r[3], jarak: desa ? 72 : 24 } }));
+  if (lokasi === 'kebun' || desa) t.unshift(...SUDUT.map((s) => ({ nama: s.nama, pandang: { sudut: s.sudut } })));
   bukaPotret({ h, dunia, ikon, logo, tempat: t, judul: tempat(n), ket: k || jam }).catch((e) => console.error(e));
+};
+$('#bVideo').onclick = (e) => {
+  if (!dunia || e.ctrlKey || e.metaKey) return; e.preventDefault(); if (turun) return; if (hariCepat) selesaiHari(); tutupPanel(); const [n, k] = LATAR[lokasi], kebun = lokasi === 'kebun' || lokasi === 'desa';
+  turun = bukaRekam({ h, dunia, ikon, logo, judul: tempat(n), ket: k || 'Kantor AI', sudut: kebun ? SUDUT : [], yt: { jalan: () => !!pemutar.lagu()?.jalan, jeda: jedaLagu, lanjut: () => pemutar.kendali('lanjut') }, selesai: () => { turun = null; } });
 };
 function gambarBarisan(k) {
   $('#label').replaceChildren(...(denah[k].ruang || []).map((r) => r.el = r[4] ? h('button', { type: 'button', class: 'rg', title: `Lihat ${tempat(r[0])} dari dekat`, onclick: () => { tutupPanel(); if (r[4].ke) return pindah(r[4].ke); if (r[4].lagu) { const { x, y, z, jarak, dari } = r[4], a = new T.Vector3(...dari).normalize().multiplyScalar(jarak); panelLagu(); return dunia?.pandang([[x + a.x, y + a.y, z + a.z], [x, y, z]]); } dunia?.ke(new T.Vector3(r[4].x, r[4].y, r[4].z), r[4].jarak * (dunia.c.aspect < 1 ? 1.6 : 1)); } }, tempat(r[0])) : h('b', { class: 'rg' }, tempat(r[0]))), ...denah[k].tim.map((d) => h('button', { type: 'button', class: 'lb', 'data-id': d.id, tabindex: '-1', onclick: () => bukaOrang(d.id) }, h('i'), h('span', {}, d.nama, h('small')))));
