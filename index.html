@@ -4250,11 +4250,15 @@ function halamanIstirahat() {
 }
 
 /** Jalankan sekali dari editor: memberi izin dan mengirim notifikasi percobaan. */
-function tesLaporQcode() { laporQcode('tes', { teks: 'Sambungan berhasil.' }); CacheService.getScriptCache().remove('qcode_jalan'); qcodeBerhenti(); }`;
+function tesLaporQcode() {
+  ScriptApp.requireAllScopes(ScriptApp.AuthMode.FULL);   // memunculkan jendela izin kalau ada yang belum dicentang
+  laporQcode('tes', { teks: 'Sambungan berhasil.' }); CacheService.getScriptCache().remove('qcode_jalan');
+  Logger.log(qcodeBerhenti() ? 'Tersambung, aplikasi sedang dihentikan.' : 'Selesai. Cek notifikasi di QCode.');
+}`;
       const baris1 = "laporQcode('login_gagal', { user: username });", baris2 = 'if (qcodeBerhenti()) return halamanIstirahat();', baris3 = "if (qcodeBerhenti()) throw new Error('Aplikasi sedang istirahat.');", salin = async (t, m) => { try { await navigator.clipboard.writeText(t); toast(m); } catch { toast('Tidak bisa menyalin. Tekan lama kodenya, lalu salin.'); } };
       isi(`Sambungkan ${a.name}`, [h('p', {}, a.lapor ? `Sudah tersambung. Laporan terakhir ${lalu(a.lapor)}.` : 'Belum pernah melapor.'),
         h('p', {}, '1. Di Apps Script web itu, buat berkas baru bernama Lapor, lalu tempel kode ini.'), h('pre', {class:'nt-kode', tabindex:'0'}, kode), h('button', {type:'button', class:'lg-b ut', onclick:() => salin(kode, 'Kode disalin.')}, 'Salin kode'),
-        h('p', {}, '2. Pilih fungsi tesLaporQcode, tekan Run, lalu beri izin. Notifikasi percobaan muncul di dashboard.'),
+        h('p', {}, '2. Pilih fungsi tesLaporQcode, tekan Run, lalu beri izin. Centang semua izinnya. Notifikasi percobaan muncul di dashboard.'),
         h('p', {}, '3. Di fungsi login, tepat sebelum baris yang menjawab sandi salah, tempel baris ini. Ganti username dengan nama variabelnya. Jangan kirim sandinya.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris1), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris1, 'Baris disalin.')}, 'Salin baris'),
         h('p', {}, '4. Supaya bisa dihentikan dari QCode: di dalam fungsi doGet, tempel baris ini paling atas.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris2), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris2, 'Baris disalin.')}, 'Salin baris doGet'),
         h('p', {}, '5. Supaya halaman yang sudah terlanjur terbuka juga berhenti menyimpan: tempel baris ini paling atas di fungsi yang menyimpan data.'), h('pre', {class:'nt-kode', tabindex:'0'}, baris3), h('button', {type:'button', class:'lg-b', onclick:() => salin(baris3, 'Baris disalin.')}, 'Salin baris simpan'),
