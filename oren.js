@@ -137,7 +137,7 @@ function lantai() {
   const t = performance.now(); if (t < daftarSampai) return daftar; daftarSampai = t + 600;
   const f = bingkai(); let semua = [];
   if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],section,article,figure')].slice(0, 260); } catch { /* halaman luar */ } }
-  else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.rk-t,article,button,li,.az-br)')];
+  else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.lg-wd,article,button,li,.az-br)')];
   semua.push(...document.querySelectorAll('#dNav .d-ni,#dsh .d-side .d-foot'));   // menu samping juga boleh dinaiki
   const L = [segar(DASAR)];
   for (const e of semua) {
@@ -179,7 +179,7 @@ function injak(Q, o) {
   if (TENANG || !Q.e || Q.dasar || Q.rumah) return; const e = Q.e, b = o === S ? 1 : .5, besar = e.offsetHeight > 150, t = (besar ? 3 : 7) * b, puncak = (y, k = 0) => ({ transform: `translateY(${y}px) rotate(${k}deg)` });
   const r = kotak(e), sisi = r && !besar && r.width < 420 ? Math.max(-1, Math.min(1, (o.x - r.left - r.width / 2) / (r.width / 2))) * 1.600 * b : 0;   // miring ke sisi yang diinjak
   if (!Q.bawah) e.animate([puncak(0), { ...puncak(t, sisi), offset: .22 }, { ...puncak(-t * .55, -sisi * .5), offset: .5 }, { ...puncak(t * .2, sisi * .2), offset: .75 }, puncak(0)], { duration: 560, easing: 'ease-out', composite: 'add' });
-  if (!besar) for (const g of [...e.querySelectorAll('.rk-i,svg')].slice(0, 1)) g.animate([puncak(0), { ...puncak(-9 * b, -12), offset: .35 }, { ...puncak(2, 7), offset: .68 }, puncak(0)], { duration: 620, delay: 90, easing: 'ease-out', composite: 'add' });
+  if (!besar) for (const g of [...e.querySelectorAll('svg')].slice(0, 1)) g.animate([puncak(0), { ...puncak(-9 * b, -12), offset: .35 }, { ...puncak(2, 7), offset: .68 }, puncak(0)], { duration: 620, delay: 90, easing: 'ease-out', composite: 'add' });
   const j = document.createElement('div'); j.className = 'orJejak'; j.setAttribute('aria-hidden', 'true'); j.style.cssText = `left:${o.x.toFixed(0)}px;top:${Q.y.toFixed(0)}px`; j.innerHTML = '<i></i><i></i><i></i><svg viewBox="-10 -10 20 18" width="20" height="18"><ellipse cy="3" rx="5" ry="4"/><circle cx="-6" cy="-3" r="2.200"/><circle cx="-2" cy="-6" r="2.200"/><circle cx="2.500" cy="-6" r="2.200"/><circle cx="6.500" cy="-3" r="2.200"/></svg>'; if (o !== S) j.style.scale = '.65';
   el.before(j); setTimeout(() => j.remove(), 1500);
 }
