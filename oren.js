@@ -19,7 +19,7 @@ const CSS = `
 .orn .buka{transform-box:fill-box;transform-origin:center;animation:orKedip 4.300s infinite}.orn .rem{opacity:0}.orn.senang .rem,.orn[data-p=tidur] .rem{opacity:1}.orn.senang .buka,.orn[data-p=tidur] .buka{opacity:0}
 .orn .tgn,.orn .mata-tutup{display:none}.orn[data-p=tepuk] .tgn,.orn[data-p=tutup] .mata-tutup{display:inline}.orn .tgn{transform-origin:72px 76px;animation:orTepuk .34s ease-in-out infinite alternate}.orn[data-p=tutup]:not(.intip) .mnk{opacity:0}.orn.intip .tk{transform:translateY(9px)}.orn .tk{transition:transform .2s}
 .orn .bdn{transform-origin:60px 96px;animation:orNapas 2.600s ease-in-out infinite}.orn .ek{transform-origin:82px 88px;animation:orEkor 1.900s ease-in-out infinite}.orn .ek2{transform-origin:24px 68px;animation:orEkor .5s ease-in-out infinite}
-.orn .k1,.orn .k2{transform-box:fill-box;transform-origin:50% 0;animation:orKaki .26s ease-in-out infinite alternate}.orn .k2{animation-direction:alternate-reverse}.orn[data-p=lari] .loncat{animation:orLoncat .26s ease-in-out infinite alternate}
+.orn .k1,.orn .k2{transform-box:fill-box;transform-origin:50% 0;animation:orKaki .36s ease-in-out infinite alternate}.orn .k2{animation-direction:alternate-reverse}.orn[data-p=lari] .loncat{animation:orLoncat .36s ease-in-out infinite alternate}
 .orn.geleng .kp{animation:orGeleng .5s 2}.orn.gelap .terang{opacity:0}.orn.gelap svg{filter:none}.orn .terang{transition:opacity .4s}.orn.gelap[data-p=gantung] .terang{opacity:.5}.orn.gelap[data-p=gantung] .kp .terang{opacity:1}.orn.gelap[data-p=gantung] svg{opacity:.8}
 .orn .z{opacity:0;font:900 15px system-ui;fill:#7c6cf0;animation:orZ 3s infinite}.orn .z+.z{animation-delay:1s;font-size:20px}.orn[data-p=tidur] .zz{display:inline}.orn .zz{display:none}
 .orn .blb{position:absolute;left:50%;bottom:100%;transform:translate(calc(-50% + var(--bx,0px)),6px) scale(.8);opacity:0;transition:.2s;width:max-content;max-width:210px;text-align:center;text-wrap:balance;padding:6px 11px;border-radius:13px;background:#fff;color:#2b1a2e;font:700 13px/1.3 system-ui,sans-serif;box-shadow:0 4px 14px #0004}.orn .blb::after{content:"";position:absolute;left:calc(50% - var(--bx,0px));top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#fff;border-bottom:0}.orn.bicara .blb{opacity:1;transform:translate(calc(-50% + var(--bx,0px)),-2px)}
@@ -29,12 +29,12 @@ const CSS = `
 @keyframes orKaki{from{transform:rotate(36deg)}to{transform:rotate(-36deg)}}@keyframes orLoncat{to{transform:translateY(-5px) rotate(-3deg)}}@keyframes orTepuk{from{transform:rotate(-30deg)}to{transform:rotate(24deg)}}
 @keyframes orGeleng{25%{transform:translateX(-5px) rotate(-7deg)}75%{transform:translateX(5px) rotate(7deg)}}@keyframes orZ{0%{opacity:0;transform:translate(0,8px)}35%,60%{opacity:1}100%{opacity:0;transform:translate(8px,-12px)}}
 @keyframes orHati{0%{opacity:0;transform:translate(0,0) scale(.3)}25%{opacity:1}100%{opacity:0;transform:translate(var(--hx),-58px) scale(1.200)}}
-.orn.mendarat svg{animation:orDarat .2s ease-out}.orn.udara .k1,.orn.udara .k2,.orn.udara .loncat{animation:none!important}.orn.udara .k1{transform:rotate(46deg)}.orn.udara .k2{transform:rotate(-46deg)}.orn.pelan:not(.udara) :is(.k1,.k2){animation-duration:.42s}.orn.pelan .loncat{animation-duration:.42s!important}.orn.santai:not(.udara) :is(.k1,.k2){animation-duration:.62s}.orn.santai .loncat{animation-duration:.62s!important}
+.orn.mendarat svg{animation:orDarat .2s ease-out}.orn.udara .k1,.orn.udara .k2,.orn.udara .loncat{animation:none!important}.orn.udara .k1{transform:rotate(46deg)}.orn.udara .k2{transform:rotate(-46deg)}.orn.pelan:not(.udara) :is(.k1,.k2){animation-duration:.52s}.orn.pelan .loncat{animation-duration:.52s!important}.orn.santai:not(.udara) :is(.k1,.k2){animation-duration:.8s}.orn.santai .loncat{animation-duration:.8s!important}
 #tikus svg{transform:rotate(var(--mr,0deg))}#tikus.kiri svg{transform:rotate(var(--mr,0deg)) scaleX(-1)}
 @keyframes orDarat{0%{transform:scale(1.140,.82)}60%{transform:scale(.97,1.040)}100%{transform:none}}
 .orn .alis,.orn .cemberut{display:none}.orn.kesal :is(.alis,.cemberut){display:inline}.orn.kesal .senyum{display:none}.orn.kesal :is(.ek,.ek2){animation-duration:.45s}.orn.kesal .buka{animation:none;transform:scaleY(.72)}
 .orn[data-p=makan] .p-lari,.orn[data-p=gendong] .p-gendong{display:inline}.orn[data-p=makan] :is(.k1,.k2){animation:none}.orn .kps{transform-box:view-box;transform-origin:84px 58px;transition:transform .25s}.orn[data-p=makan] .kps{animation:orMakan .5s ease-in-out infinite alternate}@keyframes orMakan{from{transform:translate(0,14px) rotate(26deg)}to{transform:translate(0,18px) rotate(32deg)}}
-.orn .mangsa{display:none}.orn.gigit .mangsa{display:inline;animation:orEkor .5s ease-in-out infinite}.orn.angkat .kps{transform:translate(-3px,-12px) rotate(-8deg)}.orn[data-p=gendong] svg{scale:.86;transform-origin:50% 0;animation:orGendong 1s ease-in-out infinite}@keyframes orGendong{0%,100%{rotate:-5deg}50%{rotate:5deg}}.orn.lembut .tgn{animation:orElus .9s ease-in-out infinite alternate!important}@keyframes orElus{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}.orn.rumah svg{scale:var(--rm,1);transform-origin:50% 92%}
+.orn .mangsa{display:none}.orn.gigit .mangsa{display:inline}.orn.gigit .mg-ek{transform-box:fill-box;transform-origin:100% 0;animation:orEkor .7s ease-in-out infinite}.orn.angkat .kps{transform:translate(-3px,-12px) rotate(-8deg)}.orn[data-p=gendong] svg{scale:.86;transform-origin:50% 0;animation:orGendong 1s ease-in-out infinite}@keyframes orGendong{0%,100%{rotate:-5deg}50%{rotate:5deg}}.orn.lembut .tgn{animation:orElus .9s ease-in-out infinite alternate!important}@keyframes orElus{from{transform:rotate(-12deg)}to{transform:rotate(10deg)}}.orn.rumah svg{scale:var(--rm,1);transform-origin:50% 92%}
 .orn.ulat .arah{transform:none}.orn.ulat svg{animation:orUlat 1.400s ease-in-out}@keyframes orUlat{30%{transform:scale(1.220,.74)}65%{transform:scale(.88,1.160)}}
 .orBrg{position:fixed;left:0;top:0;pointer-events:none;z-index:56;will-change:transform}.orBrg svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px #0004)}.orBrg[hidden]{display:none}#dsh.ada-rumah .d-side .d-me{margin-top:112px}@media(max-width:900px){#dsh.ada-rumah .d-side .d-me{margin-top:0}}#orBantal{z-index:57;transform-origin:0 0}#orBantal svg{transform-origin:50% 100%}#orBantal.sendiri .kasur{display:none}#orBantal .cahya{animation:orCahya 3s ease-in-out infinite}@keyframes orCahya{50%{opacity:.25}}
 #orenPanel .op-a{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}#orenPanel .op-a button{min-height:64px;display:grid;justify-items:center;align-content:center;gap:4px;border:0;border-radius:13px;background:#e67a2b1f}#orenPanel .op-a svg{width:30px;height:24px}
@@ -71,7 +71,7 @@ return `<svg viewBox="0 0 120 100" aria-hidden="true"><g class="arah">
  <g class="kps"><g class="terang"><path d="M98 23C98 14 103 7 109 4 113 9 114 17 111 26Z" fill="${G}" ${L}/><path d="${bulu(92, 40, 24, 21, 18, 5)}" fill="${H}" ${L}/><path d="M73 29C68 18 70 8 75 2Q78 0 81 2C89 7 95 14 97 21Z" fill="${O}" ${L}/><path d="M77 24C74 16 75 10 78 6 84 10 88 15 90 20Z" fill="#ffb7b0"/><path d="M79 23c0-5 1-8 3-10M84 21c0-3 1-5 2-6" stroke="${K}" stroke-width="2.400" stroke-linecap="round" fill="none"/>${C ? `<path d="M74 32C76 22 84 18 94 19 94 30 86 36 74 32Z" fill="${C}"/>` : ''}<path d="M100 20q3 4 2 8M108 22q2 3 1 6" stroke="${G}" stroke-width="3.400" stroke-linecap="round" fill="none"/>
  <path d="M74 44C66 47 62 54 58 55 64 58 64 61 62 65 68 63 72 65 72 70 78 65 84 65 88 68 90 62 94 60 96 58Z" fill="${H}" ${L}/><path d="M74 42L98 40 96 60 82 62Z" fill="${H}"/><path d="M104 46C112 42 122 46 122 52S114 62 105 60 98 50 104 46Z" fill="${K}" stroke="${G}" stroke-width="1.200"/><path d="M116 44q6 0 6.500 3-1 4-4.500 3.500-3-2-2-6.500Z" fill="#ef6f86"/><path class="senyum" d="M118 51q-2 5-8 4" fill="none" stroke="${T}" stroke-width="2" stroke-linecap="round"/><path class="cemberut" d="M118 57q-3-5-8-2" fill="none" stroke="${T}" stroke-width="2.200" stroke-linecap="round"/><ellipse cx="92" cy="53" rx="6" ry="3.600" fill="#ff8f8a" opacity=".6"/><path d="M108 52l-14 4M108 55l-12 7" stroke="${T}" stroke-opacity=".35" stroke-width="1.300" stroke-linecap="round"/></g>
  <g class="buka"><g transform="translate(104 38) scale(.78 .84) translate(-39 -37)">${MATA(39, I, M)}</g></g><path class="rem" d="M96 39q8-8 15 0" fill="none" stroke="${T}" stroke-width="3" stroke-linecap="round"/><path class="alis" d="M95 24l16 6" stroke="${T}" stroke-width="4" stroke-linecap="round"/>
- <g class="mangsa" transform="translate(119 57)"><path d="M0 8C7 9 10 18 8 27 6 32-5 32-7 27-9 18-6 9 0 8Z" fill="#a9a3b8"/><path d="M0 29c2 8-6 9-4 16" fill="none" stroke="#e79aa8" stroke-width="2.400" stroke-linecap="round"/><circle cx="-5" cy="6" r="5" fill="#a9a3b8"/><circle cx="6" cy="6" r="5" fill="#a9a3b8"/><path d="M-6 20l-5 3M7 20l5 3" stroke="#e79aa8" stroke-width="2.400" stroke-linecap="round"/></g>
+ <g class="mangsa"><g transform="translate(115 60) rotate(14) scale(1.250)"><path class="mg-ek" d="M-13 2C-22 2-20 12-25 14-30 16-28 24-34 23" fill="none" stroke="#e79aa8" stroke-width="2.800" stroke-linecap="round"/><path d="M-8 6l-2 7M-3 7l-1 7M7 7l1 7M11 5l3 6" stroke="#e79aa8" stroke-width="2.400" stroke-linecap="round"/><path d="M-14 1C-14-7-4-8 4-7 13-6 20-2 23 4 20 9 8 10-3 9-11 9-14 6-14 1Z" fill="#a9a3b8" stroke="#7d768f" stroke-width="1.200"/><circle cx="11" cy="-6" r="5.500" fill="#a9a3b8" stroke="#7d768f" stroke-width="1.200"/><circle cx="11" cy="-6" r="3" fill="#f4b3bf"/><path d="M14 0l4 3M18 0l-4 3" stroke="#2b1a2e" stroke-width="1.500" stroke-linecap="round"/><circle cx="23.500" cy="4" r="1.900" fill="#e2607a"/></g><path d="M101 49C106 43 122 44 123 51 122 57 117 59 111 58 105 59 100 56 101 49Z" fill="${K}" stroke="${G}" stroke-width="1.200"/><path d="M116 44q6 0 6.500 3-1 4-4.500 3.500-3-2-2-6.500Z" fill="#ef6f86"/><path d="M110 57l1.500 4.500 2-4.500z" fill="#fff" stroke="${G}" stroke-width=".6"/></g>
  <g class="terang"><g transform="translate(38 6)">${PAYUNG}</g><g class="topi"><path d="M72 20C76-14 96-26 62-34 92-34 112-14 112 16Q92 8 72 20Z" fill="#6c5ce0"/><circle cx="92" cy="-6" r="2.800" fill="#ffe08a"/><path d="M71 21Q92 9 113 17" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/><circle cx="61" cy="-33" r="7" fill="#fff"/></g></g></g></g></g>
 <g class="terang"><g class="pz p-duduk"><g class="ek">${ekor(101, 72, 18, 10, 22)}</g><g class="bdn"><path d="${bulu(60, 78, 28, 18, 20, 5)}" fill="${O}" ${L}/>${C ? `<path d="M72 62c14 4 20 16 16 30-12-2-20-16-16-30Z" fill="${C}"/>` : `<path d="M34 78l7 1M33 86l7 0M86 78l-7 1M87 86l-7 0" stroke="${G}" stroke-width="3.400" stroke-linecap="round" opacity=".8"/>`}<path d="${bulu(60, 74, 17, 14, 14, 5)}" fill="${K}"/>${lonceng(60, 70)}</g>${kaki(47, 94)}${kaki(73, 94)}</g>
 <g class="pz p-gantung"><g class="ek">${ekor(92, 104, 62, 8, 19)}</g><path d="${bulu(60, 90, 22, 23, 18, 5)}" fill="${O}" ${L}/><path d="${bulu(60, 86, 13, 16, 12, 4)}" fill="${K}"/><path d="M49 110v10M71 110v10" stroke="${O}" stroke-width="13" stroke-linecap="round"/><path d="M49 122v.1M71 122v.1" stroke="${K}" stroke-width="14" stroke-linecap="round"/><path d="M30 62C26 30 40 4 55-8M90 62C94 30 80 4 65-8" fill="none" stroke="${O}" stroke-width="12" stroke-linecap="round"/><path d="M56-11v.1M64-11v.1" stroke="${K}" stroke-width="14" stroke-linecap="round"/></g>
@@ -123,12 +123,13 @@ function segar(P) {
   const r = kotak(P.e); if (!r || r.width < 60) return null; P.x1 = r.left; P.x2 = r.right; P.y = P.bawah ? r.bottom - 7 : r.top + 2;
   return P.y > 96 && P.y < innerHeight - 24 && P.x2 > 20 && P.x1 < innerWidth - 20 ? P : null;
 }
+const LAJU = .68;   // kecepatan semua gerakan; kecilkan kalau masih terlalu cepat
 const DASAR = { dasar: true }; let daftar = [DASAR], daftarSampai = 0;
 function lantai() {
   const t = performance.now(); if (t < daftarSampai) return daftar; daftarSampai = t + 600;
   const f = bingkai(); let semua = [];
   if (f) { try { semua = [...f.contentDocument.querySelectorAll('button,a[href],summary,[role=button],section,article,figure')].slice(0, 260); } catch { /* halaman luar */ } }
-  else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.lg-n,article,button,li,.az-br)')];
+  else semua = [...document.querySelectorAll('#lg,#dsh .d-main :is(.d-card,.d-tile,.d-app,.d-kpi,.d-btn,.lg-b,.rk-t,article,button,li,.az-br)')];
   semua.push(...document.querySelectorAll('#dNav .d-ni,#dsh .d-foot .d-me'));   // menu samping juga boleh dinaiki
   const L = [segar(DASAR)];
   for (const e of semua) {
@@ -151,7 +152,7 @@ function lantaiDekat(x, y) {
 /* ---------- lari dan lompat ---------- */
 const arah = (o, dx) => { if (Math.abs(dx) > 2) o.el.classList.toggle('kiri', dx < 0); };
 function loncat(o, Q, x, tambah = 0) {
-  const naik = o.y - Q.y, dx = x - o.x; o.udara = { Q, x0: o.x, y0: o.y, x, h: Math.max(naik > 20 ? 26 : 20, Math.abs(dx) * .12) + tambah, t: 0, d: .36 + Math.hypot(dx, naik) / 800 + tambah / 700 }; o.rencana = null; arah(o, dx);
+  const naik = o.y - Q.y, dx = x - o.x; o.udara = { Q, x0: o.x, y0: o.y, x, h: Math.max(naik > 20 ? 26 : 20, Math.abs(dx) * .12) + tambah, t: 0, d: .42 + Math.hypot(dx, naik) / 620 + tambah / 700 }; o.rencana = null; arah(o, dx);
 }
 /** Cari jalan lewat pijakan terdekat (Dijkstra). Satu lompatan paling jauh 170 ke samping dan 230 ke atas, jadi tidak ada lompatan menyeberangi layar. */
 function rute(P, G, x0, gx) {
@@ -167,6 +168,7 @@ function rute(P, G, x0, gx) {
 }
 /** Satu langkah menuju lantai G di titik gx. Selalu berpijak: lari mendatar, lalu lompat ke lantai lain. true = sampai. */
 function langkah(o, dt, G, gx, laju) {
+  laju *= LAJU;
   const U = o.udara;
   if (U) {
     const Q = segar(U.Q) || segar(DASAR), y1 = Q.y; U.t = Math.min(1, U.t + dt / U.d); const u = U.t, s = y1 < U.y0 ? 1 - (1 - u) * (1 - u) : u * u, yl = o.y, xl = o.x;
@@ -190,7 +192,7 @@ function langkah(o, dt, G, gx, laju) {
   if (maju(R.tolak)) { if (!segar(R.Q)) { o.rencana = null; return false; } loncat(o, R.Q, jepit(R.x, R.Q)); }
   return false;
 }
-function gayaLari() { pose('lari'); el.classList.toggle('pelan', S.v < 190); el.classList.toggle('santai', S.v < 125); }
+function gayaLari() { pose('lari'); el.classList.toggle('pelan', S.v < 150); el.classList.toggle('santai', S.v < 95); }
 /** Kucing pergi ke lantai G, lalu menjalankan f. */
 const ke = (G, x, laju, f) => { S.aksi = 'pergi'; S.G = G; S.gx = x; S.laju = laju; S.f = f || (() => diam(1200)); S.rencana = null; };
 
@@ -232,7 +234,7 @@ function kejarKursor(t, dt) {
 
 /* ---------- tikus kecil ---------- */
 const Tk = { el: tikus, ada: false, x: 0, y: 0, v: 0, P: null, udara: null, b: null };
-function usir() { Tk.ada = false; Tk.udara = null; tikus.hidden = true; dLubang.hidden = true; }
+function usir() { dMangsa.hidden = true; Tk.ada = false; Tk.udara = null; tikus.hidden = true; dLubang.hidden = true; }
 const jadwalTikus = (t) => { S.tikusNanti = t + (bingkai() ? acak(50000, 90000) : acak(30000, 58000)); };
 function lubang(x, y, ms = 900) { dLubang.hidden = false; dLubang.style.transform = `translate3d(${(x - 26).toFixed(1)}px,${(y - 9).toFixed(1)}px,0)`; dLubang.firstElementChild.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)', offset: .2 }, { transform: 'scale(1)', offset: .8 }, { transform: 'scale(0)' }], { duration: ms }).onfinish = () => { dLubang.hidden = true; }; }
 /** Muncul dari mana saja: pinggir kiri, pinggir kanan, atau lubang di salah satu kartu. */
@@ -253,7 +255,7 @@ function jauhi(o, b) {
 }
 function gerakTikus(t, dt) {
   const b = Tk.b, d = Math.hypot(b.x - Tk.x, b.y - Tk.y);
-  if (!Tk.pulang && t - Tk.lahir > 26000) { Tk.pulang = true; Tk.henti = 0; if (Math.random() < .35) { Tk.G = DASAR; Tk.gx = innerWidth + 50; } else jauhi(Tk, b); }
+  if (!Tk.pulang && t - Tk.lahir > 36000) { Tk.pulang = true; Tk.henti = 0; if (Math.random() < .35) { Tk.G = DASAR; Tk.gx = innerWidth + 50; } else jauhi(Tk, b); }
   else if (!Tk.pulang && d < 130 && !Tk.udara && t > Tk.belok && (t < Tk.henti || (Tk.gx - Tk.x) * (b.x - Tk.x) > 0) && t - Tk.lahir > 900) { Tk.belok = t + 900; Tk.henti = 0; jauhi(Tk, b); }
   if (t > Tk.henti && langkah(Tk, dt, Tk.G, Tk.gx, Tk.pulang ? 270 : d < 200 ? 225 : 165)) {
     if (Tk.pulang) { lubang(Tk.x, Tk.y, 700); usir(); dLubang.hidden = false; jadwalTikus(t); if (b === S) { diam(1800); bicara('Yah, kabur', 1500); } else { An.mode = 'ikut'; celoteh('Yah, kabur', 1400); } return; }
@@ -268,7 +270,7 @@ function tangkap(b, t) {
   if (b === S) {
     bicara('Hap! Dapat!', 1700); S.aksi = 'jeda'; S.tunggu = t + 1500; pose('lari');
     S.lanjut = () => { S.lanjut = null; const A = simpan.anak && An.mode === 'ikut' && segar(An.P) && !An.udara;
-      if (A) { An.mode = 'tunggu'; const sisi = S.x < An.x ? -1 : 1; ke(An.P, jepit(An.x + sisi * 56, An.P), 110, () => { el.classList.remove('gigit'); arah(S, An.x - S.x); diam(2600); S.aksi = 'jeda'; bicara('Nih, buat kamu', 1700); setTimeout(() => { An.mode = 'ikut'; An.sampai = performance.now() + 1800; celoteh('Nyam nyam!', 1600); }, 900); S.lanjut = () => { S.lanjut = null; diam(1200); }; }); }
+      if (A) { An.mode = 'tunggu'; const sisi = S.x < An.x ? -1 : 1; ke(An.P, jepit(An.x + sisi * 56, An.P), 110, () => { el.classList.remove('gigit'); arah(S, An.x - S.x); diam(3900); S.aksi = 'jeda'; bicara('Nih, buat kamu', 1700); const tx = (S.x + An.x) / 2; dMangsa.hidden = false; dMangsa.style.transform = `translate3d(${(tx - 24).toFixed(1)}px,${(An.y - 24).toFixed(1)}px,0)`; setTimeout(() => { An.lahap = performance.now() + 2600; celoteh('Nyam nyam!', 2200); }, 900); setTimeout(() => { dMangsa.hidden = true; if (An.mode === 'tunggu') An.mode = 'ikut'; }, 3500); S.lanjut = () => { S.lanjut = null; diam(1200); }; }); }
       else { const P = segar(S.P) || DASAR; ke(P, jepit(S.x + (kiri ? -110 : 110), P), 90, () => { el.classList.remove('gigit'); diam(2200); bicara('Nyam, enak', 1700); }); } };
   } else { celoteh('Dapat! Dapat!', 1600); An.mode = 'setor'; }
 }
@@ -286,7 +288,7 @@ function kejar(o, m, t, dt, awal, pelan, cepat) {
 /* ---------- bantal, ikan, dan bola ---------- */
 const IKAN = '<path d="M2 14C9 3 24 2 33 12L42 4q3 10 0 20L33 16C24 26 9 25 2 14Z" fill="#5aa9d6"/><path d="M6 17q12 9 24 1" fill="none" stroke="#c9e8f7" stroke-width="3" stroke-linecap="round"/><circle cx="11" cy="12" r="2" fill="#2b1a2e"/>', BOLA = '<circle cx="16" cy="16" r="15" fill="#e2607a"/><path d="M4 10q12 9 25 3M2 18q14 9 28 2M12 2q-7 14 3 28" fill="none" stroke="#b93f5b" stroke-width="2.500" stroke-linecap="round"/>';
 const barang = (w, t, isi) => { const d = document.createElement('div'); d.className = 'orBrg'; d.hidden = true; d.setAttribute('aria-hidden', 'true'); d.innerHTML = `<svg width="${w}" height="${t}" viewBox="0 0 ${w} ${t}">${isi}</svg>`; el.before(d); return d; };
-const bantal = barang(226, 132, `<path d="M70 122V62h132v60z" fill="#ffe9cf"/><path d="M70 122V62h132v60z" fill="none" stroke="#c98f5c" stroke-width="2.5"/><path d="M74 24l6-22 20 14zM198 24l-6-22-20 14z" fill="#e9738f" stroke="#b94a68" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 66C66 34 96 12 136 12s70 22 78 54q-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0Z" fill="#f48ba5" stroke="#b94a68" stroke-width="2.500" stroke-linejoin="round"/><path d="M88 40q22-17 48-17" stroke="#ffc4d2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M136 51c-14-9-9-19 0-12 9-7 14 3 0 12Z" fill="#fff"/><path d="M90 122V104a46 34 0 0 1 92 0v18z" fill="#5b3550"/><ellipse class="cahya" cx="136" cy="112" rx="44" ry="26" fill="#ffc46b" opacity=".45"/><path d="M90 122V104a46 34 0 0 1 92 0v18" fill="none" stroke="#c98f5c" stroke-width="4"/><path d="M84 121q52-19 104 0 6 7-4 9H88q-10-2-4-9Z" fill="#9fd8e8" stroke="#5aa3b8" stroke-width="2"/><path d="M98 119q38-9 76 0" stroke="#e6f8fd" stroke-width="5" stroke-linecap="round" fill="none"/><g class="pot"><path d="M207 122l-3-15h19l-3 15z" fill="#d9774a"/><path d="M213 107c-10-6-11-18-5-24 4 8 6 15 5 24zM214 107c8-5 11-14 7-21-6 6-8 13-7 21z" fill="#58b271"/></g><g class="kasur"><path d="M4 122q28-15 56 0 5 7-4 9H8q-9-2-4-9Z" fill="#ffd58a" stroke="#d99a3a" stroke-width="2"/><path d="M14 119q18-6 36 0" stroke="#fff3d6" stroke-width="4" stroke-linecap="round" fill="none"/></g>`), dIkan = barang(44, 28, IKAN), dLubang = barang(52, 16, '<ellipse cx="26" cy="8" rx="25" ry="7.500" fill="#2b2230"/><ellipse cx="26" cy="10" rx="19" ry="4.500" fill="#120d15"/>'), dBola = barang(32, 32, `<g class="gl">${BOLA}</g>`); bantal.id = 'orBantal';
+const bantal = barang(226, 132, `<path d="M70 122V62h132v60z" fill="#ffe9cf"/><path d="M70 122V62h132v60z" fill="none" stroke="#c98f5c" stroke-width="2.5"/><path d="M74 24l6-22 20 14zM198 24l-6-22-20 14z" fill="#e9738f" stroke="#b94a68" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 66C66 34 96 12 136 12s70 22 78 54q-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0-10 9-19.500 0Z" fill="#f48ba5" stroke="#b94a68" stroke-width="2.500" stroke-linejoin="round"/><path d="M88 40q22-17 48-17" stroke="#ffc4d2" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M136 51c-14-9-9-19 0-12 9-7 14 3 0 12Z" fill="#fff"/><path d="M90 122V104a46 34 0 0 1 92 0v18z" fill="#5b3550"/><ellipse class="cahya" cx="136" cy="112" rx="44" ry="26" fill="#ffc46b" opacity=".45"/><path d="M90 122V104a46 34 0 0 1 92 0v18" fill="none" stroke="#c98f5c" stroke-width="4"/><path d="M84 121q52-19 104 0 6 7-4 9H88q-10-2-4-9Z" fill="#9fd8e8" stroke="#5aa3b8" stroke-width="2"/><path d="M98 119q38-9 76 0" stroke="#e6f8fd" stroke-width="5" stroke-linecap="round" fill="none"/><g class="pot"><path d="M207 122l-3-15h19l-3 15z" fill="#d9774a"/><path d="M213 107c-10-6-11-18-5-24 4 8 6 15 5 24zM214 107c8-5 11-14 7-21-6 6-8 13-7 21z" fill="#58b271"/></g><g class="kasur"><path d="M4 122q28-15 56 0 5 7-4 9H8q-9-2-4-9Z" fill="#ffd58a" stroke="#d99a3a" stroke-width="2"/><path d="M14 119q18-6 36 0" stroke="#fff3d6" stroke-width="4" stroke-linecap="round" fill="none"/></g>`), dIkan = barang(44, 28, IKAN), dMangsa = barang(48, 26, '<path d="M14 14C4 14 6 22-2 22" fill="none" stroke="#e79aa8" stroke-width="2.600" stroke-linecap="round"/><path d="M12 16C12 8 22 7 30 8 39 9 45 13 47 19 44 24 32 25 21 24 14 24 12 21 12 16Z" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="5.500" fill="#a9a3b8" stroke="#7d768f"/><circle cx="35" cy="9" r="3" fill="#f4b3bf"/><path d="M38 15l4 3M42 15l-4 3" stroke="#2b1a2e" stroke-width="1.500" stroke-linecap="round"/>'), dLubang = barang(52, 16, '<ellipse cx="26" cy="8" rx="25" ry="7.500" fill="#2b2230"/><ellipse cx="26" cy="10" rx="19" ry="4.500" fill="#120d15"/>'), dBola = barang(32, 32, `<g class="gl">${BOLA}</g>`); bantal.id = 'orBantal';
 const Br = { jenis: '', x: 0, y: 0, vx: 0, vy: 0, sudut: 0 };
 /** Rumah kucing ada di pojok kiri bawah: di atas kartu nama pada menu samping, atau di sudut layar kalau menunya tertutup. */
 function tempat() {
@@ -317,7 +319,7 @@ function gerakBarang(t, dt) {
 function keBarang(t, dt) {
   const bola = Br.jenis === 'bola', G = DASAR; segar(G);
   if (S.makan) { if (t > S.makan) { S.makan = 0; beresBarang(); diam(3000); hati(); bicara('Enyak! Lagi dong', 2000); } return; }
-  if (t - Br.lahir > 40000) { beresBarang(); return diam(1200); }
+  if (t - Br.lahir > 60000) { beresBarang(); return diam(1200); }
   const sisi = S.x < Br.x ? -1 : 1, gx = Math.max(G.x1 + 20, Math.min(G.x2 - 20, Br.x + sisi * (bola ? 30 : 44)));
   langkah(S, dt, G, gx, bola ? 190 : 120);
   if (S.udara || S.P !== G || Math.abs(S.x - gx) > 12 || Br.y < innerHeight - (bola ? 60 : 20) || (!bola && Math.abs(Br.vy) > 40)) { if (Math.abs(S.x - gx) > 3 || S.udara) gayaLari(); else pose('duduk'); return; }
@@ -356,12 +358,12 @@ function gerakAnak(t, dt) {
   const ada = simpan.anak && !TENANG; if (anak.hidden === ada) { anak.hidden = !ada; if (ada) Object.assign(An, { mode: 'ikut', x: S.x + (S.x > innerWidth / 2 ? 70 : -70), y: S.y, P: S.P, udara: null, v: 0, rencana: null }); } if (!ada) return;
   const taruh = () => { anak.style.setProperty('--px', `${Math.sign(S.x - An.x) * 1.5 * (anak.classList.contains('kiri') ? -1 : 1)}px`); anak.style.transform = `translate3d(${An.x.toFixed(1)}px,${An.y.toFixed(1)}px,0)`; };
   if (An.mode === 'gendong') { const k = el.offsetWidth / 96, kiri = el.classList.contains('kiri'); An.udara = null; anak.classList.remove('udara'); An.x = S.x + (kiri ? -66 : 66) * k; An.y = S.y - 1; anak.classList.toggle('kiri', kiri); poseAnak('gendong'); return taruh(); }
-  const lari = (laju) => { poseAnak('lari'); anak.classList.toggle('pelan', An.v < 190); anak.classList.toggle('santai', An.v < 110); return laju; }, rebah = S.aksi === 'bobok' && An.mode === 'ikut';
+  const lari = (laju) => { poseAnak('lari'); anak.classList.toggle('pelan', An.v < 150); anak.classList.toggle('santai', An.v < 88); return laju; }, rebah = S.aksi === 'bobok' && An.mode === 'ikut';
   anak.classList.toggle('rumah', rebah && !!An.diam);
   if (An.mode === 'buru') { if (!Tk.ada) An.mode = 'ikut'; else if (t < An.kaget) { poseAnak('duduk'); arah(An, Tk.x - An.x); } else if (kejar(An, Tk, t, dt, t - Tk.lahir < 9500, 190, 252)) { An.v = 0; poseAnak('duduk'); arah(An, Tk.x - An.x); } else lari(); return taruh(); }
   if (An.mode === 'dikejar') { const d = Math.hypot(S.x - An.x, S.y - An.y); if (langkah(An, dt, An.G, An.gx, d < 170 ? 215 : 150)) { jauhi(An, S); } lari(); return taruh(); }
   if (An.mode === 'setor') { const R = tempat().P; if (S.aksi !== 'bobok') { anak.classList.remove('gigit'); An.mode = 'ikut'; } else if (segar(R) && langkah(An, dt, R, xKasur(), 120)) { anak.classList.remove('gigit'); An.mode = 'ikut'; An.diam = true; celoteh('Ma, aku dapat tikus!', 2200); setTimeout(() => S.aksi === 'bobok' && bicara('Hmm, pinter', 1900), 1300); } else lari(); return taruh(); }
-  if (An.mode === 'tunggu') { if (An.udara) langkah(An, dt, An.P, An.x, 0); else { const P = segar(An.P); if (P) An.y = P.y; poseAnak('duduk'); if (!anak.classList.contains('senang')) arah(An, S.x - An.x); } return taruh(); }
+  if (An.mode === 'tunggu') { if (An.udara) langkah(An, dt, An.P, An.x, 0); else { const P = segar(An.P); if (P) An.y = P.y; poseAnak(t < (An.lahap || 0) ? 'makan' : 'duduk'); if (!anak.classList.contains('senang')) arah(An, S.x - An.x); } return taruh(); }
   if (An.mode === 'sendiri') {
     if (t > An.habis || ['bobok', 'ikan', 'bola', 'buru'].includes(S.aksi)) { An.mode = 'ikut'; An.diam = false; }
     else if (t < An.jeda) { const P = segar(An.P); if (P) An.y = P.y; poseAnak('tepuk'); }
@@ -422,7 +424,7 @@ function elusAnak() {
     S.lanjut = () => { netral(); diam(1000); };
   });
 }
-function mainKejar() { const t = performance.now(); An.mode = 'dikejar'; An.diam = false; jauhi(An, S); celoteh('Kejar aku!', 1500); S.aksi = 'kejaranak'; S.v = 0; S.batas = t + 13000; S.mulai = t + 700; }
+function mainKejar() { const t = performance.now(); An.mode = 'dikejar'; An.diam = false; jauhi(An, S); celoteh('Kejar aku!', 1500); S.aksi = 'kejaranak'; S.v = 0; S.batas = t + 18000; S.mulai = t + 700; }
 function kejarAnak(t, dt) {
   if (t < S.mulai) { const P = segar(S.P); if (P && !S.udara) S.y = P.y; arah(S, An.x - S.x); pose('duduk'); return; }
   const dapat = sama(S.P, An.P) && !An.udara && !S.udara && Math.abs(S.x - An.x) < 50;
@@ -530,7 +532,7 @@ function putar(t) {
       if (simpan.tikus && !kabar && (['diam', 'kejar', 'tidur'].includes(S.aksi) || (S.aksi === 'bobok' && simpan.anak && An.mode === 'ikut' && An.diam)) && !Br.jenis && !Tk.ada && t > S.tikusNanti && S.aksi !== 'pergi' && !S.udara && !panel && !document.querySelector('dialog[open]')) { if (t - (S.ketik || 0) < 5000) S.tikusNanti = t + 8000; else munculTikus(t); }
       if (Tk.ada) gerakTikus(t, dt);
       // Kursor bergerak cukup jauh: bangun dan kejar. Setelah beberapa detik dia bosan dan main sendiri dulu.
-      if (kur.gerak > 260 && t > S.kejar && t - kur.t < 400 && !Tk.ada && !Br.jenis && !simpan.tidur && ['diam', 'pergi', 'tidur'].includes(S.aksi) && !S.lanjut && !S.sendiri && !el.classList.contains('gigit') && An.mode !== 'tunggu' && !S.udara && Math.hypot(kur.x - S.x, kur.y + 40 - S.y) > 120) { S.aksi = 'kejar'; S.rantai = 0; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 15000; }
+      if (kur.gerak > 260 && t > S.kejar && t - kur.t < 400 && !Tk.ada && !Br.jenis && !simpan.tidur && ['diam', 'pergi', 'tidur'].includes(S.aksi) && !S.lanjut && !S.sendiri && !el.classList.contains('gigit') && An.mode !== 'tunggu' && !S.udara && Math.hypot(kur.x - S.x, kur.y + 40 - S.y) > 120) { S.aksi = 'kejar'; S.rantai = 0; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 19000; }
       if (Br.jenis) gerakBarang(t, dt); gerakAnak(t, dt);
       if (S.sendiri && S.aksi === 'bobok' && kur.gerak > 1400 && !Tk.ada) bangunkan(); else if (!bantal.hidden && S.aksi !== 'bobok' && t > (S.cekRumah || 0)) { S.cekRumah = t + 400; taruhBantal(true); }
       if (kabar && t > kabar.mulai && !S.udara && !Tk.ada && !Br.jenis && !panel && (S.aksi === 'diam' || S.aksi === 'tidur' || S.aksi === 'bobok')) { if (S.sendiri) bangunkan(); antarKabar(t); }
