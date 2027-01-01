@@ -9,13 +9,12 @@
 <link rel="stylesheet" href="gaya.css">
 </head>
 <body>
-<main>
-  <div id="gambar" aria-hidden="true"></div>
-  <div class="teks" role="status">
-    <h1>Sedang dalam perbaikan</h1>
-    <p id="pesan"></p>
-    <p class="kecil">Data yang sudah tersimpan aman. Halaman ini terbuka lagi sendiri.</p>
-  </div>
+<svg id="gambar" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<main role="status">
+  <b id="kode">503</b>
+  <h1>Sedang dalam perbaikan</h1>
+  <p id="pesan"></p>
+  <p class="kecil">Data yang sudah tersimpan aman. Halaman ini terbuka lagi sendiri.</p>
 </main>
 <nav id="pilih" hidden><button type="button" id="mundur" aria-label="Gaya sebelumnya">‹</button><b id="nama"></b><button type="button" id="maju" aria-label="Gaya berikutnya">›</button></nav>
 <script type="module" src="app.js"></script>

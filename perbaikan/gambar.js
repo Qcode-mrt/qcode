@@ -1,129 +1,134 @@
-// Semua gambar dibuat sendiri dengan SVG. Gerakannya ada di gaya.css.
+// Petualangan Si Oren. Semua gambar dibuat sendiri dengan SVG, gerakannya di gaya.css.
+// Bidang 1600x900. Di HP yang terlihat hanya sekitar x 580-1020, jadi tokoh utama selalu di tengah; kiri dan kanan untuk layar lebar.
 const ulang = (n, f) => Array.from({ length: n }, (_, i) => f(i)).join('');
+const acak = (i, k = 1) => { const x = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return x - Math.floor(x); };   // acak tapi tetap
 const r1 = (x) => Math.round(x * 10) / 10;
+const langit = (id, ...w) => `<linearGradient id="${id}" x2="0" y2="1">${w.map((c, i) => `<stop offset="${r1(i / (w.length - 1) * 100)}%" stop-color="${c}"/>`).join('')}</linearGradient>`;
+const cahaya = (id, w, o = 1) => `<radialGradient id="${id}"><stop stop-color="${w}" stop-opacity="${o}"/><stop offset="1" stop-color="${w}" stop-opacity="0"/></radialGradient>`;
+const latar = (id) => `<rect x="-100" y="-900" width="1800" height="900" class="atas"/><rect x="-100" width="1800" height="900" fill="url(#${id})"/>`;
+const bintang = (n, tinggi) => ulang(n, (i) => `<circle class="bintang s${i % 4}" cx="${r1(acak(i) * 1600)}" cy="${r1(acak(i, 2) * tinggi)}" r="${r1(1 + acak(i, 3) * 2)}" fill="#fff"/>`);
+const ombak = (y, t, w, k) => `<path class="ombak ${k}" d="M-400 ${y}${ulang(14, () => `q40 ${-t} 80 0t80 0`)}V1000H-400z" fill="${w}"/>`;
+const gunung = (y, t, w, benih, langkah = 130) => { let d = `M-60 950V${y}`; for (let x = -60, i = 0; x < 1660; x += langkah, i++) d += `Q${x + langkah / 2} ${r1(y - t * (.35 + acak(i, benih)))} ${x + langkah} ${r1(y - acak(i, benih + 5) * t * .25)}`; return `<path d="${d}V950z" fill="${w}"/>`; };
+const pinus = (x, y, s, w) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 0h12v-24H-6z" fill="#3b2a2a"/><path d="M0-190L-34-120h16l-30 50h20l-32 52H60L28-70h20l-30-50h16z" fill="${w}"/></g>`;
 
-/** Roda gigi bermodul sama (4), jadi gigi antar roda benar-benar bertemu. fase = sudut gigi pertama, derajat. */
-function roda(x, y, n, fase, warna, dalam, arah) {
-  const rp = n * 4, luar = rp + 6.5, akar = rp - 7, lkh = Math.PI * 2 / n, p = [];
-  for (let i = 0; i < n; i++) for (const [s, r] of [[-.27, akar], [-.15, luar], [.15, luar], [.27, akar]]) {
-    const a = fase * Math.PI / 180 + (i + s) * lkh; p.push(`${r1(r * Math.cos(a))} ${r1(r * Math.sin(a))}`);
-  }
-  const lb = ulang(5, (i) => `<circle cx="${r1(Math.cos(i * 1.2566) * rp * .56)}" cy="${r1(Math.sin(i * 1.2566) * rp * .56)}" r="${r1(rp * .17)}" fill="${dalam}"/>`);
-  return `<g transform="translate(${x} ${y})"><g class="putar ${arah} n${n}"><path d="M${p.join('L')}Z" fill="${warna}" stroke="${warna}" stroke-width="2" stroke-linejoin="round"/>${lb}<circle r="${r1(rp * .2)}" fill="${dalam}"/></g></g>`;
+/** Si Oren. Titik (x, y) ada di bawah tengah badannya. badan:false = hanya kepala (misalnya di keranjang). */
+function oren(x, y, s, { badan = true, tangan = '', syal = '', topi = '' } = {}) {
+  return `<g transform="translate(${x} ${y}) scale(${s})"><g class="oren">
+    ${badan ? `<g class="ekor"><path d="M72-34c56 8 84-28 72-72-6-22-34-20-32 2" fill="none" stroke="#e67a2b" stroke-width="25" stroke-linecap="round"/><path d="M144-106c-6-22-34-20-32 2" fill="none" stroke="#fff3e0" stroke-width="25" stroke-linecap="round"/></g>
+    <g class="badan"><path d="M-88 0C-100-92-58-158 0-158S100-92 88 0Z" fill="#f6973f"/><path d="M-80-58l26 6M-85-32l27 2M80-58l-26 6M85-32l-27 2" stroke="#d96d20" stroke-width="9" stroke-linecap="round"/><ellipse cy="-54" rx="44" ry="54" fill="#fff3e0"/></g>
+    <ellipse cx="-34" cy="-7" rx="30" ry="17" fill="#fff3e0"/><ellipse cx="34" cy="-7" rx="30" ry="17" fill="#fff3e0"/><path d="M-42-12v9M-28-12v9M28-12v9M42-12v9" stroke="#e5c8a4" stroke-width="3" stroke-linecap="round"/>` : ''}
+    ${syal}
+    <g class="kepala">
+      <g class="telinga"><path d="M-92-226L-88-316Q-86-326-76-318L-24-276Z" fill="#f6973f"/><path d="M-78-250l2-44 30 26z" fill="#ffb3a6"/></g><g class="telinga b"><path d="M92-226L88-316Q86-326 76-318L24-276Z" fill="#f6973f"/><path d="M78-250l-2-44-30 26z" fill="#ffb3a6"/></g>
+      <path d="M-104-206C-104-262-58-290 0-290S104-262 104-206 62-134 0-134-104-150-104-206Z" fill="#f9a552"/>
+      <path d="M0-289v34M-24-286l5 26M24-286l-5 26" stroke="#d96d20" stroke-width="10" stroke-linecap="round"/><path d="M-102-212l22 3M-100-190l20-2M102-212l-22 3M100-190l-20-2" stroke="#d96d20" stroke-width="8" stroke-linecap="round"/>
+      <ellipse cy="-166" rx="46" ry="30" fill="#fff3e0"/><ellipse cx="-66" cy="-172" rx="15" ry="9" fill="#ff8f7d" opacity=".55"/><ellipse cx="66" cy="-172" rx="15" ry="9" fill="#ff8f7d" opacity=".55"/>
+      <g class="melek">${[-42, 42].map((c) => `<ellipse cx="${c}" cy="-210" rx="23" ry="25" fill="#fffbe6"/><g class="manik"><ellipse cx="${c}" cy="-208" rx="16" ry="19" fill="#2b1a2e"/><circle cx="${c + 6}" cy="-216" r="6" fill="#fff"/><circle cx="${c - 6}" cy="-201" r="3" fill="#fff"/></g>`).join('')}</g>
+      <g class="merem" fill="none" stroke="#2b1a2e" stroke-width="7" stroke-linecap="round"><path d="M-62-206q20-20 40 0M22-206q20-20 40 0"/></g>
+      <path d="M-10-184h20l-10 11z" fill="#e2607a"/><path d="M0-172v7M0-165q-10 12-20 2M0-165q10 12 20 2" fill="none" stroke="#2b1a2e" stroke-width="4.500" stroke-linecap="round"/>
+      <path d="M-58-176l-62-9M-58-166l-60 6M58-176l62-9M58-166l60 6" stroke="#fff3e0" stroke-width="3" stroke-linecap="round" opacity=".9"/>${topi}
+    </g>${tangan}</g></g>`;
 }
-/** Roda baru di sudut t (derajat) dari roda a; fasenya dihitung supaya giginya masuk ke celah. */
-function sambung(a, n, t) {
-  const la = 360 / a.n, d = ((t - a.fase) % la + la) % la, jarak = (a.n + n) * 4, rad = t * Math.PI / 180;
-  return { n, x: a.x + Math.cos(rad) * jarak, y: a.y + Math.sin(rad) * jarak, fase: t + 180 + d * a.n / n + 180 / n };
-}
-const teks503 = (x, y, s, w) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="900" text-anchor="middle" fill="${w}">503</text>`;
 
 export const GAYA = {
-  robot: {
-    nama: 'Robot montir', pesan: 'Robot kami sedang mengencangkan bautnya.',
-    svg: () => `
-      <ellipse cx="200" cy="272" rx="165" ry="10" fill="#0b3b3a" opacity=".25"/>
-      <g><rect x="212" y="84" width="150" height="112" rx="12" fill="#123d3c"/><rect x="221" y="93" width="132" height="94" rx="6" fill="#0c2827"/>
-        <g class="kedip">${teks503(287, 156, 48, '#7ef0c9')}</g><rect class="sapu" x="221" y="93" width="132" height="10" fill="#7ef0c9" opacity=".16"/>
-        <path d="M275 196h24v44h-24z" fill="#1b5351"/><rect x="246" y="238" width="82" height="12" rx="6" fill="#123d3c"/></g>
-      <rect x="196" y="250" width="180" height="12" rx="6" fill="#f3b65b"/><path d="M214 262v10M358 262v10" stroke="#c98a32" stroke-width="9"/>
-      <g class="napas">
-        <path d="M84 232v34M122 232v34" stroke="#2a6a67" stroke-width="13" stroke-linecap="round"/><path d="M70 268h28M108 268h28" stroke="#123d3c" stroke-width="12" stroke-linecap="round"/>
-        <rect x="60" y="148" width="86" height="90" rx="22" fill="#ff8157"/><rect x="78" y="172" width="50" height="34" rx="8" fill="#ffe8c9"/>
-        <circle class="lampu" cx="91" cy="189" r="5" fill="#1b9e77"/><circle class="lampu b" cx="114" cy="189" r="5" fill="#e5484d"/>
-        <path d="M62 172c-22 8-24 32-12 46" fill="none" stroke="#2a6a67" stroke-width="12" stroke-linecap="round"/>
-        <g class="angguk"><path d="M103 72V52" stroke="#2a6a67" stroke-width="6"/><circle class="lampu" cx="103" cy="46" r="8" fill="#f3b65b"/>
-          <rect x="56" y="70" width="94" height="72" rx="24" fill="#ffa27e"/><rect x="68" y="86" width="74" height="38" rx="18" fill="#123d3c"/>
-          <g class="mata"><circle cx="93" cy="105" r="8" fill="#7ef0c9"/><circle cx="122" cy="105" r="8" fill="#7ef0c9"/></g></g>
-        <g class="lengan"><path d="M140 176L186 158" stroke="#2a6a67" stroke-width="13" stroke-linecap="round"/><circle cx="188" cy="157" r="10" fill="#ffa27e"/>
-          <path d="M188 157L214 142" stroke="#f6f1e4" stroke-width="9" stroke-linecap="round"/><path d="M227 125a14 14 0 1 0 5 20l-12-3-2-9z" fill="#f6f1e4"/></g>
-      </g>
-      <g class="percik" stroke="#ffd866" stroke-width="4" stroke-linecap="round"><path d="M221 120l-9-13"/><path d="M233 116l2-16"/><path d="M212 130l-15-5"/></g>`,
+  rumah: {
+    nama: 'Kucing dan kabel', pesan: 'Kabelnya dicabut Si\u00a0Oren. Coba elus dia dulu.',
+    svg: () => `<defs>${langit('la', '#231b45', '#3a2a63', '#4a2f63')}${langit('mlm', '#16224f', '#3a4a96', '#8a6bb5')}${cahaya('bl', '#fff1c4', .7)}${cahaya('lp', '#ffcf7a', .75)}<clipPath id="jdl"><path d="M612 800V585a188 188 0 0 1 376 0v215z"/></clipPath></defs>${latar('la')}
+      <g fill="#fff" opacity=".035">${ulang(28, (i) => `<rect x="${i * 60}" width="26" height="900"/>`)}</g>
+      <circle class="denyut" cx="1236" cy="452" r="330" fill="url(#lp)"/>
+      <g clip-path="url(#jdl)"><rect x="600" y="390" width="400" height="420" fill="url(#mlm)"/>${ulang(18, (i) => `<circle class="bintang s${i % 4}" cx="${612 + acak(i) * 376}" cy="${410 + acak(i, 4) * 190}" r="${1.2 + acak(i, 6) * 1.6}" fill="#fff"/>`)}
+        <g class="dalam"><circle cx="690" cy="508" r="92" fill="url(#bl)"/><circle cx="690" cy="508" r="40" fill="#fff1c4"/><circle cx="678" cy="500" r="7" fill="#ecd9a0"/><circle cx="702" cy="520" r="10" fill="#ecd9a0"/></g>
+        <g>${ulang(9, (i) => { const t = 90 + acak(i, 8) * 130, x = 604 + i * 44; return `<rect x="${x}" y="${800 - t}" width="42" height="${t}" fill="${i % 2 ? '#1d2452' : '#262d63'}"/>${ulang(6, (j) => `<rect class="${acak(i * 7 + j) > .6 ? 'lampu s' + j % 4 : ''}" x="${x + 9 + j % 2 * 15}" y="${812 - t + Math.floor(j / 2) * 26}" width="9" height="12" fill="#ffd36e" opacity="${acak(i * 5 + j, 9) > .35 ? 1 : .12}"/>`)}`; })}</g>
+        <g stroke="#cfe0ff" stroke-width="2" stroke-linecap="round" opacity=".55">${ulang(34, (i) => `<path class="hujan s${i % 4}" d="M${620 + acak(i, 11) * 390} ${360 + acak(i, 12) * 60}l-7 26"/>`)}</g></g>
+      <path d="M612 800V585a188 188 0 0 1 376 0v215" fill="none" stroke="#f3dcc0" stroke-width="18"/><path d="M800 400v400M612 610h376" stroke="#f3dcc0" stroke-width="9"/>
+      <path d="M520 372q280 60 560 0" fill="none" stroke="#1a1233" stroke-width="4"/>${ulang(9, (i) => { const t = (i + .5) / 9, x = 520 + 560 * t, y = 372 + 120 * t * (1 - t); return `<g class="lampu s${i % 4}"><circle cx="${r1(x)}" cy="${r1(y + 13)}" r="9" fill="${['#ffd36e', '#ff8fa3', '#8fe3ff', '#b6f09c'][i % 4]}"/></g>`; })}
+      <g><rect x="200" y="470" width="300" height="16" rx="5" fill="#7b4a3a"/><rect x="200" y="640" width="300" height="16" rx="5" fill="#7b4a3a"/>${ulang(9, (i) => `<rect x="${218 + i * 24}" y="${470 - 78 - acak(i) * 26}" width="21" height="${78 + acak(i) * 26}" rx="3" fill="${['#e5636b', '#f2b04c', '#4fb7a5', '#7f78d8', '#f4e1c5'][i % 5]}"/>`)}<path d="M388 640v-46h62v46z" fill="#f4e1c5"/><g class="daun"><path d="M419 596c-46-20-44-70-18-86 2 30 14 44 18 86zM419 596c46-16 52-58 30-80-8 26-26 40-30 80zM419 596c-8-50 0-84 12-100 10 40 2 70-12 100z" fill="#4fb07a"/></g><circle cx="280" cy="606" r="34" fill="#e2607a"/><path d="M250 592q30 22 62 0M248 610q32 20 64 2M268 574q-6 32 8 64" fill="none" stroke="#b93f5b" stroke-width="4"/></g>
+      <path d="M1236 800V470" stroke="#e8c79d" stroke-width="10"/><path d="M1168 470l30-90h76l30 90z" fill="#ffdd9a"/><path d="M1190 800h92" stroke="#e8c79d" stroke-width="14" stroke-linecap="round"/>
+      <rect x="1380" y="420" width="130" height="160" rx="6" fill="#f3dcc0"/><rect x="1394" y="434" width="102" height="132" fill="#7cc6d8"/><path d="M1394 566v-40l34-40 28 30 18-16 22 26v40z" fill="#3f8f74"/>
+      <rect x="-100" y="796" width="1800" height="22" fill="#b06f4d"/><rect x="-100" y="818" width="1800" height="90" fill="#8a5240"/>
+      ${oren(790, 800, 1.02, { tangan: '<g class="tepuk"><path d="M62-96Q112-116 118-160" fill="none" stroke="#f6973f" stroke-width="31" stroke-linecap="round"/><circle cx="118" cy="-164" r="19" fill="#fff3e0"/></g>' })}
+      <g class="ayun"><path d="M950 420C962 480 934 540 950 596" fill="none" stroke="#15102b" stroke-width="7" stroke-linecap="round"/><rect x="932" y="592" width="36" height="38" rx="9" fill="#15102b"/><path d="M941 630v17M959 630v17" stroke="#cfc8e8" stroke-width="7" stroke-linecap="round"/></g>
+      <g transform="translate(612 800)"><g class="gulung"><circle cy="-26" r="26" fill="#57c4c0"/><path d="M-23-34q24 16 46 0M-25-20q26 16 50 0M-8-50q-8 26 4 50" fill="none" stroke="#2f908f" stroke-width="4"/></g></g>`,
   },
-  gigi: {
-    nama: 'Roda gigi', pesan: 'Mesinnya sedang disetel supaya lebih lancar.',
-    svg: () => {
-      const a = { x: 138, y: 168, n: 18, fase: 0 }, b = sambung(a, 12, -32), c = sambung(b, 9, 42), d = sambung(a, 9, 218);
-      const g = (o, w, k) => roda(r1(o.x), r1(o.y), o.n, o.fase, w, '#fff1d6', k);
-      return `<g class="uap"><circle cx="146" cy="60" r="13"/><circle cx="162" cy="52" r="17"/><circle cx="180" cy="62" r="12"/></g>
-        <g class="uap b"><circle cx="306" cy="58" r="10"/><circle cx="320" cy="50" r="14"/><circle cx="335" cy="59" r="10"/></g>
-        ${g(a, '#d9480f', 'ka')}${g(b, '#1f3a5f', 'ki')}${g(c, '#e9a100', 'ka')}${g(d, '#2b8a6e', 'ki')}
-        <rect x="40" y="268" width="320" height="10" rx="5" fill="#1f3a5f" opacity=".18"/><g class="isi"><rect x="40" y="268" width="320" height="10" rx="5" fill="#d9480f"/></g>`;
-    },
+  paus: {
+    nama: 'Naik paus', pesan: 'Si\u00a0Oren sedang menyeberang. Sebentar lagi sampai.',
+    svg: () => `<defs>${langit('la', '#2b2a6b', '#8a4b94', '#f0787a', '#ffc27a')}${cahaya('mt', '#fff0b8', .95)}${langit('ps', '#5a8fd6', '#2f5ba8')}</defs>${latar('la')}${bintang(40, 300)}
+      <g class="dalam"><circle cx="860" cy="610" r="300" fill="url(#mt)"/><circle cx="860" cy="610" r="104" fill="#fff3c9"/></g>
+      <g class="awan" fill="#ffd9c2" opacity=".55"><path d="M180 420a30 30 0 0 1 6-58 46 46 0 0 1 88-10 36 36 0 0 1 60 30 20 20 0 0 1-4 38z"/><path d="M1180 360a26 26 0 0 1 6-50 40 40 0 0 1 76-8 32 32 0 0 1 52 26 18 18 0 0 1-4 32z"/></g>
+      <g fill="none" stroke="#4a2a5e" stroke-width="5" stroke-linecap="round">${[[620, 420, 1], [668, 452, .8], [975, 405, .9], [1120, 470, 1], [420, 500, 1]].map(([x, y, s], i) => `<g class="terbang s${i % 4}"><g transform="translate(${x} ${y}) scale(${s})"><path class="sayap" d="M-20-8Q-8-14 0 0Q8-14 20-8"/></g></g>`).join('')}</g>
+      ${gunung(660, 90, '#7a4a86', 21, 210)}
+      ${ombak(672, 12, '#4c5fb0', 'o1')}
+      <path d="M760 700h200M790 730h150M820 760h110" stroke="#ffe2a6" stroke-width="7" stroke-linecap="round" opacity=".55" class="kilau"/>
+      <g transform="translate(790 770) scale(.86) translate(-835 -770)"><g class="berenang">
+        <g class="semprot" fill="none" stroke="#d9f1ff" stroke-width="9" stroke-linecap="round"><path d="M690 606C690 560 660 548 644 566"/><path d="M690 606C692 552 722 540 740 560"/><path d="M690 606V548"/></g>
+        ${oren(820, 606, .58, { topi: '<path d="M-60-280Q0-352 60-280Z" fill="#fff"/><path d="M-66-280H66" stroke="#2d4f95" stroke-width="15" stroke-linecap="round"/>', syal: '<path d="M-52-132Q0-100 52-132L40-112 0-84-40-112Z" fill="#e5484d"/>' })}
+        <g class="ekorpaus"><path d="M952 700C988 690 1000 660 990 622 1020 616 1036 630 1040 652 1056 632 1084 630 1104 644 1092 696 1046 728 1000 744Z" fill="#3a68b8"/></g>
+        <path d="M588 712C588 628 682 590 796 594 896 598 960 650 986 706 1000 740 960 800 860 818 700 842 588 800 588 712Z" fill="url(#ps)"/><path d="M594 742C640 772 760 776 850 742 820 820 720 836 660 812 620 796 600 772 594 742Z" fill="#dcebfb"/><path d="M632 768q16 24 34 36M676 776q12 26 28 42M722 776q8 26 20 40M768 768q6 24 14 36" stroke="#a9c8ea" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <circle cx="654" cy="704" r="11" fill="#13203f"/><circle cx="658" cy="700" r="4" fill="#fff"/><path d="M606 742q22 14 44 2" stroke="#13203f" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="682" cy="728" rx="17" ry="10" fill="#ff9aa8" opacity=".55"/>
+        <path class="sirip" d="M770 748c30 20 40 60 24 92-34-10-62-42-60-84z" fill="#2c559f"/></g></g>
+      ${ombak(786, 16, '#3a4c9c', 'o2')}${ombak(826, 18, '#2b3880', 'o3')}
+      <g class="lompat"><path d="M0 0c16-16 44-16 58 0l18-14-4 30-18-10C40 20 14 16 0 0z" fill="#ffb35c"/><circle cx="14" cy="-1" r="3" fill="#2b1a2e"/></g>${ombak(868, 14, '#1f2a66', 'o1')}`,
   },
-  gudang: {
-    nama: 'Ban berjalan', pesan: 'Setiap bagian sedang diperiksa satu per satu.',
-    svg: () => `
-      <g opacity=".5">${ulang(3, (i) => `<path d="M${36 + i * 120} 36v104M${116 + i * 120} 36v104M${36 + i * 120} 74h80M${36 + i * 120} 116h80" stroke="#8fb3d9" stroke-width="5"/><rect x="${44 + i * 120}" y="52" width="26" height="20" fill="#b9d2ec"/><rect x="${76 + i * 120}" y="92" width="32" height="22" fill="#b9d2ec"/>`)}</g>
-      <g class="jalan">${ulang(5, (i) => { const x = -95 + i * 120, sudah = i > 2; return `<g transform="translate(${x} 158)"><rect width="70" height="60" rx="5" fill="${i % 2 ? '#e0a15e' : '#d48f48'}"/><path d="M28 0h14v22l-7-5-7 5z" fill="#f6dcb6"/><g class="${sudah ? '' : i === 2 ? 'cap' : 'nol'}"><circle cx="52" cy="44" r="11" fill="#1b9e77"/><path d="M46.500 44l4 4.500 7-8" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/></g></g>`; })}</g>
-      <rect x="-10" y="218" width="420" height="20" rx="10" fill="#1d2f4f"/><g>${ulang(9, (i) => `<g transform="translate(${8 + i * 48} 228)"><g class="rol"><circle r="7" fill="#8fb3d9"/><path d="M-5 0h10" stroke="#1d2f4f" stroke-width="2.500"/></g></g>`)}</g>
-      <path d="M70 238v34M330 238v34" stroke="#1d2f4f" stroke-width="12"/><path d="M50 274h40M310 274h40" stroke="#1d2f4f" stroke-width="8" stroke-linecap="round"/>
-      <g class="stempel"><path d="M200 30v66" stroke="#5a7aa6" stroke-width="12"/><rect x="172" y="92" width="56" height="18" rx="6" fill="#e5484d"/><rect x="180" y="110" width="40" height="7" rx="3" fill="#a32a2f"/></g>
-      <path d="M200 0v46" stroke="#1d2f4f" stroke-width="16"/><rect x="158" y="18" width="84" height="38" rx="10" fill="#1d2f4f"/>${teks503(200, 46, 25, '#ffd24a')}`,
+  kemah: {
+    nama: 'Berkemah', pesan: 'Si\u00a0Oren sedang bakar marshmallow sambil menunggu.',
+    svg: () => `<defs>${langit('la', '#0b1238', '#1d2c66', '#3c4f8f', '#54689c')}${cahaya('ap', '#ffb04a', .7)}${cahaya('bl', '#fdf6d8', .5)}${langit('tn', '#ffcf6b', '#f08a3c')}</defs>${latar('la')}${bintang(90, 560)}
+      <path class="komet" d="M0 0l90-34" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g class="dalam"><circle cx="1180" cy="210" r="150" fill="url(#bl)"/><circle cx="1180" cy="210" r="56" fill="#fdf6d8"/></g>
+      ${gunung(660, 200, '#2c3c78', 31, 260)}${gunung(710, 110, '#22306a', 41, 180)}
+      <g>${ulang(24, (i) => pinus(i * 72 - 20 + acak(i) * 30, 770, .8 + acak(i, 3) * .5, '#182654'))}</g><g>${[30, 130, 250, 360, 480, 560, 1040, 1130, 1250, 1370, 1480, 1580].map((x, i) => pinus(x, 812, 1.300 + acak(i, 7) * .55, '#101b40')).join('')}</g>
+      <path d="M-100 786q900-44 1800 0v150H-100z" fill="#1c3a3a"/><circle class="denyut" cx="800" cy="776" r="300" fill="url(#ap)"/>
+      <path d="M800 470L612 776h376z" fill="url(#tn)" class="tenda"/><path d="M800 470L612 776h90z" fill="#d86a2a"/><path d="M800 520l-48 256h96z" fill="#7a3518"/><path d="M800 470l14-20M800 470l-14-20" stroke="#6b3a1e" stroke-width="7" stroke-linecap="round"/>
+      <g transform="translate(800 850) scale(.93) translate(-800 -850)"><g transform="translate(652 836)"><g class="napas"><path d="M-74 0C-86-86-46-136 0-136S86-86 74 0Z" fill="#8a5a3c"/><ellipse cy="-50" rx="40" ry="48" fill="#c99a6d"/><circle cx="-50" cy="-216" r="23" fill="#8a5a3c"/><circle cx="50" cy="-216" r="23" fill="#8a5a3c"/><circle cx="-50" cy="-216" r="11" fill="#c99a6d"/><circle cx="50" cy="-216" r="11" fill="#c99a6d"/><ellipse cy="-170" rx="76" ry="64" fill="#9a6746"/><ellipse cy="-150" rx="34" ry="25" fill="#e4c29a"/><ellipse cy="-162" rx="12" ry="8" fill="#2b1a2e"/><path d="M0-154v8M0-146q-9 9-17 2M0-146q9 9 17 2" stroke="#2b1a2e" stroke-width="4" fill="none" stroke-linecap="round"/><g class="kedipan"><circle cx="-29" cy="-184" r="8" fill="#2b1a2e"/><circle cx="29" cy="-184" r="8" fill="#2b1a2e"/></g></g>
+        <g class="panggang"><path d="M40-76L112-88" stroke="#8a5a3c" stroke-width="28" stroke-linecap="round"/><path d="M104-86L142-112" stroke="#d9b38a" stroke-width="5" stroke-linecap="round"/></g></g>
+      ${oren(936, 838, .78, { tangan: '<g class="panggang b"><path d="M-54-84L-112-78" stroke="#f6973f" stroke-width="30" stroke-linecap="round"/><circle cx="-116" cy="-78" r="18" fill="#fff3e0"/><path d="M-112-80L-166-122" stroke="#d9b38a" stroke-width="6" stroke-linecap="round"/><rect x="-184" y="-142" width="27" height="24" rx="8" fill="#fff" transform="rotate(38 -170 -130)"/></g>', syal: '<path d="M-60-138Q0-104 60-138" stroke="#4fb7a5" stroke-width="23" fill="none" stroke-linecap="round"/><path d="M30-122l14 52" stroke="#3b9a89" stroke-width="20" stroke-linecap="round"/>' })}
+      <g transform="translate(800 858)"><g class="api"><path d="M0-118C36-78 46-54 36-26 28-4-28-4-36-26-44-50-14-66 0-118Z" fill="#ff7a2f"/></g><g class="api b"><path d="M2-82C24-54 28-36 20-18 12-4-14-4-20-18-26-36-6-46 2-82Z" fill="#ffc247"/></g><g class="api c"><path d="M0-46C12-30 12-20 8-10 4-4-6-4-8-10-12-22-2-26 0-46Z" fill="#fff3c4"/></g><path d="M-50 4L44-16M-44-16L50 4" stroke="#5a3322" stroke-width="17" stroke-linecap="round"/>${ulang(8, (i) => `<circle class="bara s${i % 4}" cx="${-26 + i * 8}" cy="-70" r="${2.5 + i % 3}" fill="#ffc247"/>`)}</g></g>
+      ${ulang(20, (i) => `<circle class="kunang s${i % 4}" cx="${r1(acak(i, 14) * 1600)}" cy="${r1(600 + acak(i, 15) * 230)}" r="4.500" fill="#e8ff8a"/>`)}`,
   },
-  kabel: {
-    nama: 'Kabel lepas', pesan: 'Sambungannya sedang dirapikan.',
-    svg: () => `
-      <g class="neon">${teks503(200, 128, 128, '#ffd6f3')}</g>
-      <g class="colok"><path class="aliran" d="M-20 262C40 262 40 208 96 208h44" fill="none" stroke="#8b6cff" stroke-width="11" stroke-linecap="round"/>
-        <rect x="128" y="188" width="46" height="40" rx="10" fill="#c6b8ff"/><path d="M174 199h16M174 217h16" stroke="#f4f0ff" stroke-width="6" stroke-linecap="round"/></g>
-      <g class="stop"><path class="aliran" d="M420 262c-60 0-60-54-116-54h-40" fill="none" stroke="#ff5fb8" stroke-width="11" stroke-linecap="round"/>
-        <rect x="212" y="184" width="54" height="48" rx="12" fill="#ffb3dd"/><path d="M212 199h9M212 217h9" stroke="#2a1145" stroke-width="7" stroke-linecap="round"/></g>
-      <g class="kilat" stroke="#ffe066" stroke-width="5" stroke-linecap="round" fill="none"><path d="M200 176l-5-22"/><path d="M180 180l-16-15"/><path d="M220 178l15-17"/><path d="M200 240l5 21"/><path d="M182 236l-14 16"/><path d="M220 238l15 14"/></g>`,
+  balon: {
+    nama: 'Balon udara', pesan: 'Si\u00a0Oren sedang mencari sinyal dari atas awan.',
+    svg: () => `<defs>${langit('la', '#4aa8d8', '#9ad8e6', '#ffe6bd', '#ffc9a0')}${cahaya('mt', '#fff6cf', .95)}<clipPath id="bn"><path d="M800 372C890 372 944 434 944 506 944 584 862 634 838 678H762C738 634 656 584 656 506 656 434 710 372 800 372Z"/></clipPath></defs>${latar('la')}
+      <g class="dalam"><circle cx="1130" cy="470" r="280" fill="url(#mt)"/><circle cx="1130" cy="470" r="66" fill="#fffbe3"/></g>
+      <g class="awan" fill="#fff" opacity=".85"><path d="M150 330a34 34 0 0 1 6-66 52 52 0 0 1 100-12 42 42 0 0 1 70 34 22 22 0 0 1-6 44z"/><path d="M1290 250a28 28 0 0 1 6-54 44 44 0 0 1 84-10 36 36 0 0 1 58 28 20 20 0 0 1-4 36z"/></g>
+      ${gunung(700, 250, '#8fbcc4', 51, 300)}${gunung(760, 170, '#5fa08f', 61, 230)}<rect class="kabut" x="-200" y="650" width="2000" height="90" fill="#fff" opacity=".28"/>${gunung(820, 110, '#3d8263', 71, 200)}
+      ${[[420, 520, .42, '#4fb7a5', 'a'], [1230, 430, .5, '#7f78d8', 'b'], [610, 470, .2, '#f2b04c', 'b'], [1000, 450, .17, '#4fb7a5', 'a']].map(([x, y, s, w, k]) => `<g class="naikturun ${k}"><g transform="translate(${x} ${y}) scale(${s})"><path d="M0-180C92-180 146-118 146-46 146 32 62 82 38 126H-38C-62 82-146 32-146-46-146-118-92-180 0-180Z" fill="${w}"/><path d="M0-180C40-150 50 40 22 126H-22C-50 40-40-150 0-180Z" fill="#fff" opacity=".75"/><path d="M-32 126l8 54M32 126l-8 54" stroke="#6b4a33" stroke-width="5"/><rect x="-32" y="178" width="64" height="46" rx="9" fill="#9a6238"/></g></g>`).join('')}
+      <g class="utama"><g clip-path="url(#bn)"><rect x="650" y="370" width="300" height="310" fill="#e5525c"/><path d="M800 372C664 430 664 590 766 680H834C936 590 936 430 800 372Z" fill="#ffd873"/><path d="M800 372C698 430 694 590 771 680H829C906 590 902 430 800 372Z" fill="#e5525c"/><path d="M800 372C730 430 722 590 776 680H824C878 590 870 430 800 372Z" fill="#fff4dc"/><path d="M640 528q20 22 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0v34q-20 22-40 0t-40 0-40 0-40 0-40 0-40 0-40 0-40 0z" fill="#3a68b8"/></g><path d="M690 410C710 392 730 384 750 380" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".6" fill="none"/>
+        <path d="M762 678l-24 94M838 678l24 94M786 678l-8 60M814 678l8 60" stroke="#6b4a33" stroke-width="5"/><g class="semburan"><path d="M800 726C816 704 812 694 800 676 788 694 784 704 800 726Z" fill="#ffb43d"/></g>
+        ${oren(800, 870, .46, { badan: false, topi: '<path d="M-96-250Q0-322 96-250" stroke="#7b4a3a" stroke-width="22" fill="none"/><circle cx="-34" cy="-272" r="25" fill="#9fdcf0" stroke="#7b4a3a" stroke-width="9"/><circle cx="34" cy="-272" r="25" fill="#9fdcf0" stroke="#7b4a3a" stroke-width="9"/>' })}
+        <path d="M728 800h144l-14 74q-2 10-12 10h-92q-10 0-12-10z" fill="#a86c3e"/><path d="M734 826h132M740 852h120M764 804l6 78M800 804v80M836 804l-6 78" stroke="#8a5229" stroke-width="5"/><rect x="718" y="792" width="164" height="18" rx="9" fill="#c98a52"/><ellipse cx="764" cy="796" rx="15" ry="12" fill="#fff3e0"/><ellipse cx="836" cy="796" rx="15" ry="12" fill="#fff3e0"/></g>
+      <g fill="none" stroke="#2f5b70" stroke-width="5" stroke-linecap="round">${[[640, 620], [690, 650], [985, 590], [1060, 640], [340, 420], [1380, 560]].map(([x, y], i) => `<g class="terbang s${i % 4}"><g transform="translate(${x} ${y}) scale(.9)"><path class="sayap" d="M-20-8Q-8-14 0 0Q8-14 20-8"/></g></g>`).join('')}</g>
+      <g class="awan b" fill="#fff"><path d="M-60 960V880a60 60 0 0 1 110-30 80 80 0 0 1 150-6 64 64 0 0 1 110 10 70 70 0 0 1 130 6 60 60 0 0 1 100 20v80z"/><path d="M1020 960V890a56 56 0 0 1 100-26 78 78 0 0 1 146-10 66 66 0 0 1 112 8 74 74 0 0 1 138 0 60 60 0 0 1 100 30v80z"/></g>`,
   },
-  derek: {
-    nama: 'Derek bangunan', pesan: 'Sedang dibangun lagi, bata demi bata.',
-    svg: () => `
-      <g class="awan" fill="#fff"><path d="M40 78a14 14 0 0 1 4-27 20 20 0 0 1 38-4 16 16 0 0 1 10 31z"/></g><g class="awan b" fill="#fff" opacity=".8"><path d="M250 118a11 11 0 0 1 3-21 16 16 0 0 1 30-3 13 13 0 0 1 8 24z"/></g>
-      <path d="M0 268h400v40H0z" fill="#4c7a3f"/>
-      <g stroke="#e07a12" stroke-width="5" fill="none"><path d="M44 268V36M74 268V36"/>${ulang(8, (i) => `<path d="M44 ${268 - i * 29}l30-29M74 ${268 - i * 29}l-30-29"/>`)}<path d="M12 36h366M59 8L12 36M59 8l200 28M59 8v28"/><path d="M12 48h366"/>${ulang(14, (i) => `<path d="M${84 + i * 21} 48l10-12 11 12"/>`)}</g>
-      <rect x="8" y="36" width="30" height="30" rx="4" fill="#33415c"/><rect x="40" y="50" width="38" height="28" rx="5" fill="#ffcc4d"/><rect x="58" y="56" width="16" height="12" rx="2" fill="#33415c"/>
-      <g class="kirim"><rect x="-13" y="44" width="26" height="11" rx="3" fill="#33415c"/><g class="tali"><path d="M0-260V112" stroke="#33415c" stroke-width="3"/><path d="M-20 130L0 112l20 18" stroke="#33415c" stroke-width="3" fill="none"/>
-        ${['5', '0', '3'].map((n, i) => `<g class="bawa k${i}"><rect x="-33" y="128" width="66" height="66" rx="8" fill="${['#e5484d', '#1f78c1', '#8a4fd0'][i]}"/><text y="178" font-size="50" font-weight="900" text-anchor="middle" fill="#fff">${n}</text></g>`).join('')}</g></g>
-      ${['5', '0', '3'].map((n, i) => `<g class="taruh k${i}"><rect x="${127 + i * 78}" y="202" width="66" height="66" rx="8" fill="${['#e5484d', '#1f78c1', '#8a4fd0'][i]}"/><text x="${160 + i * 78}" y="252" font-size="50" font-weight="900" text-anchor="middle" fill="#fff">${n}</text></g>`).join('')}`,
+  mancing: {
+    nama: 'Mancing di kutub', pesan: 'Si\u00a0Oren sedang memancing sinyal bareng temannya.',
+    svg: () => `<defs>${langit('la', '#08143a', '#123a66', '#1f6b86', '#6cc0c4')}${langit('au', '#7dffca00', '#7dffca99', '#6aa8ff00')}${langit('es', '#f4fcff', '#b8dff0')}</defs>${latar('la')}${bintang(80, 480)}
+      <g transform="translate(0 150)"><g class="aurora"><path d="M-100 250C200 90 420 330 760 190S1300 90 1700 260V470C1300 300 1120 420 760 400S200 300-100 460Z" fill="url(#au)"/></g><g class="aurora b"><path d="M-100 360C260 250 520 420 860 300S1400 250 1700 380V560C1360 440 1180 520 860 490S260 420-100 560Z" fill="url(#au)"/></g></g>
+      ${gunung(700, 210, '#3d7f9e', 81, 240)}<path d="M-100 690q260-50 560-10t560-6 680 0v300H-100z" fill="#a8d8e8"/>${pinus(330, 720, .8, '#2b6a80')}${pinus(400, 728, 1.05, '#245a70')}${pinus(1180, 722, .95, '#245a70')}${pinus(1260, 716, .7, '#2b6a80')}
+      <g transform="translate(470 770)"><path d="M-110 0a110 104 0 0 1 220 0z" fill="url(#es)"/><path d="M-104-34h208M-84-66h168M-40-34v-32M30-34v-32M-70 0v-34M0 0v-34M70 0v-34M0-66v-36" stroke="#8fc4da" stroke-width="5"/><path d="M-36 0v-34a36 36 0 0 1 72 0V0z" fill="#245a70"/></g>
+      <path d="M-100 766q900-34 1800 0v200H-100z" fill="url(#es)"/><g transform="translate(800 850) scale(.92) translate(-800 -850)"><ellipse cx="800" cy="846" rx="104" ry="26" fill="#1d5f7c"/><ellipse cx="800" cy="850" rx="92" ry="19" fill="#123f5c"/><ellipse class="riak" cx="800" cy="850" rx="40" ry="8" fill="none" stroke="#8fe0f0" stroke-width="4"/>
+      <g class="ikanlompat"><path d="M-34 0C-16-22 22-22 38 0 22 22-16 22-34 0Z" fill="#ff9f5a"/><path d="M-30 0l-26-17q8 17 0 34z" fill="#f07f36"/><circle cx="20" cy="-4" r="4.500" fill="#2b1a2e"/></g>
+      <path d="M700 850a104 26 0 0 0 200 0q-20 24-100 24t-100-24z" fill="#d4edf6"/>
+      <g transform="translate(652 840)"><g class="goyang"><path d="M-62 0C-82-92-60-206 0-206S82-92 62 0Z" fill="#22304f"/><path d="M-42-2C-56-82-46-140 0-140S56-82 42-2Z" fill="#fff"/><path d="M-50-166C-50-130-8-128 0-150 8-128 50-130 50-166 50-196 20-194 0-180-20-194-50-196-50-166Z" fill="#fff"/><g class="kedipan"><circle cx="-21" cy="-164" r="8" fill="#13203f"/><circle cx="21" cy="-164" r="8" fill="#13203f"/></g><path d="M-14-152h28L0-136z" fill="#ffa63d"/><path d="M-54-118Q0-92 54-118" stroke="#e5484d" stroke-width="19" fill="none" stroke-linecap="round"/><path d="M-56-196Q0-262 56-196Z" fill="#e5484d"/><path d="M-58-196H58" stroke="#fff" stroke-width="17" stroke-linecap="round"/><circle cy="-236" r="14" fill="#fff"/><path d="M-62-110q-32 30-22 66" stroke="#22304f" stroke-width="22" fill="none" stroke-linecap="round"/></g><path d="M-44 2h34M10 2h34" stroke="#ffa63d" stroke-width="15" stroke-linecap="round"/>
+        <g class="joran"><path d="M52-96L92-88" stroke="#22304f" stroke-width="22" stroke-linecap="round"/><path d="M78-70L148-226" stroke="#a86c3e" stroke-width="8" stroke-linecap="round"/><path d="M148-226V8" stroke="#fff" stroke-width="2.500"/><circle cx="148" cy="2" r="10" fill="#e5484d"/></g></g>
+      ${oren(946, 846, .78, { syal: '<path d="M-60-138Q0-104 60-138" stroke="#ffd15c" stroke-width="25" fill="none" stroke-linecap="round"/><path d="M-32-122l-12 54" stroke="#eab02f" stroke-width="21" stroke-linecap="round"/>', topi: '<path d="M-74-272Q0-366 74-272Z" fill="#4fb7a5"/><path d="M-78-272Q0-294 78-272" stroke="#fff" stroke-width="21" stroke-linecap="round" fill="none"/><circle cy="-328" r="17" fill="#fff"/>' })}</g>
+      ${ulang(70, (i) => `<circle class="salju s${i % 4}" cx="${r1(acak(i, 17) * 1700)}" cy="${r1(-60 - acak(i, 18) * 300)}" r="${r1(2 + acak(i, 19) * 3.5)}" fill="#fff"/>`)}`,
   },
-  kucing: {
-    nama: 'Kucing mencabut kabel', pesan: 'Ada yang mencabut kabelnya. Sebentar ya.',
-    svg: () => `
-      <ellipse cx="200" cy="278" rx="150" ry="9" fill="#5a3b6b" opacity=".18"/>
-      <rect x="96" y="150" width="190" height="126" rx="12" fill="#473a63"/>${ulang(3, (i) => `<rect x="108" y="${162 + i * 36}" width="166" height="28" rx="6" fill="#2f2646"/><g class="lampu${i % 2 ? ' b' : ''}"><circle cx="122" cy="${176 + i * 36}" r="4.500" fill="${i === 1 ? '#ffb020' : '#ff5d73'}"/></g><path d="M198 ${171 + i * 36}h62M198 ${181 + i * 36}h62" stroke="#63548a" stroke-width="4" stroke-linecap="round"/>`)}
-      <text x="166" y="221" font-size="22" font-weight="900" text-anchor="middle" fill="#ffd9a0">503</text>
-      <g class="ekor"><path d="M254 138c44 6 54 46 34 74-6 9 4 18 12 10" fill="none" stroke="#f08a3c" stroke-width="15" stroke-linecap="round"/></g>
-      <g class="tidur"><path d="M112 150c-4-50 42-70 86-64 48 4 74 34 70 64z" fill="#f59a4c"/><path d="M196 86l6 22M218 89l2 21M239 98l-3 19" stroke="#d9702a" stroke-width="8" stroke-linecap="round"/></g>
-      <g class="tidur k"><path d="M92 92l4-32 24 17M152 92l-4-32-24 17" fill="#f59a4c" stroke="#f59a4c" stroke-width="6" stroke-linejoin="round"/><path d="M101 80l2-12 9 8M143 80l-2-12-9 8" fill="#ffb9a8"/><ellipse cx="122" cy="110" rx="42" ry="36" fill="#f8a85f"/><ellipse cx="122" cy="125" rx="20" ry="14" fill="#fff0dd"/>
-        <path d="M96 107q8 8 16 0M132 107q8 8 16 0" fill="none" stroke="#3a2547" stroke-width="4" stroke-linecap="round"/><path d="M117 117h10l-5 6z" fill="#e2607a"/><path d="M122 123v4M122 127q-5 5-9 1M122 127q5 5 9 1" fill="none" stroke="#3a2547" stroke-width="2.500" stroke-linecap="round"/><path d="M84 116l-18-4M84 124l-18 3M160 116l18-4M160 124l18 3" stroke="#3a2547" stroke-width="2" stroke-linecap="round"/></g>
-      <path d="M128 150c-6-12 20-14 26-4 2 4-2 6-6 6h-16z" fill="#fff0dd"/>
-      <g class="ayun"><path d="M150 148c-4 30-70 20-72 62" fill="none" stroke="#3a2547" stroke-width="5" stroke-linecap="round"/><rect x="66" y="208" width="24" height="24" rx="6" fill="#3a2547"/><path d="M72 232v11M84 232v11" stroke="#8f84a8" stroke-width="5" stroke-linecap="round"/></g>
-      <rect x="330" y="206" width="42" height="42" rx="9" fill="#fff"/><circle cx="343" cy="227" r="4" fill="#3a2547"/><circle cx="359" cy="227" r="4" fill="#3a2547"/>
-      <g fill="#7a5a94" font-weight="900"><text class="zz" x="166" y="66" font-size="22">z</text><text class="zz b" x="180" y="46" font-size="30">z</text><text class="zz c" x="200" y="26" font-size="38">Z</text></g>`,
-  },
-  antariksa: {
-    nama: 'Astronot', pesan: 'Tim kami sedang keluar sebentar memperbaiki satelitnya.',
-    svg: () => `
-      ${ulang(34, (i) => `<circle class="bintang s${i % 4}" cx="${(i * 97 + 13) % 400}" cy="${(i * 61 + 9) % 290}" r="${1 + i % 3 * .7}" fill="#fff"/>`)}
-      <circle cx="336" cy="262" r="92" fill="#2c6fbb"/><path d="M262 220c24-10 40 12 62 4s30-28 50-20 32 20 50 14v90H250z" fill="#3f9b6c"/><circle cx="336" cy="262" r="92" fill="none" stroke="#9fd0ff" stroke-width="6" opacity=".4"/>
-      <path class="komet" d="M60 20l46-16" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-      <g class="satelit"><g transform="rotate(-14 278 104)"><path d="M218 104h120" stroke="#aebbd6" stroke-width="6"/><rect x="196" y="82" width="48" height="44" rx="4" fill="#4b6cf0"/><rect x="312" y="82" width="48" height="44" rx="4" fill="#4b6cf0"/><path d="M212 82v44M228 82v44M196 104h48M328 82v44M344 82v44M312 104h48" stroke="#a9bbff" stroke-width="2"/>
-        <rect x="252" y="76" width="54" height="56" rx="9" fill="#f3c04b"/>${teks503(279, 113, 23, '#3a2b00')}<path d="M279 76V58" stroke="#aebbd6" stroke-width="5"/><circle class="lampu" cx="279" cy="54" r="6" fill="#ff5d73"/></g></g>
-      <path class="talipusat" d="M0 250C60 290 70 196 104 190" fill="none" stroke="#d7deee" stroke-width="5" stroke-linecap="round"/>
-      <g class="layang"><rect x="80" y="122" width="26" height="62" rx="9" fill="#8d9bb8"/><path d="M110 184l-14 42M134 184l10 42" stroke="#eef2fa" stroke-width="20" stroke-linecap="round"/><path d="M90 232h14M138 232h16" stroke="#ff8157" stroke-width="12" stroke-linecap="round"/>
-        <rect x="94" y="120" width="58" height="72" rx="22" fill="#fff"/><rect x="108" y="150" width="30" height="20" rx="5" fill="#cfd8ea"/><circle class="lampu" cx="116" cy="160" r="4" fill="#1b9e77"/><circle class="lampu b" cx="129" cy="160" r="4" fill="#e5484d"/>
-        <path d="M100 140l-24 30" stroke="#eef2fa" stroke-width="17" stroke-linecap="round"/>
-        <g class="lenganku"><path d="M144 142l36-14" stroke="#eef2fa" stroke-width="17" stroke-linecap="round"/><circle cx="184" cy="126" r="10" fill="#ff8157"/><path d="M186 125l18-9" stroke="#c8d2e6" stroke-width="7" stroke-linecap="round"/><path d="M214 103a10 10 0 1 0 4 15l-9-2-2-7z" fill="#c8d2e6"/></g>
-        <circle cx="123" cy="92" r="37" fill="#fff"/><rect x="98" y="70" width="58" height="42" rx="20" fill="#1d2a52"/><path d="M110 82q8-6 18-5" stroke="#9fb4ff" stroke-width="5" stroke-linecap="round" fill="none"/></g>`,
-  },
-  kopi: {
-    nama: 'Seduh kopi', pesan: 'Sambil menunggu, silakan ngopi dulu.',
-    svg: () => `
-      <rect x="40" y="258" width="320" height="14" rx="7" fill="#6b3f22"/>
-      <path d="M96 258V44h44" fill="none" stroke="#3c2415" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M96 92h64" stroke="#3c2415" stroke-width="9" stroke-linecap="round"/><path d="M70 258h120" stroke="#3c2415" stroke-width="10" stroke-linecap="round"/>
-      <path d="M154 78h92l-32 52h-28z" fill="#fff"/><path d="M168 86h64l-22 36h-20z" fill="#7a4a28"/><rect x="186" y="130" width="28" height="10" rx="4" fill="#d9c4ae"/>
-      <g class="tuang"><path d="M262 20h64l8 52h-80z" fill="#c2552d"/><path d="M262 42l-28-14-10 6 30 30z" fill="#c2552d"/><path d="M326 28c28-2 30 36 6 38" fill="none" stroke="#3c2415" stroke-width="8"/><rect x="276" y="8" width="36" height="12" rx="5" fill="#3c2415"/></g>
-      <path class="air" d="M222 40V84" stroke="#8cc8e8" stroke-width="5" stroke-linecap="round"/>
-      <g fill="#5a3216">${ulang(3, (i) => `<ellipse class="tetes t${i}" cx="200" cy="146" rx="3.800" ry="6"/>`)}</g>
-      <clipPath id="gelas"><path d="M152 176h96l-8 72q-1 10-12 10h-56q-11 0-12-10z"/></clipPath><path d="M152 176h96l-8 72q-1 10-12 10h-56q-11 0-12-10z" fill="#fff" opacity=".75"/>
-      <g clip-path="url(#gelas)"><g class="naik"><path class="ombak" d="M60 186q15-8 30 0t30 0 30 0 30 0 30 0 30 0 30 0 30 0v90H60z" fill="#5a3216"/></g></g>${teks503(200, 232, 34, '#f3a45c')}
-      <path d="M247 190c34-4 34 44-3 42" fill="none" stroke="#fff" stroke-width="9" opacity=".85"/>
-      <g class="asap" fill="none" stroke="#b08a6a" stroke-width="5" stroke-linecap="round"><path d="M286 236c-10-14 10-20 0-36"/><path d="M304 232c-10-14 10-20 0-36"/></g>`,
+  kura: {
+    nama: 'Naik kura-kura', pesan: 'Pelan-pelan yang penting sampai.',
+    svg: () => `<defs>${langit('la', '#63c3ef', '#b6e8f2', '#f3fbd9')}${langit('tp', '#4f9f5c', '#2c7a4b')}</defs>${latar('la')}
+      <g class="dalam"><circle class="denyut" cx="1160" cy="210" r="120" fill="#fff3b0" opacity=".5"/><circle cx="1160" cy="210" r="68" fill="#ffe27a"/></g>
+      <path d="M260 940a540 540 0 0 1 1080 0" fill="none" stroke="#ff8f8f" stroke-width="20" opacity=".4"/><path d="M282 940a518 518 0 0 1 1036 0" fill="none" stroke="#ffd873" stroke-width="20" opacity=".45"/><path d="M304 940a496 496 0 0 1 992 0" fill="none" stroke="#8fdca0" stroke-width="20" opacity=".45"/><path d="M326 940a474 474 0 0 1 948 0" fill="none" stroke="#8fb8ff" stroke-width="20" opacity=".4"/>
+      <g class="awan" fill="#fff"><path d="M330 300a34 34 0 0 1 6-66 52 52 0 0 1 100-12 42 42 0 0 1 70 34 22 22 0 0 1-6 44z"/><path d="M1330 380a28 28 0 0 1 6-54 44 44 0 0 1 84-10 36 36 0 0 1 58 28 20 20 0 0 1-4 36z"/></g>
+      ${gunung(740, 150, '#a5dba0', 91, 280)}<g class="jauh">${[0, 1].map((k) => `<g transform="translate(${k * 1600} 0)">${[90, 270, 520, 690, 960, 1120, 1400].map((x, i) => `<g transform="translate(${x} 776) scale(${1 + acak(i, 4) * .5})"><path d="M-6 0h12v-50H-6z" fill="#8a5a3c"/><circle cy="-74" r="38" fill="#5cb56b"/><circle cx="-24" cy="-56" r="26" fill="#4ba65c"/><circle cx="25" cy="-54" r="25" fill="#6cc479"/></g>`).join('')}</g>`).join('')}</g>
+      <path d="M-100 768q900-24 1800 0v200H-100z" fill="#7cc95f"/><path d="M-100 828q900-16 1800 0v130H-100z" fill="#efd79c"/>
+      <g class="dekat">${[0, 1].map((k) => `<g transform="translate(${k * 1600} 0)">${ulang(22, (i) => { const x = i * 73 + acak(i, 23) * 40, y = 796 + acak(i, 24) * 20; return i % 3 ? `<g transform="translate(${r1(x)} ${r1(y)})"><path d="M0 0v-24" stroke="#4a9a46" stroke-width="5"/>${ulang(5, (j) => `<circle cx="${r1(Math.cos(j * 1.257) * 9)}" cy="${r1(-28 + Math.sin(j * 1.257) * 9)}" r="7" fill="${['#ff7f9c', '#fff', '#ffb43d', '#b48cff'][i % 4]}"/>`)}<circle cy="-28" r="6" fill="#ffe27a"/></g>` : `<path d="M${r1(x)} ${r1(y)}l-9-22M${r1(x)} ${r1(y)}v-28M${r1(x)} ${r1(y)}l9-22" stroke="#4a9a46" stroke-width="5" stroke-linecap="round"/>`; })}${ulang(9, (i) => `<ellipse cx="${i * 178 + 50}" cy="${864 + i % 3 * 10}" rx="${16 + i % 3 * 7}" ry="6" fill="#d9ba78"/>`)}</g>`).join('')}</g>
+      <g transform="translate(790 852) scale(.88) translate(-826 -852)"><ellipse cx="800" cy="852" rx="190" ry="14" fill="#7a5a2a" opacity=".22"/>
+      <g stroke="#8ec96a" stroke-width="44" stroke-linecap="round"><g class="kaki"><path d="M718 790l-8 46"/></g><g class="kaki b"><path d="M880 790l8 46"/></g></g>
+      <g class="jalanpelan">
+        ${oren(790, 660, .74, { tangan: '<path d="M62-92Q108-104 116-140" fill="none" stroke="#f6973f" stroke-width="30" stroke-linecap="round"/><circle cx="116" cy="-144" r="18" fill="#fff3e0"/><path d="M118-60V-318" stroke="#8a5a3c" stroke-width="8" stroke-linecap="round"/><path class="bendera" d="M118-318q32-18 62 0t54 0v62q-28 16-56 0t-60 0z" fill="#e5484d"/>' })}
+        <path d="M650 786C650 690 716 636 800 636S950 690 950 786Z" fill="url(#tp)"/><path d="M800 652l44 28-16 48h-56l-16-48zM756 680l-50 2M844 680l50 2M772 728l-30 54M828 728l30 54M706 682l-34 60M894 682l34 60" fill="none" stroke="#8fd07f" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M800 656l39 26-14 42h-50l-14-42z" fill="#6ab868"/><rect x="636" y="776" width="328" height="28" rx="14" fill="#cfe39a"/>
+        <path d="M640 796l-30 14" stroke="#8ec96a" stroke-width="18" stroke-linecap="round"/></g>
+      <g stroke="#a5da7f" stroke-width="44" stroke-linecap="round"><g class="kaki b"><path d="M694 798l-6 46"/></g><g class="kaki"><path d="M904 798l6 46"/></g></g>
+      <g class="kepalakura"><path d="M942 786Q980 790 984 742" stroke="#a5da7f" stroke-width="40" fill="none" stroke-linecap="round"/><ellipse cx="992" cy="718" rx="42" ry="36" fill="#a5da7f"/><g class="kedipan"><circle cx="1006" cy="712" r="7" fill="#1f3326"/></g><path d="M1004 732q12 6 22-4" stroke="#1f3326" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="986" cy="730" rx="10" ry="6" fill="#ff9aa8" opacity=".6"/></g></g>
+      <g class="siput"><g transform="translate(0 884)"><path d="M-44 0Q-30-14 10-12 34-12 38-40 56-38 54-18 52 0 30 0Z" fill="#f4c49a"/><path d="M42-36l-6-22M52-36l6-20" stroke="#f4c49a" stroke-width="5" stroke-linecap="round"/><circle cx="36" cy="-60" r="5" fill="#2b1a2e"/><circle cx="58" cy="-58" r="5" fill="#2b1a2e"/><circle cx="-4" cy="-30" r="29" fill="#c76b98"/><path d="M-4-30a7 7 0 0 1 12 8 17 17 0 0 1-30-10 22 22 0 0 1 40-8" fill="none" stroke="#8f3f68" stroke-width="5" stroke-linecap="round"/><path d="M-60-18h-22M-58-34h-34M-56-50h-20" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g></g>
+      <g class="kupu"><g class="sayapk"><path d="M0 0C-26-30-40-6-20 4-36 18-16 32 0 8Z" fill="#ffb43d"/><path d="M0 0C26-30 40-6 20 4 36 18 16 32 0 8Z" fill="#ff8f5a"/></g><path d="M0-8v20" stroke="#2b1a2e" stroke-width="4" stroke-linecap="round"/></g>`,
   },
 };
