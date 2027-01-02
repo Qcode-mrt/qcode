@@ -37,7 +37,7 @@ const kepala = (n, balik) => h('header', { class: 'atas' }, balik ? h('button', 
 function rak() {
   document.title = 'Percetakan · QCode';
   app.replaceChildren(kepala('Percetakan'), h('main', {}, RAK.flatMap(([n, l]) => [h('h2', {}, n), h('ul', { class: 'rak' }, l.filter((id) => PRODUK[id]).map((id) => { const P = PRODUK[id], e = kertas(() => pamer(id)); e.dataset.kotak = 'var(--s,160px)'; return h('li', {}, h('button', { type: 'button', class: 'pr', onclick: () => { location.hash = id; } }, h('span', { class: 'meja' }, e), h('strong', {}, P.nama), h('small', {}, P.ket))); }))]),
-    h('h2', {}, 'Untuk jualan'), h('div', { class: 'alat' }, h('a', { href: '#harga' }, ik('hitung'), h('span', {}, h('strong', {}, 'Kalkulator harga cetak'), h('small', {}, 'Hitung modal, harga jual, dan untung'))), h('a', { href: '/pesan/' }, ik('pesan'), h('span', {}, h('strong', {}, 'Halaman pesan'), h('small', {}, 'Bagikan ke pelanggan, pesanan masuk ke WA'))))));
+    h('h2', {}, 'Untuk jualan'), h('div', { class: 'alat' }, h('a', { href: '/hitung/' }, ik('hitung'), h('span', {}, h('strong', {}, 'Hitung harga dan pesanan'), h('small', {}, 'Modal, harga jual, DP, dan sisa bayar'))), h('a', { href: '/pesan/' }, ik('pesan'), h('span', {}, h('strong', {}, 'Halaman pesan'), h('small', {}, 'Bagikan ke pelanggan, pesanan masuk ke WA'))))));
 }
 
 /* ---------- meja kerja ---------- */
@@ -61,5 +61,5 @@ function meja(id) {
   galeri(); form(); lukis();
   P.siap?.().then(() => { if (location.hash.slice(1) === id) { lukis(); galeri(); } }).catch(() => kabar('Teks belum termuat. Periksa internet lalu muat ulang.'));
 }
-async function rute() { mata.disconnect(); scrollTo(0, 0); const r = location.hash.slice(1); if (r === 'harga') { const { harga } = await import('./hitung.js'); document.title = 'Kalkulator harga · QCode'; const e = harga(h, kabar); app.replaceChildren(kepala('Kalkulator harga cetak', 1), e); } else if (PRODUK[r]) meja(r); else rak(); }
+async function rute() { mata.disconnect(); scrollTo(0, 0); const r = location.hash.slice(1); if (r === 'harga') location.replace('/hitung/'); else if (PRODUK[r]) meja(r); else rak(); }
 addEventListener('hashchange', rute); rute();

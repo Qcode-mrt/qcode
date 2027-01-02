@@ -2389,7 +2389,7 @@ a.pz-app:hover,a.pz-app:focus-visible{background:#ffe9a8}
 #dsh .d-nav>.d-ni[data-an].on{color:#fff!important;font-weight:700}
 #dsh .d-nav>.d-ni[data-an].on::before{border-radius:13px;background:linear-gradient(100deg,color-mix(in srgb,var(--k) 78%,#0d0818),color-mix(in srgb,var(--k) 90%,#0d0818));box-shadow:0 9px 18px -11px var(--k)}
 #dsh .d-nav>.d-ni[data-an].on>svg{color:#fff;background:#ffffff2e;box-shadow:none}#dsh .d-nav>.d-ni[data-an].on .n{background:#ffffff2e;color:#fff}
-#dsh .d-ni[data-an=kantor]{--k:#6d2f88}.d-ni[data-an=home]{--k:#7c3aed}#dsh .d-ni[data-an=fav]{--k:#b45309}#dsh .d-ni[data-an=all]{--k:#be2d78}.d-ni[data-an=catatan]{--k:#1d6b4b}.d-ni[data-an=ingat]{--k:#a03a2a}.d-ni[data-an=photobox]{--k:#a11a3e}.d-ni[data-an=kenangan]{--k:#1f6a62}.d-ni[data-an=pdf]{--k:#8f4a10}#dsh .d-ni[data-an=poster]{--k:#c2500c}
+#dsh .d-ni[data-an=kantor]{--k:#6d2f88}.d-ni[data-an=home]{--k:#7c3aed}#dsh .d-ni[data-an=fav]{--k:#b45309}#dsh .d-ni[data-an=all]{--k:#be2d78}.d-ni[data-an=catatan]{--k:#1d6b4b}.d-ni[data-an=ingat]{--k:#a03a2a}.d-ni[data-an=hitung]{--k:#c4005f}.d-ni[data-an=shift]{--k:#4f6130}.d-ni[data-an=muat]{--k:#8a6400}.d-ni[data-an=photobox]{--k:#a11a3e}.d-ni[data-an=kenangan]{--k:#1f6a62}.d-ni[data-an=pdf]{--k:#8f4a10}#dsh .d-ni[data-an=poster]{--k:#c2500c}
 #dsh .d-nav>.d-ni[hidden]{display:none!important}#dsh .d-gh{margin-top:3px;font-weight:700}#dsh .d-gh .ch{width:16px!important;height:16px!important;padding:0!important;background:none!important;flex:none;transition:transform .2s;opacity:.7}#dsh .d-gh[aria-expanded=true] .ch{transform:rotate(90deg)}#dsh .d-gh .n{margin-left:auto}#dsh .d-gh.punya{box-shadow:inset 3px 0 0 var(--k)}#dsh .d-gh[aria-expanded=true]{background:color-mix(in srgb,var(--k) 11%,transparent)}#dsh:not(.kecil) .d-nav>.d-ni[data-g]{margin-left:12px;width:calc(100% - 12px)}#dsh.kecil .d-gh .ch{display:none}
 #dsh .d-ni[data-an=g-kerja]{--k:#1f5f8b}#dsh .d-ni[data-an=g-cetak]{--k:#be2d78}#dsh .d-ni[data-an=g-foto]{--k:#b45309}
 /* Jadwal sholat lengkap: terbuka dari tombol di samping jam */
@@ -3018,6 +3018,9 @@ html.merekam .dsh.kecil .d-ni[data-an=catatan]::after{position:absolute;right:10
     video:'<rect x="3" y="6" width="12" height="12" rx="2.500"/><path d="m15 10.500 6-3.500v10l-6-3.500"/><path d="m7.500 9.800 3.6 2.200-3.6 2.200z"/>',
     percetakan:'<path d="M7 8V3.500h10V8"/><path d="M5 16.500H3.500V8h17v8.500H19"/><path d="M7 13h10v7.500H7z"/><path d="M9.500 16h5M9.500 18.300h3"/>',
     saklar:'<rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="16" cy="12" r="2.600"/>',
+    hitung:'<path d="M5.500 3.500h13v17h-13zM8.500 7h7M8.500 11.500h2M13.500 11.500h2M8.500 16h2M13.500 16h2"/>',
+    shift:'<path d="M6 5.500h12v15H6zM9.500 3.500h5v3.500h-5zM9 13.500l2 2 4-4"/>',
+    muat:'<path d="M2.500 6.500h11v10h-11zM13.500 10h4l3.500 3.500v3h-7.500M6.500 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>',
     ingat:'<path d="M5 5.500h14v14H5zM5 9.500h14M9 3.500v3.500M15 3.500v3.500"/><path d="M12 12v2.500l1.800 1.200"/>',
     catatan:'<path d="M6 3.500h9l4 4V20.500H6z"/><path d="M15 3.500v4h4"/><path d="M9 11h6M9 14.500h4"/><circle cx="16.500" cy="16.500" r="1.600"/>',
     kreasi:'<path d="M5 4h14v9l-6 7H5z"/><path d="M19 13h-6v7"/><path d="M12 6.500l1 2 2.200.3-1.600 1.500.4 2.200-2-1-2 1 .4-2.200L8.800 8.800 11 8.500z"/>',
@@ -4018,11 +4021,14 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
           ['ai', 'Qcode AI', 'ai', null, () => { bukaAlat(AI_URL); }],
           ['catatan', 'Catatan & Rekam', 'catatan', null, () => { bukaAlat(CATATAN_URL); }],
           ['ingat', 'Masa Berlaku', 'ingat', ingatDekat(), () => { bukaAlat(INGAT_URL); }],
+          ['shift', 'Serah Terima Shift', 'shift', null, () => { bukaAlat(SHIFT_URL); }],
+          ['muat', 'Hitung Muat Truk', 'muat', null, () => { bukaAlat(MUAT_URL); }],
           ['excel', 'Template Excel', 'xls', EXCEL.length, () => showPage('excel')],
           ['nota', 'Nota & Kop Surat', 'nota', null, () => { bukaAlat(DOKUMEN_URL); }],
           ['odner', 'Buat Label', 'odner', null, () => { bukaAlat(ODNER_URL); }],
           ['pdf', 'Alat PDF & Foto', 'pdf', null, () => { bukaAlat(PDF_URL); }]],
-        [['g-cetak', 'Cetak dan desain', 'percetakan'], ['undangan', 'Undangan', 'amplop', null, () => { bukaAlat(UNDANGAN_URL); }],
+        [['g-cetak', 'Cetak dan desain', 'percetakan'], ['hitung', 'Hitung & Pesanan', 'hitung', null, () => { bukaAlat(HITUNG_URL); }],
+          ['undangan', 'Undangan', 'amplop', null, () => { bukaAlat(UNDANGAN_URL); }],
           ['poster', 'Studio Poster', 'poster', null, () => { closeDrawer(); $('#btnPoster').click(); }],
           ['idcard', 'Cetak ID Card', 'idcard', null, () => { bukaAlat(IDCARD_URL); }],
           ['pasfoto', 'Cetak Pas Foto', 'pasfoto', null, () => { bukaAlat(FOTO_URL); }],
@@ -4877,7 +4883,7 @@ function tesLaporQcode() {
 
   /* ===== Tombol perkecil dan perbesar menu (komputer) ===== */
   (() => {
-    const KET = { saklar:'Hentikan atau jalankan lagi aplikasimu', poster:'Bikin poster aplikasi', catatan:'Ketik, bicara, foto, atau rekam rapat, lalu direkap', photobox:'Jepret 3, 2, 1, lalu cetak strip fotonya', kenangan:'Foto dan cerita keluarga jadi buku', ingat:'SIM, STNK, garansi, servis: kapan habisnya', pdf:'Kompres PDF dan foto, PDF ke Word, gabung, pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, kata, ayat, poster, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
+    const KET = { saklar:'Hentikan atau jalankan lagi aplikasimu', poster:'Bikin poster aplikasi', catatan:'Ketik, bicara, foto, atau rekam rapat, lalu direkap', photobox:'Jepret 3, 2, 1, lalu cetak strip fotonya', kenangan:'Foto dan cerita keluarga jadi buku', hitung:'Harga cetak, DP, dan sisa bayar', shift:'Kondisi dan pekerjaan antar shift, kirim ke grup', muat:'Berapa dus atau palet yang muat di truk', ingat:'SIM, STNK, garansi, servis: kapan habisnya', pdf:'Kompres PDF dan foto, PDF ke Word, gabung, pisah', home:'Halaman depan: jam, cuaca, sholat, minum', kalender:'Tanggal merah, acara, dan jadwal puasa', fav:'Aplikasi yang kamu beri bintang', all:'Daftar semua aplikasi', excel:'Template Excel dan belajar rumus', kantor:'Kantor virtual dengan tim AI', ai:'Asisten AI buat tanya dan minta tolong', undangan:'Undangan digital buat dikirim lewat WA', nota:'Nota, invoice, kuitansi, dan kop surat', pasfoto:'Ganti latar, pakai jas, susun, lalu cetak', idcard:'Kartu karyawan, pelajar, dan panitia', studio:'CV, kartu nama, stiker, dan sertifikat', belajar:'Lembar mewarnai, menulis, dan berhitung', video:'Bikin video dan kirim ke medsos', status:'Kirim video ke status media sosial', percetakan:'Kalender, Yasin, spanduk, dan kartu', kreasi:'Stiker dinding, kata, ayat, poster, dan buku', odner:'Label odner, kiriman, rak, dan daftar barang', poster:'Desain poster dan flyer jualan', admin:'Tambah atau ubah aplikasi', bio:'Atur masuk pakai sidik jari', lock:'Keluar dan kunci portal' };
     const dsh = $('#dsh'), S = $('.d-side'), tip = h('div', {class:'d-tip', role:'tooltip', hidden:''}), PC = matchMedia('(min-width:901px)'), kecil = () => PC.matches && dsh.classList.contains('kecil'); document.body.append(tip);
     const b = h('button', {type:'button', class:'d-ciut', id:'dCiut'}); const gbr = (kls, kotak, d) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), q = document.createElementNS(s.namespaceURI, 'path'); s.setAttribute('class', kls); s.setAttribute('viewBox', kotak); s.setAttribute('preserveAspectRatio', 'none'); s.setAttribute('aria-hidden', 'true'); q.setAttribute('d', d); s.append(q); return s; };
     b.append(gbr('bn', '0 0 22 84', 'M0 0C0 16 22 17 22 34V50C22 67 0 68 0 84Z'), gbr('pn', '0 0 24 24', 'M15 5l-7 7 7 7')); S.prepend(h('div', {class:'d-hd'}, $('.d-brand'))); dsh.append(b);
@@ -5428,6 +5434,9 @@ function tesLaporQcode() {
   const INGAT_URL = 'https://qcode-mrt.vercel.app/ingat/';   // masa berlaku SIM, STNK, garansi, servis
   /** Jumlah yang sudah lewat atau habis dalam 30 hari, untuk angka di menu. */
   function ingatDekat() { try { const b = Date.now() + 30 * 864e5; return JSON.parse(localStorage.getItem('qcode.ingat') || '[]').filter(x => new Date(`${x.tgl}T00:00`) <= b).length || null; } catch { return null; } }
+  const HITUNG_URL = 'https://qcode-mrt.vercel.app/hitung/';   // harga cetak dan buku pesanan
+  const SHIFT_URL = 'https://qcode-mrt.vercel.app/shift/';   // serah terima shift
+  const MUAT_URL = 'https://qcode-mrt.vercel.app/muat/';   // hitung muat truk
   const KREASI_URL = 'https://qcode-mrt.vercel.app/kreasi/';   // stiker dinding, buku gambar, buku tulis
   const PHOTOBOX_URL = 'https://qcode-mrt.vercel.app/photobox/';   // jepret beruntun, bingkai strip, cetak 4R
   const KENANGAN_URL = 'https://qcode-mrt.vercel.app/kenangan/';   // buku foto yang bisa dibolak-balik
@@ -5438,7 +5447,7 @@ function tesLaporQcode() {
   /* ===== Alat dibuka di dalam portal: menggantikan dashboard, menu samping tetap di tempat ===== */
   const AL = { rumah:null, pool:new Map(), kini:'', jdl:'' };
   // Yang memakai kamera atau gambar 3D ditutup saat ditinggal. Sisanya disimpan, jadi isinya tidak hilang saat pindah menu.
-  const AL_LEPAS = new Set(['/kantor/', '/photobox/', '/foto/']), AL_TETAP = '/catatan/', AL_MENU = { '/kantor/':'kantor', '/ai/':'ai', '/catatan/':'catatan', '/ingat/':'ingat', '/undangan/':'undangan', '/dokumen/':'nota', '/foto/':'pasfoto', '/photobox/':'photobox', '/kenangan/':'kenangan', '/idcard/':'idcard', '/cetak/':'studio', '/belajar/':'belajar', '/video/studio/':'video', '/status/':'status', '/percetakan/':'percetakan', '/kreasi/':'kreasi', '/dinding/':'kreasi', '/odner/':'odner', '/pdf/':'pdf', '/poster/':'poster', '/rumus/':'excel' };
+  const AL_LEPAS = new Set(['/kantor/', '/photobox/', '/foto/']), AL_TETAP = '/catatan/', AL_MENU = { '/kantor/':'kantor', '/ai/':'ai', '/catatan/':'catatan', '/ingat/':'ingat', '/hitung/':'hitung', '/shift/':'shift', '/muat/':'muat', '/undangan/':'undangan', '/dokumen/':'nota', '/foto/':'pasfoto', '/photobox/':'photobox', '/kenangan/':'kenangan', '/idcard/':'idcard', '/cetak/':'studio', '/belajar/':'belajar', '/video/studio/':'video', '/status/':'status', '/percetakan/':'percetakan', '/kreasi/':'kreasi', '/dinding/':'kreasi', '/odner/':'odner', '/pdf/':'pdf', '/poster/':'poster', '/rumus/':'excel' };
   const AL_NAMA = { '/rumus/':'Belajar Rumus Excel', '/dinding/':'Stiker Dinding', '/poster/':'Studio Poster' };
   const adaBunyi = () => !!MS.src || !au.paused || !aud.paused, alKunci = (p) => p.replace(/index\.html$/, '');
   /** Warna menu samping dan bar atas mengikuti menu yang sedang aktif. */
