@@ -4,7 +4,7 @@ import { q, nomor, dadu, K, G, garis, aman, lebar } from '../kreasi/alat.js';
 import { ADEGAN } from './adegan3.js';
 import { hero, GENG } from './hero.js';
 import { karakter, SIAP_KAR } from './karakter.js';
-import { GAYA, RESEP, KATA, susun, tebal } from './kata.js';
+import { GAYA, RESEP, RESEP_P, panjang, KATA, susun, tebal } from './kata.js';
 import { AYAT } from './ayat.js';
 import { palet, warna } from './palet.js';
 let foto = {}; export const pakaiFoto = (f) => { foto = f; };
@@ -35,7 +35,7 @@ export const svgKartu = (k, tema) => `<svg viewBox="0 0 100 140" aria-hidden="tr
 /* ---------- pembuat kartu siap pakai ---------- */
 let urut = 0; const kid = () => `b${Date.now().toString(36)}${++urut}`; export const benihBaru = kid;
 export const kataBaru = (t, x = {}) => ({ j: 'k', t, g: 'polos', f: 'Fredoka', c: 4, d: 5, x: 50, y: 70, w: 80, h: 50, r: 0, ...x });
-export const kartuKata = (t, n) => { const [l, g, f, c, d, w, h, r] = RESEP[((n % RESEP.length) + RESEP.length) % RESEP.length]; return { l, b: `k${n}`, o: [kataBaru(t, { g, f, c, d, w, h, r })] }; };
+export const kartuKata = (t, n) => { const R = panjang(t) ? RESEP_P : RESEP, [l, g, f, c, d, w, h, r] = R[((n % R.length) + R.length) % R.length]; return { l, b: `k${n}`, o: [kataBaru(t, { g, f, c, d, w, h, r })] }; };
 // latar, warna tulisan, warna hiasan, letak dan ukuran
 const RA = [['gerbang', 4, 3, 76, 62, 84], ['bingkaigaris', 4, 3, 70, 72, 104], ['gradasigelap', 0, 5, 70, 82, 112], ['jendelaislam', 4, 3, 70, 64, 96], ['bingkaidaun', 4, 3, 72, 74, 92], ['terang', 3, 4, 70, 82, 112], ['gelap', 5, 1, 70, 82, 112], ['awanatas', 4, 4, 70, 78, 96], ['kuat', 0, 5, 70, 80, 110], ['gradasi', 4, 4, 70, 80, 110]];
 export const kartuAyat = (i, n) => { const [l, c, d, y, w, h] = RA[((n % RA.length) + RA.length) % RA.length]; return { l, b: `a${n}`, o: [{ j: 'a', i, f: 'QSerif', c, d, x: 50, y, w, h, r: 0, arti: true }] }; };

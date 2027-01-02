@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buku Yasin dan Tahlil · QCode</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'">
+<meta name="description" content="Buku Yasin, tahlil, doa, dan surah pendek untuk dibaca di HP, lengkap dengan latin dan arti.">
+<meta name="theme-color" content="#0d3b30">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d3b30'/%3E%3Cpath d='M8 27V14q0-6 8-10 8 4 8 10v13z' fill='none' stroke='%23d9b560' stroke-width='2.400'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<section id="sampul"></section>
+<div id="baca" hidden>
+<header><button type="button" id="keSampul" aria-label="Kembali ke sampul"></button><button type="button" id="judul"></button><button type="button" id="atur" aria-label="Tampilan"></button></header>
+<main id="meja"><div id="buku"></div></main>
+<footer><button type="button" id="mundur"></button><button type="button" id="hal" aria-live="polite"></button><button type="button" id="maju"></button></footer>
+</div>
+<dialog id="isi" aria-label="Daftar isi"></dialog><dialog id="tampilan" aria-label="Tampilan"></dialog>
+<noscript>Aktifkan JavaScript untuk membaca buku ini.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

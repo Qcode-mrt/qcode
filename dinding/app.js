@@ -3,19 +3,21 @@ import { h } from '../dokumen/lembar.js';
 import { svg, dadu } from '../kreasi/alat.js';
 import { PALET, palet } from './palet.js';
 import { svgKartu, pakaiFoto, kartuKata, kartuAyat, kartuGambar, kartuKarakter, kartuLucu, kartuFoto, kartuHero, GENG, GAMBARAN, SIAP_KAR, KATA, AYAT, NAMA, TOKOH, benihBaru } from './kartu.js';
-import { KEL_KATA, RESEP } from './kata.js';
+import { KEL_KATA, RESEP, RESEP_P, panjang } from './kata.js';
 import { KEL_AYAT } from './ayat.js';
 import { namaKar } from './karakter.js';
 import { UKURAN, SUSUN, letakan, gambarDinding, lembar } from './cetak.js';
 import { gambar as jadiGambar, pdf, cetak } from '../kreasi/ekspor.js';
 import { baca, tulis } from './simpan.js';
 import { bukaSunting } from './sunting.js';
+import { halFotoku } from './fotoku.js';
 
 await Promise.all(['600 20px Fredoka', '400 20px QAnton', '400 20px QBangers', '800 20px QBrico', '400 20px QCaveat', '400 20px QKaushan', '400 20px QLilita', '400 20px QShrik', '800 20px QUnbound', '400 20px QYeseva', '400 20px QSerif', '500 20px QCinzel', '400 20px QVibes', '700 20px QBarlow'].map((f) => document.fonts.load(f)).concat(document.fonts.load('400 20px Amiri', 'ب'))).catch(() => {});
-const $ = (s) => document.querySelector(s), app = $('#app'), TAB = { kolase: 'Kolase', kata: 'Kata', ayat: 'Ayat', karakter: 'Karakter' }, TEMBOK = ['#f3efe6', '#ffffff', '#f6e3e3', '#dfe8dc', '#e6e0f0', '#cfd8dc', '#3b3a40'];
+const $ = (s) => document.querySelector(s), app = $('#app'), TAB = { fotoku: 'Fotoku', kolase: 'Kolase', kata: 'Kata', ayat: 'Ayat', karakter: 'Karakter' }, TEMBOK = ['#f3efe6', '#ffffff', '#f6e3e3', '#dfe8dc', '#e6e0f0', '#cfd8dc', '#3b3a40'];
 const lama = (await baca('keadaan')) || {}, foto = (await baca('foto')) || {}; pakaiFoto(foto);
-const S = { tab: 'kolase', tema: 'mawar', susun: 'hati', isi: { gambar: 1, karakter: 1, hero: 1, kata: 1, ayat: 0 }, uk: 'k4', tembok: 0, kelKata: 'semangat', kelAyat: 'tenang', kelKar: 'hero', teks: '', kartu: [], ...lama };
+const S = { tab: 'fotoku', tema: 'mawar', susun: 'hati', isi: { gambar: 1, karakter: 1, hero: 1, kata: 1, ayat: 0 }, uk: 'k4', tembok: 0, kelKata: 'panjang', kelAyat: 'tenang', kelKar: 'hero', teks: '', kartu: [], ...lama };
 if (lama.isi && lama.isi.hero === undefined) { S.isi = { ...lama.isi, hero: 1 }; S.kelKar = 'hero'; }   // pengguna lama ikut melihat jagoan
+if (!lama.kenalFoto) { S.tab = 'fotoku'; S.kenalFoto = 1; }   // bagian baru langsung kelihatan
 if (TAB[location.hash.slice(1)]) S.tab = location.hash.slice(1); if (!PALET[S.tema]) S.tema = 'mawar'; if (!SUSUN[S.susun]) S.susun = 'hati';
 let js; const simpan = () => { clearTimeout(js); js = setTimeout(() => tulis('keadaan', JSON.parse(JSON.stringify(S))), 400); }, simpanFoto = () => tulis('foto', foto);
 let tk; export const kabar = (t, ms = 4200) => { const e = $('#kabar'), w = [...document.querySelectorAll('dialog[open]')].pop() || document.body; if (e.parentNode !== w) w.append(e); e.textContent = t; e.classList.add('ada'); clearTimeout(tk); tk = setTimeout(() => e.classList.remove('ada'), ms); };
@@ -45,14 +47,14 @@ export async function kirim(jenis, tombol, hasil, nama) {
   if (document.body.dataset.sibuk) return; document.body.dataset.sibuk = 1; tombol.classList.add('jalan');
   try {
     await new Promise((r) => setTimeout(r, 30));
-    if (jenis === 'cetak') cetak(hasil()); else if (jenis === 'gambar') { const { s, mm } = hasil(); unduh(await jadiGambar(s, mm), `${nama}.jpg`); kabar('Gambar tersimpan.'); } else {
-      const b = await pdf(hasil(), lapor), f = new File([b], `${nama}.pdf`, { type: 'application/pdf' });
+    if (jenis === 'cetak') cetak(await hasil()); else if (jenis === 'gambar') { const { s, mm } = await hasil(); unduh(await jadiGambar(s, mm), `${nama}.jpg`); kabar('Gambar tersimpan.'); } else {
+      const b = await pdf(await hasil(), lapor), f = new File([b], `${nama}.pdf`, { type: 'application/pdf' });
       if (jenis === 'wa' && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); kabar('Selesai.'); return; } catch (e) { if (e.name === 'AbortError') return kabar('Batal dikirim.'); } }
       unduh(b, f.name); kabar(jenis === 'wa' ? 'PDF sudah diunduh. Lampirkan berkasnya di WhatsApp.' : 'PDF sudah diunduh.');
     }
   } catch (e) { console.error(e); kabar('Belum berhasil. Coba sekali lagi.'); } finally { delete document.body.dataset.sibuk; tombol.classList.remove('jalan'); }
 }
-const tombolCetak = (hasil, nama, gambarSatu) => h('div', { class: 'ak' }, [['wa', 'wa', 'Kirim PDF ke WA', 'tu'], ['cetak', 'cetak', 'Cetak', 'tb'], ['pdf', 'unduh', 'PDF', 'tb'], ['gambar', 'gambar', 'Gambar', 'tb']].map(([a, i, n, k]) => h('button', { type: 'button', class: k, onclick: (e) => kirim(a, e.currentTarget, a === 'gambar' ? gambarSatu : hasil, nama) }, ik(i), n)));
+export const tombolCetak = (hasil, nama, gambarSatu) => h('div', { class: 'ak' }, [['wa', 'wa', 'Kirim PDF ke WA', 'tu'], ['cetak', 'cetak', 'Cetak', 'tb'], ['pdf', 'unduh', 'PDF', 'tb'], ['gambar', 'gambar', 'Gambar', 'tb']].map(([a, i, n, k]) => h('button', { type: 'button', class: k, onclick: (e) => kirim(a, e.currentTarget, a === 'gambar' ? gambarSatu : hasil, nama) }, ik(i), n)));
 export const pilihUkuran = (sesudah) => h('div', { class: 'cp uk', role: 'group', 'aria-label': 'Ukuran cetak' }, Object.entries(UKURAN).map(([k, [a, b]]) => h('button', { type: 'button', 'aria-pressed': String(k === S.uk), onclick: (e) => { S.uk = k; simpan(); [...e.currentTarget.parentNode.children].forEach((x) => x.setAttribute('aria-pressed', String(x === e.currentTarget))); sesudah?.(); } }, h('strong', {}, a), h('small', {}, b))));
 export const cetakSatu = (k) => [h('h3', {}, 'Ukuran dan cetak'), pilihUkuran(), tombolCetak(() => lembar([k()], S.tema, S.uk), 'Stiker dinding', () => ({ s: svg(100, 140, [200, 280], svgKartu(k(), S.tema).replace('<svg ', '<svg x="0" y="0" width="100" height="140" ')), mm: [200, 280] }))];
 export const temaKini = () => S.tema;
@@ -73,7 +75,7 @@ function halKolase() {
 }
 const galeri = (daftar) => h('ul', { class: 'gl' }, daftar.map(([k, nama]) => h('li', {}, h('button', { type: 'button', class: 'kb', 'aria-label': nama, onclick: () => sunting(k, { masuk: (x) => { const n = letakan(S.susun).o.length; if (S.kartu.length < n) acakIsi(false); let i = S.kartu.slice(0, n).findIndex((z) => !z.tetap); if (i < 0) i = 0; S.kartu[i] = { ...x, tetap: 1 }; simpan(); kabar(`Masuk ke kolase, kartu nomor ${i + 1}.`); } }) }, nanti(() => svgKartu(k, S.tema))))));
 let jt; function halKata() {
-  const isi = h('div'), gb = () => { mata.disconnect(); const t = S.teks.trim(); isi.replaceChildren(galeri(t ? RESEP.map((_, n) => [kartuKata(t, n), `${t}, gaya ${n + 1}`]) : KATA[S.kelKata].flatMap((x, i) => [[kartuKata(x, i * 5 + 2), x], [kartuKata(x, i * 5 + 13), x]]))); }; const kt = h('textarea', { rows: '2', maxlength: '120', placeholder: 'Tulis kata-katamu, semua gaya langsung ikut', 'aria-label': 'Kata-katamu', oninput: (e) => { S.teks = e.target.value; clearTimeout(jt); jt = setTimeout(() => { simpan(); gb(); }, 350); } }); kt.value = S.teks; gb();
+  const isi = h('div'), gb = () => { mata.disconnect(); const t = S.teks.trim(); isi.replaceChildren(galeri(t ? (panjang(t) ? RESEP_P : RESEP).map((_, n) => [kartuKata(t, n), `${t}, gaya ${n + 1}`]) : KATA[S.kelKata].flatMap((x, i) => [[kartuKata(x, i * 5 + 2), x], [kartuKata(x, i * 5 + 13), x]]))); }; const kt = h('textarea', { rows: '3', maxlength: '420', placeholder: 'Tulis kata-katamu, boleh panjang. Baris pertama jadi judul.', 'aria-label': 'Kata-katamu', oninput: (e) => { S.teks = e.target.value; clearTimeout(jt); jt = setTimeout(() => { simpan(); gb(); }, 350); } }); kt.value = S.teks; gb();
   return [h('div', { class: 'sd' }, kt), chip(KEL_KATA, S.teks.trim() ? '' : S.kelKata, (k) => { S.kelKata = k; S.teks = ''; simpan(); halaman(); }, 'Kelompok kata'), pilihTema(halaman), isi];
 }
 const halAyat = () => [chip(KEL_AYAT, S.kelAyat, (k) => { S.kelAyat = k; simpan(); halaman(); }, 'Kelompok ayat'), pilihTema(halaman), h('p', { class: 'kt' }, 'Terjemah Kementerian Agama. Tempel di tempat yang bersih dan tinggi, jangan di dekat toilet.'), galeri(AYAT.map((a, i) => [i, a]).filter(([, a]) => a[0] === S.kelAyat).map(([i, a], n) => [kartuAyat(i, n), a[3]]))];
@@ -81,7 +83,7 @@ const halKar = () => [chip({ hero: 'Jagoan', baru: 'Geng QCode', lucu: 'Hewan, b
 function halaman() {
   const y = scrollY, gs = [...app.querySelectorAll('.cp')].map((x) => x.scrollLeft); mata.disconnect();
   app.replaceChildren(h('header', { class: 'atas' }, h('button', { type: 'button', class: 'bl', 'aria-label': 'Kembali', onclick: () => { if (history.length > 1) history.back(); else location.href = '/'; } }, ik('kembali')), h('h1', {}, 'Stiker Dinding')),
-    h('nav', { class: 'jn', 'aria-label': 'Bagian' }, Object.entries(TAB).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(k === S.tab), onclick: () => { if (S.tab === k) return; S.tab = k; simpan(); history.replaceState(null, '', `#${k}`); halaman(); scrollTo(0, 0); } }, n))), h('main', {}, { kolase: halKolase, kata: halKata, ayat: halAyat, karakter: halKar }[S.tab]()));
+    h('nav', { class: 'jn', 'aria-label': 'Bagian' }, Object.entries(TAB).map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(k === S.tab), onclick: () => { if (S.tab === k) return; S.tab = k; simpan(); history.replaceState(null, '', `#${k}`); halaman(); scrollTo(0, 0); } }, n))), h('main', {}, { fotoku: halFotoku, kolase: halKolase, kata: halKata, ayat: halAyat, karakter: halKar }[S.tab]()));
   scrollTo(0, y); app.querySelectorAll('.cp').forEach((x, i) => { x.scrollLeft = gs[i] || 0; const a = x.querySelector('[aria-pressed=true]'); if (a && (a.offsetLeft < x.scrollLeft || a.offsetLeft + a.offsetWidth > x.scrollLeft + x.clientWidth)) x.scrollLeft = a.offsetLeft - 40; });
 }
 if (!S.kartu.length) acakIsi(); halaman();
