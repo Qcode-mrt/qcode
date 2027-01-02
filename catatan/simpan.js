@@ -1,6 +1,7 @@
 // Penyimpanan catatan: selalu masuk ke perangkat dulu, lalu disamakan ke Google Sheet dan Drive pemilik bila ada internet.
 import { adaSesi, apiSesi } from '../ai/api.js';
 import { keMp3 } from './rekam.js';
+import { teksBerjam } from './notulen.js';
 let _db; const db = () => _db ??= new Promise((r, g) => { const q = indexedDB.open('qcode-catatan', 1); q.onupgradeneeded = () => { for (const t of ['isi', 'berkas', 'info']) q.result.createObjectStore(t); }; q.onsuccess = () => r(q.result); q.onerror = () => { _db = null; g(q.error); }; });
 const jalan = async (toko, mode, f) => { const t = (await db()).transaction(toko, mode), q = f(t.objectStore(toko)); return new Promise((r, g) => { t.oncomplete = () => r(q?.result); t.onerror = t.onabort = () => g(t.error); }); };
 const ambil = (t, k) => jalan(t, 'readonly', (s) => s.get(k)), taruh = (t, k, v) => jalan(t, 'readwrite', (s) => s.put(v, k)), buang = (t, k) => jalan(t, 'readwrite', (s) => s.delete(k));
@@ -42,7 +43,7 @@ async function unggah(c) {
 async function proses(c, apa) {
   let lalu = ''; for (const [i, r] of c.rekam.entries()) { if (r.teks == null && r.berkas) { kerja(c, c.rekam.length > 1 ? `Menulis ucapan, bagian ${i + 1} dari ${c.rekam.length}…` : 'Menulis ucapan jadi teks…'); r.teks = (await apiSesi('catSalin', r.berkas, lalu)).teks || '[hening]'; await simpan(c); kabar(c.id); } lalu = (r.teks || '').slice(-400); }
   if (antri[c.id] !== apa) return; if (apa === 'rekap' && (teksPenuh(c).length > 15 || c.foto.length)) {
-    kerja(c, 'Membuat rekap…'); const r = await apiSesi('catRekap', { jenis: c.jenis, judul: c.judul, teks: teksPenuh(c), foto: c.foto.map((f) => f.berkas).filter(Boolean), tanggal: new Date(c.dibuat).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) });
+    kerja(c, 'Membuat rekap…'); const r = await apiSesi('catRekap', { jenis: c.jenis, judul: c.judul, teks: teksBerjam(c), foto: c.foto.map((f) => f.berkas).filter(Boolean), tanggal: new Date(c.dibuat).toLocaleString('id-ID', { dateStyle: 'full', timeStyle: 'short' }) });
     const dulu = new Set((c.rekap?.tugas || []).filter((t) => t.ok).map((t) => t.teks)); r.tugas.forEach((t) => { if (dulu.has(t.teks)) t.ok = 1; }); c.rekap = r; if (!c.judul.trim()) c.judul = r.judul; if (r.aplikasi && c.jenis === 'catatan') c.jenis = 'aplikasi';
   }
   if (apa === 'rekap') { c.dasar = sidik(c); await simpan(c); }
