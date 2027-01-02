@@ -3825,9 +3825,7 @@ Dangdut Koplo|Ditinggal Rabi (Nella Kharisma)=shyzK9coGWM;Juragan Empang (Nella 
     const nav = [
       ...[['', ['home', 'Beranda', 'home', null, () => showPage('home')],
           ['fav', 'Favorit', 'star', state.fav.size, () => toAll('fav')],
-          ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')],
-          ['yasin', 'Buku Ibadah', 'yasin', null, () => { bukaAlat(YASIN_URL); }],
-          ['saklar', 'Saklar Aplikasi', 'saklar', apps.filter(a => a.berhenti).length || null, () => { closeDrawer(); NT.saklar(); }]],
+          ['all', 'Semua aplikasi', 'grid', apps.length, () => toAll('all')]],
         [['g-kerja', 'Kerja', 'kantor'], ['kantor', 'Kantor AI', 'kantor', null, () => { bukaAlat(KANTOR_URL); }],
           ['ai', 'Qcode AI', 'ai', null, () => { bukaAlat(AI_URL); }],
           ['catatan', 'Catatan & Rekam', 'catatan', null, () => { bukaAlat(CATATAN_URL); }],
@@ -5262,7 +5260,7 @@ function tesLaporQcode() {
   const AL = { rumah:null, pool:new Map(), kini:'', jdl:'' };
   // Yang memakai kamera atau gambar 3D ditutup saat ditinggal. Sisanya disimpan, jadi isinya tidak hilang saat pindah menu.
   const AL_LEPAS = new Set(['/kantor/', '/photobox/', '/foto/']), AL_TETAP = '/catatan/', AL_MENU = { '/kantor/':'kantor', '/ai/':'ai', '/catatan/':'catatan', '/ingat/':'ingat', '/yasinan/':'yasin', '/hitung/':'hitung', '/shift/':'shift', '/muat/':'muat', '/undangan/':'undangan', '/dokumen/':'nota', '/foto/':'pasfoto', '/photobox/':'photobox', '/kenangan/':'kenangan', '/idcard/':'idcard', '/cetak/':'studio', '/belajar/':'belajar', '/video/studio/':'video', '/status/':'status', '/percetakan/':'percetakan', '/kreasi/':'kreasi', '/dinding/':'kreasi', '/odner/':'odner', '/rambu/':'rambu', '/pdf/':'pdf', '/poster/':'poster', '/rumus/':'excel' };
-  const AL_NAMA = { '/rumus/':'Belajar Rumus Excel', '/dinding/':'Stiker Dinding', '/poster/':'Studio Poster' };
+  const AL_NAMA = { '/yasinan/':'Buku Ibadah', '/rumus/':'Belajar Rumus Excel', '/dinding/':'Stiker Dinding', '/poster/':'Studio Poster' };
   const adaBunyi = () => !!MS.src || !au.paused || !aud.paused, alKunci = (p) => p.replace(/index\.html$/, '');
   /** Warna menu samping dan bar atas mengikuti menu yang sedang aktif. */
   function warnaMenu() { const on = $('#dNav > .d-ni.on'); $('#dsh').style.setProperty('--kx', (on && getComputedStyle(on).getPropertyValue('--k').trim()) || '#7c3aed'); document.dispatchEvent(new Event('menuaktif')); }
