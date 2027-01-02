@@ -15,7 +15,7 @@ const CSS = `
 .orn .arah{transform-origin:60px 60px;transition:transform .16s}.orn.kiri .arah{transform:scaleX(-1)}
 .orn .pz{display:none}.orn[data-p=lari] .p-lari,.orn[data-p=duduk] .p-duduk,.orn[data-p=tepuk] .p-duduk,.orn[data-p=tutup] .p-duduk,.orn[data-p=tidur] .p-tidur,.orn[data-p=gantung] .p-gantung{display:inline}.orn[data-p=gantung] .arah{animation:orAyun 1s ease-in-out infinite;transform-origin:60px -10px}.orn.puff svg{animation:orPuff .5s}
 #tikus{position:fixed;left:0;top:0;width:46px;height:34px;margin:-32px 0 0 -23px;z-index:57;pointer-events:none;will-change:transform}#tikus[hidden]{display:none}#tikus svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #0004)}#tikus.kiri svg{transform:scaleX(-1)}#tikus .tk1,#tikus .tk2{transform-box:fill-box;transform-origin:50% 0;animation:orKaki .14s linear infinite alternate}#tikus .tk2{animation-direction:alternate-reverse}#tikus.henti .tk1,#tikus.henti .tk2{animation:none}#tikus .eko{transform-origin:12px 24px;animation:orEkor .5s ease-in-out infinite}#tikus.henti .kpl{transform-origin:34px 22px;animation:orEndus .22s ease-in-out infinite alternate}
-.orn .kp{transition:transform .25s;transform-box:view-box}.orn:is([data-p=lari],[data-p=makan]) .kp{display:none}.orn[data-p=tidur] .kp{transform:translate(31px,40px) rotate(5deg) scale(.9)}#oren.rumah[data-p=tidur] .kp{transform:translate(27px,27px) rotate(-5deg) scale(.86)}@media(max-width:900px){body:has(#dsh.open) :is(.orBrg:not(#orBantal,#orSelimut),.orn:not(.rumah),#tikus,.orAwan){opacity:0}}
+.orn .kp{transition:transform .25s;transform-box:view-box}.orn:is([data-p=lari],[data-p=makan]) .kp{display:none}.orn[data-p=tidur] .kp{transform:translate(31px,40px) rotate(5deg) scale(.9)}#oren.rumah[data-p=tidur] .kp{transform:translate(27px,27px) rotate(-5deg) scale(.86)}@media(max-width:900px){body:has(#dsh.open) :is(.orBrg:not(#orBantal,#orSelimut),.orn:not(.rumah),#tikus){opacity:0}}
 .orn .mnk{transform:translate(var(--px,0),var(--py,0));transition:transform .12s}
 .orn .buka{transform-box:fill-box;transform-origin:center;animation:orKedip 4.300s infinite}.orn .rem{opacity:0}.orn.senang .rem,.orn[data-p=tidur] .rem{opacity:1}.orn.senang .buka,.orn[data-p=tidur] .buka{opacity:0}
 .orn .tgn,.orn .mata-tutup{display:none}.orn[data-p=tepuk] .tgn,.orn[data-p=tutup] .mata-tutup{display:inline}.orn .tgn{transform-origin:72px 76px;animation:orTepuk .34s ease-in-out infinite alternate}.orn[data-p=tutup]:not(.intip) .mnk{opacity:0}.orn.intip .tk{transform:translateY(9px)}.orn .tk{transition:transform .2s}
@@ -39,7 +39,8 @@ const CSS = `
 .orn.ulat .arah{transform:none}.orn.ulat svg{animation:orUlat 1.400s ease-in-out}@keyframes orUlat{30%{transform:scale(1.220,.74)}65%{transform:scale(.88,1.160)}}
 .orBrg{position:fixed;left:0;top:0;pointer-events:none;z-index:56;will-change:transform}.orBrg svg{display:block;overflow:visible;filter:drop-shadow(0 2px 3px #0004)}.orBrg[hidden]{display:none}#dsh.ada-rumah .d-side .d-foot{margin-top:122px}@media(min-width:901px){#dsh.kecil.ada-rumah .d-side .d-foot{margin-top:66px}}#orBantal{z-index:57;transform-origin:0 0}#orBantal svg{transform-origin:50% 100%}#orBantal.mini .pot{display:none}#orSelimut{z-index:60;transform-origin:0 0}#orSelimut svg{transform-origin:60% 100%}#anak.rumah{z-index:59}#orBantal .cahya{animation:orCahya 3s ease-in-out infinite}@keyframes orCahya{50%{opacity:.25}}
 #orenPanel .op-a{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-bottom:12px}#orenPanel .op-a button{min-height:64px;display:grid;justify-items:center;align-content:center;gap:4px;border:0;border-radius:13px;background:#e67a2b1f}#orenPanel .op-a svg{width:30px;height:24px}
-.orn.umpet{clip-path:inset(-170px -170px 3px -170px)}.orn.umpet>i{display:block;width:100%;height:100%;translate:0 calc(var(--sk)*100%)}.orn.umpet.samping{clip-path:inset(-170px -170px -20px 0)}.orn.umpet.samping>i{translate:calc(var(--sk)*-102%) 0}.orAwan{position:fixed;z-index:54;width:88px;height:34px;pointer-events:none;filter:drop-shadow(0 4px 6px #0003)}.orAwan svg{display:block}
+.orn.umpet{clip-path:inset(-170px -170px 3px -170px)}.orn.umpet>i{display:block;width:100%;height:100%;translate:0 calc(var(--sk)*100%)}.orn.umpet.samping{clip-path:inset(-170px -170px -20px 0)}.orn.umpet.samping>i{translate:calc(var(--sk)*-102%) 0}
+#tikus.intai.lubang{clip-path:inset(-40px -40px 3px -40px)}#tikus.intai.lubang svg{translate:0 calc(var(--tt,0)*100%)}
 #orenPanel .op-w.op-r{grid-template-columns:repeat(3,1fr)}#orenPanel .op-w.op-r svg{width:70px;height:54px}.orJejak{position:fixed;z-index:55;pointer-events:none;color:#ffb35c}.orJejak svg{position:absolute;left:-10px;top:3px;fill:currentColor;animation:orJjk 1.400s ease-out both}.orJejak i{position:absolute;left:-4px;top:-7px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.8;animation:orDebu .5s ease-out both;--dx:-24px}.orJejak i:nth-child(2){--dx:24px}.orJejak i:nth-child(3){--dx:12px;scale:.7}@keyframes orDebu{to{transform:translate(var(--dx),-9px) scale(1.700);opacity:0}}@keyframes orJjk{0%{opacity:0;transform:scale(.4)}18%,55%{opacity:.9;transform:none}100%{opacity:0}}#orBantal .asap circle{animation:orAsap 3.400s ease-in-out infinite}#orBantal .asap circle+circle{animation-delay:-1.600s}@keyframes orAsap{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translate(6px,-14px)}}@media(prefers-reduced-motion:reduce){#orBantal .asap circle{animation:none}}
 #orenPanel{max-height:calc(100dvh - 16px);overflow:auto;position:fixed;z-index:120;width:min(316px,calc(100vw - 16px));padding:14px;border-radius:18px;background:var(--card,#fff);color:var(--ink,#1f2937);border:1px solid var(--line,#e5e7eb);box-shadow:0 18px 50px #0005;font-family:var(--d-font,system-ui)}#orenPanel b{display:block;font-size:15px;margin-bottom:8px}
 #orenPanel .op-w{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#orenPanel button{font:600 12.500px var(--d-font,system-ui);color:inherit;cursor:pointer}#orenPanel .op-w button{display:grid;justify-items:center;gap:2px;padding:7px 2px 6px;border-radius:13px;border:2px solid transparent;background:color-mix(in srgb,currentColor 6%,transparent)}#orenPanel .op-w button[aria-pressed=true]{border-color:#e67a2b}#orenPanel .op-w svg{width:46px;height:37px}
@@ -161,18 +162,9 @@ function lantaiDekat(x, y) {
 
 /* ---------- lari dan lompat ---------- */
 const arah = (o, dx) => { if (Math.abs(dx) > 2) o.el.classList.toggle('kiri', dx < 0); };
-const TINGGI = 165;   // lompatan lebih tinggi dari ini dipecah lewat pijakan awan
-/** Pijakan awan kecil: muncul di tengah jalan supaya kucing tidak terjun dari atas ke paling bawah. */
-function awan(x, y) {
-  const e = document.createElement('div'); e.className = 'orAwan'; e.setAttribute('aria-hidden', 'true'); e.style.cssText = `left:${(x - 44).toFixed(0)}px;top:${(y - 2).toFixed(0)}px`;
-  e.innerHTML = '<svg viewBox="0 0 88 34"><path d="M12 30a11 11 0 0 1-1-21 13 13 0 0 1 22-4 15 15 0 0 1 25 1 12 12 0 0 1 19 7 9 9 0 0 1-2 17Z" fill="#fff"/><path d="M14 27h58" stroke="#cfdcf5" stroke-width="5" stroke-linecap="round"/></svg>';
-  el.before(e); const g = e.firstElementChild; g.animate([{ scale: '.2', opacity: 0 }, { scale: '1.080', opacity: 1, offset: .7 }, { scale: '1', opacity: 1 }], { duration: 260, easing: 'ease-out' });
-  setTimeout(() => { g.animate([{ opacity: 1 }, { opacity: 0, scale: '.6' }], { duration: 260, fill: 'forwards' }).onfinish = () => e.remove(); }, 2100); return { e, awan: true };
-}
+const TINGGI = 165;   // lebih tinggi dari ini tidak dilompati, tapi menyelinap ke balik kotak lalu muncul di tujuan
 function loncat(o, Q, x, tambah = 0) {
-  const turun = Q.y - o.y; if (!TENANG && o !== Tk && Math.abs(turun) > TINGGI && o.x > 0 && o.x < innerWidth) {
-    const n = Math.ceil(Math.abs(turun) / 135), ax = Math.max(48, Math.min(innerWidth - 48, o.x + (x - o.x) / n + (Math.abs(x - o.x) < 60 ? (o.sela = -(o.sela || 1)) * 46 : 0))), A = awan(ax, o.y + turun / n); if (segar(A)) { Q = A; x = ax; }
-  }
+  if (!TENANG && o !== Tk && Math.abs(Q.y - o.y) > TINGGI) { o.selip = { Q, x, mulai: performance.now() }; o.smp = false; o.skT = 1; o.rencana = null; o.v = 0; return; }
   const naik = o.y - Q.y, dx = x - o.x; o.udara = { Q, x0: o.x, y0: o.y, x, h: Math.max(naik > 20 ? 26 : 20, Math.abs(dx) * .12) + tambah, t: 0, d: .42 + Math.hypot(dx, naik) / 620 + tambah / 700 }; o.rencana = null; arah(o, dx);
 }
 /** Cari jalan lewat pijakan terdekat (Dijkstra). Satu lompatan paling jauh 170 ke samping dan 230 ke atas, jadi tidak ada lompatan menyeberangi layar. */
@@ -199,6 +191,12 @@ function injak(Q, o) {
 /** Satu langkah menuju lantai G di titik gx. Selalu berpijak: lari mendatar, lalu lompat ke lantai lain. true = sampai. */
 function langkah(o, dt, G, gx, laju) {
   laju *= LAJU;
+  if (o.selip) {   // turun di balik kotak, pindah selagi tidak kelihatan, lalu muncul
+    const L = o.selip, P = segar(o.P); if (P && !L.pindah) o.y = P.y;
+    if (!L.pindah && (o.sk > .93 || performance.now() - L.mulai > 900)) { const Q = segar(L.Q) || segar(DASAR); L.pindah = true; o.P = Q; o.x = Q.x2 - Q.x1 < 40 ? (Q.x1 + Q.x2) / 2 : jepit(L.x, Q); o.y = Q.y; o.skT = 0; }
+    else if (L.pindah) { const Q = segar(o.P); if (Q) o.y = Q.y; if ((o.sk || 0) < .08) { o.selip = null; if (Q) injak(Q, o); } }
+    return false;
+  }
   const U = o.udara;
   if (U) {
     const Q = segar(U.Q) || segar(DASAR), y1 = Q.y; U.t = Math.min(1, U.t + dt / U.d); const u = U.t, s = y1 < U.y0 ? 1 - (1 - u) * (1 - u) : u * u, yl = o.y, xl = o.x;
@@ -237,19 +235,41 @@ function mainTombol(P) {
 }
 function pilihan(dekat) {
   let c = lantai().filter(P => P.e && !P.bawah && P.e !== S.akhir && !sama(P, S.P)); if (!c.length) return null;
+  if (Math.random() < .35) { const a = c.filter(P => P.e.matches('.hx-pills span,.lg-jam,.hx-slots span,li')); if (a.length) c = a; }   // suka main di kotak angka
   if (dekat) { const d = c.filter(P => Math.hypot(jepit(S.x, P) - S.x, P.y - S.y) < 320); if (d.length) c = d; }
   if (!dekat && Math.random() < .4) { const m = c.filter(P => P.e.closest('.d-side')); if (m.length) c = m; }   // cukup sering main ke menu samping
   return c[Math.floor(Math.random() * c.length)];
 }
+/* ---------- kapan kelihatan ---------- */
+// Kebanyakan waktu induknya sembunyi dan sesekali mengintip. Dia keluar penuh saat baru bangun, tiap jam dan setengah jam, ada tikus, ada kabar, atau dipanggil.
+const keluar = (ms) => { S.keluar = Math.max(S.keluar || 0, performance.now() + ms); };
+function jamMain() { const d = new Date(), k = `${d.getHours()}.${d.getMinutes() < 30 ? 0 : 1}`; if (d.getMinutes() % 30 > 1 || S.slot === k) return false; S.slot = k; keluar(100000); return true; }
+/** Pindah ke tempat sembunyi lain tanpa kelihatan. */
+function pindahUmpet(t) {
+  const T = tempatUmpet(S, null, true), P = segar(T.P); if (!P) return; S.P = P; S.x = T.x; S.y = P.y; S.smp = T.smp; if (T.smp) arah(S, 5); else el.classList.toggle('kiri', Math.random() < .5);
+  S.pindah = t + acak(45000, 90000); S.intipNanti = t + acak(6000, 14000);
+}
+function ngumpet() {
+  const T = tempatUmpet(S); ke(T.P, T.x, 130, () => { const t = performance.now(); if (!sama(S.P, T.P) || S.P.e?.closest?.('.d-side')) return diam(900); S.v = 0; S.smp = T.smp; S.skT = 1; if (T.smp) arah(S, 5); pose('duduk'); S.aksi = 'umpet'; S.intipSampai = 0; S.intipNanti = t + acak(5000, 11000); S.pindah = t + acak(45000, 90000); kegiatanAnak(t); });
+}
+/** Selagi induknya sembunyi: anaknya jalan-jalan sendiri, atau ikut sembunyi dan mengintip. */
+function kegiatanAnak(t) {
+  if (!simpan.anak || An.udara || An.selip || !['ikut', 'sendiri', 'umpet'].includes(An.mode)) return; An.skT = 0; An.habis = t + acak(35000, 60000);
+  if (Math.random() < .6) { An.mode = 'sendiri'; An.santai = true; An.jeda = 0; jauhi(An, { x: An.x, y: An.y }); } else { An.mode = 'umpet'; An.tiba = false; An.T = tempatUmpet(An, S); An.rencana = null; }
+}
+function diUmpet(t) {
+  if (jamMain() || t < (S.keluar || 0)) { S.skT = 0; const halo = ['Jalan-jalan dulu ah', 'Main yuk'][Math.floor(Math.random() * 2)]; if (An.mode === 'umpet' || An.mode === 'sendiri') { An.mode = 'ikut'; An.skT = 0; An.diam = false; } diam(1400); return bicara(halo, 1800); }
+  if (malam() && t - kur.t > 20000) { S.skT = 0; return pulangTidur(true); }
+  const P = segar(S.P); if (!P) { if (S.sk > .9) pindahUmpet(t); else S.skT = 1; return; } S.y = P.y; if (S.smp) S.x = P.x1 - 8 + el.offsetWidth / 2 + 2;
+  if (t > S.intipNanti) { S.intipNanti = t + acak(11000, 24000); S.intipSampai = t + acak(1800, 3400); if (Math.random() < .22) bicara(['Ba!', 'Hihi', 'Meong'][Math.floor(Math.random() * 3)], 1300); }
+  S.skT = t < S.intipSampai ? INTIP(S) : 1; if (t > S.pindah && S.skT === 1 && S.sk > .95) { pindahUmpet(t); if (t > (An.habis || 0)) kegiatanAnak(t); }
+}
 /** Kursor diam: lompat dari tombol ke tombol, jalan-jalan, atau tidur. */
 function bosan(kini) {
-  // Malam: kalau didiamkan sebentar, pergi tidur sendiri ke rumahnya
-  if (malam() && kini - Math.max(kur.t, S.bangun || 0) > 20000 && !kabar) return pulangTidur(true);
-  if (kini - Math.max(kur.t, S.bangun || 0) > 45000) { if (S.aksi !== 'tidur') { S.aksi = 'tidur'; pose('tidur'); } S.tunggu = kini + 4000; return; }
+  jamMain(); if (kini > (S.keluar || 0) && !kabar) return malam() ? pulangTidur(true) : ngumpet();
   if (S.rantai > 0) { const P = pilihan(true); if (P) return mainTombol(P); } S.rantai = 0;
-  if (simpan.anak && An.mode === 'ikut' && !An.udara && segar(An.P)) { const k = Math.random(); if (k < .15) return elusAnak(); if (k < .28) return mainKejar(); if (k < .44) return petakUmpet(Math.random() < .3); }
+  if (simpan.anak && An.mode === 'ikut' && !An.udara && !An.selip && segar(An.P)) { const k = Math.random(); if (k < .15) return elusAnak(); if (k < .28) return mainKejar(); if (k < .44) return petakUmpet(Math.random() < .3); }
   const a = Math.random();
-  if (a < .14) return ngintip();
   if (a < .7) { S.rantai = 1 + Math.floor(Math.random() * 4); const P = pilihan(); if (P) return mainTombol(P); }
   if (a < .88) { const P = segar(S.P) || DASAR; return ke(P, jepit(acak(P.x1, P.x2), P), 80, () => diam(acak(1500, 3500))); }
   diam(acak(1800, 3600));
@@ -265,8 +285,8 @@ function kejarKursor(t, dt) {
 
 /* ---------- tikus kecil ---------- */
 const Tk = { el: tikus, ada: false, x: 0, y: 0, v: 0, P: null, udara: null, b: null };
-function usir() { dMangsa.hidden = true; Tk.ada = false; Tk.udara = null; tikus.hidden = true; dLubang.hidden = true; }
-const jadwalTikus = (t) => { S.tikusNanti = t + (bingkai() ? acak(50000, 90000) : acak(30000, 58000)); };
+function usir() { Tk.intai = 0; tikus.classList.remove('intai', 'lubang'); dMangsa.hidden = true; Tk.ada = false; Tk.udara = null; tikus.hidden = true; dLubang.hidden = true; }
+const jadwalTikus = (t) => { S.tikusNanti = t + (bingkai() ? acak(150000, 260000) : acak(90000, 170000)); };
 function lubang(x, y, ms = 900) { dLubang.hidden = false; dLubang.style.transform = `translate3d(${(x - 26).toFixed(1)}px,${(y - 9).toFixed(1)}px,0)`; dLubang.firstElementChild.animate([{ transform: 'scale(0)' }, { transform: 'scale(1)', offset: .2 }, { transform: 'scale(1)', offset: .8 }, { transform: 'scale(0)' }], { duration: ms }).onfinish = () => { dLubang.hidden = true; }; }
 /** Muncul dari mana saja: pinggir kiri, pinggir kanan, atau lubang di salah satu kartu. */
 function munculTikus(t) {
@@ -274,8 +294,14 @@ function munculTikus(t) {
   Object.assign(Tk, { ada: true, pulang: false, lahir: t, henti: 0, belok: 0, v: 0, udara: null, rencana: null, b }); const jauh = L.filter(P => Math.hypot(jepit(b.x, P) - b.x, P.y - b.y) > 130);
   if (c < .2) { Tk.P = DASAR; Tk.x = innerWidth + 24; Tk.y = innerHeight - 5; }
   else if (c < .42 && !x0) { Tk.P = DASAR; Tk.x = -24; Tk.y = innerHeight - 5; }
-  else { const P = (c < .6 && L.find(q => q.dasar)) || jauh[Math.floor(Math.random() * jauh.length)] || DASAR; segar(P); Tk.P = P; Tk.x = c < .6 ? P.x1 + 40 : acak(P.x1 + 26, P.x2 - 26); Tk.y = P.y; Tk.henti = t + 900; lubang(Tk.x, Tk.y, 1100); tikus.firstElementChild.animate([{ scale: '0' }, { scale: '1' }], { duration: 420 }); }
-  jauhi(Tk, b); tikus.hidden = false; if (b === S) { if (S.aksi === 'tidur') S.bangun = t; netral(); S.rantai = 0; S.aksi = 'buru'; S.v = 0; S.kaget = t + 750; if (!S.udara) { pose('duduk'); arah(S, Tk.x - S.x); } sekali('geleng', 500); bicara('Tikus!', 1200); }
+  else { const P = (c < .6 && L.find(q => q.dasar)) || jauh[Math.floor(Math.random() * jauh.length)] || DASAR; segar(P); Tk.P = P; Tk.x = c < .6 ? P.x1 + 40 : acak(P.x1 + 26, P.x2 - 26); Tk.y = P.y; Tk.henti = t + 900; lubang(Tk.x, Tk.y, 3900); }
+  jauhi(Tk, b); tikus.hidden = false; Tk.intai = t + 3400; Tk.dariLubang = c >= .42 || !!x0 && c >= .2; if (!Tk.dariLubang) Tk.x += Tk.x < 0 ? 30 : -30; tikus.classList.add('intai'); tikus.classList.toggle('lubang', Tk.dariLubang);
+}
+/** Setelah menengok kiri kanan, tikusnya keluar dan kucingnya baru sadar. */
+function tikusKeluar(t) {
+  const b = Tk.b; Tk.intai = 0; Tk.lahir = t; Tk.henti = t + 250; tikus.classList.remove('intai', 'lubang'); tikus.style.setProperty('--tt', '0');
+  if (b === S ? !['diam', 'kejar', 'tidur', 'umpet'].includes(S.aksi) || S.udara : S.aksi !== 'bobok') { usir(); jadwalTikus(t); return; }
+  keluar(14000); if (b === S) { if (S.aksi === 'tidur') S.bangun = t; netral(); S.rantai = 0; S.aksi = 'buru'; S.v = 0; S.kaget = t + 750; if (!S.udara) { pose('duduk'); arah(S, Tk.x - S.x); } sekali('geleng', 500); bicara('Tikus!', 1200); }
   else { An.mode = 'buru'; An.kaget = t + 700; An.diam = false; anak.classList.remove('rumah'); An.tidurDulu = false; celoteh('Tikus!', 1300); }
 }
 /** Pilih satu tujuan lari yang menjauhi pengejar b. Dipakai tikus dan anak kucing. */
@@ -285,6 +311,10 @@ function jauhi(o, b) {
   c.sort((a, d) => d.n - a.n); const g = c[0] || { P: DASAR, x: acak(kiriLayar() + 40, innerWidth - 40) }; o.G = g.P; o.gx = jepit(g.x, segar(g.P) || segar(DASAR)); o.rencana = null;
 }
 function gerakTikus(t, dt) {
+  if (Tk.intai) {   // kepalanya saja: tengok kiri, tengok kanan, sembunyi, muncul lagi
+    const u = 3400 - (Tk.intai - t), P = segar(Tk.P); if (P) Tk.y = P.y; const naik = u < 500 ? u / 500 : u < 1900 ? 1 : u < 2200 ? 1 - (u - 1900) / 300 : u < 2600 ? (u - 2200) / 400 : 1;
+    tikus.style.setProperty('--tt', (1 - naik * .62).toFixed(3)); tikus.classList.toggle('kiri', Math.floor(u / 480) % 2 === 1); tikus.classList.add('henti'); tikus.style.transform = `translate3d(${Tk.x.toFixed(1)}px,${Tk.y.toFixed(1)}px,0)`; if (t > Tk.intai) tikusKeluar(t); return;
+  }
   const b = Tk.b, d = Math.hypot(b.x - Tk.x, b.y - Tk.y);
   if (!Tk.pulang && t - Tk.lahir > 36000) { Tk.pulang = true; Tk.henti = 0; if (Math.random() < .35) { Tk.G = DASAR; Tk.gx = innerWidth + 50; } else jauhi(Tk, b); }
   else if (!Tk.pulang && d < 130 && !Tk.udara && t > Tk.belok && (t < Tk.henti || (Tk.gx - Tk.x) * (b.x - Tk.x) > 0) && t - Tk.lahir > 900) { Tk.belok = t + 900; Tk.henti = 0; jauhi(Tk, b); }
@@ -351,7 +381,7 @@ function gerakIkan2(dt) {
 }
 /** Barang jatuh dari atas, memantul di dasar layar. */
 function lempar(jenis) {
-  if (simpan.tidur || S.aksi === 'bobok') bangunkan(); netral(); usir(); beresBarang(); const k = kiriLayar(), t = performance.now(), w = innerWidth - k;
+  if (simpan.tidur || S.aksi === 'bobok') bangunkan(); keluar(50000); netral(); usir(); beresBarang(); const k = kiriLayar(), t = performance.now(), w = innerWidth - k;
   Object.assign(Br, { jenis, x: jenis === 'bola' ? k + w * .25 : k + w * acak(.35, .65), y: 120, vx: jenis === 'bola' ? 190 : 0, vy: 0, sudut: 0, sisa: 4, lahir: t }); (jenis === 'bola' ? dBola : dIkan).hidden = false;
   S.bangun = t; S.rantai = 0; S.tikusNanti = t + 30000; S.aksi = jenis; S.v = 0; S.rencana = null; bicara(jenis === 'bola' ? 'Bola!' : 'Ikan!', 1300);
   if (jenis === 'ikan' && simpan.anak && !TENANG) { Object.assign(I2, { ada: true, x: Br.x + (Br.x > k + w / 2 ? -1 : 1) * Math.min(150, w * .34), y: 60, vy: 0 }); dIkan2.hidden = false; An.mode = 'ikan'; An.lahap = 0; An.rencana = null; An.v = 0; celoteh('Aku juga!', 1500); }
@@ -376,14 +406,15 @@ function keBarang(t, dt) {
 }
 
 /* ---------- pengingat, cuaca, dan jam ---------- */
-const jamIni = () => new Date().getHours(), malam = () => { const j = jamIni(); return j >= 21 || j < 5; };
+const jamIni = () => new Date().getHours(), malam = () => { const j = jamIni(); return j >= 22 || j < 5; };
 let kabar = null, kabarSudah = '';
 /** Dari portal: ada notifikasi aplikasi yang belum dibaca. */
 addEventListener('qcode:kabar', (e) => { const d = e.detail; if (!d?.belum) { kabar = null; kabarSudah = ''; return; } if (d.kunci === kabarSudah) return; kabar = { ...d, mulai: performance.now() + (S.mode === 'rumah' ? 1500 : 9000) }; });
 addEventListener('qcode:cuaca', (e) => { for (const x of [el, anak]) x.classList.toggle('hujan', !!e.detail?.basah); });
-addEventListener('qcode:minum', (e) => { if (S.mode !== 'rumah' || simpan.tidur) return; if (S.aksi === 'bobok') bangunkan(); S.bangun = performance.now(); setTimeout(() => bicara(`Minum dulu yuk, gelas ke-${e.detail.ke}`, 5200), 500); });
+addEventListener('qcode:minum', (e) => { if (S.mode !== 'rumah' || simpan.tidur) return; if (S.aksi === 'bobok') bangunkan(); S.bangun = performance.now(); if (S.aksi === 'umpet') { S.intipSampai = S.bangun + 5600; S.intipNanti = S.bangun + 16000; } setTimeout(() => bicara(`Minum dulu yuk, gelas ke-${e.detail.ke}`, 5200), 500); });
 /** Lari ke lonceng, bergelantungan, dan membunyikannya. */
 function antarKabar(t) {
+  keluar(15000);
   const d = kabar, b = $('#dNt'), R = b && kotak(b), teks = `Ada kabar: ${d.judul.length > 64 ? `${d.judul.slice(0, 62).trim()}…` : d.judul}`; kabarSudah = d.kunci; kabar = null;
   if (simpan.tidur || !R?.width || R.top < 0 || R.top > 140) { bicara(teks, 4200); return; }
   netral(); S.rantai = 0; const G = lantaiDekat(R.x + R.width / 2, 190); segar(G); bicara('Eh, ada kabar!', 1800);
@@ -410,17 +441,22 @@ function gerakAnak(t, dt) {
   if (An.mode === 'buru') { if (!Tk.ada) An.mode = 'ikut'; else if (t < An.kaget) { poseAnak('duduk'); arah(An, Tk.x - An.x); } else if (kejar(An, Tk, t, dt, t - Tk.lahir < 9500, 190, 252)) { An.v = 0; poseAnak('duduk'); arah(An, Tk.x - An.x); } else lari(); return taruh(); }
   if (An.mode === 'dikejar') { const d = Math.hypot(S.x - An.x, S.y - An.y); if (langkah(An, dt, An.G, An.gx, d < 170 ? 215 : 150)) { jauhi(An, S); } lari(); return taruh(); }
   if (An.mode === 'setor') { const R = tempat().P; if (S.aksi !== 'bobok') { anak.classList.remove('gigit'); An.mode = 'ikut'; } else if (segar(R) && langkah(An, dt, R, xKasur(), 120)) { anak.classList.remove('gigit'); An.mode = 'ikut'; An.diam = true; celoteh('Ma, aku dapat tikus!', 2200); setTimeout(() => S.aksi === 'bobok' && bicara('Hmm, pinter', 1900), 1300); } else lari(); return taruh(); }
+  if (An.mode === 'umpet') {
+    if (S.aksi !== 'umpet' || t > An.habis && An.skT === 1) { An.skT = 0; An.mode = 'ikut'; An.diam = false; return taruh(); }
+    if (!An.tiba) { if (langkah(An, dt, An.T.P, An.T.x, 150)) { if (!sama(An.P, An.T.P)) { An.mode = 'sendiri'; An.jeda = 0; jauhi(An, { x: An.x, y: An.y }); return taruh(); } An.tiba = true; An.v = 0; An.smp = An.T.smp; if (An.smp) arah(An, 5); An.intip = t + acak(4000, 9000); } lari(); return taruh(); }
+    const P = segar(An.P); if (!P) { An.skT = 0; An.mode = 'ikut'; return taruh(); } An.y = P.y; poseAnak('duduk'); if (t > An.intip + 2600) An.intip = t + acak(8000, 17000); An.skT = t > An.intip ? INTIP(An) : 1; return taruh();
+  }
   if (An.mode === 'petak') { if (!Pu.ada) An.mode = 'ikut'; return taruh(); }
   if (An.mode === 'ikan') {   // ikannya sendiri, lebih kecil
     if (!I2.ada) { An.mode = 'ikut'; return taruh(); } segar(DASAR); const sisi = An.x < I2.x ? -1 : 1, gx = Math.max(DASAR.x1 + 14, Math.min(DASAR.x2 - 14, I2.x + sisi * 32));
     if (An.lahap > t) { poseAnak('makan'); return taruh(); } if (An.lahap) { An.lahap = 0; I2.ada = false; dIkan2.hidden = true; An.mode = 'ikut'; hati(anak); celoteh('Nyam, habis!', 1900); return taruh(); }
     const s = langkah(An, dt, DASAR, gx, 135); if (s && !An.udara && An.P === DASAR && I2.y > innerHeight - 22 && Math.abs(I2.vy) < 40) { arah(An, I2.x - An.x); An.v = 0; An.lahap = t + 3300; } else if (s && !An.udara) { poseAnak('duduk'); arah(An, I2.x - An.x); } else lari(); return taruh();
   }
-  if (An.mode === 'tunggu') { if (An.udara) langkah(An, dt, An.P, An.x, 0); else { const P = segar(An.P); if (P) An.y = P.y; poseAnak(t < (An.lahap || 0) ? 'makan' : 'duduk'); if (!anak.classList.contains('senang')) arah(An, S.x - An.x); } return taruh(); }
+  if (An.mode === 'tunggu') { if (An.udara || An.selip) langkah(An, dt, An.P, An.x, 0); else { const P = segar(An.P); if (P) An.y = P.y; poseAnak(t < (An.lahap || 0) ? 'makan' : 'duduk'); if (!anak.classList.contains('senang')) arah(An, S.x - An.x); } return taruh(); }
   if (An.mode === 'sendiri') {
     if (t > An.habis || ['bobok', 'ikan', 'bola', 'buru'].includes(S.aksi)) { An.mode = 'ikut'; An.diam = false; }
-    else if (t < An.jeda) { const P = segar(An.P); if (P) An.y = P.y; poseAnak('tepuk'); }
-    else { if (langkah(An, dt, An.G, An.gx, 130)) { An.jeda = t + acak(1000, 2200); An.v = 0; jauhi(An, { x: An.x, y: An.y }); } lari(); }
+    else if (t < An.jeda) { const P = segar(An.P); if (P) An.y = P.y; poseAnak(S.aksi === 'umpet' && An.jeda - t > 1500 ? 'duduk' : 'tepuk'); }
+    else { if (langkah(An, dt, An.G, An.gx, 130)) { An.jeda = t + (S.aksi === 'umpet' ? acak(2500, 6000) : acak(1000, 2200)); if (S.aksi === 'umpet' && Math.random() < .3) celoteh(['Mama?', 'Meong', 'Miu'][Math.floor(Math.random() * 3)], 1500); An.v = 0; jauhi(An, { x: An.x, y: An.y }); } lari(); }
     return taruh();
   }
   let G, gx;
@@ -431,9 +467,10 @@ function gerakAnak(t, dt) {
     if (Math.abs(gx - S.x) < 42) { G = lantaiDekat(S.x, S.y + 50); segar(G); gx = jepit(S.x + sisi * 62, G, 16); }   // tempatnya sempit: tunggu di bawah
   }
   if (rebah && G.laci && sama(An.P, G)) { An.x = gx; An.y = G.y; }   // laci menunya bergeser: ikut terbawa
+  if (An.diTempat) { An.diTempat = false; if (rebah) { An.P = G; An.x = gx; An.y = G.y ?? S.y; } }   // baru masuk: anaknya juga sudah di tempat tidur
   const jauh = Math.hypot(gx - An.x, (G.y ?? An.y) - An.y);
-  if (jauh < 7 && !An.udara && sama(An.P, G)) An.diam = true; else if (jauh > (rebah ? 9 : 46) || !sama(An.P, G)) An.diam = false;
-  if (!An.diam || An.udara) { if (langkah(An, dt, G, gx, jauh > 260 ? 200 : jauh > 110 ? 135 : 85)) An.diam = true; lari(); if (jauh > 330 && t > An.main) { An.main = t + 14000; celoteh('Tungguin!', 1500); } }
+  if (jauh < 7 && !An.udara && !An.selip && sama(An.P, G)) An.diam = true; else if (jauh > (rebah ? 9 : 46) || !sama(An.P, G)) An.diam = false;
+  if (!An.diam || An.udara || An.selip) { if (langkah(An, dt, G, gx, jauh > 260 ? 200 : jauh > 110 ? 135 : 85)) An.diam = true; lari(); if (jauh > 330 && t > An.main) { An.main = t + 14000; celoteh('Tungguin!', 1500); } }
   else {
     const P = segar(An.P); if (P) An.y = P.y; else { An.diam = false; return; }
     if (rebah) { An.x = gx; poseAnak('tidur'); anak.classList.remove('kiri'); An.y -= 10 * tempat().k; }
@@ -447,11 +484,11 @@ function gerakAnak(t, dt) {
 
 /* ---------- disuruh tidur ---------- */
 /** Batalkan semua tingkah bersama (menggendong, mengelus, menggigit). */
-function netral() { el.classList.remove('lembut', 'gigit', 'angkat', 'cium', 'kesal', 'rumah'); An.tidurDulu = false; selimut.hidden = true; anak.classList.remove('senang', 'gigit', 'rumah', 'kesal'); An.mode = 'ikut'; An.diam = false; S.lanjut = null; S.berhenti = 0; Pu.ada = false; S.skT = An.skT = 0; }
+function netral() { el.classList.remove('lembut', 'gigit', 'angkat', 'cium', 'kesal', 'rumah'); An.tidurDulu = false; selimut.hidden = true; anak.classList.remove('senang', 'gigit', 'rumah', 'kesal'); An.mode = 'ikut'; An.diam = false; S.lanjut = null; S.berhenti = 0; Pu.ada = false; S.skT = An.skT = 0; S.selip = An.selip = null; }
 function masukRumah() { el.classList.remove('kesal', 'angkat', 'cium'); setTimeout(() => S.aksi === 'bobok' && pakaiSelimut(), 900); el.classList.add('rumah'); arah(S, 5); S.aksi = 'bobok'; pose('tidur'); }
 /** Jemput anaknya, gigit tengkuknya, gendong pulang, cium, lalu tidur berpelukan di dalam rumah. */
 function pulangTidur(sendiri) {
-  if (simpan.anak && An.udara) { S.aksi = 'jeda'; S.tunggu = performance.now() + 150; S.lanjut = () => { S.lanjut = null; pulangTidur(sendiri); }; return; }   // anaknya lagi melompat: tunggu mendarat
+  if (simpan.anak && (An.udara || An.selip)) { S.aksi = 'jeda'; S.tunggu = performance.now() + 150; S.lanjut = () => { S.lanjut = null; pulangTidur(sendiri); }; return; }   // anaknya lagi melompat: tunggu mendarat
   S.sendiri = !!sendiri; taruhBantal(true); const rumah = () => { const R = tempat().P; return segar(R) ? R : DASAR; }, jeda = (ms, f) => { S.aksi = 'jeda'; S.v = 0; S.tunggu = performance.now() + ms; S.lanjut = () => { S.lanjut = null; f(); }; };
   const pulang = () => { const R = rumah(); ke(R, xBantal(), 80, masukRumah); };
   if (!simpan.anak || !segar(An.P)) return pulang();
@@ -473,7 +510,7 @@ function suruhTidur() {
   simpan.tidur = true; usir(); beresBarang(); S.makan = S.pukul = 0; if (S.mode !== 'rumah') return; const m = An.mode; netral(); if (m === 'sendiri') An.mode = m; taruhBantal(true); S.rantai = 0; el.classList.remove('senang'); el.classList.add('kesal'); diam(1300); S.aksi = 'jeda';
   bicara(['Huh, lagi seru juga', 'Yah, belum ngantuk', 'Iya, iya'][Math.floor(Math.random() * 3)], 1900); S.tunggu = performance.now() + 1700; S.lanjut = () => { S.lanjut = null; pulangTidur(false); };
 }
-function bangunkan() { simpan.tidur = false; S.sendiri = false; if (S.aksi === 'bobok' && segar(S.P)) S.y = S.P.y; netral(); taruhBantal(false); if (S.mode === 'rumah') { S.bangun = performance.now(); S.kejar = S.bangun + 4000; const r = tempat();
+function bangunkan() { simpan.tidur = false; S.bangunPada = 0; keluar(40000); S.sendiri = false; if (S.aksi === 'bobok' && segar(S.P)) S.y = S.P.y; netral(); taruhBantal(false); if (S.mode === 'rumah') { S.bangun = performance.now(); S.kejar = S.bangun + 4000; const r = tempat();
     if (r.laci && !TENANG) { S.P = An.P = DASAR; S.udara = An.udara = S.rencana = An.rencana = null; S.x = -40; An.x = -80; S.y = An.y = segar(DASAR).y; ke(DASAR, Math.min(150, innerWidth * .4), 110, () => { diam(2200); sekali('ulat', 1450); bicara('Hoaam', 1500); }); }   // keluar dari laci menu
     else { diam(2200); sekali('ulat', 1450); bicara('Hoaam', 1500); } } }
 
@@ -504,9 +541,9 @@ function sembunyi(o, dt) {
 const INTIP = (o) => o.smp ? .5 : .38;   // dari balik kotak matanya harus kelihatan
 const muncul = (o) => { o.skT = 0; };
 /** Tempat sembunyi: di balik tepi menu samping (atau pinggir layar di HP), atau di balik salah satu kotak. */
-function tempatUmpet(o, dari) {
-  if (Math.random() < .35) { segar(DASAR); return { P: DASAR, x: kiriLayar() + o.el.offsetWidth / 2 + 2, smp: true }; }
-  const c = lantai().filter(P => P.e && !P.bawah && !P.awan && P.x2 - P.x1 > 110 && !P.e.closest('.d-side') && !sama(P, dari?.P) && Math.hypot(jepit(o.x, P) - o.x, P.y - o.y) < 620), P = c[Math.floor(Math.random() * c.length)];
+function tempatUmpet(o, dari, bebas) {
+  if (Math.random() < .3) { segar(DASAR); return { P: DASAR, x: kiriLayar() + o.el.offsetWidth / 2 + 2, smp: true }; }
+  const c = lantai().filter(P => P.e && !P.bawah && P.x2 - P.x1 > 110 && !P.e.closest('.d-side') && !sama(P, dari?.P) && Math.hypot(jepit(o.x, P) - o.x, P.y - o.y) < (bebas ? 5000 : 620)), P = c[Math.floor(Math.random() * c.length)];
   return P ? { P, x: jepit(acak(P.x1, P.x2), P, 46), smp: false } : { P: DASAR, x: kiriLayar() + o.el.offsetWidth / 2 + 2, smp: true };
 }
 /** Iseng sendirian: menyelinap ke balik kotak, mengintip beberapa kali, lalu muncul. */
@@ -518,18 +555,18 @@ function ngintip() {
 }
 const Pu = { ada: false };
 /** Dari tombol: bangunkan dulu kalau sedang tidur, turun dari lompatan, lalu mulai. */
-function mainPetak() { if (simpan.tidur || S.aksi === 'bobok') bangunkan(); usir(); beresBarang(); S.bangun = performance.now(); const coba = (n) => { if (S.udara || An.udara || S.x < 20 || An.x < 10) { if (n) setTimeout(() => coba(n - 1), 300); return; } petakUmpet(false); }; coba(20); }
+function mainPetak() { keluar(50000); if (simpan.tidur || S.aksi === 'bobok') bangunkan(); usir(); beresBarang(); S.bangun = performance.now(); const coba = (n) => { if (S.udara || An.udara || S.selip || An.selip || S.x < 20 || An.x < 10) { if (n) setTimeout(() => coba(n - 1), 300); return; } petakUmpet(false); }; coba(20); }
 /** Petak umpet. Biasanya induknya sembunyi dan anaknya mencari sambil memanggil; dibalik = anaknya yang sembunyi. */
 function petakUmpet(dibalik) {
-  if (!simpan.anak || An.udara || S.udara) return ngintip(); netral(); const U = dibalik ? An : S, C = dibalik ? S : An, t = performance.now();
+  if (!simpan.anak || An.udara || S.udara || An.selip || S.selip) return ngintip(); netral(); const U = dibalik ? An : S, C = dibalik ? S : An, t = performance.now();
   Object.assign(Pu, { ada: true, U, C, fase: 'ajak', t, mulai: t, hitung: 0, sampai: false, T: tempatUmpet(U, C), sisa: 2 + Math.floor(Math.random() * 2), panggil: 0 }); S.aksi = 'petak'; An.mode = 'petak'; S.v = An.v = 0; S.rantai = 0;
   (dibalik ? celoteh : bicara)(dibalik ? 'Ma, cari aku ya!' : 'Petak umpet yuk!', 1600);
 }
 function selesaiPetak() { Pu.ada = false; muncul(S); muncul(An); if (An.mode === 'petak') { An.mode = 'ikut'; An.diam = false; } if (S.aksi === 'petak') diam(1800); }
 function gerakPetak(t, dt) {
   const { U, C } = Pu, ucap = (o, x, ms) => (o === S ? bicara : celoteh)(x, ms), gaya = (o, p) => (o === S ? pose(p) : poseAnak(p)), lama = t - Pu.t, fase = (f) => { Pu.fase = f; Pu.t = t; };
-  const jalan = (o, G, x, laju) => { const s = langkah(o, dt, G, x, laju); gaya(o, 'lari'); o.el.classList.toggle('pelan', o.v < 150); o.el.classList.toggle('santai', o.v < 90); return s && !o.udara; };
-  const tetap = (o) => { if (o.udara) { langkah(o, dt, o.P || DASAR, o.x, 0); return; } const P = segar(o.P); if (P) o.y = P.y; else langkah(o, dt, DASAR, o.x, 0); };
+  const jalan = (o, G, x, laju) => { const s = langkah(o, dt, G, x, laju); gaya(o, 'lari'); o.el.classList.toggle('pelan', o.v < 150); o.el.classList.toggle('santai', o.v < 90); return s && !o.udara && !o.selip; };
+  const tetap = (o) => { if (o.udara || o.selip) { langkah(o, dt, o.P || DASAR, o.x, 0); return; } const P = segar(o.P); if (P) o.y = P.y; else langkah(o, dt, DASAR, o.x, 0); };
   if (t - Pu.mulai > 70000) { ucap(U, 'Aku di sini!', 1800); return selesaiPetak(); }
   if (Pu.fase === 'ajak') { tetap(U); tetap(C); gaya(U, 'duduk'); gaya(C, 'duduk'); arah(U, C.x - U.x); arah(C, U.x - C.x); if (lama > 1700) fase('hitung'); return; }
   if (Pu.fase === 'hitung') {
@@ -551,7 +588,7 @@ function gerakPetak(t, dt) {
 }
 const dibalikTadi = () => Pu.U === An;
 /** Tujuan mencari berikutnya: kotak lain, bukan tempat sembunyinya. */
-function tujuan() { const C = Pu.C, c = lantai().filter(P => !P.awan && !P.bawah && P.x2 - P.x1 > 76 && !sama(P, Pu.T.P) && !sama(P, C.P) && !P.e?.closest?.('.d-side') && Math.hypot(jepit(C.x, P) - C.x, P.y - C.y) < 330), P = c[Math.floor(Math.random() * c.length)] || DASAR; segar(P); Pu.G = P; Pu.gx = jepit(C.x + acak(90, 260) * (Math.random() < .5 ? -1 : 1), P, 40); }
+function tujuan() { const C = Pu.C, c = lantai().filter(P => !P.bawah && P.x2 - P.x1 > 76 && !sama(P, Pu.T.P) && !sama(P, C.P) && !P.e?.closest?.('.d-side') && Math.hypot(jepit(C.x, P) - C.x, P.y - C.y) < 330), P = c[Math.floor(Math.random() * c.length)] || DASAR; segar(P); Pu.G = P; Pu.gx = jepit(C.x + acak(90, 260) * (Math.random() < .5 ? -1 : 1), P, 40); }
 
 /* ---------- tombol, pilihan warna, dan pilihan rumah ---------- */
 const kepala = (w) => `<svg viewBox="8 -12 104 80" aria-hidden="true">${MUKA(w)}${MATA(39, w.i, w.m).replace('class="nyl"', 'opacity="0"')}${MATA(81, w.i, w.m).replace('class="nyl"', 'opacity="0"')}<path d="M56.500 46.500q3.500-2 7 0-1 3.500-3.500 4-2.500-.5-3.500-4Z" fill="#ef6f86"/></svg>`;
@@ -596,11 +633,10 @@ function aturMode() {
   const dulu = S.mode; S.mode = m; el.hidden = !m; el.classList.toggle('masuk', m === 'masuk'); el.classList.remove('gelap', 'intip', 'bicara', 'udara', 'pelan'); el.style.setProperty('--mr', '0deg'); anak.hidden = true; An.udara = null; netral(); S.sendiri = false; usir(); beresBarang(); taruhBantal(false); el.classList.remove('kesal'); S.makan = S.pukul = S.berhenti = 0; S.lanjut = null; S.jangkar = null; S.lompat = null; S.udara = null; S.rencana = null; S.v = 0;
   if (m === 'masuk') { S.x = -60; S.y = innerHeight - 20; S.lit = null; S.pernah = 0; S.aksi = 'diam'; }
   if (m === 'rumah') {
-    S.bangun = performance.now(); kur.gerak = 0; S.tikusNanti = S.bangun + acak(12000, 20000); daftarSampai = 0;
+    S.bangun = performance.now(); kur.gerak = 0; S.tikusNanti = S.bangun + acak(70000, 120000); daftarSampai = 0;
     if (dulu === 'masuk') S.P = null; else { S.P = DASAR; S.x = innerWidth + 50; S.y = innerHeight - 5; }   // dari login: turun ke kartu terdekat
-    if (simpan.tidur) { taruhBantal(true); const R = tempat().P; S.P = segar(R) ? R : DASAR; S.x = xBantal(); S.y = S.P.y ?? innerHeight - 5; masukRumah(); return; }
-    const L = lantai(), G = L.find(P => P.bawah) || DASAR, j = new Date().getHours(); segar(G);
-    ke(G, jepit(G.x1 + (innerWidth < 641 ? 230 : 440), G), 165, () => { diam(2600); if (dulu === 'masuk') { if (j >= 5 && j < 9) sekali('ulat', 1450); bicara(`Selamat ${j < 11 ? 'pagi' : j < 15 ? 'siang' : j < 18 ? 'sore' : 'malam'}! Aku ikut masuk.`, 3000); hati(); } });
+    // Baru masuk: masih di tempat tidur. Siang dia bangun sendiri sebentar kemudian; malam tetap tidur.
+    S.sendiri = !simpan.tidur; S.bangunPada = simpan.tidur || malam() ? Infinity : S.bangun + acak(8000, 13000); taruhBantal(true); const R = tempat().P; S.P = segar(R) ? R : DASAR; S.x = xBantal(); S.y = S.P.y ?? innerHeight - 5; masukRumah(); pakaiSelimut(); An.diTempat = true;
   }
 }
 
@@ -650,22 +686,23 @@ function putar(t) {
     if (TENANG) { beresBarang(); if (simpan.tidur && S.aksi !== 'bobok') { taruhBantal(true); S.P = tempat().P; S.x = xBantal(); masukRumah(); } const P = segar(S.P) || DASAR; S.P = P; S.x = jepit(S.aksi === 'pergi' ? S.gx : S.x, segar(P)); S.y = P.y; if (S.aksi === 'pergi') { S.P = S.G; S.f(); } }
     else {
       // Tikus tidak muncul saat sedang mengetik
-      if (simpan.tikus && !kabar && (['diam', 'kejar', 'tidur'].includes(S.aksi) || (S.aksi === 'bobok' && simpan.anak && An.mode === 'ikut' && An.diam)) && !Br.jenis && !I2.ada && !Tk.ada && t > S.tikusNanti && S.aksi !== 'pergi' && !S.udara && !panel && !document.querySelector('dialog[open]')) { if (t - (S.ketik || 0) < 5000) S.tikusNanti = t + 8000; else munculTikus(t); }
+      if (simpan.tikus && !kabar && (['diam', 'kejar', 'tidur', 'umpet'].includes(S.aksi) || (S.aksi === 'bobok' && simpan.anak && An.mode === 'ikut' && An.diam)) && !Br.jenis && !I2.ada && !Tk.ada && t > S.tikusNanti && S.aksi !== 'pergi' && !S.udara && !panel && !document.querySelector('dialog[open]')) { if (t - (S.ketik || 0) < 5000) S.tikusNanti = t + 8000; else munculTikus(t); }
       if (Tk.ada) gerakTikus(t, dt);
       // Kursor bergerak cukup jauh: bangun dan kejar. Setelah beberapa detik dia bosan dan main sendiri dulu.
-      if (kur.gerak > 260 && t > S.kejar && t - kur.t < 400 && !Tk.ada && !Br.jenis && !simpan.tidur && ['diam', 'pergi', 'tidur'].includes(S.aksi) && !S.lanjut && !S.sendiri && !el.classList.contains('gigit') && An.mode !== 'tunggu' && !S.udara && Math.hypot(kur.x - S.x, kur.y + 40 - S.y) > 120) { S.aksi = 'kejar'; S.rantai = 0; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 19000; }
+      if (t < (S.keluar || 0) && kur.gerak > 260 && t > S.kejar && t - kur.t < 400 && !Tk.ada && !Br.jenis && !simpan.tidur && ['diam', 'pergi', 'tidur'].includes(S.aksi) && !S.lanjut && !S.sendiri && !el.classList.contains('gigit') && An.mode !== 'tunggu' && !S.udara && Math.hypot(kur.x - S.x, kur.y + 40 - S.y) > 120) { S.aksi = 'kejar'; S.rantai = 0; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 19000; }
       if (Br.jenis) gerakBarang(t, dt); if (I2.ada) gerakIkan2(dt); if (Pu.ada) { if (S.aksi === 'petak') gerakPetak(t, dt); else selesaiPetak(); } gerakAnak(t, dt); sembunyi(S, dt); sembunyi(An, dt);
-      if (S.sendiri && S.aksi === 'bobok' && kur.gerak > 1400 && !Tk.ada) bangunkan(); else if (!bantal.hidden && S.aksi !== 'bobok' && t > (S.cekRumah || 0)) { S.cekRumah = t + 400; taruhBantal(true); }
-      if (kabar && t > kabar.mulai && !S.udara && !Tk.ada && !Br.jenis && !panel && (S.aksi === 'diam' || S.aksi === 'tidur' || S.aksi === 'bobok')) { if (S.sendiri) bangunkan(); antarKabar(t); }
+      if (S.sendiri && S.aksi === 'bobok' && !Tk.ada && !panel && (t > (S.bangunPada || Infinity) || (!malam() && !S.bangunPada))) { S.bangunPada = 0; bangunkan(); } else if (!bantal.hidden && S.aksi !== 'bobok' && t > (S.cekRumah || 0)) { S.cekRumah = t + 400; taruhBantal(true); }
+      if (kabar && t > kabar.mulai && !(S.aksi === 'bobok' && S.bangunPada > t && S.bangunPada !== Infinity) && !S.udara && !Tk.ada && !Br.jenis && !panel && (S.aksi === 'diam' || S.aksi === 'tidur' || S.aksi === 'umpet' || S.aksi === 'bobok')) { if (S.sendiri) bangunkan(); antarKabar(t); }
       if (S.aksi === 'lonceng') diLonceng(t); else if (S.aksi !== 'petak') {
       if (S.aksi === 'bobok') { const R = tempat().P; if (segar(R)) { S.P = R; S.y = R.y - 5; S.x = xBantal(); } const w = `${Math.round(S.x)},${Math.round(S.y)}`; if (S.lebar !== w) { S.lebar = w; taruhBantal(true); } }
-      else if (S.aksi === 'jeda') { const P = segar(S.P); if (S.udara) langkah(S, dt, S.P || DASAR, S.x, 0); else if (P) S.y = P.y; else { S.lanjut = null; netral(); diam(300); } if (t > S.tunggu && !S.udara) S.lanjut ? S.lanjut() : diam(600); }
+      else if (S.aksi === 'jeda') { const P = segar(S.P); if (S.udara || S.selip) langkah(S, dt, S.P || DASAR, S.x, 0); else if (P) S.y = P.y; else { S.lanjut = null; netral(); diam(300); } if (t > S.tunggu && !S.udara && !S.selip) S.lanjut ? S.lanjut() : diam(600); }
+      else if (S.aksi === 'umpet') diUmpet(t);
       else if (S.aksi === 'kejaranak') kejarAnak(t, dt);
       else if (S.aksi === 'ikan' || S.aksi === 'bola') keBarang(t, dt);
       else if (S.aksi === 'buru') buruTikus(t, dt);
       else if (S.aksi === 'kejar') kejarKursor(t, dt);
       else if (S.aksi === 'pergi') { const tiba = langkah(S, dt, S.G, S.gx, S.laju); gayaLari(); if (tiba) { S.v = 0; S.f(); } }
-      else { if (S.udara || !segar(S.P)) { langkah(S, dt, DASAR, S.x, 0); pose('lari'); if (!S.udara) pose('duduk'); } else S.y = S.P.y; if (t > S.tunggu && !S.udara) bosan(t); }   // kartunya digulir: ikut, atau turun kalau hilang
+      else { if (S.udara || S.selip || !segar(S.P)) { langkah(S, dt, DASAR, S.x, 0); pose('lari'); if (!S.udara) pose('duduk'); } else S.y = S.P.y; if (t > S.tunggu && !S.udara && !S.selip) bosan(t); }   // kartunya digulir: ikut, atau turun kalau hilang
       }
     }
   } else if (S.aksi === 'jalan') {
@@ -685,11 +722,12 @@ function klik(e, ox, oy) {
   if (!S.mode || !e.isTrusted || !e.detail) return; const t = performance.now(), x = e.clientX + ox, y = e.clientY + oy, bebas = !e.target.closest?.('a,button,input,select,textarea,label,summary,canvas,[role=button],[contenteditable],iframe,dialog');
   const r = el.getBoundingClientRect(), kena = x > r.left + 8 && x < r.right - 8 && y > r.top && y < r.bottom, sentuh = e.pointerType === 'touch';
   if (sentuh) { kur.x = x; kur.y = y; kur.t = t; }
+  if (kena && S.aksi === 'umpet') { if (S.sk > .8 || !bebas) return; keluar(40000); netral(); diam(2200); hati(); return bicara('Yah, ketahuan!', 1700); }
   if (kena && bebas && !el.classList.contains('gelap')) {
     hati(); bicara(['Prrr', 'Meong', 'Lagi dong'][Math.floor(Math.random() * 3)], 1300);
     if (S.mode === 'rumah' && !S.udara && !simpan.tidur && !Br.jenis && S.aksi !== 'buru') { S.bangun = t; diam(1600); } return;
   }
-  if (S.mode === 'rumah' && sentuh && bebas && !S.udara && !Tk.ada && !Br.jenis && !simpan.tidur && !TENANG) { S.bangun = t; S.rantai = 0; S.aksi = 'kejar'; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 9000; }   // di HP: lari ke tempat yang disentuh
+  if (S.mode === 'rumah' && t < (S.keluar || 0) && sentuh && bebas && !S.udara && !Tk.ada && !Br.jenis && !simpan.tidur && !TENANG) { S.bangun = t; S.rantai = 0; S.aksi = 'kejar'; S.G = null; S.rencana = null; S.dapat = 0; S.batas = t + 9000; }   // di HP: lari ke tempat yang disentuh
 }
 function dengar(w, asal) {
   w.addEventListener('pointermove', (e) => { if (e.pointerType === 'touch') return; const [x, y] = asal(); geser(e.clientX + x, e.clientY + y); }, { passive: true, capture: true });
