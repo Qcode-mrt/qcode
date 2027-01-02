@@ -1,0 +1,22 @@
+// Buku akikah: tata acara, ayat, marhabanan, sholawat, dan doa. Halaman dan jilidnya memakai mesin buku Yasin.
+import { svg, CM } from './umum.js';
+import { GAYA, semua, muatTeks, ukuranBuku, sampulBuku, jilid } from './yasin.js';
+import { AKIKAH, SHOLAWAT } from '../yasinan/isi.js';
+let Y, A; const { mihrab, lentera, karangan, mushaf, songket, marmer, bunga, polos } = GAYA;
+const isi = (o) => { const P = { bayi: o.nama, ayahBayi: o.ayah, anak: o.anak }, buka = (x) => (x.ref ? { ...x, ref: (Y[x.ref] || A[x.ref]).map((a) => [0, ...a.slice(1)]) } : x), b = (j, ar, L) => [{ j, ar }, ...L.map(buka)]; return [...b('Tata Acara', 'العقيقة', AKIKAH.acara(P)), ...b('Al-Fatihah', 'الفاتحة', [{ ref: 'fatihah' }]), ...b('Ayat untuk Anak', 'الآيات', AKIKAH.ayat(P)), ...b('Marhabanan', 'محل القيام', AKIKAH.marhaban(P)), ...b('Sholawat', 'الصلوات', [...AKIKAH.sholawat(P), ...SHOLAWAT.nariyah, ...SHOLAWAT.munjiyat]), ...b('Doa Akikah', 'الدعاء', [...AKIKAH.sembelih(P), ...AKIKAH.doa(P)]), ...b('Ucapan Selamat', 'التهنئة', AKIKAH.selamat(P))]; };
+const lengkap = (o) => ({ ...o, huruf: o.huruf || 'besar', keluarga: o.keluarga, acara: o.acara, tulisan: { id: 'akikah', ar: 'العقيقة', kar: .9, judul: 'Syukuran Akikah', sub: 'Sholawat dan Doa Akikah', mengenang: 'Syukuran Akikah', bawah: [o.ayah?.trim() && `${o.anak === 'p' ? 'binti' : 'bin'} ${o.ayah.trim()}`, o.lahir?.trim() && `Lahir ${o.lahir.trim()}`].filter(Boolean).join('   ·   '), pesan: 'Terima kasih atas doa dan kehadirannya. Semoga menjadi anak yang saleh dan berbakti.' }, isiLain: () => isi(o) });
+export default {
+  nama: 'Buku Akikah & Sholawat', ket: 'Foto dan nama bayi, lengkap dengan marhabanan', gaya: { mihrab: { ...mihrab, warna: [['#8a4a52', '#fdebcb', '#edc98b', '#fdebcb', '#fffaf6', '#40262a'], ...mihrab.warna] }, lentera, karangan, mushaf, songket, marmer, bunga, polos },
+  siap: async () => { Y = await muatTeks(); A ??= await (await fetch('/yasinan/ayat.json')).json(); }, berkas: (o) => `Akikah ${o.nama}`, contohWarna: (c) => [c[0], c[2], c[3]],
+  isian: [{ k: 'foto', l: 'Foto bayi (boleh kosong)', t: 'foto', pj: 1 }, { k: 'letak', l: 'Bagian foto yang tampak', t: 'pilih', o: { tengah: 'Tengah', atas: 'Atas', bawah: 'Bawah' }, d: 'tengah' }, { k: 'nama', l: 'Nama bayi', p: 'Misal Aisyah Putri', pj: 1 }, { k: 'anak', l: 'Anak', t: 'pilih', o: { l: 'Laki-laki', p: 'Perempuan' }, d: 'l' }, { k: 'ayah', l: 'Nama ayah', p: 'Misal Ahmad' }, { k: 'lahir', l: 'Tanggal lahir', p: '3 Januari 2027' }, { k: 'acara', l: 'Judul acara', p: 'Syukuran Akikah', d: 'Syukuran Akikah' },
+    { k: 'keluarga', l: 'Ucapan keluarga', t: 'area', p: 'Terima kasih atas doa dan kehadirannya.' }, { k: 'ukuran', l: 'Ukuran buku', t: 'pilih', o: Object.fromEntries(Object.entries(ukuranBuku).map(([k, v]) => [k, v.nama.replace('ukuran Yasin umum', 'ukuran umum')])), d: 'sedang', pj: 1 }, { k: 'huruf', l: 'Huruf Arab', t: 'pilih', o: { sedang: 'Sedang', besar: 'Besar', jumbo: 'Sangat besar (lansia)' }, d: 'besar' }, { k: 'jilid', l: 'Buku dibuka', t: 'pilih', o: { kanan: 'Dari kanan, seperti mushaf', kiri: 'Dari kiri' }, d: 'kanan' },
+    { k: 'latin', l: 'Pakai bacaan latin', t: 'cek', d: true }, { k: 'terjemah', l: 'Pakai arti bahasa Indonesia', t: 'cek', d: true }, { k: 'baca', l: 'Lihat halaman urut (bukan susunan cetak)', t: 'cek', d: false }],
+  contoh: { nama: 'Aisyah Contoh', ayah: 'Ahmad', lahir: '3 Januari 2027' },
+  pamer: (o) => svg(120, 170, [120, 170], sampulBuku(lengkap(o), 120, 170)),
+  buat(o0) {
+    const o = lengkap(o0); if (!Y || !A) return { hal: [svg(120, 170, [120, 170], sampulBuku(o, 120, 170))], mm: [120, 170], catatan: 'Memuat bacaan…' };
+    const { H, w, h, U } = semua(o), sumber = 'Ayat dan terjemah dari quranenc.com (Kemenag). Sholawat dan doa adalah teks yang umum dibaca, artinya disusun sendiri. Minta ustaz membaca ulang satu contoh sebelum cetak banyak.';
+    if (o.baca) return { hal: H.map((s) => svg(w, h, [w, h], s)), mm: [w, h], tampil: 60, catatan: `Urutan baca ${H.length} halaman, untuk diperiksa. Matikan pilihan ini saat mau dicetak sebagai buku.`, sumber };
+    return { hal: jilid(H, w, h, U.C, U.naik || 1, o.jilid === 'kanan'), mm: U.C, tampil: 12, nama: ['Sampul luar', 'Sampul bagian dalam'], catatan: `Buku ${CM(w)} × ${CM(h)} cm, ${H.length} halaman. Cetak bolak-balik di kertas A4, pilih "balik di sisi ${U.C[0] > U.C[1] ? 'pendek' : 'panjang'}" dan ukuran asli (100%). Lembar 1–2 di art carton 230 gram, sisanya HVS 80 gram. Tumpuk, lipat tengah, lalu staples.`, sumber };
+  },
+};

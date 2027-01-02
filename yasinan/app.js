@@ -1,13 +1,17 @@
 // Buku Yasin dan tahlil untuk dibaca di HP: halaman dibalik seperti buku, posisi terakhir diingat.
-import { BAB, KELOMPOK, URUT, isiBab } from './bab.js';
+import { BAB, BUKU, isiBab } from './bab.js';
 import { sampul, sudut, bintang, bingkaiNomor } from './sampul.js';
-const $ = (s) => document.querySelector(s), KUNCI = 'qcode.yasinan', TEMA = { zamrud: ['Zamrud', '#0d3b30', '#d9b560'], marun: ['Marun', '#5c1626', '#dfb36c'], kopi: ['Kopi', '#4a2f1b', '#d6a75c'], ungu: ['Ungu', '#33255c', '#e0bd74'], malam: ['Malam', '#16181f', '#c9a24f'] };
-const S = { tema: 'zamrud', arab: 30, kecil: 16, latin: true, arti: true, nyala: true, almarhum: '', jk: 'pria', bab: '', di: '' }; try { Object.assign(S, JSON.parse(localStorage.getItem(KUNCI))); } catch {} if (!BAB[S.bab]) S.bab = '';
-const simpan = () => { try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch {} };
+const $ = (s) => document.querySelector(s), KUNCI = 'qcode.yasinan', TEMA = { zamrud: ['Zamrud', '#0d3b30', '#d9b560'], marun: ['Marun', '#5c1626', '#dfb36c'], kopi: ['Kopi', '#4a2f1b', '#d6a75c'], ungu: ['Ungu', '#33255c', '#e0bd74'], laut: ['Laut', '#0f4a55', '#dcb766'], mawar: ['Mawar', '#8a4a52', '#edc98b'], malam: ['Malam', '#16181f', '#c9a24f'] };
+const S = { buku: 'yasin', warna: {}, pos: {}, bayi: '', ayahBayi: '', anak: 'l', arab: 30, kecil: 16, latin: true, arti: true, nyala: true, almarhum: '', jk: 'pria', bab: '', di: '' }; try { Object.assign(S, JSON.parse(localStorage.getItem(KUNCI))); } catch {} 
+if (S.tema) { S.warna.yasin = S.tema; S.pos.yasin = { bab: S.bab, di: S.di, geser: S.geser }; delete S.tema; }   // simpanan versi lama
+const tuju = new URLSearchParams(location.hash.slice(1)); if (BUKU[tuju.get('buku')]) S.buku = tuju.get('buku'); if (!BUKU[S.buku]) S.buku = 'yasin';
+const ambilPos = () => { const p = S.pos[S.buku] || {}; S.bab = BUKU[S.buku].urut.includes(p.bab) ? p.bab : ''; S.di = p.di || ''; S.geser = p.geser || 0; }; ambilPos();
+const simpan = () => { S.pos[S.buku] = { bab: S.bab, di: S.di, geser: S.geser }; try { localStorage.setItem(KUNCI, JSON.stringify(S)); } catch {} };
 const h = (t, a = {}, ...isi) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (v === false || v == null) continue; if (k.startsWith('on')) e[k] = v; else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v === true ? '' : v); } e.append(...isi.flat().filter((x) => x != null)); return e; };
 const IK = { rumah: 'M15 5l-7 7 7 7', daftar: 'M5 6h14M5 12h14M5 18h9', huruf: 'M3 19l5.500-14L14 19M5 14h7M15 19l3-8 3 8M16 16.500h4', tutup: 'M6 6l12 12M18 6L6 18', kiri: 'M14 6l-6 6 6 6', kanan: 'M10 6l6 6-6 6' }, ik = (n) => h('span', { html: `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IK[n].replace(/\.500/g, '.5')}"/></svg>` });
 const buku = $('#buku'), meja = $('#meja'), SELA = 40, hitungan = {}; let html = '', jml = 1, kini = 0, per = 1, vw = 0, sibuk = false, diam = matchMedia('(prefers-reduced-motion:reduce)');
-function pakaiTema() { document.documentElement.dataset.tema = S.tema; const c = getComputedStyle(document.documentElement); document.documentElement.style.setProperty('--nb', bingkaiNomor(c.getPropertyValue('--a').trim())); document.querySelector('meta[name=theme-color]').content = TEMA[S.tema][1]; }
+const warnaKini = () => (TEMA[S.warna[S.buku]] ? S.warna[S.buku] : BUKU[S.buku].warna), urutan = () => BUKU[S.buku].urut;
+function pakaiTema() { document.documentElement.dataset.tema = warnaKini(); const c = getComputedStyle(document.documentElement); document.documentElement.style.setProperty('--nb', bingkaiNomor(c.getPropertyValue('--a').trim())); document.querySelector('meta[name=theme-color]').content = TEMA[warnaKini()][1]; }
 
 /* ---------- halaman ---------- */
 const bab = () => BAB[S.bab];
@@ -29,17 +33,17 @@ function hitungHalaman(di, geser = 0) {
 /** Ayat pertama yang terlihat, untuk mengingat posisi. */
 function catat() { const isi = buku.querySelector('.lb:not(.dn .lb) .is'); if (!isi) return; const v = isi.parentNode.getBoundingClientRect(); let ada; for (const a of isi.querySelectorAll('[data-i]')) { const R = [...a.getClientRects()], r = R.find((x) => x.left >= v.left - 4 && x.left < v.right - 4); if (!r) continue; const g = Math.round((v.left - R[0].left) / (vw + SELA)); if (!ada || !g) { S.di = a.dataset.i; S.geser = Math.max(0, g); } ada = 1; if (!g) break; } simpan(); }
 function bilah() {
-  const i = URUT.indexOf(S.bab), akhir = kini + per >= jml; $('#judul').replaceChildren(ik('daftar'), h('span', {}, bab().n)); $('#hal').textContent = `${kini + 1} / ${jml}`; $('#hal').setAttribute('aria-label', `Halaman ${kini + 1} dari ${jml}, buka daftar isi`);
-  $('#maju').replaceChildren(akhir && URUT[i + 1] ? BAB[URUT[i + 1]].n.replace('Surat ', '') : 'Lanjut', ik('kanan')); $('#maju').disabled = akhir && !URUT[i + 1]; $('#mundur').replaceChildren(ik('kiri'), 'Balik'); $('#mundur').disabled = !kini && !i;
+  const i = urutan().indexOf(S.bab), akhir = kini + per >= jml; $('#judul').replaceChildren(ik('daftar'), h('span', {}, bab().n)); $('#hal').textContent = `${kini + 1} / ${jml}`; $('#hal').setAttribute('aria-label', `Halaman ${kini + 1} dari ${jml}, buka daftar isi`);
+  $('#maju').replaceChildren(akhir && urutan()[i + 1] ? BAB[urutan()[i + 1]].n.replace(/^(Surat|Sholat|Sholawat) /, '').slice(0, 16) : 'Lanjut', ik('kanan')); $('#maju').disabled = akhir && !urutan()[i + 1]; $('#mundur').replaceChildren(ik('kiri'), 'Balik'); $('#mundur').disabled = !kini && !i;
 }
 async function bukaBab(id, { di = '', geser = 0, akhir = false } = {}) {
   S.bab = id; try { html = await isiBab(id, S); } catch { html = '<p class="ak">Bab ini belum bisa dimuat. Cek sinyal, lalu buka lagi.</p>'; } await document.fonts.ready; ukur(); const n = hitungHalaman(di, geser); kini = akhir ? jml - 1 : n; if (per === 2) kini -= kini % 2; pasang(); catat(); bilah();
 }
 const ulang = async () => { const di = S.di, geser = S.geser || 0; html = await isiBab(S.bab, S); ukur(); kini = hitungHalaman(di, geser); if (per === 2) kini -= kini % 2; pasang(); bilah(); };
 async function balik(a) {
-  if (sibuk) return; const n = kini + a * per, i = URUT.indexOf(S.bab); sibuk = true;
+  if (sibuk) return; const n = kini + a * per, i = urutan().indexOf(S.bab); sibuk = true;
   try {
-    const lain = n < 0 || n >= jml, t = URUT[i + a]; if (lain && !t) return;
+    const lain = n < 0 || n >= jml, t = urutan()[i + a]; if (lain && !t) return;
     const depan = a > 0 ? hal(per === 2 ? kini + 1 : kini, 'kn') : per === 2 ? hal(kini, 'kr') : null, tetap = per === 2 ? (a > 0 ? hal(kini, 'kr') : hal(kini + 1, 'kn')) : null;
     if (lain) await bukaBab(t, { akhir: a < 0 }); else { kini = n; pasang(); catat(); bilah(); }
     if (diam.matches) return;
@@ -71,29 +75,29 @@ const lembar = (d, judul, ...isi) => { d.replaceChildren(h('div', { class: 'kl' 
 function daftarIsi() {
   const d = $('#isi'), b = bab(), ke = b?.ke && !$('#baca').hidden ? h('form', { class: 'ka' }, h('label', { for: 'kea' }, `Ke ayat (1–${b.ke})`), h('input', { id: 'kea', type: 'number', inputmode: 'numeric', min: 1, max: b.ke }), h('button', { type: 'submit' }, 'Buka')) : null;
   if (ke) ke.onsubmit = (e) => { e.preventDefault(); const n = Math.min(b.ke, Math.max(1, +ke.elements.kea.value || 1)); d.close(); bukaBab(S.bab, { di: String(n) }); };
-  lembar(d, 'Daftar isi', ke, ...KELOMPOK.flatMap(([n, L]) => [h('h3', {}, n), h('ul', { class: 'df' }, L.map((k) => h('li', {}, h('button', { type: 'button', 'aria-current': k === S.bab && !$('#baca').hidden ? 'true' : null, onclick: () => { d.close(); masuk(k); } }, h('span', {}, BAB[k].n, BAB[k].s ? h('small', {}, BAB[k].s) : null), h('span', { class: 'ar', lang: 'ar' }, BAB[k].a)))))]));
+  lembar(d, `Isi buku ${BUKU[S.buku].n}`, ke, ...BUKU[S.buku].kel.flatMap(([n, L]) => [h('h3', {}, n), h('ul', { class: 'df' }, L.map((k) => h('li', {}, h('button', { type: 'button', 'aria-current': k === S.bab && !$('#baca').hidden ? 'true' : null, onclick: () => { d.close(); masuk(k); } }, h('span', {}, BAB[k].n, BAB[k].s ? h('small', {}, BAB[k].s) : null), h('span', { class: 'ar', lang: 'ar' }, BAB[k].a)))))]));
   d.scrollTop = 0;
 }
 function tampilan() {
   const d = $('#tampilan'), terap = () => { simpan(); if (!$('#baca').hidden) ulang(); }, sak = (n, k, f = terap) => { const c = h('input', { type: 'checkbox', onchange: () => { S[k] = c.checked; f(); } }); c.checked = S[k]; return h('label', { class: 'sk' }, n, c); }, ger = (n, k, a, b) => h('label', { class: 'sk' }, n, h('input', { type: 'range', min: a, max: b, value: S[k], onchange: (e) => { S[k] = +e.target.value; terap(); } }));
-  const nama = h('input', { type: 'text', maxlength: 60, placeholder: 'Nama almarhum, boleh kosong', 'aria-label': 'Nama almarhum', onchange: () => { S.almarhum = nama.value.trim(); terap(); } }); nama.value = S.almarhum;
+  const ketik = (k, n) => { const e = h('input', { type: 'text', maxlength: 60, placeholder: n, 'aria-label': n, onchange: () => { S[k] = e.value.trim(); terap(); gambarSampul(); } }); e.value = S[k]; return e; }, dua = (k, L) => h('div', { class: 'pl' }, L.map(([v, n]) => h('button', { type: 'button', 'aria-pressed': String(v === S[k]), onclick: () => { S[k] = v; terap(); tampilan(); } }, n)));
   lembar(d, 'Tampilan', sak('Bacaan latin', 'latin'), sak('Arti Indonesia', 'arti'), ger('Huruf Arab', 'arab', 22, 48), ger('Latin dan arti', 'kecil', 14, 24), sak('Layar tetap menyala', 'nyala', () => { simpan(); nyala(); }),
-    h('h3', {}, 'Warna buku'), h('div', { class: 'wr' }, Object.entries(TEMA).map(([k, [n, w, e]]) => h('button', { type: 'button', 'aria-pressed': String(k === S.tema), onclick: () => { S.tema = k; simpan(); pakaiTema(); gambarSampul(); tampilan(); } }, h('i', { style: `background:${w};border-color:${e}` }), n))),
-    h('h3', {}, 'Didoakan untuk'), h('div', { class: 'al' }, nama, h('div', { class: 'pl' }, [['pria', 'Almarhum'], ['wanita', 'Almarhumah']].map(([k, n]) => h('button', { type: 'button', 'aria-pressed': String(k === S.jk), onclick: () => { S.jk = k; terap(); tampilan(); } }, n)))),
-    h('p', { class: 'ct' }, 'Bacaan latin hanya alat bantu, yang benar mengikuti huruf Arabnya. Susunan tahlil bisa berbeda di tiap daerah, tanyakan ke ustaz setempat bila ragu.'));
+    h('h3', {}, 'Warna buku'), h('div', { class: 'wr' }, Object.entries(TEMA).map(([k, [n, w, e]]) => h('button', { type: 'button', 'aria-pressed': String(k === warnaKini()), onclick: () => { S.warna[S.buku] = k; simpan(); pakaiTema(); gambarSampul(); tampilan(); } }, h('i', { style: `background:${w};border-color:${e}` }), n))),
+    ...(S.buku === 'yasin' ? [h('h3', {}, 'Didoakan untuk'), h('div', { class: 'al' }, ketik('almarhum', 'Nama almarhum, boleh kosong'), dua('jk', [['pria', 'Almarhum'], ['wanita', 'Almarhumah']]))] : S.buku === 'akikah' ? [h('h3', {}, 'Nama bayi'), h('div', { class: 'al' }, ketik('bayi', 'Nama bayi'), ketik('ayahBayi', 'Nama ayah'), dua('anak', [['l', 'Laki-laki'], ['p', 'Perempuan']]))] : []),
+    h('p', { class: 'ct' }, 'Bacaan latin hanya alat bantu, yang benar mengikuti huruf Arabnya. Susunan bacaan bisa berbeda di tiap daerah, tanyakan ke ustaz setempat bila ragu.'));
 }
 $('#judul').onclick = $('#hal').onclick = daftarIsi; $('#atur').append(ik('huruf')); $('#atur').onclick = tampilan; $('#keSampul').append(ik('rumah')); $('#keSampul').onclick = () => history.back();
 
 /* ---------- sampul ---------- */
 const sebut = () => { const n = /^\d+$/.test(S.di) ? `, ayat ${S.di}` : ''; return `${BAB[S.bab].n}${n}`; };
 function gambarSampul() {
-  $('#sampul').classList.remove('buka'); $('#sampul').replaceChildren(h('div', { class: 'bk' }, h('div', { class: 'ld' }), h('button', { type: 'button', class: 'kv', 'aria-label': 'Buka buku', html: sampul(), onclick: () => masuk('fatihah') })),
-    h('div', { class: 'tb' }, S.bab ? h('button', { type: 'button', class: 'ut', onclick: () => masuk(S.bab, S.di, S.geser) }, 'Lanjut membaca', h('small', {}, sebut())) : null, h('button', { type: 'button', class: S.bab ? 'kd' : 'ut', onclick: () => masuk('fatihah') }, S.bab ? 'Mulai dari awal' : 'Mulai membaca'), h('div', { class: 'dua' }, h('button', { type: 'button', class: 'kd', onclick: daftarIsi }, 'Daftar isi'), h('button', { type: 'button', class: 'kd', onclick: tampilan }, 'Tampilan'))));
+  const b = { id: S.buku, ...BUKU[S.buku] }, awal = b.urut[0], nama = S.buku === 'akikah' && S.bayi ? S.bayi.replace(/[<>&]/g, '') : ''; $('#sampul').classList.remove('buka'); $('#sampul').replaceChildren(h('div', { class: 'rk', role: 'group', 'aria-label': 'Pilih buku' }, Object.entries(BUKU).map(([k, x]) => h('button', { type: 'button', 'aria-pressed': String(k === S.buku), onclick: () => { simpan(); S.buku = k; ambilPos(); simpan(); pakaiTema(); gambarSampul(); } }, x.n))), h('div', { class: 'bk' }, h('div', { class: 'ld' }), h('button', { type: 'button', class: 'kv', 'aria-label': 'Buka buku', html: sampul(b, nama), onclick: () => masuk(awal) })),
+    h('div', { class: 'tb' }, S.bab ? h('button', { type: 'button', class: 'ut', onclick: () => masuk(S.bab, S.di, S.geser) }, 'Lanjut membaca', h('small', {}, sebut())) : null, h('button', { type: 'button', class: S.bab ? 'kd' : 'ut', onclick: () => masuk(awal) }, S.bab ? 'Mulai dari awal' : 'Mulai membaca'), h('div', { class: 'dua' }, h('button', { type: 'button', class: 'kd', onclick: daftarIsi }, 'Daftar isi'), h('button', { type: 'button', class: 'kd', onclick: tampilan }, 'Tampilan'))));
 }
 async function masuk(id, di = '', geser = 0) {
   if ($('#baca').hidden) { if (!diam.matches) { $('#sampul').classList.add('buka'); await new Promise((r) => setTimeout(r, 620)); } $('#sampul').hidden = true; $('#baca').hidden = false; history.pushState({ baca: 1 }, ''); nyala(); }
   await bukaBab(id, { di, geser });
 }
 addEventListener('popstate', () => { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); if (!$('#baca').hidden) { catat(); $('#baca').hidden = true; $('#sampul').hidden = false; gambarSampul(); nyala(); } });
-pakaiTema(); gambarSampul(); if (history.state?.baca) history.replaceState(null, '');
+pakaiTema(); gambarSampul(); history.replaceState(null, '', location.pathname); if (BUKU[S.buku].urut.includes(tuju.get('bab'))) masuk(tuju.get('bab'));
 navigator.serviceWorker?.register('sw.js').catch(() => {});

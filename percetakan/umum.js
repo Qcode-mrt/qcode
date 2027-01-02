@@ -17,7 +17,7 @@ const jalur = { bulat: (x, y, w, h) => `M${x} ${y + h / 2}A${w / 2} ${h / 2} 0 1
 export const bentuk = (n, x, y, w, h, r) => jalur[n](q(x), q(y), q(w), q(h), r);
 /** Potong isi mengikuti bentuk. */
 export const potong = (d, isi) => { const i = nomor(); return `<clipPath id="${i}"><path d="${d}"/></clipPath><g clip-path="url(#${i})">${isi}</g>`; };
-export const gbr = (f, x, y, w, h, cara = 'slice') => `<image href="${f.src}" x="${q(x)}" y="${q(y)}" width="${q(w)}" height="${q(h)}" preserveAspectRatio="xMidY${cara === 'slice' ? 'Mid' : 'Mid'} ${cara}"/>`;
+export const gbr = (f, x, y, w, h, cara = 'slice') => `<image href="${f.src}" x="${q(x)}" y="${q(y)}" width="${q(w)}" height="${q(h)}" preserveAspectRatio="xMidY${f.y || 'Mid'} ${cara}"/>`;
 /** Foto dalam bentuk tertentu; kalau belum ada foto, dipakai gambar pengganti. */
 export const pasang = (f, n, x, y, w, h, ganti = '', r = 0) => potong(bentuk(n, x, y, w, h, r), f ? gbr(f, x, y, w, h) : ganti);
 /** Gambar orang polos sebagai penanda tempat foto. */
